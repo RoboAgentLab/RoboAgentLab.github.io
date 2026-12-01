@@ -33,6 +33,8 @@ Expose a robot or algorithm through a service, extension, and skill.
 
 ## How the pieces fit together
 
+The [RoboAgentLab paper](https://arxiv.org/abs/2611.39431) introduces the taxonomy and the research platform described in these guides.
+
 **pi** provides the agent loop, model access, and sessions. **Robot extensions** register observations and callable capabilities. **Python services** run simulators, robot adapters, perception, and policies in their own environments. **Skills** explain how the agent should use them. A shared primitive declaration also exposes supported operations to generated Python programs.
 
 The platform code is available in [RoboAgentLab/RoboAgentLab](https://github.com/RoboAgentLab/RoboAgentLab). The [v1.0 source release](https://github.com/RoboAgentLab/RoboAgentLab/releases/tag/v1.0) is a fixed snapshot; these guides follow the maintained `main` branch.

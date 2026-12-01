@@ -18,6 +18,6 @@ python3 -m venv .venv
 
 Open `http://localhost:8000/` and `http://localhost:8000/docs/`.
 
-Pushes to `main` build and deploy both parts to GitHub Pages. The manuscript PDF will be added after author confirmation.
+Pushes to `main` build and deploy both parts to GitHub Pages. Read the [RoboAgentLab paper](https://arxiv.org/abs/2611.39431) on arXiv.
 
 Demo provenance is recorded in `data/demos.json`. Media comes from the project-provided Alchedata × PEARL Replay Studio; gallery captions retain the environment names and source links.
