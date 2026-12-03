@@ -14377,5 +14377,19 @@
       "Self-Evolver / Programs and Skills"
     ],
     "scope_note": "Astra writes robot-control programs from an initial scene image, revises reusable policy code from simulated rollout observations, and tests the resulting programs on physical robots. The simulator itself supplies predictions rather than making agent decisions."
+  },
+  {
+    "id": "li2026embodiverse",
+    "short_name": "EmbodiVerse",
+    "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.04362",
+    "source_type": "Benchmark paper",
+    "categories": [
+      "O1 / A2"
+    ],
+    "code_url": "https://github.com/MirroS-Lab/EmbodiVerse",
+    "project_url": "https://embodiverse.github.io/",
+    "scope_note": "The evaluated foundation-model agents use sensory observations and issue direct calls to supplied action APIs. The benchmark's real-to-sim construction and the repository's script interfaces do not characterize the evaluated agent configuration."
   }
 ]
