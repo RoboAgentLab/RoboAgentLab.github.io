@@ -14269,5 +14269,100 @@
     ],
     "code_url": "https://github.com/NJU-LINK/EmbodiedExploreGym",
     "scope_note": "The acting configuration orchestrates supplied action tools with simulator-provided state. The independent evaluation configuration scores behavior; within-episode memory does not establish an Evolver configuration."
+  },
+  {
+    "id": "wang2026auriga",
+    "short_name": "Auriga",
+    "title": "Auriga Technical Report: A Task-Agnostic Agent Harness for Zero-Shot Embodied Manipulation",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.01112",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2",
+      "O2 / A3"
+    ],
+    "code_url": "https://github.com/lose4578/Auriga",
+    "project_url": "https://auriga.stelledge.com/",
+    "scope_note": "The agent uses supplied calibrated 3D measurements to select existing execution tools or synthesize executable multi-step Python programs."
+  },
+  {
+    "id": "fan2026roboteam",
+    "short_name": "RoboTeam",
+    "title": "RoboTeam: Benchmarking Vision-Based Multi-Agent Control of Many Robot Arms in Real Time",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.22138",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A2"
+    ],
+    "code_url": "https://github.com/changxuanfan/RoboTeam",
+    "project_url": "https://changxuanfan.github.io/RoboTeam/",
+    "scope_note": "The reported vision-based agents coordinate simulated arms in real time from camera views and issue motion through fixed tools. Agent-written perception code is not task-control code."
+  },
+  {
+    "id": "dexholdem2026",
+    "short_name": "DexHoldem",
+    "title": "DexHoldem: An Agentic Robotics Benchmark for Dexterous Manipulation in Texas Hold’em",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.18727",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2"
+    ],
+    "code_url": "https://github.com/DexHoldem/DexHoldemSKills",
+    "project_url": "https://dexholdem.github.io/Dexholdem/",
+    "scope_note": "The evaluated agent selects legal predefined actions from supplied structured state; fixed routing invokes dexterous-hand policies. The linked repository is the agent skill runtime."
+  },
+  {
+    "id": "booker2024embodiedrag",
+    "short_name": "EmbodiedRAG",
+    "title": "EmbodiedRAG: Dynamic 3D Scene Graph Retrieval for Efficient and Scalable Robot Task Planning",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2410.23968",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2"
+    ],
+    "scope_note": "A closed-loop language-model planner uses retrieved 3D scene subgraphs to select existing action tools. This entry is the work by Booker et al."
+  },
+  {
+    "id": "yin2024sgnav",
+    "short_name": "SG-Nav",
+    "title": "SG-Nav: Online 3D Scene Graph Prompting for LLM-based Zero-shot Object Navigation",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2410.08189",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A1 Code"
+    ],
+    "code_url": "https://github.com/bagh2178/SG-Nav",
+    "project_url": "https://bagh2178.github.io/SG-Nav/",
+    "scope_note": "The language model scores exploration frontiers from supplied scene subgraphs; a fixed Fast Marching Method planner executes navigation."
+  },
+  {
+    "id": "grannen2025provox",
+    "short_name": "ProVox",
+    "title": "ProVox: Personalization and Proactive Planning for Situated Human-Robot Collaboration",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2506.12248",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2"
+    ],
+    "project_url": "https://provox-2025.github.io/",
+    "scope_note": "The planner is supplied named scene objects, and proactively proposes calls to existing skills. Proposals execute only after human confirmation."
+  },
+  {
+    "id": "sun2026analyticmemory",
+    "short_name": "Analytic Concept-Centric Memory",
+    "title": "Analytic Concept-Centric Memory for Agentic Embodied Manipulation",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2606.29774",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2",
+      "Self-Evolver / Knowledge and Memory"
+    ],
+    "scope_note": "An agent retrieves structured concepts and selects skills; verified outcomes update reusable transition and skill memory for future tasks rather than model weights."
   }
 ]
