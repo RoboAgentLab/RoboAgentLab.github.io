@@ -14364,5 +14364,18 @@
       "Self-Evolver / Knowledge and Memory"
     ],
     "scope_note": "An agent retrieves structured concepts and selects skills; verified outcomes update reusable transition and skill memory for future tasks rather than model weights."
+  },
+  {
+    "id": "tensorworld2026tensororbit",
+    "short_name": "TensorOrbit",
+    "title": "TensorOrbit: Bringing Physical Reality into the Tensor World",
+    "year": 2026,
+    "url": "https://www.tensorworld.com/blog/orbit/v1.0/",
+    "source_type": "Technical report",
+    "categories": [
+      "O1 / A3",
+      "Self-Evolver / Programs and Skills"
+    ],
+    "scope_note": "Astra writes robot-control programs from an initial scene image, revises reusable policy code from simulated rollout observations, and tests the resulting programs on physical robots. The simulator itself supplies predictions rather than making agent decisions."
   }
 ]
