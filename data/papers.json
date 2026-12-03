@@ -14391,5 +14391,27 @@
     "code_url": "https://github.com/MirroS-Lab/EmbodiVerse",
     "project_url": "https://embodiverse.github.io/",
     "scope_note": "The evaluated foundation-model agents use sensory observations and issue direct calls to supplied action APIs. The benchmark's real-to-sim construction and the repository's script interfaces do not characterize the evaluated agent configuration."
+  },
+  {
+    "id": "dai2026simscale",
+    "short_name": "SimScale",
+    "title": "SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.41502",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation",
+      "Infrastructure / Dataset Construction",
+      "O3 / A3",
+      "Self-Evolver / Programs and Skills"
+    ],
+    "project_url": "https://simscale-agentic.github.io/",
+    "companion_links": [
+      {
+        "label": "Simulation infrastructure",
+        "url": "https://github.com/ARISE-Initiative/simscale"
+      }
+    ],
+    "scope_note": "AssetEngine authors and reviews procedural asset generators. DemoEngine uses ground-truth asset keypoints and simulation feedback to write and validate robot execution scripts, then reuses the retained script across asset variants to seed trajectory generation. The deployed real-robot system is a trained visuomotor policy; the linked code is simulation infrastructure, not a verified release of the agent engines."
   }
 ]
