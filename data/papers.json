@@ -14413,5 +14413,102 @@
       }
     ],
     "scope_note": "AssetEngine authors and reviews procedural asset generators. DemoEngine uses ground-truth asset keypoints and simulation feedback to write and validate robot execution scripts, then reuses the retained script across asset variants to seed trajectory generation. The deployed real-robot system is a trained visuomotor policy; the linked code is simulation infrastructure, not a verified release of the agent engines."
+  },
+  {
+    "id": "agenticdatacuration2026",
+    "short_name": "Agentic Data Curation",
+    "title": "Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates",
+    "year": 2026,
+    "url": "https://xinyuezhu.com/agentic-data-curation/paper.pdf",
+    "source_type": "Paper",
+    "categories": [
+      "O3 / A3",
+      "Infrastructure / Dataset Construction",
+      "Infrastructure / Training",
+      "Infrastructure / Evaluation",
+      "Infrastructure / Diagnosis",
+      "Self-Evolver / Programs and Skills",
+      "Self-Evolver / Environments and Datasets"
+    ],
+    "code_url": "https://github.com/XinyueZhuXY/agentic-data-curation",
+    "project_url": "https://xinyuezhu.com/agentic-data-curation/",
+    "companion_links": [
+      {
+        "label": "Demonstrations",
+        "url": "https://huggingface.co/datasets/xinyue-zhu/agentic-data-curation-demos"
+      },
+      {
+        "label": "Policy checkpoints",
+        "url": "https://huggingface.co/xinyue-zhu/agentic-data-curation"
+      }
+    ],
+    "scope_note": "The coding agent writes a privileged simulator-state teacher, collects demonstrations, runs student training and evaluation, diagnoses failures, and retains revised teacher code and curated demonstration data. The trained student does not use the teacher's privileged state."
+  },
+  {
+    "id": "hu2026roma",
+    "short_name": "RoMA",
+    "title": "RoMA: VLM as Universal Robot Policy via Environment Scaling",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.41797",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A2",
+      "Infrastructure / Environment Generation",
+      "Infrastructure / Dataset Construction"
+    ],
+    "code_url": "https://github.com/vlm-as-policy/RoMA",
+    "project_url": "https://vlm-as-policy.github.io/RoMA/",
+    "companion_links": [
+      {
+        "label": "RoMA-27B weights",
+        "url": "https://huggingface.co/h-siyuan/RoMA-27B"
+      }
+    ],
+    "scope_note": "The deployed VLM uses calibrated RGB views and robot state, computes spatial targets itself and invokes a fixed set of motion primitives. Upstream agents synthesize executable simulation tasks and produce successful demonstration traces. The linked repository provides serving, evaluation and training recipes; the 5,000-environment synthesis pipeline is not part of its documented release."
+  },
+  {
+    "id": "jauhri2026simsure",
+    "short_name": "SimSure",
+    "title": "SimSure: Towards Behavior Guarantees for Interactive 3D Assets",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.04156",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation",
+      "Self-Evolver / Environments and Datasets"
+    ],
+    "project_url": "https://sjauhri.github.io/simsure/",
+    "companion_links": [
+      {
+        "label": "Verification and refinement code",
+        "url": "https://github.com/sjauhri/simsure"
+      },
+      {
+        "label": "SimSure-100K",
+        "url": "https://huggingface.co/collections/3dailab/simsure"
+      }
+    ],
+    "scope_note": "In the joint-authoring configuration, a VLM agent proposes and revises asset joints from geometry tools, physics probes and simulation renders; the resulting validated assets are retained. The separate rule-based verifier/refiner is not itself the joint-authoring agent, whose full implementation is not verified in the linked release."
+  },
+  {
+    "id": "yu2026insync",
+    "short_name": "InSync",
+    "title": "InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning",
+    "year": 2026,
+    "url": "https://insync-robotics.github.io/static/paper/insync_paper.pdf",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Model",
+      "O1 / A2"
+    ],
+    "code_url": "https://github.com/InSync-robotics/InSync",
+    "project_url": "https://insync-robotics.github.io/",
+    "companion_links": [
+      {
+        "label": "Models and data",
+        "url": "https://huggingface.co/insync-robotics"
+      }
+    ],
+    "scope_note": "The visual planner issues free-form language subtasks to a frozen learned executor on RoboLab-120, or selects fixed symbolic skills on EB-ALFRED. The rule-based verifier uses world state to shape training rewards only; privileged state is not supplied to the deployed planner."
   }
 ]
