@@ -14089,5 +14089,184 @@
       "Self-Evolver / Programs and Skills"
     ],
     "scope_note": "The agent reconstructs interactive scenes from human demonstrations and checks the modeled mechanisms in simulation. It refines callable manipulation skills using rollout feedback across varied object geometries and retains the revised procedures for reuse."
+  },
+  {
+    "id": "molinx2026neso",
+    "short_name": "Neso",
+    "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.02557",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A2",
+      "O2 / A2",
+      "Self-Evolver / Model"
+    ],
+    "code_url": "https://github.com/molinx-ai/Neso",
+    "project_url": "https://molinx.com/research/neso/",
+    "scope_note": "Base agents read images and proprioception and choose existing motion and gripper calls. A separately tested configuration adds geometric perception plugins. The 27B agent supplies successful multi-turn traces that supervise the 4B model, which is then refined by RL. Privileged simulator state supplies training rewards, not policy input."
+  },
+  {
+    "id": "zhang2026rart",
+    "short_name": "RA-RT",
+    "title": "RA-RT: Robot Agents in Real Time via Learned Asynchronous Skill Scheduling",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.40946",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2"
+    ],
+    "project_url": "https://research.beingbeyond.com/ra-rt",
+    "scope_note": "Uses supplied depth perception and structured tool observations to schedule existing robot skills and conditional successors. The project currently labels code coming soon."
+  },
+  {
+    "id": "fan2026leap",
+    "short_name": "LEAP",
+    "title": "LEAP: Lean as Policy for Verifiable Robot Control",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.36564",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3"
+    ],
+    "project_url": "https://lean-as-policy.github.io/",
+    "companion_links": [
+      {
+        "label": "Official repository (code pending)",
+        "url": "https://github.com/WeichenFan/LEAP"
+      }
+    ],
+    "scope_note": "Uses supplied segmentation, depth and geometric queries and synthesizes Lean constraints/program logic for verified robot trajectories. The official repository currently announces a future code release."
+  },
+  {
+    "id": "xie2026flipanything",
+    "short_name": "Flip Anything",
+    "title": "Flip Anything with Agentic Robotics Self-Learning",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.11941",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Programs and Skills"
+    ],
+    "project_url": "https://berkeleyautomation.github.io/flipanything/",
+    "scope_note": "The agent uses simulated execution failure records to revise flipping strategy code, reruns tests and retains improved strategies."
+  },
+  {
+    "id": "xie2026pushalphabet",
+    "short_name": "Push-Alphabet",
+    "title": "Revisiting the “Push-T” Robot Manipulation Task with Agentic Robotics",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.18227",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation",
+      "Self-Evolver / Programs and Skills"
+    ],
+    "scope_note": "The agent builds A–Z simulator tasks and retains iteratively revised pushing control code."
+  },
+  {
+    "id": "fang2026wicl",
+    "short_name": "WICL / RoboScript",
+    "title": "World In-Context Learning for Agentic Robot Manipulation",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.12885",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Knowledge and Memory"
+    ],
+    "code_url": "https://github.com/ArcheOne-AI/RoboScript",
+    "project_url": "https://archeone-ai.github.io/RoboScript/",
+    "scope_note": "Uses simulation feedback to update reusable Task Memory for later attempts. This is the 2026 RoboScript project, not the earlier homonym."
+  },
+  {
+    "id": "liu2026roboevo2",
+    "short_name": "RoboEvo²",
+    "title": "RoboEvo²: Recursive Robot Self-Improvement via Harness–Policy Co-Evolution",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.34675",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Programs and Skills",
+      "Self-Evolver / Knowledge and Memory",
+      "Self-Evolver / Execution Workflows"
+    ],
+    "scope_note": "Execution feedback drives retained changes to skills, memories and routing workflows; validated trajectories also feed policy training."
+  },
+  {
+    "id": "chen2026agenticcontrolledstudy",
+    "short_name": "Controlled Study",
+    "title": "A Controlled Study of Models, Skills, Feedback, and Curriculum in Agentic Robotics",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.09030",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Programs and Skills"
+    ],
+    "scope_note": "Agents use outcome feedback to revise strategy code. This study is distinct from the VABAR benchmark."
+  },
+  {
+    "id": "gbagbe2024bivla",
+    "short_name": "Bi-VLA",
+    "title": "Bi-VLA: Vision-Language-Action Model-Based System for Bimanual Robotic Dexterous Manipulations",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2405.06039",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2"
+    ],
+    "scope_note": "The agent uses supplied vision-system outputs and orchestrates existing bimanual motion APIs; Python call syntax alone is not code synthesis."
+  },
+  {
+    "id": "xu2024rtgrasp",
+    "short_name": "RT-Grasp",
+    "title": "RT-Grasp: Reasoning Tuning Robotic Grasping via Multi-modal Large Language Model",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2411.05212",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Code"
+    ],
+    "scope_note": "Selects a grasp pose from visual input and a task instruction for a fixed robot controller."
+  },
+  {
+    "id": "wang2025chainofmodality",
+    "short_name": "Chain-of-Modality",
+    "title": "Chain-of-Modality: Learning Manipulation Programs from Multimodal Human Videos with Vision-Language-Models",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2504.13351",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3"
+    ],
+    "project_url": "https://chain-of-modality.github.io/",
+    "scope_note": "Uses multimodal processing outputs to synthesize executable manipulation programs, including control-flow logic."
+  },
+  {
+    "id": "acecapteam2026acecap0",
+    "short_name": "ACE-CaP-0",
+    "title": "ACE-CaP-0: Real-World Code-as-Policies in the Era of Experience",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.16872",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation",
+      "Self-Evolver / Programs and Skills"
+    ],
+    "project_url": "https://acerobotics2025.github.io/ACE-CaP/",
+    "scope_note": "The agent builds or revises simulation tasks to test edits and retains robot policy code refined from execution experience."
+  },
+  {
+    "id": "ji2026embodiedexploregym",
+    "short_name": "EmbodiedExploreGym",
+    "title": "EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.36464",
+    "source_type": "Paper",
+    "categories": [
+      "O3 / A2",
+      "Infrastructure / Evaluation"
+    ],
+    "code_url": "https://github.com/NJU-LINK/EmbodiedExploreGym",
+    "scope_note": "The acting configuration orchestrates supplied action tools with simulator-provided state. The independent evaluation configuration scores behavior; within-episode memory does not establish an Evolver configuration."
   }
 ]
