@@ -14510,5 +14510,20 @@
       }
     ],
     "scope_note": "The visual planner issues free-form language subtasks to a frozen learned executor on RoboLab-120, or selects fixed symbolic skills on EB-ALFRED. The rule-based verifier uses world state to shape training rewards only; privileged state is not supplied to the deployed planner."
+  },
+  {
+    "id": "zhang2026wbrsi",
+    "short_name": "WB-RSI",
+    "title": "WB-RSI: Recursive Self-Improvement for Humanoid Whole-Body Manipulation through World-Model Planning and Active Perception",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.41697v1",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2",
+      "Self-Evolver / Programs and Skills",
+      "Self-Evolver / Knowledge and Memory"
+    ],
+    "project_url": "https://ytydt-reuz.github.io/WB-RSI-Website/",
+    "scope_note": "The evaluated orchestrator uses calibrated RGB-D geometry and execution feedback to select and parameterize existing primitives or checked skill programs. The harness retains verified episodes and reusable skills or failure guards across rounds with frozen model weights; scored episodes do not regenerate code."
   }
 ]
