@@ -14067,6 +14067,7 @@
     ],
     "year": 2026,
     "url": "https://arxiv.org/abs/2611.34778",
+    "code_url": "https://github.com/google-research/x-as-policies",
     "source_type": "Paper",
     "categories": [
       "O2 / A2",
