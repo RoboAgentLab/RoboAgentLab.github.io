@@ -2843,14 +2843,17 @@
     "id": "grid26",
     "title": "Guava: Distilling Frontier VLMs into a Compact Agent through a Robotic Manipulation Harness",
     "year": 2026,
-    "url": "https://arxiv.org/abs/2606.18363",
+    "url": "https://arxiv.org/abs/2606.18363v3",
     "source_type": "Paper",
     "categories": [
       "O2 / A1 Code",
       "O2 / A3"
     ],
     "code_url": "https://github.com/hdacnw/guava-release",
-    "short_name": "Guava"
+    "short_name": "Guava",
+    "aliases": [
+      "Guava: An Effective and Universal Harness for Embodied Manipulation"
+    ]
   },
   {
     "id": "grid27",
@@ -4648,13 +4651,16 @@
     "id": "meng2025lyra",
     "title": "Robotic Ultra-Long-Horizon Manipulation Skills via Human-guided Lifelong Code Generation",
     "year": 2025,
-    "url": "https://arxiv.org/abs/2509.18597",
+    "url": "https://arxiv.org/abs/2509.18597v3",
     "source_type": "Paper",
     "categories": [
       "Self-Evolver / Programs and Skills"
     ],
     "code_url": "https://github.com/Ghiara/LYRA",
-    "short_name": "LYRA"
+    "short_name": "LYRA",
+    "aliases": [
+      "Growing with Your Embodied Agent: A Human-in-the-Loop Lifelong Code Generation Framework for Long-Horizon Manipulation Skills"
+    ]
   },
   {
     "id": "monwilliams2025ellmer",
@@ -14525,5 +14531,59 @@
     ],
     "project_url": "https://ytydt-reuz.github.io/WB-RSI-Website/",
     "scope_note": "The evaluated orchestrator uses calibrated RGB-D geometry and execution feedback to select and parameterize existing primitives or checked skill programs. The harness retains verified episodes and reusable skills or failure guards across rounds with frozen model weights; scored episodes do not regenerate code."
+  },
+  {
+    "id": "chung2026ludi",
+    "short_name": "Ludi 0.1",
+    "title": "Ludi 0.1: An Agentic System for Socially Intelligent Robots",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.22035",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A2"
+    ],
+    "project_url": "https://www.ludorobotics.ai/research/ludi-0-1",
+    "scope_note": "The VLM reads ego and panoramic camera views and transcribed speech, then invokes fixed speech, navigation and manipulation tools; the real-robot demonstration uses Unitree G1. No official implementation was verified."
+  },
+  {
+    "id": "kagaya2025vireskill",
+    "short_name": "ViReSkill",
+    "title": "ViReSkill: Vision-Grounded Replanning with Skill Memory for LLM-Based Planning in Lifelong Robot Learning",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2509.24219",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3",
+      "Infrastructure / Diagnosis",
+      "Self-Evolver / Programs and Skills"
+    ],
+    "code_url": "https://github.com/PanasonicConnect/vireskill",
+    "scope_note": "An LLM generates executable Python over perception and motion APIs. A separate VLM diagnoses the failed step from video; successful replanned code is retained for use on later attempts."
+  },
+  {
+    "id": "ji2025genswarm",
+    "short_name": "GenSwarm",
+    "title": "GenSwarm: Scalable Multi-Robot Code-Policy Generation and Deployment via Language Models",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2503.23875v2",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3"
+    ],
+    "code_url": "https://github.com/windylab/genswarm",
+    "scope_note": "In development, LLM agents synthesize executable robot policies over supplied interfaces including positioning APIs. Generated policies run in simulation and on physical multi-robot teams; the LLMs do not make online robot decisions."
+  },
+  {
+    "id": "wang2026embodiedskillsv1",
+    "short_name": "EmbodiedSkills",
+    "title": "EmbodiedSkills: A Unified Framework for Orchestrating, Training, and Deploying VLA Agents",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2609.01281v1",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A2"
+    ],
+    "code_url": "https://github.com/ZJU4EmbodiedAI/EmbodiedSkills/tree/296795f6b60bc599fa24d87ae1764acf1c82aa9b",
+    "scope_note": "Classification applies only to v1: the high-level VLM observes visual evidence and selects existing skill calls in the evaluated RoboTwin loop. v2 replaces this design with a fixed cascade and learned scoring of action proposals."
   }
 ]
