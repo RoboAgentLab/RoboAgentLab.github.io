@@ -14585,5 +14585,19 @@
     ],
     "code_url": "https://github.com/ZJU4EmbodiedAI/EmbodiedSkills/tree/296795f6b60bc599fa24d87ae1764acf1c82aa9b",
     "scope_note": "Classification applies only to v1: the high-level VLM observes visual evidence and selects existing skill calls in the evaluated RoboTwin loop. v2 replaces this design with a fixed cascade and learned scoring of action proposals."
+  },
+  {
+    "id": "tao2026coachsi",
+    "short_name": "CoachSI",
+    "title": "CoachSI: Self-Improvement of Robot Policies with a Language Coach",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.25529v1",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Model",
+      "Infrastructure / Dataset Construction"
+    ],
+    "project_url": "https://tlxhlll.github.io/CoachSI/",
+    "scope_note": "During RoboCasa365 data collection, an image-based VLM coach picks the next language instruction for an existing WAM/VLA to execute. Successful coached rollouts provide fine-tuning data; there is no coach at deployment. The official project lists code as coming soon."
   }
 ]
