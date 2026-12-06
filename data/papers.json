@@ -14612,5 +14612,19 @@
       "Infrastructure / Dataset Construction"
     ],
     "scope_note": "The LIBERO-PRO robot-use agent uses supplied perception tools and selects existing robot actions. During supervision adaptation, a language-model judge masks rejected teacher turns from the training loss while preserving them as interaction history. No Robo-MOPD implementation is linked."
+  },
+  {
+    "id": "guo2026fastrua",
+    "short_name": "Fast-RUA",
+    "title": "Fast-RUA: Post-Training a Real-Time Robot-Use Agent",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.06021v1",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2"
+    ],
+    "project_url": "https://roboterax.github.io/Fast-RUA/",
+    "code_url": "https://github.com/roboterax/Fast-RUA",
+    "scope_note": "Fast-RUA reads structured outputs from dedicated 3D perception tools, then invokes existing robot control tools. Its concise-reasoning SFT and simulation RL are a fixed post-training pipeline."
   }
 ]
