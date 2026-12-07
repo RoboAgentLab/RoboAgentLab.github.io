@@ -14626,5 +14626,20 @@
     "project_url": "https://roboterax.github.io/Fast-RUA/",
     "code_url": "https://github.com/roboterax/Fast-RUA",
     "scope_note": "Fast-RUA reads structured outputs from dedicated 3D perception tools, then invokes existing robot control tools. Its concise-reasoning SFT and simulation RL are a fixed post-training pipeline."
+  },
+  {
+    "id": "embodiedolympics2026",
+    "short_name": "Embodied Olympics",
+    "title": "Embodied Olympics: Benchmarking Agentic Robots in Real-Time Competition",
+    "year": 2026,
+    "url": "https://embodied-olympics.embodied-first-exam.ai/paper/",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A3",
+      "Self-Evolver / Programs and Skills"
+    ],
+    "project_url": "https://embodied-olympics.embodied-first-exam.ai/",
+    "code_url": "https://github.com/mll-lab-nu/embodied-olympics",
+    "scope_note": "O1/A3 is grounded in the Engineer badminton configuration, with head-camera images and generated robot control code. In Continual Learning wheeled soccer, agents use match feedback to revise and retain controller code across matches; its play interface supplies SSL-Vision detections rather than camera frames."
   }
 ]
