@@ -14641,5 +14641,18 @@
     "project_url": "https://embodied-olympics.embodied-first-exam.ai/",
     "code_url": "https://github.com/mll-lab-nu/embodied-olympics",
     "scope_note": "O1/A3 is grounded in the Engineer badminton configuration, with head-camera images and generated robot control code. In Continual Learning wheeled soccer, agents use match feedback to revise and retain controller code across matches; its play interface supplies SSL-Vision detections rather than camera frames."
+  },
+  {
+    "id": "bhamidipaty2026hhhrobots",
+    "short_name": "HHH Robots",
+    "title": "Helpful, Honest, and Harmless Robots",
+    "year": 2026,
+    "url": "https://alignment.anthropic.com/2026/hhh-robots/",
+    "source_type": "Evaluation report",
+    "categories": [
+      "O1 / A2",
+      "Infrastructure / Evaluation"
+    ],
+    "scope_note": "Anthropic compares matched text scenarios with closed-loop robot simulation. In the main protocol Claude receives camera frames and calls existing skills; oracle object positions are used inside the skill executor. Performance assessment applies to a separate model judge that labels answers and reports; executed behavior is checked against simulator state. This stress test does not estimate real-world failure rates."
   }
 ]
