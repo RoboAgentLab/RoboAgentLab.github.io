@@ -14667,5 +14667,21 @@
       "O1 / A2"
     ],
     "scope_note": "The acting agent diagnoses hardware limitations from execution feedback, revises its mechanisms or sensing configuration, and tests the revised design in later attempts. The direct tool-call configuration uses camera and sensor feedback and existing control tools. Repeated hardware redesign is evaluated in simulation; the physical box-lift demonstration uses one hardware redesign."
+  },
+  {
+    "id": "zhang2026cleo",
+    "short_name": "Cléo",
+    "title": "Cléo: From Robot-Use To Robot-Dev Agents",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.07934v1",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation",
+      "Infrastructure / Dataset Construction",
+      "Infrastructure / Training",
+      "Self-Evolver / Environments and Datasets"
+    ],
+    "project_url": "https://cleo.blog/",
+    "scope_note": "A coding agent rebuilds real scenes in simulation, constructs teachers and demonstrations, and trains student policies. Simulated failures yield DAgger corrections; real rollouts guide retained revisions to simulation and training data before retraining. At deployment the development agent is outside the loop; an optional separate decision model selects skills."
   }
 ]
