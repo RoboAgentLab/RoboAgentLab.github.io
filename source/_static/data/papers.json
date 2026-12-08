@@ -14683,5 +14683,19 @@
     ],
     "project_url": "https://cleo.blog/",
     "scope_note": "A coding agent rebuilds real scenes in simulation, constructs teachers and demonstrations, and trains student policies. Simulated failures yield DAgger corrections; real rollouts guide retained revisions to simulation and training data before retraining. At deployment the development agent is outside the loop; an optional separate decision model selects skills."
+  },
+  {
+    "id": "robocommons2026",
+    "short_name": "RoboCommons",
+    "title": "RoboCommons: Open, Evolving Evaluation for Generalist Robot Policies",
+    "year": 2026,
+    "url": "https://robo-commons.github.io/",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Evaluation",
+      "Infrastructure / Environment Generation"
+    ],
+    "code_url": "https://github.com/robo-commons/robocommons",
+    "scope_note": "Evaluation design: a Claude Code agent converts human requests into executable simulator tasks and success predicates, builds randomized initial layouts, and repairs tasks after automated validation failures. Evaluated policies provide robot actions. Community task-bank growth is not autonomous self-evolution."
   }
 ]
