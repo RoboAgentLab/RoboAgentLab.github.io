@@ -14654,5 +14654,18 @@
       "Infrastructure / Evaluation"
     ],
     "scope_note": "Anthropic compares matched text scenarios with closed-loop robot simulation. In the main protocol Claude receives camera frames and calls existing skills; oracle object positions are used inside the skill executor. Performance assessment applies to a separate model judge that labels answers and reports; executed behavior is checked against simulator state. This stress test does not estimate real-world failure rates."
+  },
+  {
+    "id": "yang2026hardwarersi",
+    "short_name": "HardwareRSI",
+    "title": "Why Stop at Software? Recursive Self-Improvement Reaches Robot Hardware",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.39816v1",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Robot morphology",
+      "O1 / A2"
+    ],
+    "scope_note": "The acting agent diagnoses hardware limitations from execution feedback, revises its mechanisms or sensing configuration, and tests the revised design in later attempts. The direct tool-call configuration uses camera and sensor feedback and existing control tools. Repeated hardware redesign is evaluated in simulation; the physical box-lift demonstration uses one hardware redesign."
   }
 ]
