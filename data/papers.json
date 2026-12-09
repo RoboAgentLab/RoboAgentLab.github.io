@@ -14697,5 +14697,36 @@
     ],
     "code_url": "https://github.com/robo-commons/robocommons",
     "scope_note": "Evaluation design: a Claude Code agent converts human requests into executable simulator tasks and success predicates, builds randomized initial layouts, and repairs tasks after automated validation failures. Evaluated policies provide robot actions. Community task-bank growth is not autonomous self-evolution."
+  },
+  {
+    "id": "zeng2026robocodeverse",
+    "short_name": "RoboCodeVerse",
+    "title": "RoboCodeVerse: Scaling Sim-Verified Articulated Assets as Code for Robot Manipulation",
+    "authors": [
+      "Ziyao Zeng",
+      "Xinlei Yu",
+      "Yipeng Gao",
+      "Zeqing Wang",
+      "Xiatao Sun",
+      "Hao Wang",
+      "Shenyuan Gao",
+      "Ziyu Guo",
+      "Yuan Tian",
+      "Zihan Wang",
+      "Fengyu Yang",
+      "Renrui Zhang",
+      "Yunhao Ge",
+      "Heather Culbertson",
+      "Daniel Rakita"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.10470",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "project_url": "https://adonis-galaxy.github.io/RoboCodeVerse/",
+    "code_url": null,
+    "scope_note": "A coding model authors Blender and URDF programs for articulated manipulation assets and revises them from MuJoCo operability reports. The downstream learning pipeline is not attributed an agent role."
   }
 ]
