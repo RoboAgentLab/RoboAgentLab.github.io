@@ -15298,5 +15298,48 @@
     "project_url": "https://agenticpolicies.org/",
     "code_url": "https://github.com/VT-Collab/agentic-tutorial",
     "scope_note": "The executable Push-T example exposes computed pose-error observations and fixed push and rotate tools. This entry covers the runnable example, not a new benchmark or a survey comparison."
+  },
+  {
+    "id": "nguyen2026robocolosseum",
+    "title": "RoboColosseum: Evaluating Physical Intelligence at Scale In-The-Wild",
+    "authors": [
+      "Tan Sang Nguyen",
+      "Yi Ru Wang",
+      "Shailesh Shailesh",
+      "Gang Yang",
+      "Jiamo Hu",
+      "Jianuo Jiang",
+      "Haoquan Fang",
+      "Zhongzheng Ren",
+      "Zhongyi Luo",
+      "Ian Chong",
+      "Aaron Tung",
+      "Santiago Pravisani",
+      "Minghui Lin",
+      "Yao Mo",
+      "Ishneet Singh",
+      "Benjamin Tee",
+      "Harold Soh",
+      "Siddhartha Srinivasa",
+      "Dieter Fox",
+      "David Hsu",
+      "Haoming Song",
+      "Maxime Ellerbach",
+      "Thomas Wolf",
+      "Pepijn Kooijmans",
+      "Ruijie He",
+      "Michael Cho",
+      "Jiafei Duan"
+    ],
+    "short_name": "RoboColosseum (Open Track)",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.02497",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Code"
+    ],
+    "project_url": "https://robocolosseum.ai/",
+    "code_url": "https://github.com/RoboColosseum/robocolosseum-policy-server",
+    "scope_note": "The real-robot Open Track reuses Inspect Robots. Frontier agents receive RGB views and proprioception and output joint-position targets for a fixed interpolator. The paper’s separate VLA fine-tuning track and human-scored distributed leaderboard are not additional agent roles."
   }
 ]
