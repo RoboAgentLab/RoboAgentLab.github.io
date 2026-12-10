@@ -9701,16 +9701,17 @@
   {
     "id": "su2026astra",
     "short_name": "GPT-as-Policy",
-    "title": "GPT 6 Astra as an Embodied Policy",
+    "title": "Systematically Exploring the Capabilities of GPT-6 Astra as Embodied Policies",
     "year": 2026,
-    "url": "https://github.com/anonymous-report-421/GPT-as-Policy",
-    "source_type": "Technical report",
+    "url": "https://arxiv.org/abs/2609.38537",
+    "source_type": "Paper",
     "categories": [
       "O1 / A1 Code",
       "O1 / A2"
     ],
     "scope_note": "Direct mode produces bounded end-effector targets for fixed IK (O1/A1 Code). Hybrid mode observes RGB and robot state, inspects pi0.5 proposals and selects execution, edits or EEF corrections through fixed services (O1/A2). Scratch analysis code does not alone establish generated robot execution logic. Reported configurations remain distinct.",
-    "code_url": "https://github.com/anonymous-report-421/GPT-as-Policy"
+    "code_url": "https://github.com/anonymous-report-421/GPT-as-Policy",
+    "project_url": "https://galaxygeneralrobotics.github.io/astra-policy/"
   },
   {
     "id": "suresh2026needforspeed",
@@ -11160,16 +11161,29 @@
   {
     "id": "kinex2026",
     "short_name": "Kinex",
-    "title": "Kinex: One Agent for Any Robot",
+    "title": "Kinex: One Self-Improving Agent for Every Robot",
     "year": 2026,
-    "url": "https://kinex-agent.org/",
-    "source_type": "Project / software",
+    "url": "https://arxiv.org/abs/2612.12448",
+    "source_type": "Paper",
     "categories": [
       "O1 / A3",
-      "O2 / A3"
+      "O2 / A3",
+      "Self-Evolver / Programs and Skills"
     ],
     "code_url": "https://github.com/stacx-lab/kinex",
-    "scope_note": "Coding-agent configurations: RGB/depth and robot-state reads with agent-written geometric/control logic (O1/A3); supplied locate_object_3d detection/segmentation and geometric perception tools with generated execution logic (O2/A3)."
+    "scope_note": "RoboDojo uses RGB streams and agent-written Python logic (O1/A3). The separately documented geometric perception-tool configuration is O2/A3. Practice retains validated executable skills for subsequent deployment.",
+    "authors": [
+      "Chenxiao Gao",
+      "Rushi Qiang",
+      "Haitong Ma",
+      "Yizhou Zhao",
+      "Huijie Tang",
+      "Yuyang Zhang",
+      "Lening Li",
+      "Na Li",
+      "Bo Dai"
+    ],
+    "project_url": "https://kinex-agent.org/"
   },
   {
     "id": "chou2026vflash",
@@ -14768,5 +14782,521 @@
     "project_url": "https://manifoldai-research.github.io/phycoder/",
     "code_url": null,
     "scope_note": "The VLM takes live RGB, proprioception, and bounded execution receipts, then directly predicts multi-waypoint action chunks for a fixed inverse-kinematics executor. SPARK trains the policy in simulation; it is not a separate deployed agent role."
+  },
+  {
+    "id": "yao2026flashrua",
+    "short_name": "FlashRUA",
+    "title": "FlashRUA: Slow-Early, Fast-Late Robot-Use Agents via Amortized Action Queues and Quick Preemption",
+    "authors": [
+      "Lin Yao"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.13580",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A3"
+    ],
+    "project_url": null,
+    "code_url": null,
+    "scope_note": "The planner writes RGB-grounded Python motion micro-actions; the visual spotter can preempt a queued action. Runtime safety checks are not evidence of persistent self-improvement."
+  },
+  {
+    "id": "liu2026robotarsi",
+    "short_name": "Robota-RSI",
+    "title": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
+    "authors": [
+      "Yunze Liu",
+      "Jing Wang",
+      "Jin Cao",
+      "Haonan Ge",
+      "Wenkun He",
+      "Zhuoyang Zhang",
+      "Dantong Niu",
+      "Yunong Liu",
+      "Boyi Li",
+      "Zhen Dong",
+      "Yuke Zhu",
+      "Linxi \"Jim\" Fan",
+      "Song Han",
+      "Han Cai"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.13193",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Programs and Skills",
+      "Self-Evolver / Code"
+    ],
+    "project_url": "https://robota-ai.github.io/robota-rsi/",
+    "code_url": null,
+    "scope_note": "Coding agents retain validated reusable skills and revise the implementation of executable tools from robot execution feedback with model weights fixed."
+  },
+  {
+    "id": "youm2026toast",
+    "short_name": "ToaSt",
+    "title": "ToaSt: Touch as a State for Agentic Robot Manipulation",
+    "authors": [
+      "Jaewon Youm",
+      "Jimin Lee",
+      "Jinwoo Shin"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.10533",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A1 Code",
+      "O2 / A3"
+    ],
+    "project_url": null,
+    "code_url": null,
+    "scope_note": "The supplied tactile interpreter returns structured state. TacTalent outputs numeric actions for a fixed executor; PyRUA-Lean generates code that branches on this state."
+  },
+  {
+    "id": "padilla2026thinkingfaster",
+    "short_name": "Thinking Faster",
+    "title": "Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics",
+    "authors": [
+      "Sam Padilla"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.06920",
+    "source_type": "Paper",
+    "categories": [
+      "O3 / A1 Code",
+      "O3 / A3"
+    ],
+    "project_url": "https://by-crux.github.io/thinking-faster/",
+    "code_url": "https://github.com/By-Crux/thinking-faster",
+    "scope_note": "The direct controller chooses joint targets from simulator state. A separate development-time coding agent authors and rehearses a fast Python controller; PPO is a comparator."
+  },
+  {
+    "id": "zhang2026specmotion",
+    "short_name": "SpecMotion",
+    "title": "SpecMotion: Toward Open-Ended Robot Motion Control",
+    "authors": [
+      "Banghai Zhang",
+      "Borui Xu",
+      "Wenyuan Shao",
+      "Xiaoyu Ma",
+      "Hantao Mei",
+      "Lianyu Hu",
+      "Zhanxi Wang",
+      "Yang Liu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.06860",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A1 Code"
+    ],
+    "project_url": null,
+    "code_url": null,
+    "scope_note": "The model specifies motion objectives and constraints rather than writing an executable controller. A fixed solver realizes them from grounded entities and refines motion during execution."
+  },
+  {
+    "id": "pakdamansavoji2026opencap",
+    "short_name": "OpenCaP",
+    "title": "What Does the Success Rate Hide? Auditing Open-Weight Code-as-Policy Benchmarks for Deployment",
+    "authors": [
+      "Sajjad Pakdamansavoji"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.02930",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3",
+      "O3 / A3"
+    ],
+    "project_url": "https://forall-labs.github.io/OpenCaP/",
+    "code_url": "https://github.com/forall-labs/OpenCaP",
+    "scope_note": "The audit evaluates model-written CaP programs in separate camera-plus-perception-services and simulator-privileged settings. Its fixed audit metrics do not themselves act as an agent."
+  },
+  {
+    "id": "ying2026roboescape",
+    "short_name": "RoboEscape",
+    "title": "RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents",
+    "authors": [
+      "Kaining Ying",
+      "Lihong Lin",
+      "Haonan Han",
+      "Zhiquan Wu",
+      "Junyan He",
+      "Chen Xin",
+      "Guanglu Wan",
+      "Jie Hu",
+      "Henghui Ding"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.02012",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A2"
+    ],
+    "project_url": "https://fudancvl.github.io/robotics/roboescape/",
+    "code_url": "https://github.com/FudanCVL/RoboEscape",
+    "scope_note": "The evaluated robot-use agents observe camera composites and invoke fixed exploration and manipulation tools in verified Isaac Sim rooms. Fixed level composition and validation are not an agent role."
+  },
+  {
+    "id": "liu2026roboverify",
+    "short_name": "RoboVerify",
+    "title": "RoboVerify: A Self-Verification Framework for Agentic Robotics",
+    "authors": [
+      "Yize Liu",
+      "Jacky Kwok",
+      "Yining Hong",
+      "Luis Pabon",
+      "Jadelynn Dao",
+      "Zhi Cao",
+      "Chongkai Gao",
+      "Yejin Choi",
+      "Azalia Mirhoseini",
+      "Leonidas Guibas",
+      "Marco Pavone"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.40769",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2"
+    ],
+    "project_url": "https://roboverify.github.io/",
+    "code_url": "https://github.com/yzliu84/RoboVerify",
+    "scope_note": "The recovery agent invokes supplied geometric perception and motion tools; it proposes and verifies candidate actions before intervening in a learned policy."
+  },
+  {
+    "id": "li2026cats",
+    "short_name": "CaTS",
+    "title": "Code as Tactile Supervisor: Grounding Robot Agents with Demonstration Priors and Tactile Supervision",
+    "authors": [
+      "Zhuoran Li",
+      "Yizhe Wu",
+      "Rui Li",
+      "Hao Ma",
+      "Yi Ma"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.38632",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3"
+    ],
+    "project_url": "https://iairplane.github.io/tactile_agent_page/",
+    "code_url": null,
+    "scope_note": "The agent synthesizes stage-specific executable tactile supervisors from structured demonstration context. The resulting controller runs locally without a foundation-model call in its execution loop."
+  },
+  {
+    "id": "ma2026robomite",
+    "short_name": "RoboMite",
+    "title": "RoboMite: Benchmarking Agentic Robots in Multi-Turn Manipulation with Cross-Task Dependencies",
+    "authors": [
+      "Shilin Ma",
+      "Mu Lin",
+      "Chubin Zhang",
+      "Deyi Zhu",
+      "Geyi Fan",
+      "Jingqi Tian",
+      "Changyuan Wang",
+      "Xulong Bai",
+      "Xuantang Xiong",
+      "Yansong Tang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.37041",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Model"
+    ],
+    "project_url": null,
+    "code_url": null,
+    "scope_note": "The keyframe-only arm supplies images and the high-level model decides which instructions to send to a fixed learned manipulation policy. Privileged CaP is a separate benchmark configuration."
+  },
+  {
+    "id": "wang2026predictivecodeworlds",
+    "short_name": "Predictive Code Worlds",
+    "title": "Predictive Code Worlds: Write the World First, Then Predict It, for Robot Code Agents",
+    "authors": [
+      "Ge Wang",
+      "Zhixin Mai",
+      "Zheng Sun",
+      "Mingkai Jia",
+      "Ziyue Zhu",
+      "Zhen Li"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.36808",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3"
+    ],
+    "project_url": null,
+    "code_url": null,
+    "scope_note": "The agent uses supplied masks and geometric services to write executable task-state and robot skill code; measured outcomes verify predictions and trigger recovery."
+  },
+  {
+    "id": "ye2026manipisa",
+    "short_name": "ManipISA",
+    "title": "Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents",
+    "authors": [
+      "Lei Ye",
+      "Xin Li",
+      "Annan Wang",
+      "Zunhan Wang",
+      "Lei Yang",
+      "Ziying Song",
+      "Jingyang Hu",
+      "Xiaotian Chen",
+      "Kehua Yang",
+      "Chau Yuen",
+      "Jie Xiong",
+      "Hongbo Jiang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.05002",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3"
+    ],
+    "project_url": null,
+    "code_url": "https://github.com/Harbara-Ai/ManipISA",
+    "scope_note": "A persistent Python interface lets the model compose perception tools, geometry computations, and robot instructions; fixed IK solves the resulting motion targets."
+  },
+  {
+    "id": "yi2026stagecraft",
+    "short_name": "StageCraft",
+    "title": "Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation",
+    "authors": [
+      "Yang Yi",
+      "Heqing Yang",
+      "Haojun Xu",
+      "Linjiang Huang",
+      "Si Liu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.04330",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3",
+      "Infrastructure / Environment Generation"
+    ],
+    "project_url": null,
+    "code_url": "https://github.com/yy-yi/StageCraft",
+    "scope_note": "The coding agent uses RGB and supplied estimated geometry to construct an articulated rehearsal scene, then writes and checks task code before robot execution."
+  },
+  {
+    "id": "li2026touchmem",
+    "short_name": "TouchMem",
+    "title": "TouchMem: Improving Embodied Coding Agents with Tactile Memory",
+    "authors": [
+      "Jizhong Li",
+      "Mufan Shi",
+      "Nan Min",
+      "DaLi Zhou",
+      "Shunlin Lu",
+      "Ziyi Ye",
+      "Zuxuan Wu",
+      "Yu-Gang Jiang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.01109",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3"
+    ],
+    "project_url": null,
+    "code_url": null,
+    "scope_note": "The CaP-X coding agent synthesizes robot programs using supplied tactile state and retrieved tactile summaries alongside visual context."
+  },
+  {
+    "id": "huang2026caap",
+    "short_name": "CaAP",
+    "title": "CaAP: Code as Adaptive Policies for Cold-Start Robot Manipulation",
+    "authors": [
+      "Pianran Huang",
+      "Ziyi Liu",
+      "Zhaoxin Luo",
+      "Qichen Tan",
+      "Jiajie Xu",
+      "He Huang",
+      "Min Zhang",
+      "Zhijun Li"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.40563",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3",
+      "Self-Evolver / Programs and Skills",
+      "Self-Evolver / Knowledge and Memory"
+    ],
+    "project_url": null,
+    "code_url": null,
+    "scope_note": "The model writes code with supplied visual grounding tools, then consolidates trial feedback into reusable executable tools and declarative lessons."
+  },
+  {
+    "id": "sun2026stage",
+    "short_name": "STAGE",
+    "title": "Stage by Stage: Coordinating Vision-Language-Action Policy and Code-as-Policy for Long-Horizon Manipulation",
+    "authors": [
+      "Yuchen Sun",
+      "Haoyu Wang",
+      "Hang Zhang",
+      "Qihang Yan",
+      "Qi Jia",
+      "Guangtao Zhai"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.35981",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3"
+    ],
+    "project_url": null,
+    "code_url": null,
+    "scope_note": "The planner uses supplied perception tools and switches between a learned policy and generated code while preserving the same stage objective. It does not learn across episodes."
+  },
+  {
+    "id": "chen2026tripwire",
+    "short_name": "Tripwire",
+    "title": "Tripwire: Robot Agents that Program Their Own Interrupts under Human Disturbance",
+    "authors": [
+      "Sunli Chen",
+      "Yun Zong",
+      "Qinhong Zhou",
+      "Xiaowen Qiu",
+      "Jiaben Chen",
+      "Zeyuan Yang",
+      "Chuang Gan"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.27182",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3"
+    ],
+    "project_url": "https://umass-embodied-agi.github.io/TripwireAgent/",
+    "code_url": null,
+    "scope_note": "The model writes a stateful Python interrupt monitor for ongoing robot execution using camera views, robot masks and execution metadata, rather than only selecting a predefined interrupt."
+  },
+  {
+    "id": "li2026planneropd",
+    "short_name": "Planner OPD",
+    "title": "On-Policy Distillation for Compact VLM Planners in Physical Harnesses",
+    "authors": [
+      "Junhong Li",
+      "Yifan Niu",
+      "Han Xiao",
+      "Dongyi Liu",
+      "Chen Zhang",
+      "Yan Zhou",
+      "Jia Li"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.03077",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A2"
+    ],
+    "project_url": null,
+    "code_url": null,
+    "scope_note": "The distilled VLM planner reacts to observations and invokes fixed manipulation tools and frozen VLA primitives. Fixed teacher distillation is not an agent role."
+  },
+  {
+    "id": "dai2026embodyagent",
+    "short_name": "EmbodyAgent",
+    "title": "EmbodyAgent: Post-Training Embodied VLM Agents via Distillation, SFT, and RL",
+    "authors": [
+      "Wei Dai",
+      "Jinkun Liu",
+      "Jiayi Chen",
+      "Han Liu",
+      "Wenbo Ding",
+      "Shaolun Huang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.26196",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A3"
+    ],
+    "project_url": null,
+    "code_url": null,
+    "scope_note": "The 9B VLM writes programs in a persistent Python runtime exposing raw images and a continuous end-effector action API; the fixed post-training pipeline is not a separate agent role."
+  },
+  {
+    "id": "zhang2026e2rua",
+    "short_name": "e2RUA",
+    "title": "e2RUA: Evaluating and Evolving Vision-Language Robot-Use Agents",
+    "authors": [
+      "Bohua Zhang",
+      "Weimin Ouyang",
+      "Yi Zhang",
+      "Xiaobao Wei",
+      "Jiajun Cao",
+      "Kai Tang",
+      "Jixian Wu",
+      "Jing Xie",
+      "Ziyi Wang",
+      "Zhimo Song",
+      "Tinghao Wang",
+      "Zhiyuan Qin",
+      "Yong Dai",
+      "Jingming Zhang",
+      "Shiji Zhou",
+      "Fangyuan Zhao",
+      "Xiaozhu Ju",
+      "Jian Tang",
+      "Shanghang Zhang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.10501",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Evaluation",
+      "Self-Evolver / Code"
+    ],
+    "project_url": "https://bbbbhua1.github.io/e2RUA-page/",
+    "code_url": "https://github.com/roboquiz/roboquiz",
+    "scope_note": "A separate evaluator links capability probes and physical execution traces, then edits and retains shared harness code across diagnostic rounds."
+  },
+  {
+    "id": "li2026robodeliberator",
+    "short_name": "RoboDeliberator",
+    "title": "RoboDeliberator: Benchmarking Agentic Cognitive Capabilities in Interactive Embodied Tasks",
+    "authors": [
+      "Yuanshuai Li",
+      "Yuping Yan",
+      "Jiaqi Gu",
+      "Yujing Lou",
+      "Lubin Fan",
+      "Yaochu Jin"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.10561",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A2"
+    ],
+    "project_url": null,
+    "code_url": null,
+    "scope_note": "Evaluated agents use onboard RGB and execution receipts to call a shared mid-level action API; the task verifier has privileged state but the agent does not."
+  },
+  {
+    "id": "christie2026agenticpoliciestutorial",
+    "short_name": "Agentic Policies Tutorial",
+    "title": "Agentic Policies: A Tutorial",
+    "authors": [
+      "Benjamin A. Christie",
+      "Simon Stepputtis",
+      "Dylan P. Losey"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.06301",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2"
+    ],
+    "project_url": "https://agenticpolicies.org/",
+    "code_url": "https://github.com/VT-Collab/agentic-tutorial",
+    "scope_note": "The executable Push-T example exposes computed pose-error observations and fixed push and rotate tools. This entry covers the runnable example, not a new benchmark or a survey comparison."
   }
 ]
