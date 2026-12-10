@@ -14728,5 +14728,45 @@
     "project_url": "https://adonis-galaxy.github.io/RoboCodeVerse/",
     "code_url": null,
     "scope_note": "A coding model authors Blender and URDF programs for articulated manipulation assets and revises them from MuJoCo operability reports. The downstream learning pipeline is not attributed an agent role."
+  },
+  {
+    "id": "liu2026phycoder",
+    "short_name": "Phycoder",
+    "title": "Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use",
+    "authors": [
+      "Xvyuan Liu",
+      "Honglin Zhang",
+      "Zhiheng Zheng",
+      "Zhaolu Wang",
+      "Zhuohang Li",
+      "Jingbo Xu",
+      "Yuwei Du",
+      "Jianjie Fang",
+      "Xin Zhang",
+      "Rongze Tang",
+      "Wentao Jiang",
+      "Zinuo Zhang",
+      "Changxi Wen",
+      "Xinchang Zhang",
+      "Zekai Chen",
+      "Lihong Wang",
+      "Liangwei Qin",
+      "Yiping Ma",
+      "Shuohang Zhang",
+      "Haisheng Su",
+      "Fengli Xu",
+      "Chen Gao",
+      "Wei Wu",
+      "Yong Li"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.15470",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Code"
+    ],
+    "project_url": "https://manifoldai-research.github.io/phycoder/",
+    "code_url": null,
+    "scope_note": "The VLM takes live RGB, proprioception, and bounded execution receipts, then directly predicts multi-waypoint action chunks for a fixed inverse-kinematics executor. SPARK trains the policy in simulation; it is not a separate deployed agent role."
   }
 ]
