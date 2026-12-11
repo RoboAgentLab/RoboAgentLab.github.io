@@ -15341,5 +15341,31 @@
     "project_url": "https://robocolosseum.ai/",
     "code_url": "https://github.com/RoboColosseum/robocolosseum-policy-server",
     "scope_note": "The real-robot Open Track reuses Inspect Robots. Frontier agents receive RGB views and proprioception and output joint-position targets for a fixed interpolator. The paper’s separate VLA fine-tuning track and human-scored distributed leaderboard are not additional agent roles."
+  },
+  {
+    "id": "li2026datasetaspolicy",
+    "title": "Dataset as Policy: Generalizing Dexterity through Agentic Composition",
+    "authors": [
+      "Jingliang Li",
+      "Daoyuan Zhu",
+      "Jindou Jia",
+      "Jiahua Dong",
+      "Tuo An",
+      "Yuxuan Hu",
+      "Yuman Gao",
+      "Jianfei Yang"
+    ],
+    "short_name": "DaP",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.14378",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3",
+      "Infrastructure / Dataset Construction",
+      "Self-Evolver / Programs and Skills"
+    ],
+    "project_url": "https://jingliangli.com/DaP/",
+    "code_url": null,
+    "scope_note": "A coding agent uses stereo-derived geometry and execution feedback to compose contact snippets and author or revise Python for missing motions. The formal trials evaluate task programs refined beforehand. Verified executions become demonstrations, and successful snippets and placements are retained for future object-level reuse. The paper does not establish gains across repeated self-improvement cycles."
   }
 ]
