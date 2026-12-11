@@ -15435,5 +15435,137 @@
     "scope_note": "A separate ROSCon demo built on RAI, not a reclassification of the framework paper. In the documented warehouse inspection configuration, a VLM detects anomalies from RGB; the simulator supplies their position, which is passed to the agent. It orchestrates existing Nav2 and MoveIt2 tools rather than generating control code. On-device inference was demonstrated in simulation, not validated on the physical warehouse robot.",
     "venue": "PAAMS 2026",
     "publication_status": "Accepted"
+  },
+  {
+    "id": "cao2026stringschema",
+    "short_name": "STRING",
+    "title": "STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World",
+    "authors": [
+      "Zhi Cao",
+      "Zesen Zhao",
+      "Zixuan Lu",
+      "Yining Hong",
+      "Peihao Li",
+      "Yin Yang",
+      "Zhuoqing Mao",
+      "Chenfanfu Jiang",
+      "Li Fei-Fei",
+      "Jiajun Wu",
+      "Huang Huang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.39251",
+    "source_type": "Paper",
+    "categories": [
+      "O3 / A2",
+      "Self-Evolver / Knowledge and Memory"
+    ],
+    "scope_note": "In simulation rehearsal the agent reads privileged contact forces and solver state, coordinates existing motion primitives, diagnoses failed subgoals, and retains physical schemas and recovery evidence for later tasks. Real execution uses registered RGB-D geometry, not privileged simulator state."
+  },
+  {
+    "id": "jiang2026pixelcodepolicy",
+    "short_name": "Pixel Code Policy",
+    "title": "Pixel Code Policy: Discovering Simple Visuomotor Programs from Demonstrations",
+    "authors": [
+      "Hanxiao Jiang",
+      "Chenhao Hong",
+      "Qinxi Yu",
+      "Yuwen Gong",
+      "Shenlong Wang",
+      "Yunzhu Li"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.40331",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Programs and Skills"
+    ],
+    "scope_note": "A coding agent builds an executable RGB-to-motion program offline from demonstrations. In separate failure-feedback experiments it diagnoses errors and revises retained policy code; deployed policies run without online agent calls.",
+    "project_url": "https://jianghanxiao.github.io/pixel-code-policy/",
+    "code_url": "https://github.com/Jianghanxiao/PixelCodePolicy"
+  },
+  {
+    "id": "huang2026literealityagent",
+    "short_name": "LiteReality-Agent",
+    "title": "LiteReality-Agent: An Agentic System for Interactable 3D Indoor Scene Reconstruction",
+    "authors": [
+      "Zhening Huang",
+      "Yueyan Li",
+      "Johnathan Chiu",
+      "Xiaoyang Lyu",
+      "Matt Zhou",
+      "Yuxin Yao",
+      "Joan Lasenby",
+      "Shangzhe Wu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.01863",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "scope_note": "From RGB-D room scans, a coding agent iteratively edits Room.py against renders and geometry checks, then exports interactable MuJoCo scenes. Physical metadata is estimated rather than validated against ground truth.",
+    "project_url": "https://litereality.github.io/agent/",
+    "code_url": "https://github.com/LiteReality/LiteReality-Agent"
+  },
+  {
+    "id": "zhang2026real2simlab",
+    "short_name": "Real2SimLab",
+    "title": "Real2SimLab: A Unified Platform for Real-to-Simulation Transfer",
+    "authors": [
+      "Yongchang Zhang",
+      "Jie Huang",
+      "Yunhe Ni",
+      "Ningyu Zhou",
+      "Guangyu Zhao",
+      "Ruixun Liu",
+      "Rui Huang",
+      "Yidi Wu",
+      "TianZe Zhang",
+      "Zixiang Jiang",
+      "Xiang Li",
+      "Kevin Shen",
+      "Yiwu Zhong"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.34849",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Dataset Construction"
+    ],
+    "scope_note": "Coding agents write simulation programs from recordings; the platform packages their programs, traces and scores as training data. Scores come from existing benchmark scorers, not an agent reviewer.",
+    "project_url": "https://real2simhub.github.io/Real2SimLab/",
+    "code_url": "https://github.com/Real2SimHub/Real2SimLab"
+  },
+  {
+    "id": "che2026learningtolive",
+    "short_name": "LIFE",
+    "title": "Learning to Live: A Step Toward Lifelong Embodied Intelligence",
+    "authors": [
+      "Lirong Che",
+      "Peidong Wang",
+      "Yimeng Su",
+      "Jiong Wang",
+      "Yang Chen",
+      "Wenbo Fu",
+      "Zhenyu Huang",
+      "Tiancheng Xu",
+      "Xueqian Wang",
+      "Yuzhe Yang",
+      "Dongli Xie",
+      "Xu Cao",
+      "Chuang Wang",
+      "Daqi Liu",
+      "Jian Su"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.00180",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Knowledge and Memory"
+    ],
+    "scope_note": "Builds and retrieves persistent memory from robot observations. The integrated case study replays recorded robot video; reported skill reuse is inherited from ReSight. The linked repository releases RoboBeats and SSS-Bench, not the complete robot stack.",
+    "project_url": "https://agibotgeneral.github.io/life-site/",
+    "code_url": "https://github.com/AgibotTech/LIFE"
   }
 ]
