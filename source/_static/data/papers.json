@@ -15567,5 +15567,195 @@
     "scope_note": "Builds and retrieves persistent memory from robot observations. The integrated case study replays recorded robot video; reported skill reuse is inherited from ReSight. The linked repository releases RoboBeats and SSS-Bench, not the complete robot stack.",
     "project_url": "https://agibotgeneral.github.io/life-site/",
     "code_url": "https://github.com/AgibotTech/LIFE"
+  },
+  {
+    "id": "liu2026simpact",
+    "short_name": "SIMPACT",
+    "title": "SIMPACT: Simulation-Enabled Action Planning using Vision-Language Models",
+    "authors": [
+      "Haowen Liu",
+      "Shaoxiong Yao",
+      "Haonan Chen",
+      "Jiawei Gao",
+      "Jiayuan Mao",
+      "Jia-Bin Huang",
+      "Yilun Du"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2512.05955",
+    "source_type": "Paper",
+    "categories": [
+      "O3 / A2"
+    ],
+    "scope_note": "The VLM refines predefined action primitives using rendered rollouts and privileged numerical simulator states before real execution. Main execution is open-loop; Appendix B.9 optionally replans after a completed failed attempt using updated real state, not during motion.",
+    "venue": "CVPR 2026",
+    "project_url": "https://simpact-bot.github.io/",
+    "code_url": "https://github.com/ShaoxiongYao/simpact"
+  },
+  {
+    "id": "hollis2026sceneagent",
+    "short_name": "SceneAgent",
+    "title": "SceneAgent: An Agentic Pipeline from 3D and 4D Captures to Simulation Environments",
+    "authors": [
+      "Luke Hollis",
+      "Tianxing Fan",
+      "Heng Yang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.34745",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "scope_note": "Coding agents inspect and repair scenes reconstructed from 3D and 4D captures inside a simulator. Section 3.10 describes a separate optional failure-to-demonstration loop; real policy evidence is preliminary. The public project-site source is not the method implementation.",
+    "project_url": "https://computationalrobotics.seas.harvard.edu/SceneAgent/"
+  },
+  {
+    "id": "qiu2026vid2sid",
+    "short_name": "Vid2Sid",
+    "title": "Vid2Sid: Videos Can Help Close the Sim2Real Gap",
+    "authors": [
+      "Kevin Qiu",
+      "Yu Zhang",
+      "Marek Cygan",
+      "Josie Hughes"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2602.19359",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "scope_note": "A VLM compares paired real and simulated videos, diagnoses mismatches, and proposes physical-parameter updates for a tendon-driven finger and deformable tentacle. It calibrates a simulator rather than controlling the physical robot."
+  },
+  {
+    "id": "qiu2026swim2real",
+    "short_name": "Swim2Real",
+    "title": "Swim2Real: Vision-Language Models for Simulator Calibration of a Soft Robotic Fish",
+    "authors": [
+      "Kevin Qiu",
+      "Kyle Liam Walker",
+      "Mike Yan Michelis",
+      "Marek Cygan",
+      "Josie Hughes"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2603.20827",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "scope_note": "A VLM proposes calibration directions for a soft fish simulator from paired swimming videos. Fixed backtracking accepts candidates on measured marker error. Distinct from Vid2Sid; the reported hardware transfer executes commands open-loop.",
+    "venue": "IEEE Robotics and Automation Letters (2026)",
+    "project_url": "https://swim2real.github.io/",
+    "code_url": "https://github.com/kevinxqiu/swim2real"
+  },
+  {
+    "id": "cherian2026llmphy",
+    "short_name": "LLMPhy",
+    "title": "LLMPhy: Parameter-Identifiable Physical Reasoning Combining Large Language Models and Physics Engines",
+    "authors": [
+      "Anoop Cherian",
+      "Radu Corcodel",
+      "Siddarth Jain",
+      "Diego Romeres"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2411.08027",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "scope_note": "An LLM writes and refines MuJoCo scene and parameter programs from reconstruction error. Real tray-push videos test identification and transfer across push speeds; the robot follows prerecorded or preset control, not LLM control.",
+    "venue": "AISTATS 2026",
+    "project_url": "https://www.merl.com/research/highlights/LLMPhy",
+    "code_url": "https://github.com/merlresearch/llmphy"
+  },
+  {
+    "id": "bai2026visualpatchworld",
+    "short_name": "VisualPatchWorld",
+    "title": "VisualPatchWorld: Code LLMs as Hypothesis Generators for Executable World Models",
+    "authors": [
+      "Jiaxin Bai",
+      "Jiaxuan Xiong"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2607.25236",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "scope_note": "A code LLM proposes and revises executable dynamics structures from traces and simulated probes. The resulting models support planning on simulated Reacher, Cube and PushT; no physical robot deployment is shown.",
+    "code_url": "https://github.com/HKBU-KnowComp/VisualPatchWorld"
+  },
+  {
+    "id": "dainese2024gifmcts",
+    "short_name": "GIF-MCTS",
+    "title": "Generating Code World Models with Large Language Models Guided by Monte Carlo Tree Search",
+    "authors": [
+      "Nicola Dainese",
+      "Matteo Merler",
+      "Minttu Alakuijala",
+      "Pekka Marttinen"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2405.15383",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "scope_note": "Search over LLM-generated program creation, improvement and repair yields code world models for planning. The robotics configuration concerns simulated MuJoCo control domains such as Reacher, Pusher and Ant, not physical robot deployment.",
+    "venue": "NeurIPS 2024",
+    "project_url": "https://sites.google.com/view/code-world-models",
+    "code_url": "https://github.com/nicoladainese96/code-world-models"
+  },
+  {
+    "id": "wang2026r2seval",
+    "short_name": "R2S-Eval",
+    "title": "R2S-Eval: Robot Evaluation with Real-to-Sim Calibration via Vision-Language Models",
+    "authors": [
+      "Yidi Wang",
+      "Feixiang Ruan",
+      "Ruoqu Chen",
+      "Jie Yin",
+      "Yang Yu",
+      "Mengdi Xu",
+      "Kaifeng Zhang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2609.03276",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Evaluation"
+    ],
+    "scope_note": "A separate VLM compares pairs of rollout videos from robot policies and produces preference judgments aggregated into rankings. This is performance assessment, not proof of safety, a fixed success detector, or agent-driven calibration.",
+    "project_url": "https://r2s-eval.github.io/"
+  },
+  {
+    "id": "jangir2026robotarenainf",
+    "short_name": "RobotArena Infinity",
+    "title": "RobotArena ∞: Scalable Robot Benchmarking via Real-to-Sim Translation",
+    "authors": [
+      "Yash Jangir",
+      "Yidi Zhang",
+      "Pang-Chi Lo",
+      "Kashu Yamazaki",
+      "Chenyu Zhang",
+      "Kuan-Hsun Tu",
+      "Tsung-Wei Ke",
+      "Lei Ke",
+      "Yonatan Bisk",
+      "Katerina Fragkiadaki"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2510.23571",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Evaluation"
+    ],
+    "scope_note": "Appendix H uses a separate VLM to score task progress from visual frames, action history and structured simulated state. Human preferences are a separate comparison. Evaluator configuration only; the policies being scored are not Actors here.",
+    "venue": "ICLR 2026",
+    "project_url": "https://robotarenainf.github.io/",
+    "code_url": "https://github.com/offjangir/RobotArena"
   }
 ]
