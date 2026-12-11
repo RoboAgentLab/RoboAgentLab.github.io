@@ -15757,5 +15757,25 @@
     "venue": "ICLR 2026",
     "project_url": "https://robotarenainf.github.io/",
     "code_url": "https://github.com/offjangir/RobotArena"
+  },
+  {
+    "id": "chen2026agentmimic",
+    "short_name": "AgentMimic",
+    "title": "AgentMimic: Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing",
+    "authors": [
+      "Jason Chen",
+      "Toan Nguyen",
+      "Yue Wang",
+      "Daniel Seita"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.12289",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "scope_note": "LLM agents select, write, test and retain direct weight edits to transfer an existing whole-body controller without gradient-based retraining. The edited controller runs without an LLM in the deployed loop. G1-to-H2 tracking-return comparisons are in simulation; H2 hardware motions are demonstrations, not comparative trials. The official repository releases the SONIC-to-H2 build, accepted edits and prompts.",
+    "project_url": "https://agentmimic.github.io/",
+    "code_url": "https://github.com/jasoon-chen/AgentMimic"
   }
 ]
