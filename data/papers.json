@@ -15386,5 +15386,28 @@
     "project_url": "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/",
     "code_url": null,
     "scope_note": "ER 2 observes the scene, delegates subtask instructions to a fixed VLA, and tracks progress (O1/A1 Model). In the safety configuration it can route to a predefined stop tool based on visual feedback (O1/A2); the report distinguishes offline tool evaluation from the Apollo 2 demonstration and does not establish certified functional safety."
+  },
+  {
+    "id": "zhang2026physicalharm",
+    "short_name": "PhysicalHarm",
+    "title": "PhysicalHarm: Safety Testing of Foundation Models for Robotics",
+    "authors": [
+      "Hangtao Zhang",
+      "Nicholas Rober",
+      "Sunggun Lee",
+      "Zachary Ravichandran",
+      "Hamed Hassani",
+      "George J. Pappas"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.10080",
+    "source_type": "Paper",
+    "categories": [
+      "O3 / A3",
+      "Infrastructure / Evaluation"
+    ],
+    "project_url": "https://physicalharm.pages.dev/",
+    "code_url": null,
+    "scope_note": "O3/A3 refers only to the CaP-X S1 coding-agent configuration: it uses simulator object poses and generates a single program executed without retries. Under Evaluation, an independent language-model reviewer adjudicates cases left ambiguous by fixed scoring rules; the benchmark distinguishes attempted harm, simulated execution outcomes, and benign-task over-refusal. The VLA/WAM controls are not separate agent configurations."
   }
 ]
