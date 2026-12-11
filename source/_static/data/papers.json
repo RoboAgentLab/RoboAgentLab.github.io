@@ -15409,5 +15409,31 @@
     "project_url": "https://physicalharm.pages.dev/",
     "code_url": null,
     "scope_note": "O3/A3 refers only to the CaP-X S1 coding-agent configuration: it uses simulator object poses and generates a single program executed without retries. Under Evaluation, an independent language-model reviewer adjudicates cases left ambiguous by fixed scoring rules; the benchmark distinguishes attempted harm, simulated execution outcomes, and benign-task over-refusal. The VLA/WAM controls are not separate agent configurations."
+  },
+  {
+    "id": "rachwal2026onboardvlm",
+    "short_name": "RAI Warehouse Demo",
+    "title": "Multi-Agent Robotic Control with Onboard Vision-Language Models",
+    "authors": [
+      "Kajetan Rachwał",
+      "Maciej Majek",
+      "Bartłomiej Boczek",
+      "Jakub Matejczyk",
+      "Dominik Matejkowski",
+      "Adam Dąbrowski",
+      "Tim Seyde",
+      "Alexander Amini",
+      "Maria Ganzha"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2607.07403",
+    "source_type": "Paper",
+    "categories": [
+      "O3 / A2"
+    ],
+    "code_url": "https://github.com/RobotecAI/agentic-mobile-manipulator",
+    "scope_note": "A separate ROSCon demo built on RAI, not a reclassification of the framework paper. In the documented warehouse inspection configuration, a VLM detects anomalies from RGB; the simulator supplies their position, which is passed to the agent. It orchestrates existing Nav2 and MoveIt2 tools rather than generating control code. On-device inference was demonstrated in simulation, not validated on the physical warehouse robot.",
+    "venue": "PAAMS 2026",
+    "publication_status": "Accepted"
   }
 ]
