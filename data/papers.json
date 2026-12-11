@@ -13535,7 +13535,7 @@
     "year": 2026,
     "url": "https://arxiv.org/abs/2611.31098",
     "project_url": "https://real2worlds2real.github.io/",
-    "code_url": null,
+    "code_url": "https://github.com/real2worlds2real/real2worlds2real",
     "source_type": "Paper",
     "categories": [
       "Infrastructure / Environment Generation",
@@ -13592,10 +13592,11 @@
     "code_url": "https://github.com/apple-aiml-research/ml-amp",
     "source_type": "Paper",
     "categories": [
+      "O1 / A3",
       "O2 / A3",
       "Self-Evolver / Knowledge and Memory"
     ],
-    "scope_note": "The basic harness supplies segmented and tracked objects; the agent writes Python to compute grasps and revise actions. In the separate RoboDojo practice configuration, persistent memory carries experience across episodes."
+    "scope_note": "The basic harness supplies segmented and tracked objects; the agent writes Python to compute grasps and revise actions. In the separate RoboDojo practice configuration, persistent memory carries experience across episodes. In the RGB condition without supplied depth, camera calibration, or scene-perception tools, the agent uses multiple views and proprioception to estimate geometry in code (O1/A3), not direct single-image pose prediction."
   },
   {
     "id": "cui2026embodisafety",
@@ -15367,5 +15368,23 @@
     "project_url": "https://jingliangli.com/DaP/",
     "code_url": null,
     "scope_note": "A coding agent uses stereo-derived geometry and execution feedback to compose contact snippets and author or revise Python for missing motions. The formal trials evaluate task programs refined beforehand. Verified executions become demonstrations, and successful snippets and placements are retained for future object-level reuse. The paper does not establish gains across repeated self-improvement cycles."
+  },
+  {
+    "id": "geminiroboticsteam2026er2",
+    "short_name": "Gemini Robotics ER 2",
+    "title": "Gemini Robotics 2: Safety Evaluations",
+    "authors": [
+      "Gemini Robotics Team"
+    ],
+    "year": 2026,
+    "url": "https://research.google/pubs/gemini-robotics-2-safety-evaluations/",
+    "source_type": "Technical report",
+    "categories": [
+      "O1 / A1 Model",
+      "O1 / A2"
+    ],
+    "project_url": "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/",
+    "code_url": null,
+    "scope_note": "ER 2 observes the scene, delegates subtask instructions to a fixed VLA, and tracks progress (O1/A1 Model). In the safety configuration it can route to a predefined stop tool based on visual feedback (O1/A2); the report distinguishes offline tool evaluation from the Apollo 2 demonstration and does not establish certified functional safety."
   }
 ]
