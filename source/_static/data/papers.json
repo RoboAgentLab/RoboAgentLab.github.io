@@ -15777,5 +15777,39 @@
     "scope_note": "LLM agents select, write, test and retain direct weight edits to transfer an existing whole-body controller without gradient-based retraining. The edited controller runs without an LLM in the deployed loop. G1-to-H2 tracking-return comparisons are in simulation; H2 hardware motions are demonstrations, not comparative trials. The official repository releases the SONIC-to-H2 build, accepted edits and prompts.",
     "project_url": "https://agentmimic.github.io/",
     "code_url": "https://github.com/jasoon-chen/AgentMimic"
+  },
+  {
+    "id": "si2026pyruacoder",
+    "short_name": "PyRUA-Coder",
+    "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+    "authors": [
+      "Ruiyang Si",
+      "Guodong Lv",
+      "Jiayu Huang",
+      "Haoqing Wang",
+      "Xiaoyi Zhang",
+      "Kewei Zhang",
+      "Feixiang Ruan",
+      "Yintianrun Zhang",
+      "Yufan Deng",
+      "Yichen Liu",
+      "Xu Huang",
+      "Ye Huang",
+      "Yihao Zhang",
+      "Hao Chen",
+      "Shukai Gong",
+      "Duomin Wang",
+      "Haiwen Feng",
+      "Xiuyu Li",
+      "Zhen Dong",
+      "Daquan Zhou"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.17172",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3"
+    ],
+    "scope_note": "A simulation-post-trained 27B robot-use agent uses supplied perception tools and generates executable Python with branching and multi-command chunks in a persistent session. Residual context distillation retains task-relevant context in inline comments; ordinary distillation and RL do not constitute an agent-directed self-evolution configuration. The reported approximately one second is per inference turn, not task latency. Coder-specific implementation is announced but not verified released."
   }
 ]
