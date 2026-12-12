@@ -15810,6 +15810,7 @@
     "categories": [
       "O2 / A3"
     ],
-    "scope_note": "A simulation-post-trained 27B robot-use agent uses supplied perception tools and generates executable Python with branching and multi-command chunks in a persistent session. Residual context distillation retains task-relevant context in inline comments; ordinary distillation and RL do not constitute an agent-directed self-evolution configuration. The reported approximately one second is per inference turn, not task latency. Coder-specific implementation is announced but not verified released."
+    "scope_note": "A simulation-post-trained 27B robot-use agent uses supplied perception tools and generates executable Python with branching and multi-command chunks in a persistent session. Residual context distillation retains task-relevant context in inline comments; ordinary distillation and RL do not constitute an agent-directed self-evolution configuration. The reported approximately one second is per inference turn, not task latency. The official Coder branch releases five simulator adapters and access to a hosted 27B API. Local weights, training code and data, the physical robot station, and the reported FP8 serving stack are not included.",
+    "code_url": "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder"
   }
 ]
