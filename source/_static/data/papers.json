@@ -15812,5 +15812,23 @@
     ],
     "scope_note": "A simulation-post-trained 27B robot-use agent uses supplied perception tools and generates executable Python with branching and multi-command chunks in a persistent session. Residual context distillation retains task-relevant context in inline comments; ordinary distillation and RL do not constitute an agent-directed self-evolution configuration. The reported approximately one second is per inference turn, not task latency. The official Coder branch releases five simulator adapters and access to a hosted 27B API. Local weights, training code and data, the physical robot station, and the reported FP8 serving stack are not included.",
     "code_url": "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder"
+  },
+  {
+    "id": "unitree2026robotskills",
+    "short_name": "Unitree RobotSkills",
+    "title": "Unitree RobotSkills",
+    "authors": [
+      "Unitree Robotics"
+    ],
+    "year": 2026,
+    "url": "https://github.com/unitreerobotics/unitree_robotskills",
+    "source_type": "Software",
+    "categories": [
+      "O1 / A2",
+      "O2 / A2",
+      "Self-Evolver / Knowledge and Memory"
+    ],
+    "code_url": "https://github.com/unitreerobotics/unitree_robotskills",
+    "scope_note": "The open-source Unitree skill framework plugs into an external multimodal agent. In supervised real-robot navigation, the agent acts on raw camera images through existing motion tools, or uses structured localization and saved-place information to choose navigation actions. The agent can verify places and update or invalidate a persistent venue-specific graph of landmarks, frontiers and traversed routes for later tasks. These are distinct configurations. Some other skills compile trajectories before execution; no blanket code-synthesis classification or benchmark claims."
   }
 ]
