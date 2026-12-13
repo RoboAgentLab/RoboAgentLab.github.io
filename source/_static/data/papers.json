@@ -15830,5 +15830,21 @@
     ],
     "code_url": "https://github.com/unitreerobotics/unitree_robotskills",
     "scope_note": "The open-source Unitree skill framework plugs into an external multimodal agent. In supervised real-robot navigation, the agent acts on raw camera images through existing motion tools, or uses structured localization and saved-place information to choose navigation actions. The agent can verify places and update or invalidate a persistent venue-specific graph of landmarks, frontiers and traversed routes for later tasks. These are distinct configurations. Some other skills compile trajectories before execution; no blanket code-synthesis classification or benchmark claims."
+  },
+  {
+    "id": "sudorobotics2026foundationskills",
+    "short_name": "Sudo Foundation Skills",
+    "title": "Foundation Skills: Infrastructure for General Physical Intelligence",
+    "authors": [
+      "sudo robotics"
+    ],
+    "year": 2026,
+    "url": "https://www.sudo.ai/blog/sudo-skill-foundation-model",
+    "source_type": "Project / report",
+    "categories": [
+      "O1 / A1 Code",
+      "O1 / A2"
+    ],
+    "scope_note": "Vendor technical report. In the physical pill-sorting comparison, the same Claude Fable 5.2 either uses camera images to specify the next gripper position (O1/A1 Code), or identifies the pill and target compartment in the image and delegates continuous execution to fixed closed-loop skills (O1/A2). The reported 371 s versus 48 s is site-timed for this three-pill order, not a general latency benchmark. Fixed-procedure battery insertion does not use an LLM. No public runnable implementation is verified."
   }
 ]
