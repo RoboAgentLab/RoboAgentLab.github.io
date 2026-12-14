@@ -15894,5 +15894,49 @@
       "O2 / A3"
     ],
     "scope_note": "Open-weight 27B robot-use agent trained on roughly 6.6k simulation-only closed-loop trajectories. Inputs include RGB, a semantic map and structured execution receipts. Model-specified metric pose deltas through a fixed motion executor (O2/A1 Code) and editable Python cells with receipt-dependent control flow (O2/A3) are distinct execution paths. Grounded move_pose resolves semantic targets through external perception; it is not direct absolute XYZ prediction. RPent hosts the agent (shared with Harness VLA); RUAInfer (https://github.com/RLinf/RUAInfer) handles inference and RLark (https://github.com/RLinf/RLark) handles cloud-edge coordination, neither counted as a separate method. Report: https://lento-1.github.io/lento-1.pdf"
+  },
+  {
+    "id": "guo2026humanoiddojo",
+    "short_name": "HumanoidDojo",
+    "title": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks",
+    "authors": [
+      "Erxin Guo",
+      "Jiaxu Kang",
+      "Yucheng Huang",
+      "Jiangbo Pei",
+      "Feifan Wen",
+      "Senrong Chen",
+      "Maosheng Sun",
+      "Yujie Wei",
+      "Zerong Guan",
+      "Kaiyang Li",
+      "Xuhua Song",
+      "Wenxun Zheng",
+      "Shangchen Zhou",
+      "Guiping Cao",
+      "Weili Guan",
+      "Ruiheng Zhang",
+      "Xiu Su",
+      "Xiaoxiao Long",
+      "Qiang Zhang",
+      "Sicheng Zhao",
+      "Xiaobo Xia",
+      "Jufeng Yang",
+      "Bo Zhao",
+      "Tongliang Liu",
+      "Liang Lin",
+      "Cewu Lu",
+      "Yihong Gong",
+      "Tianmiao Wang",
+      "Shuo Yang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.11989",
+    "code_url": "https://github.com/HumanoidDojo/HumanoidDojo-Benchmark",
+    "source_type": "Benchmark paper",
+    "categories": [
+      "O2 / A1 Code"
+    ],
+    "scope_note": "Whole-body humanoid loco-manipulation benchmark. The Actor classification applies only to the GPT-6 Astra runtime policy on HumanoidDojo-Main: RGB, proprioception, execution feedback and a retrieved experience graph from expert traces inform numeric joint/palm targets and base motion commands executed by fixed IK and whole-body control. The reported 4.8% mean success is on 40 simulated Main tasks, not real-world agent validation. The linked repository is the benchmark runtime; release of the evaluated Astra harness was not verified. Website: https://humanoiddojo.github.io/"
   }
 ]
