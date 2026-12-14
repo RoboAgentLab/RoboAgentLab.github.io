@@ -16062,5 +16062,19 @@
     "categories": [],
     "supporting_list": "infrastructure",
     "scope_note": "A supporting evaluation harness for episode-level agents and stepwise policies. It applies each suite’s existing protocol and verdict, keeps agent self-reports out of scoring, and stops commands after termination. Not a demonstrated agentic evaluator; the early release has no model baselines."
+  },
+  {
+    "id": "currentdojo2026",
+    "short_name": "CurrentDojo",
+    "title": "Tabletop Benchmarks Hide the Gap: Evaluating Frontier LLMs on Real Humanoids and Dexterous Hands",
+    "authors": [
+      "Current Robotics Research Team"
+    ],
+    "year": 2026,
+    "url": "https://current-robotics.com/blog/currentdojo",
+    "source_type": "Technical report",
+    "categories": [],
+    "supporting_list": "policy",
+    "scope_note": "A real-robot benchmark of frontier models across 18 tasks on four embodiments: a Unitree G1, a Wuji hand, mobile bimanual YAM and fixed-base bimanual YAM. Models choose actions from camera observations and receive execution feedback under a shared harness. The public report does not establish the model-facing action interface at sufficient granularity to assign a specific taxonomy cell. Milestone progress and full-task success are separate metrics."
   }
 ]
