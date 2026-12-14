@@ -15959,5 +15959,108 @@
       "Self-Evolver / Programs and Skills"
     ],
     "scope_note": "Company technical disclosure of the Write Once, Run with Zero Cloud Tokens method. A development-time coding agent writes robot skill programs in simulation, diagnoses execution traces and refines the programs. Audited versions are frozen before evaluation; at runtime the programs call self-hosted perception, understanding and motion-planning services. Zero cloud tokens does not imply no local models. Classification applies to the disclosed skill-development loop, not every leaderboard configuration. Full SSRN preprint and runnable implementation not independently verified."
+  },
+  {
+    "id": "li2026opensauce",
+    "short_name": "OpenSauce",
+    "title": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+    "authors": [
+      "Peiyan Li",
+      "Tianyi Xia",
+      "Yunfan Lou",
+      "Yutao Wang",
+      "Xiyu Zhu",
+      "Tianle Jin",
+      "Chengdong Xu",
+      "Zihan Wang",
+      "Zeding Li",
+      "Junjian Chi",
+      "Qisen Ma",
+      "Wenke Xia",
+      "Zhi Wang",
+      "Wen Ye",
+      "Yixiang Chen",
+      "Jiabing Yang",
+      "Yuan Xu",
+      "Yuze Zhu",
+      "Yide Guan",
+      "Wenxuan Song",
+      "Qiwei Li",
+      "Jun Guo",
+      "Pinxin Liu",
+      "Yingdong Hu",
+      "Dong An",
+      "Keji He",
+      "Chenyang Si",
+      "Shiyu Huang",
+      "Zhibo Pang",
+      "Sizhe An",
+      "Shanghang Zhang",
+      "Hanwu Liu",
+      "Yan Huang",
+      "Liang Wang",
+      "Tao Kong",
+      "Baoqiu Cui",
+      "Tieniu Tan"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.17072",
+    "project_url": "https://robot-opensauce.github.io/",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Programs and Skills"
+    ],
+    "scope_note": "A source coding agent distills task strategy, applicability, failures and fixes, and reference code from development traces. A target agent adapts the frozen skill against a platform-specific interface and iterates with execution feedback. The frozen program runs without agent intervention during scored rollouts; up to one pre-rollout parameterization call is allowed. The Skill Hub is a companion resource, not a separate taxonomy placement.",
+    "companion_links": [
+      {
+        "label": "Skill Hub",
+        "url": "https://robot-opensauce.com/"
+      }
+    ]
+  },
+  {
+    "id": "lu2026hitch",
+    "short_name": "HITCH",
+    "title": "HITCH: Teaching a Vision-Language Model to Operate a Humanoid through a Whole-Body Harness",
+    "authors": [
+      "Qingzhou Lu",
+      "Chenxin Liu",
+      "Xinming Wang",
+      "Liu Cao",
+      "Yanjiang Guo",
+      "Mengdi Xu",
+      "Jianyu Chen"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.08039",
+    "project_url": "https://hitch.axell.top/",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A1 Model"
+    ],
+    "scope_note": "The runtime VLM queries supplied depth-based 3D measurements and specifies metric palm waypoints, pelvis/torso targets, walking and gaze. A fixed IK planner builds the reference and a learned whole-body tracker executes it. Numeric motion specifications are not generated programs or high-level skill names. Teacher-trajectory fine-tuning is not agent-directed model optimization. Real G1 demonstrations include box carrying and navigation.",
+    "code_url": "https://github.com/Axellwppr/Hitch",
+    "companion_links": [
+      {
+        "label": "Model weights",
+        "url": "https://huggingface.co/Axellwppr/HITCH"
+      }
+    ]
+  },
+  {
+    "id": "humanoidintelligence2026hibench",
+    "short_name": "hiBench",
+    "title": "hiBench: A Unified Benchmark Layer for Evaluating Robot Policies",
+    "authors": [
+      "The Humanoid Intelligence Team"
+    ],
+    "year": 2026,
+    "url": "https://github.com/humanoidintelligence/hiBench",
+    "project_url": "https://humanoidintelligence.github.io/hiBench/",
+    "code_url": "https://github.com/humanoidintelligence/hiBench",
+    "source_type": "Repository",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "A supporting evaluation harness for episode-level agents and stepwise policies. It applies each suite’s existing protocol and verdict, keeps agent self-reports out of scoring, and stops commands after termination. Not a demonstrated agentic evaluator; the early release has no model baselines."
   }
 ]
