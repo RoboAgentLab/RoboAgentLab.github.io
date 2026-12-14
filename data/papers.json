@@ -15846,5 +15846,53 @@
       "O1 / A2"
     ],
     "scope_note": "Vendor technical report. In the physical pill-sorting comparison, the same Claude Fable 5.2 either uses camera images to specify the next gripper position (O1/A1 Code), or identifies the pill and target compartment in the image and delegates continuous execution to fixed closed-loop skills (O1/A2). The reported 371 s versus 48 s is site-timed for this three-pill order, not a general latency benchmark. Fixed-procedure battery insertion does not use an LLM. No public runnable implementation is verified."
+  },
+  {
+    "id": "zhang2026lento",
+    "short_name": "Lento 1.0",
+    "title": "Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces",
+    "authors": [
+      "Yixian Zhang",
+      "Yi Nie",
+      "Zuojun Li",
+      "Huanming Zhang",
+      "Jing Wei",
+      "Zhipeng Hu",
+      "Wenbo Li",
+      "Jiakai Zhou",
+      "Ke Cheng",
+      "Xu Fu",
+      "Zhijun Chen",
+      "Chunyang Zhu",
+      "Xin Xu",
+      "Jiaji Rao",
+      "Xi Luo",
+      "Lei Ke",
+      "Wenhao Tang",
+      "Qiuyi Gu",
+      "Xu Chen",
+      "Rui Ao",
+      "Kangyu Li",
+      "Minhang Huang",
+      "Chao Chen",
+      "Yuzhuo Miao",
+      "Jialin Zhang",
+      "Baodong Wu",
+      "Quanlu Zhang",
+      "Boxun Li",
+      "Wenbo Ding",
+      "Yu Wang",
+      "Feng Gao",
+      "Chao Yu"
+    ],
+    "year": 2026,
+    "url": "https://lento-1.github.io/",
+    "code_url": "https://github.com/RLinf/RPent",
+    "source_type": "Project / report",
+    "categories": [
+      "O2 / A1 Code",
+      "O2 / A3"
+    ],
+    "scope_note": "Open-weight 27B robot-use agent trained on roughly 6.6k simulation-only closed-loop trajectories. Inputs include RGB, a semantic map and structured execution receipts. Model-specified metric pose deltas through a fixed motion executor (O2/A1 Code) and editable Python cells with receipt-dependent control flow (O2/A3) are distinct execution paths. Grounded move_pose resolves semantic targets through external perception; it is not direct absolute XYZ prediction. RPent hosts the agent (shared with Harness VLA); RUAInfer (https://github.com/RLinf/RUAInfer) handles inference and RLark (https://github.com/RLinf/RLark) handles cloud-edge coordination, neither counted as a separate method. Report: https://lento-1.github.io/lento-1.pdf"
   }
 ]
