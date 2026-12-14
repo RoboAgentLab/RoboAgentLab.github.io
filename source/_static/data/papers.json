@@ -14793,7 +14793,7 @@
   {
     "id": "yao2026flashrua",
     "short_name": "FlashRUA",
-    "title": "FlashRUA: Slow-Early, Fast-Late Robot-Use Agents via Amortized Action Queues and Quick Preemption",
+    "title": "FlashRUA: Slow-Early, Fast-Late Robot-Use Agents via Amortized Action Queues, Quick Preemption, and Queue-Level RL",
     "authors": [
       "Lin Yao"
     ],
@@ -14801,11 +14801,12 @@
     "url": "https://arxiv.org/abs/2612.13580",
     "source_type": "Paper",
     "categories": [
+      "O1 / A2",
       "O1 / A3"
     ],
     "project_url": null,
     "code_url": null,
-    "scope_note": "The planner writes RGB-grounded Python motion micro-actions; the visual spotter can preempt a queued action. Runtime safety checks are not evidence of persistent self-improvement."
+    "scope_note": "Two configurations of one work. In v3 §5.3, the RGB-and-encoder LIBERO-Spatial local-Spotter arm selected existing library primitives on every recorded action (O1/A2). At cold start or on fallback, the planner synthesizes executable RGB-grounded Python micro-actions (O1/A3). The queue-level RL result is from online training rollouts in simulation, not hardware or an independently measured held-out RL gain."
   },
   {
     "id": "liu2026robotarsi",
@@ -16076,5 +16077,53 @@
     "categories": [],
     "supporting_list": "policy",
     "scope_note": "A real-robot benchmark of frontier models across 18 tasks on four embodiments: a Unitree G1, a Wuji hand, mobile bimanual YAM and fixed-base bimanual YAM. Models choose actions from camera observations and receive execution feedback under a shared harness. The public report does not establish the model-facing action interface at sufficient granularity to assign a specific taxonomy cell. Milestone progress and full-task success are separate metrics."
+  },
+  {
+    "id": "dang2026rynnbrain",
+    "short_name": "RynnBrain 1.0",
+    "title": "RynnBrain: Open Embodied Foundation Models",
+    "authors": [
+      "Ronghao Dang",
+      "Jiayan Guo",
+      "Bohan Hou",
+      "Sicong Leng",
+      "Kehan Li",
+      "Xin Li",
+      "Jiangpin Liu",
+      "Yunxuan Mao",
+      "Zhikai Wang",
+      "Yuqian Yuan",
+      "Minghao Zhu",
+      "Xiao Lin",
+      "Yang Bai",
+      "Qian Jiang",
+      "Yaxi Zhao",
+      "Minghua Zeng",
+      "Junlong Gao",
+      "Yuming Jiang",
+      "Jun Cen",
+      "Siteng Huang",
+      "Liuyi Wang",
+      "Wenqiao Zhang",
+      "Chengju Liu",
+      "Jianfei Yang",
+      "Shijian Lu",
+      "Deli Zhao"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2602.14979",
+    "project_url": "https://alibaba-damo-academy.github.io/RynnBrain.github.io/",
+    "code_url": "https://github.com/alibaba-damo-academy/RynnBrain/tree/rynnbrain1.0/planning",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Model"
+    ],
+    "scope_note": "Classification covers the RynnBrain 1.0 Plan + VLA configuration in §6.7.3. The runtime planner reads camera observations and issues spatially grounded subtasks; the fixed RynnBrain-VLA executor controls the Franka. The integrated robot result is qualitative, distinct from the human-operated UMI and VLA-only evaluations. The planning code is public; the exact integrated executor checkpoint and deployment harness are not verified.",
+    "companion_links": [
+      {
+        "label": "Planner weights (1.0)",
+        "url": "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain-Plan-30B-A3B"
+      }
+    ]
   }
 ]
