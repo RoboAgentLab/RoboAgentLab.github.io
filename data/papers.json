@@ -5390,7 +5390,13 @@
       "O1 / A1 Code"
     ],
     "short_name": "Agent2Act",
-    "code_url": "https://github.com/AgibotTech/genie_sim/tree/main/source/agent2act"
+    "code_url": "https://github.com/AgibotTech/genie_sim/tree/main/source/agent2act",
+    "companion_links": [
+      {
+        "label": "RoboColiseum Season II paper",
+        "url": "https://arxiv.org/abs/2611.27042v2"
+      }
+    ]
   },
   {
     "id": "robogene2026",
@@ -15938,5 +15944,20 @@
       "O2 / A1 Code"
     ],
     "scope_note": "Whole-body humanoid loco-manipulation benchmark. The Actor classification applies only to the GPT-6 Astra runtime policy on HumanoidDojo-Main: RGB, proprioception, execution feedback and a retrieved experience graph from expert traces inform numeric joint/palm targets and base motion commands executed by fixed IK and whole-body control. The reported 4.8% mean success is on 40 simulated Main tasks, not real-world agent validation. The linked repository is the benchmark runtime; release of the evaluated Astra harness was not verified. Website: https://humanoiddojo.github.io/"
+  },
+  {
+    "id": "ffr2026omnimind",
+    "short_name": "FF OmniMind",
+    "title": "FF EAI Robotics (FFR) Publishes Technical Paper on Its Competition-Winning OmniMind Brain, Advances Five-Layer Platform to Build the No. 1 Brain for Physical AI Education",
+    "authors": [
+      "FF EAI Robotics Ecosystem Inc."
+    ],
+    "year": 2026,
+    "url": "https://investors.ff.com/news-releases/news-release-details/ff-eai-robotics-ffr-publishes-technical-paper-its-competition-winning-omnimind-brain-advances-five-layer-platform/",
+    "source_type": "Technical disclosure",
+    "categories": [
+      "Self-Evolver / Programs and Skills"
+    ],
+    "scope_note": "Company technical disclosure of the Write Once, Run with Zero Cloud Tokens method. A development-time coding agent writes robot skill programs in simulation, diagnoses execution traces and refines the programs. Audited versions are frozen before evaluation; at runtime the programs call self-hosted perception, understanding and motion-planning services. Zero cloud tokens does not imply no local models. Classification applies to the disclosed skill-development loop, not every leaderboard configuration. Full SSRN preprint and runnable implementation not independently verified."
   }
 ]
