@@ -17221,5 +17221,19 @@
     "scope_note": "An embodied agent controls mobile manipulation through navigation and manipulation function calls using multiple egocentric observations and structured robot context. A separate agentic synthesis pipeline builds multimodal instruction data.",
     "project_url": "https://hhyhrhy.github.io/owmm-agent-project/",
     "code_url": "https://github.com/HHYHRHY/OWMM-Agent"
+  },
+  {
+    "id": "zhang2026roboshadow",
+    "short_name": "RoboShadow",
+    "title": "RoboShadow: Benchmarking Bimanual Manipulation Policies in the Simulated Shadow of a Real Workbench",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.09980",
+    "code_url": "https://github.com/CSCG-FIT/roboshadow",
+    "source_type": "Paper",
+    "arxiv_id": "2612.09980",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "scope_note": "RS-Shadow: a coding agent reconstructs a real bimanual workbench from calibrated multiview recordings and revises object geometry and initial poses against replay. RS-Exam consists of 51 simulation-only tasks; evaluated PyRUA-Lean agents are not a separate method entry."
   }
 ]
