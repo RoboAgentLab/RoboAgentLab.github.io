@@ -16590,7 +16590,16 @@
     "source_type": "Project",
     "categories": [],
     "supporting_list": "infrastructure",
-    "scope_note": "Browser-based MuJoCo testbed for screen-only computer-use control of a simulated Franka Panda. Focus mode exposes two camera views and on-screen end-effector and gripper controls. The release provides the simulator and trial protocol, not published Skydive execution traces or systematic results. Custom scenes are not official LIBERO evaluations."
+    "scope_note": "Browser-based MuJoCo testbed for screen-only control of a simulated Franka Panda. The tactile fork adds left/right fingertip contact maps and optional external fingertip image streams. Its public materials show a grasp observation and describe a vision-only versus vision-plus-touch protocol, but do not report agent runs or scores. External images are not coupled to simulator dynamics; the custom scenes are not official LIBERO evaluations.",
+    "aliases": [
+      "Skydive GUI"
+    ],
+    "companion_links": [
+      {
+        "label": "Skydive GUI (tactile fork)",
+        "url": "https://github.com/gulucaptain/skydive-GUI"
+      }
+    ]
   },
   {
     "id": "ruabench2026",
