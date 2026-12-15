@@ -16501,6 +16501,85 @@
     ]
   },
   {
+    "id": "liu2026iclworld",
+    "short_name": "ICLWorld",
+    "title": "ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds",
+    "authors": [
+      "Qingle Liu",
+      "Jieming Li",
+      "Pei-lin Li",
+      "Shenghan Zheng",
+      "Ruize Yang",
+      "Sunqi Fan",
+      "Deyao Hong",
+      "Huan-ang Gao",
+      "Meng-Hao Guo",
+      "Shuojin Yang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.32649",
+    "project_url": "https://iclworld.github.io/",
+    "code_url": "https://github.com/ICLWorld/ICLWorld",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Code"
+    ],
+    "scope_note": "Robot-use arm only: the agent reads camera-panel images and selects end-effector and gripper actions with step sizes. Fixed inverse kinematics executes them in simulation. The model does not generate executable programs; the desktop arm and human-recorded real demonstrations are not robot evaluation.",
+    "aliases": [
+      "UIverse"
+    ]
+  },
+  {
+    "id": "ma2026rosworld",
+    "short_name": "ROSWORLD",
+    "title": "ROSWORLD: When Digital Task Competence Meets Physical Execution",
+    "authors": [
+      "Caoyuan Ma",
+      "Wendi Liu",
+      "Zhimin Zhang",
+      "Muyao Niu",
+      "Yujie Lu",
+      "Zengxi Zhang",
+      "Ji Zhao",
+      "Shuai Dong",
+      "Wenpu Liu",
+      "Ziyue Wang",
+      "Wenzheng Chang",
+      "Taiqiang Wu",
+      "Weichu Xie",
+      "Yuqi Xu",
+      "Haiyuan Wan",
+      "Xuehui Wang",
+      "Jiaqi Wang",
+      "Wenqi Shao",
+      "Yinqiang Zheng"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.27467",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Code"
+    ],
+    "scope_note": "Embodied arm only: the model sees workstation camera feeds and native robot state and outputs bounded numeric motion targets to fixed inverse kinematics. The simulated robot presses a keyboard and moves a mouse connected to a live OSWorld desktop. Direct software GUI control is a separate comparison, not the embodied action interface."
+  },
+  {
+    "id": "ruaboard2026yuan",
+    "short_name": "RUABoard",
+    "title": "RUABoard: Visual Inspection Dashboard for Robot-Use Agents",
+    "authors": [
+      "Mingqi Yuan",
+      "Yuanbo Yang",
+      "Jiayu Chen"
+    ],
+    "year": 2026,
+    "url": "https://github.com/Agentic-Intelligence-Lab/ruaboard",
+    "code_url": "https://github.com/Agentic-Intelligence-Lab/ruaboard",
+    "source_type": "Project",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "TensorBoard-based logging and visualization for Robot-Use Agents. Aligns visual observations, model responses, actions, execution feedback and model/execution timing in live and recorded episodes. The dashboard observes the loop; it does not direct motion or independently judge success."
+  },
+  {
     "id": "skydiveinrobotics2026",
     "short_name": "Skydive in Robotics",
     "title": "Skydive in Robotics",
