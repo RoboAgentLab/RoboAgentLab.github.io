@@ -16243,5 +16243,217 @@
         "url": "https://huggingface.co/datasets/lihcxr/AgentReconArena"
       }
     ]
+  },
+  {
+    "id": "dai2024racer",
+    "short_name": "RACER",
+    "title": "RACER: Rich Language-Guided Failure Recovery Policies for Imitation Learning",
+    "authors": [
+      "Yinpei Dai",
+      "Jayjun Lee",
+      "Nima Fazeli",
+      "Joyce Chai"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2409.14674",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A1 Model"
+    ],
+    "scope_note": "The online supervisor receives RGB and supplied templated summaries of pose, gripper, and collision changes. It issues language guidance to a fixed learned visuomotor actor. Real Franka and simulated RLBench experiments are reported. Training-data augmentation is not an across-episode agent update.",
+    "project_url": "https://rich-language-failure-recovery.github.io/",
+    "code_url": "https://github.com/sled-group/RACER"
+  },
+  {
+    "id": "wu2025forewarn",
+    "short_name": "FOREWARN",
+    "title": "From Foresight to Forethought: VLM-In-the-Loop Policy Steering via Latent Alignment",
+    "authors": [
+      "Yilin Wu",
+      "Ran Tian",
+      "Gokul Swamy",
+      "Andrea Bajcsy"
+    ],
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2502.01828",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A1 Code"
+    ],
+    "scope_note": "The VLM selects one already sampled action chunk by reasoning over outcome descriptions grounded in a learned latent rollout. The selected numeric plan goes to a fixed low-level controller; Diffusion Policy proposes candidates rather than executing the VLM’s semantic instructions. The learned prediction is not privileged simulator state. Three Franka manipulation tasks are reported.",
+    "project_url": "https://yilin-wu98.github.io/forewarn/",
+    "code_url": "https://github.com/CMU-IntentLab/Forewarn"
+  },
+  {
+    "id": "lin2025onetwovla",
+    "short_name": "OneTwoVLA",
+    "title": "OneTwoVLA: A Unified Vision-Language-Action Model with Adaptive Reasoning",
+    "authors": [
+      "Fanqi Lin",
+      "Ruiqian Nai",
+      "Yingdong Hu",
+      "Jiacheng You",
+      "Junming Zhao",
+      "Yang Gao"
+    ],
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2505.11917",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Code"
+    ],
+    "scope_note": "One policy switches between reasoning and acting at runtime. The integrated action expert generates a 7D end-effector and gripper action chunk from camera images, proprioception, and its own reasoning. The deployment controller is fixed; the optional mobile mount is moved by a person, not an autonomous robot base.",
+    "project_url": "https://one-two-vla.github.io/",
+    "code_url": "https://github.com/Fanqi-Lin/OneTwoVLA"
+  },
+  {
+    "id": "zhang2026niarr",
+    "short_name": "NiaRR",
+    "title": "Assistance Without Interruption: A Benchmark and LLM-based Framework for Non-Intrusive Human-Robot Assistance",
+    "authors": [
+      "Yuedi Zhang",
+      "Shuanghao Bai",
+      "Wanqi Zhou",
+      "Haoran Zhang",
+      "Qi Zhang",
+      "Zhirong Luan",
+      "Badong Chen"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.01368",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A1 Code"
+    ],
+    "scope_note": "The reported simulator configuration ranks pairs of supplied human step and predefined assistive behavior, including no-op; a fixed adapter realizes the selected behavior. It is plan-conditioned selection, not inference of live human progress or consent. Two physical demos are reported separately; the public ranker and scripted video are separate entry points, and no live hardware integration was verified.",
+    "code_url": "https://github.com/Cognition2Action-Lab/NIABench"
+  },
+  {
+    "id": "hassan2024olfactionllm",
+    "short_name": "LLM Odor Search",
+    "title": "Integrating Vision and Olfaction via Multi-Modal LLM for Robotic Odor Source Localization",
+    "authors": [
+      "Sunzid Hassan",
+      "Lingxiao Wang",
+      "Khan Raqib Mahmud"
+    ],
+    "year": 2024,
+    "url": "https://doi.org/10.3390/s24247875",
+    "code_url": "https://github.com/SunzidHassan/24_LLM-OSL",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A1 Code"
+    ],
+    "scope_note": "On TurtleBot3, GPT-4 selects a predefined odor-search or visual navigation behavior from a camera image and supplied concentration evidence. Fixed control code translates behavior labels to velocities and handles wind-relative motion and laser obstacle avoidance; GPT-4 does not output those controls."
+  },
+  {
+    "id": "liu2026checkvla",
+    "short_name": "CheckVLA",
+    "title": "CheckVLA: Execution-Time Verification with Action-Conditioned World Model for Long-Horizon Mobile Manipulation",
+    "authors": [
+      "Yushan Liu",
+      "Peibo Sun",
+      "Xintao Chao",
+      "Zhenyang Yang",
+      "Yifan Xie",
+      "Lingfeng Zhang",
+      "Shoujie Li",
+      "Chenyu Tang",
+      "Fang Chen",
+      "Xiao-Ping Zhang",
+      "Wenbo Ding"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2607.26789",
+    "source_type": "Paper",
+    "categories": [],
+    "scope_note": "A supporting RoboCasa365 simulation comparator: a frozen action-conditioned predictor and a calibrated deterministic threshold trigger latency-aware suffix repair. The first false-intervention calibration applies to exchangeable nominal-success episodes, not repeated interventions or shifted hardware.",
+    "supporting_list": "infrastructure"
+  },
+  {
+    "id": "liu2026liberorecover",
+    "short_name": "LIBERO-RECOVER",
+    "title": "LIBERO-RECOVER: Beyond Task Success Towards Failure Recovery in Robotic Manipulation Models",
+    "authors": [
+      "Lin Liu",
+      "Zhicheng Bao",
+      "Lu Zhang",
+      "Ziying Song",
+      "Wu Yang",
+      "Yuzheng Zhuang",
+      "Shuai Tao",
+      "Wulong Liu",
+      "Caiyan Jia",
+      "Huchuan Lu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2609.05178",
+    "source_type": "Paper",
+    "categories": [],
+    "scope_note": "Supporting recovery benchmark using supplied failure states from simulated rollouts. Evaluates whether the policy resumes and completes the task, not whether a deployed agent autonomously detects the failure.",
+    "supporting_list": "infrastructure"
+  },
+  {
+    "id": "li2026roborecover",
+    "short_name": "RoboRecover",
+    "title": "RoboRecover: Benchmarking Robot Policy Recovery under Execution Deviations",
+    "authors": [
+      "Yang Li",
+      "Chen Zhao",
+      "Zhuoran Wang",
+      "Jiankang Wang",
+      "Chao Shao",
+      "Yihan Lin",
+      "Haitao Shen",
+      "Jing Zhang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2609.28952",
+    "source_type": "Paper",
+    "categories": [],
+    "scope_note": "Supporting benchmark across simulated RoboTwin and LIBERO. Replays prefixes to reproduce deviation states and evaluates recovery under the original task goal, separately from autonomous failure detection.",
+    "supporting_list": "infrastructure"
+  },
+  {
+    "id": "pioldi2026repairbench",
+    "short_name": "REPAIR-Bench",
+    "title": "REPAIR-Bench: A Benchmark for Robot Error Perception And Interaction Recovery",
+    "authors": [
+      "Giuliano Pioldi",
+      "Yashika Batra",
+      "Arman Ibrayeva",
+      "Yuanchen Bai",
+      "Purnjay Maruur",
+      "Promise Ekpo",
+      "Angelique Taylor"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2606.29937",
+    "source_type": "Paper",
+    "categories": [],
+    "scope_note": "Supporting HRI benchmark for identifying failures and predicting human preferences among recovery strategies from recorded trials. A preference prediction is not an executed recovery.",
+    "supporting_list": "infrastructure"
+  },
+  {
+    "id": "liu2024dynamem",
+    "short_name": "DynaMem",
+    "title": "DynaMem: Online Dynamic Spatio-Semantic Memory for Open World Mobile Manipulation",
+    "authors": [
+      "Peiqi Liu",
+      "Zhanqiu Guo",
+      "Mohit Warke",
+      "Soumith Chintala",
+      "Chris Paxton",
+      "Nur Muhammad Mahi Shafiullah",
+      "Lerrel Pinto"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2411.04999",
+    "source_type": "Paper",
+    "categories": [],
+    "scope_note": "The paper evaluates continuous geometric memory updates and open-vocabulary queries on a physical Stretch. The optional Stretch AI language-selected skill mode is tracked separately from the paper’s reported experiments; the planner’s observation category is unassigned. No automatic Evolver tag for geometric map maintenance.",
+    "project_url": "https://dynamem.github.io/",
+    "code_url": "https://github.com/hello-robot/stretch_ai",
+    "supporting_list": "policy"
   }
 ]
