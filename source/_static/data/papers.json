@@ -16501,6 +16501,19 @@
     ]
   },
   {
+    "id": "skydiveinrobotics2026",
+    "short_name": "Skydive in Robotics",
+    "title": "Skydive in Robotics",
+    "year": 2026,
+    "url": "https://619lyz.github.io/skydive-in-robotics/",
+    "project_url": "https://619lyz.github.io/skydive-in-robotics/",
+    "code_url": "https://github.com/619lyz/skydive-in-robotics",
+    "source_type": "Project",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "Browser-based MuJoCo testbed for screen-only computer-use control of a simulated Franka Panda. Focus mode exposes two camera views and on-screen end-effector and gripper controls. The release provides the simulator and trial protocol, not published Skydive execution traces or systematic results. Custom scenes are not official LIBERO evaluations."
+  },
+  {
     "id": "ruabench2026",
     "short_name": "RUABench",
     "title": "RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents",
