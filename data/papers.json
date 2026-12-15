@@ -16171,5 +16171,51 @@
         "url": "https://robodojo-benchmark.com/leaderboard?bench=sim"
       }
     ]
+  },
+  {
+    "id": "inspatio2026r2s2r",
+    "short_name": "InSpatio-R2S2R",
+    "title": "InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation",
+    "authors": [
+      "Bo Xu",
+      "Buqing Nie",
+      "Chupeng Liu",
+      "Guofeng Zhang",
+      "Haomin Liu",
+      "Haoyang Li",
+      "Haoyu Ji",
+      "Heng Zhang",
+      "Jialin Liu",
+      "Miaoyue Wang",
+      "Nan Wang",
+      "Qianfan Shen",
+      "Shuang Chen",
+      "Weijian Xie",
+      "Yantong Hao",
+      "Yicheng Zhu",
+      "Yifu Wang",
+      "Yinchen Tian",
+      "Yuhang Chen",
+      "Zihao Yuan"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.21930",
+    "project_url": "https://r2s2r.inspatio.com/",
+    "code_url": "https://github.com/inspatio/InSpatio-R2S2R",
+    "source_type": "Technical report",
+    "categories": [
+      "Self-Evolver / Programs and Skills"
+    ],
+    "scope_note": "Classification applies to the Qwen4-Max Code-as-Policy configuration: a coding agent writes and refines a Python controller on deterministic MuJoCo development trials, checks the sealed acceptance split, and freezes the policy for supervised dual-arm PiPER deployment without the coding agent in the runtime loop. The two asset mirrors publish the same 1,218 simulation-ready objects, not the 4,400 simulated demonstrations used by the learned policies. The released asset library was generated with proprietary Topos, not with the separate coding-agent authoring workflow.",
+    "companion_links": [
+      {
+        "label": "Hugging Face assets",
+        "url": "https://huggingface.co/datasets/inspatio/R2S2R"
+      },
+      {
+        "label": "ModelScope asset mirror",
+        "url": "https://www.modelscope.cn/datasets/InSpatio/R2S2R"
+      }
+    ]
   }
 ]
