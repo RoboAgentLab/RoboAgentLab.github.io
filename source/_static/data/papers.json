@@ -17235,5 +17235,17 @@
       "Infrastructure / Environment Generation"
     ],
     "scope_note": "RS-Shadow: a coding agent reconstructs a real bimanual workbench from calibrated multiview recordings and revises object geometry and initial poses against replay. RS-Exam consists of 51 simulation-only tasks; evaluated PyRUA-Lean agents are not a separate method entry."
+  },
+  {
+    "id": "robodeploy02026",
+    "short_name": "RoboDeploy-0",
+    "title": "RoboDeploy-0: How do frontier VLAs, WAMs and LLMs compare on real industrial and data center tasks?",
+    "year": 2026,
+    "url": "https://www.midcentury.xyz/blog/robodeploy-0",
+    "project_url": "https://www.midcentury.xyz/blog/robodeploy-0",
+    "source_type": "Website",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "Deployment evaluation across five industrial and data-center tasks on a physical bimanual YAM station and in synchronous and asynchronous simulation. The protocol contrasts pausing or continuing simulated dynamics during inference and requires verified task completion within the time limit. This is an evaluation reference, not a novel Actor configuration."
   }
 ]
