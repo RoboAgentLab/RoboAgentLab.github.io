@@ -16455,5 +16455,26 @@
     "project_url": "https://dynamem.github.io/",
     "code_url": "https://github.com/hello-robot/stretch_ai",
     "supporting_list": "policy"
+  },
+  {
+    "id": "roborsibench2026",
+    "short_name": "RoboRSIBench",
+    "title": "RoboRSIBench: Embodied Self-Improvement Benchmark",
+    "authors": [
+      "RoboRSIBench Team"
+    ],
+    "year": 2026,
+    "url": "https://scalelab-evolve.github.io/roborsibench.github.io/",
+    "project_url": "https://scalelab-evolve.github.io/roborsibench.github.io/",
+    "source_type": "Website",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "Supporting benchmark for measuring whether skills retained from simulated practice transfer to downstream tasks. It separates zero-shot, direct practice, and prerequisite-only practice; freezes experience for each isolated exam attempt and uses independent host scoring. Public downstream transfer results cover EmbodiedEvo and RPent. Direct-practice results are available for only five tasks; the benchmark runtime and formal citation are not yet released on the project site.",
+    "companion_links": [
+      {
+        "label": "Leaderboard",
+        "url": "https://scalelab-evolve.github.io/roborsibench.github.io/leaderboard.html"
+      }
+    ]
   }
 ]
