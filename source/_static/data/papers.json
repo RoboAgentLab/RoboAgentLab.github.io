@@ -12627,16 +12627,32 @@
   {
     "id": "robodojo2026solve",
     "short_name": "SOLVE",
-    "title": "SOLVE on RoboDojo-Sim",
+    "title": "SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulators",
     "authors": [
-      "NVIDIA"
+      "Xiang Li",
+      "Hongyu Zhou",
+      "Ya-Li Li",
+      "Tao Li",
+      "Rui Zhang",
+      "Junjie Lai",
+      "Weihua Zhang",
+      "Shengjin Wang"
     ],
     "year": 2026,
-    "url": "https://robodojo-benchmark.com/leaderboard/rollouts/nvidia?bench=sim",
-    "source_type": "Benchmark submission",
-    "categories": [],
-    "supporting_list": "policy",
-    "scope_note": "The benchmark review documents task-specific guides and checker tolerances supplied to the agent."
+    "url": "https://arxiv.org/abs/2611.34750",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A1 Code",
+      "Self-Evolver / Knowledge and Memory"
+    ],
+    "scope_note": "The runtime model reads structured 3D point queries and emits numeric end-effector keyposes for a fixed executor, not action programs. Across development layouts, the agent uses rollout feedback to add, revise or delete experience notes, then consolidates and freezes the notes for evaluation. The starred RoboDojo submission used task-specific guides and supplied checker tolerances; do not treat its mixed-board rank as compliant. No full public implementation verified.",
+    "project_url": "https://serenos.github.io/solve-website/",
+    "companion_links": [
+      {
+        "label": "RoboDojo submission and rules disclosure",
+        "url": "https://robodojo-benchmark.com/leaderboard/rollouts/nvidia?bench=sim"
+      }
+    ]
   },
   {
     "id": "robodojo2026joyaivl",
@@ -16123,6 +16139,36 @@
       {
         "label": "Planner weights (1.0)",
         "url": "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain-Plan-30B-A3B"
+      }
+    ]
+  },
+  {
+    "id": "fan2026mibotrua",
+    "short_name": "Mibot-RUA",
+    "title": "Xiaomi Mibot-RUA: A Harness for In-Loop Self-Improving Embodied Agents",
+    "authors": [
+      "Yutao Fan",
+      "Li Kang",
+      "Zhenyang Ni",
+      "Jiwen Yu",
+      "Heng Zhou",
+      "Yiran Qin",
+      "Tao Kong"
+    ],
+    "year": 2026,
+    "url": "https://github.com/ffanyt/Mibot-RUA-Preview",
+    "code_url": "https://github.com/ffanyt/Mibot-RUA-Preview",
+    "source_type": "Repository",
+    "categories": [
+      "O1 / A3",
+      "Self-Evolver / Knowledge and Memory",
+      "Self-Evolver / Code"
+    ],
+    "scope_note": "A runtime coding agent observes RGB and arm proprioception and writes Python against a robot SDK on simulated dual-arm ARX X5. Development feedback drives revisions to retained experience, task notes and reusable Python tools; releases are frozen for evaluation. The RoboDojo submission is starred under the latest rules; its score is not a compliant-track rank.",
+    "companion_links": [
+      {
+        "label": "RoboDojo Agent leaderboard",
+        "url": "https://robodojo-benchmark.com/leaderboard?bench=sim"
       }
     ]
   }
