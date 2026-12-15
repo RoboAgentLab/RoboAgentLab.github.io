@@ -16602,6 +16602,33 @@
     ]
   },
   {
+    "id": "robopanda2026",
+    "short_name": "robo-panda",
+    "title": "robo-panda: Robotic Tasks for Computer Use Agents",
+    "year": 2026,
+    "url": "https://vegetabledogzy.github.io/robo-panda/",
+    "project_url": "https://vegetabledogzy.github.io/robo-panda/",
+    "code_url": "https://github.com/vegetabledogzy/robo-panda",
+    "source_type": "Project",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "companion_links": [
+      {
+        "label": "Task catalog",
+        "url": "https://vegetabledogzy.github.io/robo-panda/tasks.html?lang=zh"
+      },
+      {
+        "label": "Evaluation protocol",
+        "url": "https://github.com/vegetabledogzy/robo-panda/blob/main/docs/PARALLEL.md"
+      },
+      {
+        "label": "Agent practice recordings",
+        "url": "https://vegetabledogzy.github.io/robo-panda/bench.html?cut=full&demo=breakfast&lang=en#watch"
+      }
+    ],
+    "scope_note": "Evaluation infrastructure: a browser-based MuJoCo benchmark with 48 tasks for screenshot-and-mouse agents controlling two Franka Panda arms. An independent physics-based judge checks contacts, stability, and task-specific action order. Public videos are practice demonstrations, not a full-suite blind result. Reimplemented scenes are not official upstream benchmark splits."
+  },
+  {
     "id": "ruabench2026",
     "short_name": "RUABench",
     "title": "RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents",
