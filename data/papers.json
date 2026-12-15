@@ -16476,5 +16476,27 @@
         "url": "https://scalelab-evolve.github.io/roborsibench.github.io/leaderboard.html"
       }
     ]
+  },
+  {
+    "id": "ruabench2026",
+    "short_name": "RUABench",
+    "title": "RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents",
+    "authors": [
+      "RUABench Team"
+    ],
+    "year": 2026,
+    "url": "https://ruabench.github.io/",
+    "project_url": "https://ruabench.github.io/",
+    "code_url": "https://github.com/RLinf/RUABench",
+    "source_type": "Repository",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "Supporting simulation benchmark for the effect of decision latency on dynamic robot manipulation. It compares paused-world offline inference with three online physics clocks using matched layouts and simulation-time deadlines. The 73 task configurations span four embodiments; scoring distinguishes binary success, graded progress, and anytime progress. The source release is available and the technical report is still in preparation.",
+    "companion_links": [
+      {
+        "label": "Evaluation documentation",
+        "url": "https://ruabench.github.io/docs/"
+      }
+    ]
   }
 ]
