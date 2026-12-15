@@ -16206,7 +16206,7 @@
     "categories": [
       "Self-Evolver / Programs and Skills"
     ],
-    "scope_note": "Classification applies to the Qwen4-Max Code-as-Policy configuration: a coding agent writes and refines a Python controller on deterministic MuJoCo development trials, checks the sealed acceptance split, and freezes the policy for supervised dual-arm PiPER deployment without the coding agent in the runtime loop. The two asset mirrors publish the same 1,218 simulation-ready objects, not the 4,400 simulated demonstrations used by the learned policies. The released asset library was generated with proprietary Topos, not with the separate coding-agent authoring workflow.",
+    "scope_note": "Classification applies to the Qwen4-Max Code-as-Policy configuration: a coding agent writes and refines a Python controller on deterministic MuJoCo development trials. The 22-object Table 3 PiPER evaluation used supervised, speed-capped trial export, with no coding agent in the runtime loop; that controller did not qualify for frozen release. The sealed-gate workflow and frozen eight-object reference are separate. The two asset mirrors publish the same 1,218 simulation-ready objects, not the 4,400 simulated demonstrations used by the learned policies. The released asset library was generated with proprietary Topos, not with the separate coding-agent authoring workflow.",
     "companion_links": [
       {
         "label": "Hugging Face assets",
