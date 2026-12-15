@@ -16217,5 +16217,31 @@
         "url": "https://www.modelscope.cn/datasets/InSpatio/R2S2R"
       }
     ]
+  },
+  {
+    "id": "li2026agentreconarena",
+    "short_name": "AgentReconArena",
+    "title": "AgentReconArena: Benchmarking VLM Agents on 3D Reconstruction",
+    "authors": [
+      "Haoxuan Li",
+      "Ziya Erkoç",
+      "Sebastian Schwarz",
+      "Lei Li",
+      "Angela Dai",
+      "Matthias Nießner"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.15179",
+    "project_url": "https://agentreconarena.github.io/",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "Supporting benchmark for VLM agents that reconstruct editable indoor scenes from real ScanNet++ captures. It evaluates geometry, object matching, layout, visual fidelity, and passive stability of matched objects. It does not evaluate robot interaction or downstream policy performance.",
+    "companion_links": [
+      {
+        "label": "Gated test images",
+        "url": "https://huggingface.co/datasets/lihcxr/AgentReconArena"
+      }
+    ]
   }
 ]
