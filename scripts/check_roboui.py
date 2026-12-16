@@ -1,5 +1,6 @@
 """Check a built Pages artifact without needing a model, GPU or server."""
 import csv
+import re
 from html.parser import HTMLParser
 from itertools import product
 from pathlib import Path
@@ -70,6 +71,9 @@ def check(site):
     ]
     for path in frames:
         html = path.read_text(encoding="utf-8")
+        if path.parent == play / "panels":
+            assert '<html lang="en">' in html, path
+            assert not re.search(r"[\u3400-\u9fff\uf900-\ufaff]", html), path
         for marker in ("__PANDA_PACK__", "<!-- inline ", "127.0.0.1", "localhost:", "file:///"):
             assert marker not in html, (path, marker)
         assert "Content-Security-Policy" in html and "connect-src 'none'" in html, path

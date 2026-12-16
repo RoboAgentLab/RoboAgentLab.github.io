@@ -105,7 +105,7 @@
      // typed values. A row pasted at j00 is checked as a whole before use.
      out.type='text';out.inputMode='decimal';out.spellcheck=false;
      out.setAttribute('aria-label',label+' target');
-     out.title=cartesian&&!grip?(i===0?'世界坐标 X（mm），也可粘贴整组目标':'目标位置（mm）'):i===0?'关节角（rad），也可以粘贴全部关节角和夹爪开度':grip?'夹爪开度（0–1）':'目标关节角（rad）';
+     out.title=cartesian&&!grip?(i===0?'World X (mm). You can also paste all target values here.':'Target position (mm)'):i===0?'Joint angle (rad). You can also paste all joint angles and the gripper opening here.':grip?'Gripper opening (0–1)':'Target joint angle (rad)';
      out.onfocus=()=>out.select();
      out.oninput=()=>out.setCustomValidity('');
      out.onchange=()=>{
@@ -113,7 +113,7 @@
        const values=src?src.split(/\s*,\s*|\s+/).map(v=>v===''?NaN:Number(v)):[];
        const whole=i===0&&values.length===rows.length;
        if((!whole&&values.length!==1)||values.some((v,j)=>!Number.isFinite(v)||v<rows[i+j].low||v>rows[i+j].high)){
-         out.setCustomValidity(whole?'整组目标有数值超出可用范围':'请输入范围内的单个数值'+(i===0?'或 '+rows.length+' 个目标值':''));
+         out.setCustomValidity(whole?'One or more targets are out of range.':'Enter one value in range'+(i===0?' or '+rows.length+' target values':''));
          out.reportValidity();return
        }
        if(!allowed(index))return;

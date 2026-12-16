@@ -25,6 +25,10 @@ Open `/blog/roboui/play/?task=lift&ui=touch&arm=left&lang=en` in a desktop brows
 - Both kinds of frame use sandboxed scripts and isolated message channels. Only the parent coordinates the panels. The build disables network connections inside each frame. No server process, robot hardware, model credentials or proprietary operator is bundled. To run an agent, use a separate session that can see and operate the simulator tab.
 - The browser stores a rolling history of up to 5,000 submitted attempts in local storage. My attempts shows the latest 100 and exports all retained submissions as JSON. Download a copy before clearing site data. The exported `case_id` joins the result to `cases.csv` using the starting task and interface. Each submission has a unique `attempt_id`. Check `panels` for switches during a trial. A URL opens a new attempt with the recorded task, starting interface, starting hand and language.
 
+For **Lift the tray** with RobiButler, click the top of the selected arm's handle and then the other handle. **Pick both** runs two grasp paths together. One point still gives a single-arm pick. The operator supplies both points. No handle coordinates are read from the object registry.
+
+On **Lift the tray** and **Lift a block**, the exported `liftCheck` records the last 50 Hz sample used by the native referee. Height is in metres relative to the initial height, speed in metres per second and spin in radians per second. `handles` is a contact mask for the two left fingers (bits 0 and 1) and two right fingers (bits 2 and 3) at their assigned handles. `consecutive` counts continuous qualifying samples. The score and original reason come from the upstream judge.
+
 ## Maintaining the catalog
 
 Keep `tasks.json` aligned with the runtime task picker. The static launcher and CSV use these IDs. Add panel names, source repositories and bilingual instructions to `web/blog/roboui/play/controls.js`. Keep a source revision and file hashes in `sources.json`, and include the corresponding notices in [credits.txt](../web/blog/roboui/credits.txt). Upstream components retain their respective licenses.

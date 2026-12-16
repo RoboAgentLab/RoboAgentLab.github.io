@@ -53,7 +53,7 @@
       for (const label of all("[data-caption]")) label.hidden = label.dataset.caption !== ui;
       const image = $(".view-image img");
       image.alt = tab.textContent;
-      image.src = ui + ".png?v=2";
+      image.src = ui + ".png?v=3";
       for (const link of all(".view-image,.view-open")) link.href = local("play/?task=lift&ui=" + ui);
       $('select[name="ui"]').value = ui;
     });

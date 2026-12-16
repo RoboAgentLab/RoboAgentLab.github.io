@@ -111,10 +111,10 @@ export const controls = [
     "id": "urai",
     "name": "URAI",
     "source": "HexaFuture/URAI",
-    "zh": "「两点抓放」从物体拖到放置点。「画线抓取」沿物体画短线，在中点闭爪并抬起。「轨迹画笔」在主画面点选或按住鼠标画路径，可调离表面高度。自动执行开启时，松开后等待动作完成。关闭时先检查预览，再点执行。",
+    "zh": "先选机械臂。用 Pick and place 从物体拖到放置点。用 Line grasp 沿物体画短线，夹爪会在中点闭合并抬起。用 Path brush 点选或画路径，可调离表面高度。关闭 Auto-execute 后，先检查预览，再点 Execute。",
     "family": "pixel",
     "embedded": true,
-    "en": "Choose an arm. In 两点抓放, drag from the object to the drop point. In 画线抓取, draw a short line over the object to grasp at the midpoint and lift. In 轨迹画笔, trace a path and set the offset. If automatic execution is off, check the preview and click 执行."
+    "en": "Choose an arm. In Pick and place, drag from the object to the drop point. In Line grasp, draw a short line across the object to grasp at the midpoint and lift. In Path brush, trace a path and adjust Height above surface. If Auto-execute is off, review the preview and click Execute."
   },
   {
     "id": "tidy",

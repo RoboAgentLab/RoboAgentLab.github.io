@@ -2318,6 +2318,7 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
 }
 #tactile {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto repeat(2, minmax(0, 1fr)) auto;
   background: #101d30;
   color: #f4f8ff;
@@ -2421,59 +2422,59 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
       <header class="topbar">
         <a
           class="brand"
-          href="https://github.com/619lyz/skydive-in-robotics?tab=readme-ov-file"
+          href="https://github.com/gulucaptain/skydive-GUI"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Please star · 在新标签页打开 GitHub 仓库"
-          title="喜欢这个项目？欢迎在 GitHub 上点个 Star"
+          aria-label="Skydive Touch controls and source"
+          title="Controls and source"
         >
           <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTAuMjI2IDE3LjI4NGMtMi45NjUtLjM2LTUuMDU0LTIuNDkzLTUuMDU0LTUuMjU2IDAtMS4xMjMuNDA0LTIuMzM2IDEuMDc4LTMuMTQ0LS4yOTItLjc0MS0uMjQ3LTIuMzE0LjA5LTIuOTY1Ljg5OC0uMTEyIDIuMTExLjM2IDIuODMgMS4wMS44NTMtLjI2OSAxLjc1Mi0uNDA0IDIuODUzLS40MDQgMS4xIDAgMS45OTkuMTM1IDIuODA3LjM4Mi42OTYtLjYyOSAxLjkzMi0xLjEgMi44My0uOTg4LjMxNS42MDYuMzYgMi4xNzkuMDY3IDIuOTQyLjcyLjg1NCAxLjEwMSAyIDEuMTAxIDMuMTY3IDAgMi43NjMtMi4wODkgNC44NTItNS4wOTggNS4yMzQuNzYzLjQ5NCAxLjI4IDEuNTcyIDEuMjggMi44MDd2Mi4zMzZjMCAuNjc0LjU2MSAxLjA1NiAxLjIzNS43ODYgNC4wNjYtMS41NSA3LjI1NS01LjYxNSA3LjI1NS0xMC42NDZDMjMuNSA2LjE4OCAxOC4zMzQgMSAxMS45NzggMSA1LjYyIDEgLjUgNi4xODguNSAxMi41NDVjMCA0Ljk4NiAzLjE2NyA5LjEyIDcuNDM1IDEwLjY2OS42MDYuMjI1IDEuMTktLjE4IDEuMTktLjc4NlYyMC42M2EyLjkgMi45IDAgMCAxLTEuMDc4LjIyNGMtMS40ODMgMC0yLjM1OS0uODA4LTIuOTg3LTIuMzEzLS4yNDctLjYwNy0uNTE3LS45NjYtMS4wMzQtMS4wMzMtLjI3LS4wMjMtLjM1OS0uMTM1LS4zNTktLjI3IDAtLjI3LjQ1LS40NzEuODk4LS40NzEuNjUyIDAgMS4yMTMuNDA0IDEuNzk3IDEuMjM1LjQ1LjY1MS45MjEuOTQzIDEuNDgzLjk0My41NjEgMCAuOTItLjIwMiAxLjQzNy0uNzE5LjM4Mi0uMzgxLjY3NC0uNzE4Ljk0NC0uOTQzIi8+PC9zdmc+" width="24" height="24" alt="GitHub" />
-          <span>Please star</span>
+          <span>Skydive Touch</span>
           <img class="brand-star" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8cGF0aCBmaWxsPSIjZmZiZjI2IiBzdHJva2U9IiNlODlhMGEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41IiBkPSJtMTYgMiA0LjQgOSA5LjggMS40LTcuMSA3IDEuNyA5LjhMMTYgMjQuNWwtOC44IDQuNyAxLjctOS44LTcuMS03IDkuOC0xLjRaIi8+Cjwvc3ZnPgo=" width="17" height="17" alt="" />
         </a>
         <aside id="focusTip" aria-labelledby="focusTipTitle" hidden>
           <i data-icon="focus"></i>
           <div>
-            <strong id="focusTipTitle">用 Skydive 测试时，推荐开启简约模式</strong>
-            <p>保留相机、触觉和操控台，按 <kbd>Esc</kbd> 返回。</p>
+            <strong id="focusTipTitle">Use Focus mode for Skydive tests</strong>
+            <p>Keep both cameras, touch data and the controls in view. Press <kbd>Esc</kbd> to return.</p>
           </div>
-          <button id="tryFocus" type="button">进入简约模式</button>
-          <button id="dismissFocusTip" type="button" aria-label="关闭简约模式提示">
+          <button id="tryFocus" type="button">Enter Focus mode</button>
+          <button id="dismissFocusTip" type="button" aria-label="Dismiss Focus mode tip">
             <i data-icon="x"></i>
           </button>
         </aside>
-        <div class="segmented mode-switch" role="group" aria-label="操控方式">
+        <div class="segmented mode-switch" role="group" aria-label="Control mode">
           <button id="axisMode" aria-pressed="false" aria-controls="gizmo">
-            <i data-icon="axes"></i>拖拽控制
+            <i data-icon="axes"></i>Drag
           </button>
           <button
             id="buttonMode"
             aria-pressed="true"
             aria-controls="buttons"
-            title="关节角、末端增量、位姿读数与程序接口"
+            title="Joints, end-effector steps, pose readings and API"
           >
-            <i data-icon="joint"></i>按钮控制
+            <i data-icon="joint"></i>Buttons
           </button>
         </div>
         <nav>
           <button
             id="focusMode"
             class="base"
-            aria-label="简约模式"
-            title="保留相机、触觉和当前操控台，按 Esc 退出"
+            aria-label="Focus"
+            title="Show the cameras, touch data and controls. Press Esc to exit."
           >
-            <i data-icon="expand"></i>简约模式
+            <i data-icon="expand"></i>Focus
           </button>
           <button
             id="api"
-            aria-label="程序接口"
+            aria-label="API"
             class="flat"
-            title="查看 JavaScript 和 Python 调用方式"
+            title="View JavaScript and Python examples"
           >
-            <i data-icon="code"></i>程序接口
+            <i data-icon="code"></i>API
           </button>
-          <button id="reset" aria-label="重置场景" class="base">
-            <i data-icon="reset"></i>重置场景
+          <button id="reset" aria-label="Reset scene" class="base">
+            <i data-icon="reset"></i>Reset scene
           </button>
         </nav>
       </header>
@@ -2487,9 +2488,9 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
                 aria-haspopup="true"
                 aria-expanded="false"
                 aria-controls="sceneList"
-                aria-label="选择任务场景"
+                aria-label="Select a task"
               >
-                <i data-icon="cube"></i><span id="sceneTitle">桌面取碗</span
+                <i data-icon="cube"></i><span id="sceneTitle">Pick up the bowl</span
                 ><i data-icon="down"></i>
               </button>
               <div
@@ -2497,93 +2498,93 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
                 class="scene-list"
                 hidden
                 role="group"
-                aria-label="选择任务场景"
+                aria-label="Select a task"
               ></div>
               <h2 id="instruction"></h2>
               <span class="model" id="sceneRef"></span>
             </div>
             <div id="viewport" class="viewport">
-              <canvas id="mainView" aria-label="机械臂主视角"></canvas>
-              <span class="cam-tag"><i data-icon="camera"></i><b id="mainLabel">主视角</b></span>
+              <canvas id="mainView" aria-label="Main camera view"></canvas>
+              <span class="cam-tag"><i data-icon="camera"></i><b id="mainLabel">Main view</b></span>
               <div class="toolbar">
                 <button
                   id="grid"
-                  aria-label="显示桌面网格"
-                  title="显示桌面网格"
+                  aria-label="Show table grid"
+                  title="Show table grid"
                   aria-pressed="false"
                 >
                   <i data-icon="grid"></i>
                 </button>
-                <button id="recenter" aria-label="恢复默认视角" title="恢复默认视角">
+                <button id="recenter" aria-label="Reset view" title="Reset view">
                   <i data-icon="focus"></i>
                 </button>
-                <button id="toggleTouch" title="显示或隐藏指尖触觉" aria-label="显示指尖触觉"
+                <button id="toggleTouch" title="Toggle fingertip contact maps" aria-label="Show fingertip contact maps"
                         aria-pressed="true" aria-controls="tactile">
                   <i data-icon="touch"></i>
                 </button>
                 <em></em>
-                <button id="fullscreen" aria-label="全屏查看" title="全屏查看">
+                <button id="fullscreen" aria-label="Full screen" title="Full screen">
                   <i data-icon="expand"></i>
                 </button>
               </div>
               <div class="fault" id="fault" role="alert" hidden></div>
             </div>
-            <section id="tactile" class="panel" aria-label="指尖触觉">
+            <section id="tactile" class="panel" aria-label="Fingertip forces">
               <div class="touch-header">
-                <strong>指尖触觉</strong>
-                <select id="touchSource" aria-label="触觉图像来源" title="使用本机 bridge/server.py 可接入外部流">
-                  <option value="sim">仿真</option>
-                  <option value="external" disabled>外部流</option>
+                <strong>Force</strong>
+                <select id="touchSource" aria-label="Contact image source" title="Simulated contacts in the browser">
+                  <option value="sim">Sim</option>
+                  <option value="external" disabled>Feed</option>
                 </select>
               </div>
               <div class="touch-pad">
-                <div>左指 <output id="leftForce"></output></div>
-                <canvas id="touchLeft" width="128" height="128" aria-label="左指触觉图像"></canvas>
+                <div>Left <output id="leftForce"></output></div>
+                <canvas id="touchLeft" width="128" height="128" aria-label="Left finger contact map"></canvas>
               </div>
               <div class="touch-pad">
-                <div>右指 <output id="rightForce"></output></div>
-                <canvas id="touchRight" width="128" height="128" aria-label="右指触觉图像"></canvas>
+                <div>Right <output id="rightForce"></output></div>
+                <canvas id="touchRight" width="128" height="128" aria-label="Right finger contact map"></canvas>
               </div>
-              <div id="touchScale" title="仿真法向力热图，暖色表示局部载荷较大。上方为指尖。">
-                弱<span></span>强
+              <div id="touchScale" title="Warmer colors indicate higher normal force. The fingertip is at the top.">
+                Low<span></span>High
               </div>
               <div id="touchStatus" role="status" hidden></div>
             </section>
           </section>
           <div class="lower-deck">
-            <section class="panel wrist-panel" aria-label="第二相机">
-              <canvas id="wristView" aria-label="腕部相机画面"></canvas>
-              <span class="cam-tag"><i data-icon="camera"></i><b id="wristLabel">腕部相机</b></span>
+            <section class="panel wrist-panel" aria-label="Second camera">
+              <canvas id="wristView" aria-label="Wrist camera view"></canvas>
+              <span class="cam-tag"><i data-icon="camera"></i><b id="wristLabel">Wrist view</b></span>
               <button
                 id="swap"
                 class="swap-cam"
-                title="交换两个独立视角"
-                aria-label="交换主视角与腕部相机"
+                title="Swap camera views"
+                aria-label="Swap main and wrist views"
               >
                 <i data-icon="swap"></i>
               </button>
             </section>
             <section class="panel pose">
               <div class="row head">
-                <h2><i data-icon="target"></i>末端位姿</h2>
-                <span class="aux">TCP · 基座坐标系</span>
-                <button id="copyPose" class="flat" title="复制当前末端位姿">
-                  <i data-icon="copy"></i>复制
+                <h2><i data-icon="target"></i>Tool pose</h2>
+                <span class="aux">TCP · Base frame</span>
+                <button id="copyPose" class="flat" title="Copy current tool pose">
+                  <i data-icon="copy"></i>Copy
                 </button>
               </div>
               <div class="readings" id="readings"></div>
               <div class="grip">
                 <div class="row">
-                  <h3><i data-icon="grip"></i>夹爪开度</h3>
+                  <h3><i data-icon="grip"></i>Gripper</h3>
                   <output id="width"></output>
                 </div>
                 <div class="grip-controls">
-                  <button id="closeGrip" class="base" title="闭合夹爪">闭合</button>
+                  <button id="closeGrip" class="base" title="Close gripper">Close</button>
                   <button
                     id="lessGrip"
                     class="nudge"
-                    aria-label="夹爪开度减少 1 毫米"
-                    title="开度减小 1 mm"
+                    aria-label="Decrease gripper opening by 1 mm"
+                    title="Close by 1 mm"
                   >
                     <i data-icon="minus"></i>
                   </button>
@@ -2594,17 +2595,17 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
                     max="80"
                     step="1"
                     value="80"
-                    aria-label="夹爪开度（毫米）"
+                    aria-label="Gripper opening in millimeters"
                   />
                   <button
                     id="moreGrip"
                     class="nudge"
-                    aria-label="夹爪开度增加 1 毫米"
-                    title="开度增大 1 mm"
+                    aria-label="Increase gripper opening by 1 mm"
+                    title="Open by 1 mm"
                   >
                     <i data-icon="plus"></i>
                   </button>
-                  <button id="openGrip" class="base" title="完全打开夹爪">张开</button>
+                  <button id="openGrip" class="base" title="Open gripper">Open</button>
                 </div>
               </div>
             </section>
@@ -2614,19 +2615,19 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
           <section class="panel joints closed">
             <div class="row head">
               <h2>
-                <i data-icon="joint"></i>关节角控制<button
+                <i data-icon="joint"></i>Joint angles<button
                   class="eye"
                   id="jointEye"
                   aria-expanded="false"
                   aria-controls="joints"
-                  aria-label="显示关节角控制"
+                  aria-label="Show joint angles"
                 >
                   <i data-icon="eyeOff"></i>
                 </button>
               </h2>
-              <span class="closed-hint">已隐藏</span>
-              <div class="step" role="group" aria-label="关节角步长">
-                <span>步长</span>
+              <span class="closed-hint">Hidden</span>
+              <div class="step" role="group" aria-label="Joint step size">
+                <span>Step</span>
                 <label class="step-field">
                   <input
                     type="text"
@@ -2635,7 +2636,7 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
                     spellcheck="false"
                     id="jointStep"
                     value="1"
-                    aria-label="自定义关节角步长（°）"
+                    aria-label="Custom joint step (°)"
                   />
                   <span>°</span>
                 </label>
@@ -2646,27 +2647,27 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
           <section class="panel cartesian">
             <div class="row head">
               <h2>
-                <i data-icon="axis"></i>末端增量控制<button
+                <i data-icon="axis"></i>Tool motion<button
                   class="eye"
                   id="eeEye"
                   aria-expanded="true"
                   aria-controls="trans rot"
-                  aria-label="隐藏末端增量控制"
+                  aria-label="Hide tool motion"
                 >
                   <i data-icon="eye"></i>
                 </button>
               </h2>
-              <span class="closed-hint">已隐藏</span>
-              <div class="segmented" role="group" aria-label="末端增量坐标系">
-                <button id="world" aria-pressed="true" title="沿基座坐标轴移动">基座系</button>
-                <button id="tool" aria-pressed="false" title="沿夹爪局部坐标轴移动">工具系</button>
+              <span class="closed-hint">Hidden</span>
+              <div class="segmented" role="group" aria-label="Reference frame">
+                <button id="world" aria-pressed="true" title="Move along the base axes">Base</button>
+                <button id="tool" aria-pressed="false" title="Move along the gripper axes">Tool</button>
               </div>
             </div>
             <div class="motion" id="trans">
               <div class="row">
-                <h3>平移</h3>
-                <div class="step" role="group" aria-label="平移步长">
-                  <span>步长</span>
+                <h3>Translation</h3>
+                <div class="step" role="group" aria-label="Translation step">
+                  <span>Step</span>
                   <label class="step-field">
                     <input
                       type="text"
@@ -2675,7 +2676,7 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
                       spellcheck="false"
                       id="transStep"
                       value="5"
-                      aria-label="自定义平移步长（mm）"
+                      aria-label="Custom translation step (mm)"
                     />
                     <span>mm</span>
                   </label>
@@ -2685,9 +2686,9 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
             </div>
             <div class="motion" id="rot">
               <div class="row">
-                <h3>旋转</h3>
-                <div class="step" role="group" aria-label="旋转步长">
-                  <span>步长</span>
+                <h3>Rotation</h3>
+                <div class="step" role="group" aria-label="Rotation step">
+                  <span>Step</span>
                   <label class="step-field">
                     <input
                       type="text"
@@ -2696,7 +2697,7 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
                       spellcheck="false"
                       id="rotStep"
                       value="1"
-                      aria-label="自定义旋转步长（°）"
+                      aria-label="Custom rotation step (°)"
                     />
                     <span>°</span>
                   </label>
@@ -2706,77 +2707,77 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
             </div>
           </section>
         </div>
-        <div id="gizmo" aria-label="独立拖拽控制区" role="group">
+        <div id="gizmo" aria-label="Drag controls" role="group">
           <section class="panel axis-pad" aria-labelledby="moveTitle">
             <div class="row head">
-              <h2 id="moveTitle"><i data-icon="axis"></i>末端平移</h2>
-              <span class="gesture">沿箭头拖动</span>
+              <h2 id="moveTitle"><i data-icon="axis"></i>Translate</h2>
+              <span class="gesture">Drag an arrow</span>
             </div>
             <svg
               id="movePad"
               class="pad"
               xmlns="http://www.w3.org/2000/svg"
               role="group"
-              aria-label="沿 X、Y、Z 轴拖动"
+              aria-label="Drag along the X, Y or Z axis"
             ></svg>
           </section>
           <section class="panel axis-pad" aria-labelledby="turnTitle">
             <div class="row head">
-              <h2 id="turnTitle"><i data-icon="orbit"></i>末端旋转</h2>
-              <span class="gesture">沿圆环拖动</span>
+              <h2 id="turnTitle"><i data-icon="orbit"></i>Rotate</h2>
+              <span class="gesture">Drag a ring</span>
             </div>
             <svg
               id="turnPad"
               class="pad"
               xmlns="http://www.w3.org/2000/svg"
               role="group"
-              aria-label="沿 Roll、Pitch、Yaw 圆环拖动"
+              aria-label="Drag the roll, pitch or yaw ring"
             ></svg>
           </section>
           <section class="panel pad-config">
             <div class="row head">
-              <h2><i data-icon="joint"></i>操控设置</h2>
+              <h2><i data-icon="joint"></i>Settings</h2>
             </div>
             <div class="pad-options">
               <div class="row">
-                <h3>坐标系</h3>
-                <div class="segmented" role="group" aria-label="拖拽坐标系">
-                  <button id="padWorld" aria-pressed="true">基座系</button
-                  ><button id="padTool" aria-pressed="false">工具系</button>
+                <h3>Frame</h3>
+                <div class="segmented" role="group" aria-label="Drag frame">
+                  <button id="padWorld" aria-pressed="true">Base</button
+                  ><button id="padTool" aria-pressed="false">Tool</button>
                 </div>
               </div>
               <div class="row">
-                <h3>灵敏度</h3>
-                <div class="segmented" role="group" aria-label="拖拽灵敏度">
-                  <button id="normal" aria-pressed="true">标准</button
+                <h3>Sensitivity</h3>
+                <div class="segmented" role="group" aria-label="Drag sensitivity">
+                  <button id="normal" aria-pressed="true">Normal</button
                   ><button
                     id="fine"
                     aria-pressed="false"
-                    title="灵敏度降到标准的 20%，也可按住 Shift 开始拖动"
+                    title="Use 20% sensitivity or hold Shift as you start dragging"
                   >
-                    精细
+                    Fine
                   </button>
                 </div>
               </div>
             </div>
             <div class="pad-claw">
-              <h3><i data-icon="grip"></i>夹爪控制</h3>
+              <h3><i data-icon="grip"></i>Gripper</h3>
               <div class="row">
-                <button id="padClose" class="base"><i data-icon="inward"></i>闭合</button>
-                <button id="padOpen" class="base"><i data-icon="outward"></i>张开</button>
+                <button id="padClose" class="base"><i data-icon="inward"></i>Close</button>
+                <button id="padOpen" class="base"><i data-icon="outward"></i>Open</button>
               </div>
             </div>
           </section>
         </div>
       </main>
-      <button id="exitFocus" aria-label="退出简约模式" title="退出简约模式 (Esc)" hidden>
+      <button id="exitFocus" aria-label="Exit Focus mode" title="Exit Focus mode (Esc)" hidden>
         <i data-icon="shrink"></i>
       </button>
       <div id="toast" role="status" hidden></div>
       <dialog id="docs">
         <div class="row head">
-          <h2><i data-icon="code"></i>程序接口</h2>
-          <button class="flat" id="dismiss" aria-label="关闭"><i data-icon="x"></i></button>
+          <h2><i data-icon="code"></i>API</h2>
+          <button class="flat" id="dismiss" aria-label="Close"><i data-icon="x"></i></button>
         </div>
         <div class="docs-body">
           <div class="row">
@@ -2784,34 +2785,34 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
               <button id="jsTab" aria-pressed="true">JavaScript</button
               ><button id="pyTab" aria-pressed="false">Python</button>
             </div>
-            <button class="flat" id="copyCode"><i data-icon="copy"></i>复制示例</button>
+            <button class="flat" id="copyCode"><i data-icon="copy"></i>Copy example</button>
           </div>
           <p id="codeHint"></p>
           <pre id="code"></pre>
           <p>
-            <strong>增量约定</strong>　前三项为沿 X、Y、Z
-            轴的位移（mm），后三项为旋转向量（°）。<code>world</code> 使用基座系，<code>tool</code>
-            使用当前工具系。
+            <strong>Increments</strong> The first three values specify translation along X, Y and Z
+            in millimeters. The last three specify a rotation vector in degrees.<code>world</code> uses the base frame.<code>tool</code>
+            uses the current tool frame.
           </p>
           <p>
-            <strong>读取状态</strong>　<code>getState()</code> 返回关节角、TCP
-            位姿、夹爪开度、当前场景指令、面板显隐和更新序号。<code>capture('main')</code> 和
-            <code>capture('wrist')</code> 返回 PNG 数据地址。<code>observe()</code>
-            可同步获取机器人状态及两张 640 × 400 图像。<code>observeTactile()</code>
-            还会返回左右指触觉图像。通过本机 Python 服务打开本页可选择「外部流」。
+            <strong>Read state</strong> <code>getState()</code> returns joint angles, tool
+            pose, gripper opening, task instructions, panel visibility and update number.<code>capture('main')</code> and
+            <code>capture('wrist')</code> return PNG data URLs.<code>observe()</code>
+            returns the robot state and two synchronized 640 × 400 images.<code>observeTactile()</code>
+            also returns both fingertip contact images.
           </p>
           <p>
-            <strong>多轴指令</strong>　<code>step()</code> 可同时提交关节、末端与夹爪增量。<code
+            <strong>Multi-axis commands</strong> <code>step()</code> combines joint, tool and gripper increments.<code
               >listScenes()</code
             >
-            列出任务，<code>selectScene(id)</code> 切换任务，<code
+            lists tasks,<code>selectScene(id)</code> switches tasks and<code
               >setControls({joint:false, ee:true})</code
             >
-            只展示末端控制。
+            shows only the tool controls.
           </p>
           <div class="note">
             MuJoCo
-            模拟双指接触、摩擦与重力。相机和机器人状态是控制反馈。物体与目标坐标、抓取判定和任务结果不对外提供。当前页面只控制仿真模型。
+            This simulation models finger contact, friction and gravity. Use the cameras and robot state for feedback. The interface does not expose object or target positions, grasp status or scores.
           </div>
         </div>
       </dialog>
@@ -2929,7 +2930,7 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
       const length = i === 2 ? r : Math.min(r * 1.48, (w * 0.5 - 36) / dir.x);
       const point = o.clone().addScaledVector(dir, length);
       const back = o.clone().addScaledVector(dir, -length);
-      return { i, key, dir, point, back, name: key + ' 轴平移' };
+      return { i, key, dir, point, back, name: key + ' translation' };
     });
     const text = handles
       .map((a) => {
@@ -3004,7 +3005,7 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
       return {
         i,
         key: 'R' + name.toLowerCase(),
-        name: turn[i] + ' · 绕 ' + name + ' 轴',
+        name: turn[i] + ' about ' + name + ' axis',
         point,
         angle,
         dir,
@@ -3303,7 +3304,7 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
       const image = new Image();
       image.src = url;
       await image.decode();
-      if (image.naturalWidth * image.naturalHeight > 4096 * 4096) throw new Error('触觉图像过大');
+      if (image.naturalWidth * image.naturalHeight > 4096 * 4096) throw new Error('Contact image too large');
       return image;
     }
     // One request and one decode pair at a time. Slow consumers skip to the
@@ -3326,19 +3327,19 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
           left.draw(pair[0]);
           right.draw(pair[1]);
           external = frame;
-          status.textContent = '接收中 · #' + after;
+          status.textContent = 'Receiving · #' + after;
           clearTimeout(expiry);
-          expiry = setTimeout(() => clear('已断流 · 等待重连'), ttl);
+          expiry = setTimeout(() => clear('Disconnected · Reconnecting'), ttl);
         } catch {
           if (signal.aborted) break;
-          clear('数据异常 · 重试中');
+          clear('Invalid data · Retrying');
           await new Promise((resolve) => setTimeout(resolve, 750));
         }
       }
     }
     function switchSource() {
       controller?.abort();
-      clear('等待左右指图像');
+      clear('Waiting for both finger images');
       const sim = source.value === 'sim';
       $('touchScale').hidden = !sim;
       status.hidden = sim;
@@ -3362,7 +3363,7 @@ body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
     function snapshot() {
       if (source.value === 'external') {
         if (!external || Date.now() - external.timestampMs >= 2000)
-          throw new Error('外部触觉流没有有效帧');
+          throw new Error('No valid frame from the external feed');
         return { ...external };
       }
       update(true);

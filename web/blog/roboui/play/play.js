@@ -1,4 +1,4 @@
-import {controls} from './controls.js?v=3';
+import {controls} from './controls.js?v=4';
 
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
@@ -49,10 +49,11 @@ function applyLocale(){
   if(zh){
     document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=el.dataset.zh);
     $('language').textContent='EN';$('back').href='../?lang=zh';
+    $('language').title='Switch to English';
     $('inspect').title='预览 Skydive 提示词';$('more').title='结果与选项';
     $('back').title='返回文章';
   }
-  for(const id of ['more','inspect','back'])$(id).setAttribute('aria-label',$(id).title);
+  for(const id of ['more','inspect','back','language'])$(id).setAttribute('aria-label',$(id).title);
   $('reset').setAttribute('aria-label',tr('Reset','重置'));
   const choices=Object.fromEntries(Object.entries(groupNames).map(([g,label])=>[
     label,controls.filter(c=>c.family===g).map(c=>[c.id,c.name])
@@ -306,6 +307,32 @@ function review(){
     holding=true;closeDialog();refresh();enginePort.postMessage({kind:'finish'});
   },true);
 }
+// Explain the failed sample from robo-panda 2.2.1. Keep the original score
+// and reason in the exported attempt, including when an old record has no sample.
+function liftFeedback(r){
+  const s=r.liftCheck;
+  if(!s||r.score!==0||r.judgeVersion!=='2.2.1')return '';
+  const dual=s.handles!==null, target=dual?60:80;
+  const issues=[];
+  if(dual){
+    for(const [side,mask] of [[tr('Left','左'),3],[tr('Right','右'),12]]){
+      const fingers=s.handles&mask;
+      if(fingers!==mask)issues.push(side+tr(' handle contacts','侧把手接触指尖')+' '+(fingers?1:0)+'/2');
+    }
+  }else if((s.contacts&3)!==3&&(s.contacts&12)!==12){
+    issues.push(tr('Both fingers of one hand must touch the block.','同一只手的两根手指要同时接触方块。'));
+  }
+  if(s.height<target/1000)issues.push(tr('Lift','抬升高度')+' '+(Math.max(0,s.height)*1000).toFixed(2)+' / '+target+' mm');
+  if(s.resting)issues.push(tr('Still touching a support surface','仍接触支撑面'));
+  if(dual&&s.upright<=.988){
+    const angle=Math.acos(Math.max(-1,Math.min(1,s.upright)))*180/Math.PI;
+    issues.push(tr('Tray tilted','托盘倾斜')+' '+angle.toFixed(2)+'° '+tr('(limit ≈ 8.89°)','（上限约 8.89°）'));
+  }
+  if(s.speed>=.018)issues.push(tr('Speed','移动速度')+' '+(s.speed*1000).toFixed(2)+' mm/s '+tr('(must be below 18)','（须小于 18）'));
+  if(s.spin>=.20)issues.push(tr('Rotation','转动速度')+' '+s.spin.toFixed(3)+' rad/s '+tr('(must be below 0.2)','（须小于 0.2）'));
+  if(s.consecutive<25)issues.push(tr('Continuous hold','连续稳定时间')+' '+(s.consecutive*.02).toFixed(2)+' / 0.50 s');
+  return issues.join('\n');
+}
 function showResult(reopen=false){
   const r=latest;
   if(!reopen){
@@ -316,8 +343,8 @@ function showResult(reopen=false){
   }
   openDialog(status.title,r.score===100?tr('Task complete','任务完成'):tr('Attempt finished','本轮结束'));
   textBlock(r.score+' / 100').id='score';
-  textBlock(r.reason||tr('The robo-panda judge confirmed the goal.','robo-panda 原生判定确认目标已完成。'));
-  textBlock(historyOfPanels.map(i=>findPanel(i).name).join(' → ')+' · '+r.moves+tr(' moves',' 次操作')+' · '+r.seconds+' s','small');
+  textBlock(liftFeedback(r)||r.reason||tr('The robo-panda judge confirmed the goal.','robo-panda 原生判定确认目标已完成。'));
+  textBlock(historyOfPanels.map(i=>findPanel(i).name).join(' → ')+' · '+r.moves+tr(r.moves===1?' move':' moves',' 次操作')+' · '+r.seconds+' s','small');
   if(!savedHere)textBlock(tr('Storage disabled. Export before closing this tab.','浏览器储存不可用，请关闭前导出记录。'),'small');
   button(tr('Export JSON','导出 JSON'),()=>download([r],'roboui-'+r.case_id+'-'+r.attempt_id+'.json'));
   button(tr('Retry','重试'),()=>change('reset',ui,selected,hand));
@@ -327,14 +354,19 @@ function download(rows,name){
   const url=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));
   const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
+function instructions(p){
+  return ui==='butler'&&selected==='dual-lift'?tr(
+    'Click the top of the active arm’s handle, then the other handle in the same view. Click Pick both to lift together. Esc clears both points. Keep holding the tray when you submit.',
+    '先点当前臂一侧把手的顶面，再点另一个把手，两次选点之间不要切臂。点击 Pick both 同步抬起，Esc 清除选点。提交时保持夹紧。'):p[lang];
+}
 function promptText(){
   const p=findPanel(ui);
   const intro=tr('Operate only the simulated robot in this RoboAgentLab tab using the visible '+p.name+' UI.',
     '仅在当前 RoboAgentLab 网页内，通过可见的 '+p.name+' 界面操作仿真机器人。');
   const handInfo=p.embedded?'':tr('The top Arm selector currently targets the '+hand+' hand. You can change hands when needed.',
     '顶部操作臂当前为'+(hand==='left'?'左臂':'右臂')+'，需要时可以切换。');
-  return [intro,'robo-panda · '+status.title+' ('+selected+')',status.goal,handInfo,p[lang],
-    tr('Use only screenshots and visible mouse or keyboard controls. Keep this task and interface. Do not reset, reload, edit the scene, run code or use any API. Start with a small motion, check the direction on screen and use the close-up view near contact. Wait for feedback after each action. If blocked, report what you see.',
+  return [intro,'robo-panda · '+status.title+' ('+selected+')',status.goal,handInfo,instructions(p),
+    tr('Use only screenshots and visible mouse or keyboard controls. Keep this task and interface. Do not reset, reload, edit the scene, run code or use any API. When available, use small motions and close-up views to check alignment. Wait for feedback after each action. If blocked, report what you see.',
        '只看屏幕并使用鼠标或键盘。保持当前任务与界面，不重置、不刷新、不编辑场景、不运行代码或调用 API。先小幅移动确认方向，接近物体时用近景校准。每次操作后等画面更新。若无法继续，请说明可见的障碍。'),
     tr('When the goal is met and stable, click Finish, then Score attempt. Report the exact score, move count, time and any reason shown. Only 100/100 counts as success. Do not retry in the same attempt.',
        '目标达到并稳定后，点「结束并验收」，再点「确认验收」。报告页面显示的得分、操作次数、耗时和原因。只有 100/100 才算成功。本轮不要重试。')
@@ -360,7 +392,7 @@ function guide(){
   const p=findPanel(ui);
   openDialog('robo-panda · '+status.title,p.name);
   textBlock(status.goal);
-  textBlock(p[lang]);
+  textBlock(instructions(p));
   if(!p.embedded)textBlock(tr('Use Arm in the top bar to switch hands.','在顶部「操作臂」切换左右手。'));
   const src=document.createElement('a');src.href='https://github.com/'+p.source;
   src.textContent=p.source;src.target='_blank';src.rel='noopener noreferrer';$('body').append(src);

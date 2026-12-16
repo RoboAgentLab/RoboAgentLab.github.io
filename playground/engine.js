@@ -38,6 +38,17 @@ function description(){
     index:trial.k, judge:judgeVersion, mode, controller:activePanel, side:activeSide,
     moves:stats.moves, tick, version, sessionId, message:lastMessage};
 }
+
+// This data travels only with the final verdict. It never drives the arms.
+function sampleLift(contacts){
+  const body=stats.props[0], j=items[0].v, v=d.qvel;
+  stats.liftSample={
+    contacts, handles:catalog[trial.k].type==='dual'?stats.handleMask:null,
+    height:body.z, upright:body.upright, resting:!!body.rest.length,
+    speed:Math.hypot(v[j],v[j+1],v[j+2]), spin:Math.hypot(v[j+3],v[j+4],v[j+5]),
+    consecutive:stats.hold, time:d.time
+  };
+}
 function catalogInfo(){
   return catalog.map(c=>({id:c.id,title:c.title,group:c.group,suite:suites[c.suite]}));
 }
@@ -285,6 +296,8 @@ async function dispatch(a){
     overview={yaw:clipped(a.yaw,-360,360),pitch:clipped(a.pitch,-89,-6),distance:clipped(a.distance,.24,2.6)};
   } else if(a.type==='gumi'){
     for(const commands of units(a))await moveTogether(commands);
+  } else if(a.type==='paired'){
+    await moveTogether(sides.map((side,i)=>({i,xyz:a[side].xyz,opening:a[side].opening})));
   } else if(a.type==='skill'){
     for(const cmd of skill(i,a))await moveTogether([cmd]);
   } else if(['grip','jog','waypoint','pixel'].includes(a.type)){
@@ -335,7 +348,8 @@ async function handle(request){
     const result=verdict(), record=save(result);
     mode='done';++runId;
     send({kind:'result',status:description(),result:{...result,moves:record.moves,
-      seconds:record.seconds,lifts:stats.lifts,losses:stats.losses,judgeVersion}});
+      seconds:record.seconds,lifts:stats.lifts,losses:stats.losses,judgeVersion,
+      ...(stats.liftSample&&!stats.bad?{liftCheck:stats.liftSample}:{})}});
   } else if(kind==='action'){
     if(request.version!==version)throw Error('View changed. Try again with the latest image.');
     await dispatch(request.action);

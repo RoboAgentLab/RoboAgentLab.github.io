@@ -2,7 +2,7 @@
 #mainView,#wristView{object-fit:contain;background:#10151b;display:block}
 #sceneChoice{pointer-events:none}
 #sceneChoice svg:last-child,.focus-tip,#api,#focusTip,.brand-star{display:none!important}
-.brand {pointer-events:none} .brand * {max-height:28px}
+.brand * {max-height:28px}
 .ral-coordinates{font:11px ui-monospace,monospace;overflow:auto}
 .ral-locked{opacity:.41}
 #readings input {font-family:ui-monospace,monospace}
@@ -21,7 +21,7 @@ const text=(id,str)=>{if(byId(id))byId(id).textContent=str};
 let swap=false,tool=false,tactile,init=false,chord=[0,0,0,0,0,0];
 const btn=(label,sign,cb,cls='')=>{
  const b=document.createElement('button');b.type='button';b.className=cls;
- b.setAttribute("aria-label",label+(sign>0?' 增加':' 减少'));
+ b.setAttribute("aria-label",label+(sign>0?' increase':' decrease'));
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16'+(sign>0?'M12 4v16':'')+'"/></svg>';
  b.onclick=cb;return b
 };
@@ -37,9 +37,9 @@ function setMode(axis){
 const renderCameras=()=>{
  const f=RAL.frame;
  let detail=f.images[RAL.packet.side]||f.images.wrist||f.images.detail;
- const label=f.images.detail?'末端辅助视角':'腕部相机';
+ const label=f.images.detail?'Detail view':'Wrist view';
  RAL.show('mainView',swap?detail:f.rgb);RAL.show('wristView',swap?f.rgb:detail);
- text('mainLabel',swap?label:'主视角');text('wristLabel',swap?'主视角':label)
+ text('mainLabel',swap?label:'Main view');text('wristLabel',swap?'Main view':label)
 };
 function limit(v,min,max){return Math.max(min,Math.min(max,v))}
 function grip(x){
@@ -56,7 +56,7 @@ async function flush(){
  const mm=orient(delta.slice(0,3)).map(x=>limit(x,-145,145));
  const msg={type:'jog',mm};
  if(delta.slice(3).some(x=>x!==0)){
-   if(!RAL.frame.controls.rotation){RAL.error('此任务固定了末端方向');return}
+   if(!RAL.frame.controls.rotation){RAL.error('This task locks tool orientation.');return}
    msg.deg=orient(delta.slice(3)).map(x=>limit(x,-28,28));
  }
  if(!mm.some(Boolean)&&!msg.deg)return;
@@ -68,7 +68,7 @@ function nudge(i,sign){
  const input=byId(i<3?'transStep':'rotStep');
  const degrees=i>=3;
  const step=Number(input.value);
- if(!Number.isFinite(step)||step<=0||step>(degrees?28:100)){RAL.error(degrees?'旋转步长应大于 0 且不超过 28°':'平移步长应大于 0 且不超过 100 mm');return}
+ if(!Number.isFinite(step)||step<=0||step>(degrees?28:100)){RAL.error(degrees?'Set a rotation step above 0° and up to 28°.':'Set a translation step above 0 and up to 100 mm.');return}
  push(chord.map((_,j)=>j===i?sign*step:0));
 }
 const readings=['X','Y','Z','Rx','Ry','Rz'].map((name,i)=>{
@@ -109,7 +109,7 @@ function stepPicker(id,values,max){
   if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();input.blur()}
  };
  input.onblur=()=>{
-  if(!refresh(true))RAL.error(name+'应大于 0 且不超过 '+max+' '+unit);
+  if(!refresh(true))RAL.error(name+' must be positive and at most '+max+' '+unit);
  };
  refresh(true);
 }
@@ -119,7 +119,7 @@ function setup(f,data){
  stepPicker('rotStep',angles,28);
  stepPicker('jointStep',angles,360);
  const arm=RAL.arm;
- text('instruction',data.state.profile.task);text('sceneTitle',data.state.profile.label);
+ text('instruction',data.state.profile.task);text('sceneTitle',data.state.profile.work);
  text('sceneRef',data.state.profile.robot);
  if(!f.controls.rotation){$('#rot').classList.add('ral-locked');$('#rot').querySelectorAll('button,input').forEach(el=>RAL.disable(el));$('#turnPad').style.opacity='.3'}
  if(!f.controls.grip)document.querySelectorAll('.grip button,.grip input,#padOpen,#padClose').forEach(el=>RAL.disable(el));
@@ -149,7 +149,7 @@ function setup(f,data){
  const joints=arm.q.map((v,i)=>{
    const row=document.createElement('div');row.className='joint';
    const name='J'+(i+1);const bounds=arm.ranges[i]||[-Math.PI,Math.PI];
-   row.innerHTML='<label>'+name+'</label><input type="range" aria-label="'+name+' 关节角滑杆" step="any"><span class="angle"><input type="text" aria-label="'+name+' 关节角">°</span>';
+   row.innerHTML='<label>'+name+'</label><input type="range" aria-label="'+name+' joint angle slider" step="any"><span class="angle"><input type="text" aria-label="'+name+' joint angle">°</span>';
    const [r,field]=row.querySelectorAll('input');
    r.min=bounds[0]*180/Math.PI;r.max=bounds[1]*180/Math.PI;
    const move=deg=>{
@@ -165,7 +165,7 @@ function setup(f,data){
     const degrees=Number(byId('jointStep').value);
     if(degrees>0&&degrees<=360)move(Number(r.value)+sign*degrees);
    },'nudge'));
-   if(!f.controls.joints)row.querySelectorAll('button,input').forEach(el=>RAL.disable(el,'只读关节位置'));
+   if(!f.controls.joints)row.querySelectorAll('button,input').forEach(el=>RAL.disable(el,'Read-only joint position'));
    $('#joints').append(row);return {r,field}
  });
  for(const id of ['world','tool','padWorld','padTool']){
@@ -178,22 +178,22 @@ function setup(f,data){
   const pad=byId('tactile'),switcher=byId('touchSource');switcher.value='sim';switcher.disabled=true;
   pad.hidden=false;
   if(data.state.profile.driver==='so101'){
-   for(const [out,canvas,label] of [['leftForce','touchLeft','固定指'],['rightForce','touchRight','活动指']]){
+   for(const [out,canvas,label] of [['leftForce','touchLeft','Fixed finger'],['rightForce','touchRight','Moving finger']]){
     byId(out).previousSibling.textContent=label+' ';
-    byId(canvas).setAttribute('aria-label',label+'触觉图像')
+    byId(canvas).setAttribute('aria-label',label+' contact map')
    }
   }
   if(arm.pads.length){
    if(arm.peakPads){
-    pad.querySelector('strong').textContent='动作峰值';
-    pad.title='显示最近一次运动中，两指法向力之和最大时的同一帧。';
+    pad.querySelector('strong').textContent='Peak force';
+    pad.title='Both readings come from the frame with the highest combined normal force during the last move.';
    }
    tactile=window.createTactile(()=>{
     const [left,right]=RAL.arm.peakPads||RAL.arm.pads;
     return {left:left.contacts,right:right.contacts};
    });
   }else{
-   text('touchStatus','此仿真没有可用的左右指接触数据');
+   text('touchStatus','No finger contact data available.');
    byId('touchStatus').hidden=false;byId('touchScale').hidden=true;
    text('leftForce','—');text('rightForce','—');
   }

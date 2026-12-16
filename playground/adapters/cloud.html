@@ -98,7 +98,7 @@
   if(!item?.position||RAL.busy)return;
   if(item.done){RAL.act({type:'end'});return}
   const {x,y,z}=item.position,arm=item.arm||RAL.packet.side,f=RAL.frame;
-  if(!f.arms[arm])throw Error('请选择一个机械臂');
+  if(!f.arms[arm])throw Error('Select an arm.');
   const act={type:'waypoint',arm,xyz:[x/10,-z/10,f.table+y/10]};
   if(f.controls.grip)act.opening=Number(item.gripper_open??(!item.url?.includes('_closed')));
   if(item.orientation){
@@ -106,9 +106,9 @@
    const dq=new THREE.Quaternion().setFromEuler(new THREE.Euler(rot.x,rot.y,rot.z,'YZX')).multiply(qOf(pose(f.arms[arm]).ee_euler_ui).invert());
    if(dq.w<0)dq.set(-dq.x,-dq.y,-dq.z,-dq.w);
    if(dq.w<.9999999){
-    if(!f.controls.rotation)throw Error('该任务锁定夹爪方向，请还原旋转后提交');
+    if(!f.controls.rotation)throw Error('This task locks the gripper orientation. Reset rotation before submitting.');
     const rad=2*Math.acos(dq.w);
-    if(rad>28*Math.PI/180)throw Error('请分次调整，每次最多旋转 28°');
+    if(rad>28*Math.PI/180)throw Error('Rotate by at most 28° per step.');
     const factor=rad*180/Math.PI/Math.sin(rad/2);
     act.deg=[dq.x,-dq.z,dq.y].map(n=>n*factor)
    }

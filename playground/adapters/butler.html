@@ -21,25 +21,37 @@ button[aria-expanded=true]{background:#0655ae}
 (()=>{
  const $=id=>document.getElementById(id),button=tool=>document.querySelector('[data-tool="'+tool+'"]');
  const menu=$('sub-button-container'),note=$('motion-status'),video=$('video');
- let point,version,acting=false;
- const stage=Strokes.stroke(video,()=>point?[point]:[],'#27cfff');
+ let point,second,version,acting=false;
+ const paired=()=>RAL.packet.state.profile.id==='rp-dual-lift';
+ const stage=Strokes.stroke(video,()=>[point,second].filter(Boolean),'#27cfff');
  const visible=show=>{menu.hidden=!show;button('move').setAttribute('aria-expanded',String(show))};
  function refresh(){
    const f=RAL.frame;
-   button('move').disabled=acting||f.ended;
+   button('move').disabled=acting||f.ended||!!second;
+   button('pick').textContent=second?'Pick both':'Pick';
    for(const tool of ['pick','place']){
-     button(tool).disabled=acting||f.ended||!f.controls.grip||!point;
-     button(tool).title=f.controls.grip?(point?'':'先在画面中点选位置'):'夹爪锁定';
+     button(tool).disabled=acting||f.ended||!f.controls.grip||!point||(tool==='place'&&!!second);
+     button(tool).title=f.controls.grip?(point?'':'Select a point in the image first.'):'Gripper locked';
    }
  }
- function clear(){point=undefined;visible(false);stage.draw();refresh()}
+ function clear(){point=second=undefined;note.textContent='';visible(false);stage.draw();refresh()}
+ // Keep both clicks in the same depth frame. No object IDs or target poses
+ // are read to align the grippers. The first click belongs to the active arm.
+ async function pairedPick(){
+   const targets=await Strokes.project([point,second],-.018);
+   if(RAL.packet.side==='right')targets.reverse();
+   const [left,right]=['left','right'].map((arm,i)=>Strokes.plan([targets[i]],'grasp',.11,arm));
+   return left.map((cmd,i)=>({type:'paired',left:cmd,right:right[i]}))
+ }
  async function go(tool,object){
    if(acting||RAL.busy||RAL.frame.ended||(!object&&!point))return;
    if(!object&&version!==RAL.packet.state.version){clear();return}
    acting=true;visible(false);refresh();
    try{
      let path;
-     if(object){
+     if(tool==='pick'&&second){
+       path=await pairedPick()
+     }else if(object){
        path=[{type:'skill',arm:RAL.packet.side,name:'approach',mm:85,object}];
      }else{
        const [p]=await Strokes.project([point],{pick:-.018,place:.03,move:Strokes.moveOffset()}[tool]);
@@ -58,14 +70,20 @@ button[aria-expanded=true]{background:#0655ae}
  video.onpointerdown=e=>{
    if(acting||RAL.busy||RAL.frame.ended||e.button!==0)return;
    const uv=stage.xy(e);if(!uv)return;
-   point=uv;version=RAL.packet.state.version;
+   if(paired()&&point&&!second)second=uv;
+   else{point=uv;second=undefined}
+   version=RAL.packet.state.version;
+   if(paired()){
+     const order=RAL.packet.side==='left'?'1 Left · 2 Right':'1 Right · 2 Left';
+     note.textContent=second?order+' · Pick both or Esc to clear':'Click the other handle to pick with both arms.'
+   }
    const pulse=document.createElement('div');pulse.className='click-animation';
    pulse.style.left=e.clientX+'px';pulse.style.top=e.clientY+'px';document.body.append(pulse);
    pulse.onanimationend=()=>pulse.remove();
    visible(false);stage.draw();refresh()
  };
  button('pick').onclick=()=>go('pick');button('place').onclick=()=>go('place');
- button('move').title='机械臂移动到目标上方';
+ button('move').title='Move above the selected point';
  button('move').onclick=()=>{
    if(!menu.hidden){visible(false);return}
    menu.replaceChildren();
@@ -76,10 +94,10 @@ button[aria-expanded=true]{background:#0655ae}
    visible(true)
  };
  for(const tool of ['ask','open','close']){
-   button(tool).disabled=true;button(tool).title=tool==='ask'?'未接入视觉问答':'当前仿真不提供家具开关技能'
+   button(tool).disabled=true;button(tool).title=tool==='ask'?'Visual question answering is unavailable.':'This simulator cannot open or close furniture.'
  }
  window.addEventListener('keydown',e=>{
-   if(e.key==='Escape'){Strokes.cancel();clear()}
+   if(e.key==='Escape'){Strokes.cancel();if(!acting)clear()}
  });
  RAL.observe((f,{state})=>{
    if(!acting&&version!==state.version)clear();

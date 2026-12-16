@@ -24,7 +24,7 @@ footer,nav{display:flex;align-items:center;justify-content:center;gap:6px;flex-w
   if(!pts.length||Strokes.running||RAL.busy)return;
   try{
    const modeNow=mode;
-   if(mode!=='move'&&pts.length<2)throw Error('请依次选择抓取点和放置点');
+   if(mode!=='move'&&pts.length<2)throw Error('Select the pick point first, then the drop point.');
    const positions=await Strokes.project(pts,modeNow==='move'?Strokes.moveOffset():-.018,modeNow==='move'?null:.032);
    await Strokes.execute(Strokes.plan(positions,modeNow),(i,n)=>{out.textContent=i+' / '+n});
    clear()
@@ -43,7 +43,7 @@ footer,nav{display:flex;align-items:center;justify-content:center;gap:6px;flex-w
   stage.update(frame.rgb);document.getElementById('name').textContent=state.profile.task;
   for(const button of document.querySelectorAll('nav button')){
    button.disabled=button.dataset.mode!=='move'&&!frame.controls.grip;
-   button.title=button.disabled?'夹爪锁定，仅支持移动':''
+   button.title=button.disabled?'Gripper locked. Only movement is available.':''
   }
   document.getElementById('enter').disabled=frame.ended
  });

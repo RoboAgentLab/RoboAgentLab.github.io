@@ -109,11 +109,11 @@
   if(!s.frame.arms.left){
    document.getElementById('right-arm').style.display='none';
    document.querySelector('.arms').classList.add('single');
-   document.querySelector('.controls-panel .subtle').textContent='选动作 → Commit';
-   document.querySelector('.control-help').textContent='选择动作和参数，再用 Commit 提交。可以先将多个动作加入队列。';
-   for(const n of document.querySelector('#left-arm legend').childNodes)if(n.nodeType===3)n.textContent='机械臂';
+   document.querySelector('.controls-panel .subtle').textContent='Select an action → Commit';
+   document.querySelector('.control-help').textContent='Choose an action and its parameters, then click Commit. Use Add to queue multiple actions.';
+   for(const n of document.querySelector('#left-arm legend').childNodes)if(n.nodeType===3)n.textContent='Arm';
    if(!s.frame.images.wrist)document.querySelector('.camera-layout').classList.add('mono');
-   else document.getElementById('camera-left_wrist').closest('figure').querySelector('figcaption').firstElementChild.textContent='腕部视角';
+   else document.getElementById('camera-left_wrist').closest('figure').querySelector('figcaption').firstElementChild.textContent='Wrist view';
    document.getElementById('left-arm').style.gridColumn='1/-1';
    for(const name of ['right_wrist',...(!s.frame.images.wrist?['left_wrist']:[])]){
     document.getElementById('camera-'+name).closest('figure').style.display='none'

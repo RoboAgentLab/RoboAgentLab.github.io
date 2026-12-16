@@ -26,74 +26,74 @@
 #action-queue{max-height:64px;overflow:auto;margin:4px 0;padding-left:24px;font:11px ui-monospace,SFMono-Regular,monospace}#queue-count{margin:4px 0;font-size:11px}#batch-id{width:22ch;max-width:100%;font-size:11px}
 </style></head><body tabindex='-1'>
   <header class="app-header">
-    <a class="brand" href="#" aria-label="ICLWorld 任务环境"><span class="brand-mark" aria-hidden="true">V</span><span>ICLWorld <span class="brand-domain">/ 具身任务</span></span></a>
-    <div class="session-meta"><span id="task-id">等待连接</span><span class="separator" aria-hidden="true"></span><span id="run-id">独立运行</span></div>
-    <div class="session-status"><span class="status-dot" id="status-dot" aria-hidden="true"></span><span id="status">未连接</span><span class="budget" id="budget">— / — 次动作</span></div>
+    <a class="brand" href="#" aria-label="ICLWorld task environment"><span class="brand-mark" aria-hidden="true">V</span><span>ICLWorld <span class="brand-domain">/ Embodied tasks</span></span></a>
+    <div class="session-meta"><span id="task-id">Waiting to connect</span><span class="separator" aria-hidden="true"></span><span id="run-id">Standalone</span></div>
+    <div class="session-status"><span class="status-dot" id="status-dot" aria-hidden="true"></span><span id="status">Disconnected</span><span class="budget" id="budget">— / — moves</span></div>
   </header>
 
   <main>
     <section class="task-heading" aria-labelledby="task-title">
-      <div><p class="eyebrow">当前任务</p><h1 id="task-title">正在载入任务环境</h1><p class="instruction" id="instruction">请使用本次运行分配的会话链接打开任务。</p></div>
-      <button class="button secondary" id="refresh" type="button">刷新观察</button>
+      <div><p class="eyebrow">Current task</p><h1 id="task-title">Loading task</h1><p class="instruction" id="instruction">Open the session link for this run.</p></div>
+      <button class="button secondary" id="refresh" type="button">Refresh</button>
     </section>
-    <div id="notice" class="notice" role="status" aria-live="polite">正在连接…</div>
+    <div id="notice" class="notice" role="status" aria-live="polite">Connecting…</div>
 
     <div class="workspace">
       <div class="environment-column">
         <section class="panel" aria-labelledby="observation-title">
-          <div class="panel-heading"><h2 id="observation-title">任务环境</h2><span class="subtle" id="frame-label">等待实时观察</span></div>
+          <div class="panel-heading"><h2 id="observation-title">Task cameras</h2><span class="subtle" id="frame-label">Waiting for a frame</span></div>
           <div class="camera-layout">
-            <figure class="camera head-camera"><figcaption><span>主视角</span><span class="camera-label">HEAD</span></figcaption><div class="image-area"><span class="image-placeholder">等待相机图像</span><img id="camera-head" alt="当前环境的主视角 RGB 图像" hidden></div></figure>
+            <figure class="camera head-camera"><figcaption><span>Main view</span><span class="camera-label">HEAD</span></figcaption><div class="image-area"><span class="image-placeholder">Waiting for camera</span><img id="camera-head" alt="Main RGB view" hidden></div></figure>
             <div class="wrist-cameras">
-              <figure class="camera"><figcaption><span>左腕视角</span><span class="camera-label">LEFT WRIST</span></figcaption><div class="image-area"><span class="image-placeholder">等待相机图像</span><img id="camera-left_wrist" alt="当前环境的左腕 RGB 图像" hidden></div></figure>
-              <figure class="camera"><figcaption><span>右腕视角</span><span class="camera-label">RIGHT WRIST</span></figcaption><div class="image-area"><span class="image-placeholder">等待相机图像</span><img id="camera-right_wrist" alt="当前环境的右腕 RGB 图像" hidden></div></figure>
+              <figure class="camera"><figcaption><span>Left wrist</span><span class="camera-label">LEFT WRIST</span></figcaption><div class="image-area"><span class="image-placeholder">Waiting for camera</span><img id="camera-left_wrist" alt="Left wrist RGB view" hidden></div></figure>
+              <figure class="camera"><figcaption><span>Right wrist</span><span class="camera-label">RIGHT WRIST</span></figcaption><div class="image-area"><span class="image-placeholder">Waiting for camera</span><img id="camera-right_wrist" alt="Right wrist RGB view" hidden></div></figure>
             </div>
           </div>
         </section>
 
         <section class="panel controls-panel" aria-labelledby="control-title">
-          <div class="panel-heading"><h2 id="control-title">机器人操作</h2><span class="subtle">双臂选动作 → Commit</span></div>
-          <p class="control-help">选双臂动作和参数，逐项加入队列；最后一次 Commit 顺序执行全部队列，再观察。</p>
+          <div class="panel-heading"><h2 id="control-title">Arm controls</h2><span class="subtle">Select actions → Commit</span></div>
+          <p class="control-help">Pick an action for each arm. Use Add to queue pairs, then Commit to execute them in order.</p>
           <div class="arms">
-            <fieldset class="arm" id="left-arm"><legend><span class="arm-indicator left-indicator"></span>左臂<span class="selected-action" id="left-selected">保持</span></legend><div class="action-grid" id="left-actions"></div></fieldset>
-            <fieldset class="arm" id="right-arm"><legend><span class="arm-indicator right-indicator"></span>右臂<span class="selected-action" id="right-selected">保持</span></legend><div class="action-grid" id="right-actions"></div></fieldset>
+            <fieldset class="arm" id="left-arm"><legend><span class="arm-indicator left-indicator"></span>Left arm<span class="selected-action" id="left-selected">Still</span></legend><div class="action-grid" id="left-actions"></div></fieldset>
+            <fieldset class="arm" id="right-arm"><legend><span class="arm-indicator right-indicator"></span>Right arm<span class="selected-action" id="right-selected">Still</span></legend><div class="action-grid" id="right-actions"></div></fieldset>
           </div>
           <form id="action-form" class="action-footer">
-            <div class="parameters"><label for="step-mm">移动步长<div class="number-input"><input id="step-mm" name="step_mm" type="number" step="any" required disabled><span>mm</span></div></label><label for="rotation-deg">旋转角度<div class="number-input"><input id="rotation-deg" name="rotation_deg" type="number" step="any" required disabled><span>°</span></div></label></div>
-            <div class="parameters"><label for="batch-id">Batch ID<input id="batch-id" type="text" maxlength="100" pattern="[A-Za-z0-9_-]+" required autocomplete="off"></label><button class="button secondary" id="queue-add" type="button" disabled>加入队列 Add</button><button class="button secondary" id="queue-remove-last" type="button" disabled>移除末项</button><button class="button secondary" id="queue-clear" type="button" disabled>清空队列 Clear</button></div>
-            <p id="queue-count" aria-live="polite">队列 0 / 24</p><ol id="action-queue" aria-label="本次 Commit 有序动作队列"></ol>
-            <div class="commit-area"><span class="action-gate" id="action-gate">每次执行计为一次双臂物理动作。</span><button class="button primary" id="commit" aria-label="执行 Commit" type="submit" disabled>执行 Commit <span aria-hidden="true">→</span></button></div>
+            <div class="parameters"><label for="step-mm">Step<div class="number-input"><input id="step-mm" name="step_mm" type="number" step="any" required disabled><span>mm</span></div></label><label for="rotation-deg">Rotation<div class="number-input"><input id="rotation-deg" name="rotation_deg" type="number" step="any" required disabled><span>°</span></div></label></div>
+            <div class="parameters"><label for="batch-id">Batch ID<input id="batch-id" type="text" maxlength="100" pattern="[A-Za-z0-9_-]+" required autocomplete="off"></label><button class="button secondary" id="queue-add" type="button" disabled>Add</button><button class="button secondary" id="queue-remove-last" type="button" disabled>Undo last</button><button class="button secondary" id="queue-clear" type="button" disabled>Clear</button></div>
+            <p id="queue-count" aria-live="polite">Queue 0 / 24</p><ol id="action-queue" aria-label="Ordered actions to commit"></ol>
+            <div class="commit-area"><span class="action-gate" id="action-gate">Each pair counts as one move.</span><button class="button primary" id="commit" aria-label="Commit" type="submit" disabled>Commit <span aria-hidden="true">→</span></button></div>
           </form>
-          <details class="action-guide" id="action-guide"><summary>动作与坐标说明 · Action guide</summary><div id="action-guide-content"></div><p id="parameter-help" class="reference-note"></p><p class="reference-note">队列最多24项，每项是一对双臂动作并单独计物理预算。加入队列不会移动机器人；一个 Commit 顺序执行整队列，完成后再观察。队列为空时 Commit 仅执行当前双臂选择。执行状态不明时保留批次ID，不重复提交。</p></details>
+          <details class="action-guide" id="action-guide"><summary>Action guide</summary><div id="action-guide-content"></div><p id="parameter-help" class="reference-note"></p><p class="reference-note">Queue up to 24 pairs. Add stores the current pair without moving the arms. Commit runs the queue in order, or just the selected pair if the queue is empty. If the response is delayed, keep the batch ID and wait before submitting again.</p></details>
         </section>
       </div>
 
       <aside class="context-column">
         <section class="panel reference-panel" aria-labelledby="reference-title">
-          <div class="panel-heading"><h2 id="reference-title">任务示范</h2><span class="condition-tag" id="condition">待分配</span></div>
-          <div id="video-reference" hidden><video id="demo" controls muted playsinline preload="metadata" controlslist="nodownload noremoteplayback" aria-label="本次任务分配的示范视频"></video><p class="reference-note" id="video-note">可拖动时间轴，查看示范中的对应关系与操作方法。</p></div>
+          <div class="panel-heading"><h2 id="reference-title">Task demo</h2><span class="condition-tag" id="condition">Pending</span></div>
+          <div id="video-reference" hidden><video id="demo" controls muted playsinline preload="metadata" controlslist="nodownload noremoteplayback" aria-label="Demonstration for this task"></video><p class="reference-note" id="video-note">Scrub the video to inspect the sequence.</p></div>
           <div id="text-reference" hidden><p class="text-rule" id="text-rule"></p></div>
-          <p class="empty-reference" id="reference-empty">等待分配的示范。</p>
+          <p class="empty-reference" id="reference-empty">Waiting for the demo.</p>
         </section>
 
         <section class="panel feedback-panel" aria-labelledby="robot-feedback-title">
-          <div class="panel-heading"><h2 id="robot-feedback-title">动作反馈</h2></div>
-          <div id="robot-feedback" class="robot-feedback"><p class="subtle">等待公开机器人状态。</p></div>
+          <div class="panel-heading"><h2 id="robot-feedback-title">Feedback</h2></div>
+          <div id="robot-feedback" class="robot-feedback"><p class="subtle">Waiting for robot state.</p></div>
         </section>
 
         <section class="panel" id="rule-panel" aria-labelledby="rule-title" hidden>
-          <div class="panel-heading"><h2 id="rule-title">方法记录（可选）</h2><span class="small-status" id="rule-status">可选记录</span></div>
+          <div class="panel-heading"><h2 id="rule-title">Method notes</h2><span class="small-status" id="rule-status">Optional</span></div>
           <form id="rule-form" class="context-form">
-            <label for="inferred-rule">学到的对应关系、顺序或停止条件<textarea id="inferred-rule" rows="4" maxlength="12000" placeholder="说明你将采用什么方法完成任务。" required></textarea></label>
-            <label id="evidence-field" for="evidence-seconds">视频依据时间点（秒）<input id="evidence-seconds" type="text" inputmode="decimal" placeholder="例如：2.5, 6.8" autocomplete="off"><span class="field-note">填写一个或多个时间点，用逗号分隔。</span></label>
-            <button class="button secondary full-width" id="report-rule" type="submit" disabled>保存方法记录</button>
-            <p class="reference-note">此项不影响操作权限，也不提供正确性反馈。</p>
+            <label for="inferred-rule">Rule, order or stopping condition<textarea id="inferred-rule" rows="4" maxlength="12000" placeholder="Describe your approach." required></textarea></label>
+            <label id="evidence-field" for="evidence-seconds">Video timestamps (s)<input id="evidence-seconds" type="text" inputmode="decimal" placeholder="e.g. 2.5, 6.8" autocomplete="off"><span class="field-note">Enter one or more times separated by commas.</span></label>
+            <button class="button secondary full-width" id="report-rule" type="submit" disabled>Save notes</button>
+            <p class="reference-note">Notes have no effect on control or scoring.</p>
           </form>
         </section>
 
         <section class="panel finish-panel" aria-labelledby="stop-title">
-          <div class="panel-heading"><h2 id="stop-title">结束本次操作</h2></div>
-          <div class="context-form"><label for="stop-reason">说明（可选）<textarea id="stop-reason" rows="2" maxlength="10000" placeholder="简要说明完成情况或停止原因。"></textarea></label><div class="stop-buttons"><button class="button primary" id="done" type="button" disabled>已完成 Done</button><button class="button secondary" id="giveup" type="button" disabled>放弃 Give up</button></div><p class="reference-note">Done：确认完成后结束。Give up：无法完成时结束。</p></div>
+          <div class="panel-heading"><h2 id="stop-title">End attempt</h2></div>
+          <div class="context-form"><label for="stop-reason">Notes (optional)<textarea id="stop-reason" rows="2" maxlength="10000" placeholder="Describe the outcome or why you stopped."></textarea></label><div class="stop-buttons"><button class="button primary" id="done" type="button" disabled>Done</button><button class="button secondary" id="giveup" type="button" disabled>Give up</button></div><p class="reference-note">Select Done to finish or Give up to stop early.</p></div>
         </section>
       </aside>
     </div>
@@ -128,14 +128,14 @@
     const list=$('action-queue');list.replaceChildren();
     actionQueue.forEach((action,index)=>{const li=document.createElement('li');li.dataset.index=String(index);
       li.textContent=(index+1)+'. L:'+action.left+' / R:'+action.right+' · '+action.step_mm+' mm · '+action.rotation_deg+'°';list.append(li);});
-    $('queue-count').textContent='队列 '+actionQueue.length+' / 24'+(batchUnresolved()?' · 已提交，等待原批次回执':'');
+    $('queue-count').textContent='Queue '+actionQueue.length+' / 24'+(batchUnresolved()?' · Waiting for the batch result':'');
   }
   const terminal = new Set(['done','give_up','giveup','finished','stopped','sealed','submitted','aborted','budget_exhausted','budget_paused','closed','faulted']);
-  const labels = {STILL:'保持 STILL',FWD:'前进 FWD',BACK:'后退 BACK',LEFT:'向左 LEFT',RIGHT:'向右 RIGHT',UP:'上移 UP',DOWN:'下移 DOWN',GRASP:'闭合 GRASP',RELEASE:'松开 RELEASE',ROTATE_CCW:'逆时针 CCW',ROTATE_CW:'顺时针 CW',PITCH_UP:'俯仰+ PITCH_UP',PITCH_DOWN:'俯仰− PITCH_DOWN',ROLL_LEFT:'横滚+ ROLL_LEFT',ROLL_RIGHT:'横滚− ROLL_RIGHT'};
-  const guide = {STILL:'保持该手当前目标姿态与夹爪状态。 Hold pose and gripper.',FWD:'沿任务 +X 平移。 Move along task +X.',BACK:'沿任务 −X 平移。 Move along task −X.',LEFT:'沿任务 +Y 平移。 Move along task +Y.',RIGHT:'沿任务 −Y 平移。 Move along task −Y.',UP:'沿任务 +Z 平移。 Move along task +Z.',DOWN:'沿任务 −Z 平移。 Move along task −Z.',GRASP:'闭合该手夹爪；保持位置与姿态。 Close gripper.',RELEASE:'张开该手夹爪；保持位置与姿态。 Open gripper.',ROTATE_CCW:'绕任务 +Z 按右手定则旋转正角度。 Positive rotation about task +Z.',ROTATE_CW:'绕任务 +Z 旋转负角度。 Negative rotation about task +Z.',PITCH_UP:'绕任务 +Y 旋转正角度。 Positive rotation about task +Y.',PITCH_DOWN:'绕任务 +Y 旋转负角度。 Negative rotation about task +Y.',ROLL_LEFT:'绕任务 +X 旋转正角度。 Positive rotation about task +X.',ROLL_RIGHT:'绕任务 +X 旋转负角度。 Negative rotation about task +X.'};
-  const statusLabels = {ready:'就绪',running:'运行中',active:'运行中',done:'已声明完成 Done',give_up:'已放弃 Give up',giveup:'已放弃 Give up',finished:'已结束',stopped:'已停止',sealed:'已封存',submitted:'已提交',aborted:'已中止',budget_exhausted:'预算已用完',budget_paused:'预算已用完',closed:'已关闭',faulted:'环境异常'};
-  const conditionLabels = {real:'人工实拍',sim:'仿真示范',text_rule:'文字说明',none:'无规则输入'};
-  const safeErrors = {operation_pending:'已有操作正在处理，请等待原操作返回新观察；不要重复提交或因此放弃。 An operation is pending; await its result without cancelling, replaying, or giving up.',unauthorized:'会话授权无效，请使用本次运行分配的链接重新打开。',forbidden:'当前会话没有执行该操作的权限。',stale_frame:'观察已更新，本次动作未执行。请刷新观察后重新选择。',invalid_action:'动作参数不符合本任务的公开限额，请检查后重试。',invalid_request:'输入格式未通过检查，请刷新后重试。',invalid_rule_report:'请填写有效的方法说明。',invalid_timestamps:'视频时间点须为有效的大于或等于 0 的秒数。',missing_timestamps:'请填写所记录方法的视频依据时间点。',rule_report_required:'当前运行要求方法记录，请刷新确认该运行的协议。',rule_report_locked:'本次运行的方法记录已锁定。',budget_exhausted:'预算已用完，可以结束本次操作。',episode_stopped:'本次运行已停止接收操作。',episode_finished:'本次运行已结束。',environment_unavailable:'环境暂时不可用，请刷新查看当前状态。',action_execution_failed:'动作执行发生异常。请刷新观察确认当前状态；不要重复提交同一动作。',not_ready:'环境尚未就绪，请稍后刷新观察。'};
+  const labels = {STILL:'STILL',FWD:'FWD',BACK:'BACK',LEFT:'LEFT',RIGHT:'RIGHT',UP:'UP',DOWN:'DOWN',GRASP:'GRASP',RELEASE:'RELEASE',ROTATE_CCW:'CCW',ROTATE_CW:'CW',PITCH_UP:'PITCH_UP',PITCH_DOWN:'PITCH_DOWN',ROLL_LEFT:'ROLL_LEFT',ROLL_RIGHT:'ROLL_RIGHT'};
+  const guide = {STILL:'Hold the current pose and gripper opening.',FWD:'Move along +X.',BACK:'Move along −X.',LEFT:'Move along +Y.',RIGHT:'Move along −Y.',UP:'Move along +Z.',DOWN:'Move along −Z.',GRASP:'Close the gripper in place.',RELEASE:'Open the gripper in place.',ROTATE_CCW:'Rotate counterclockwise.',ROTATE_CW:'Rotate clockwise.',PITCH_UP:'Rotate about +Y.',PITCH_DOWN:'Rotate about −Y.',ROLL_LEFT:'Rotate about +X.',ROLL_RIGHT:'Rotate about −X.'};
+  const statusLabels = {ready:'Ready',running:'Running',active:'Running',done:'Done',give_up:'Gave up',giveup:'Gave up',finished:'Finished',stopped:'Stopped',sealed:'Sealed',submitted:'Submitted',aborted:'Aborted',budget_exhausted:'Budget exhausted',budget_paused:'Budget exhausted',closed:'Closed',faulted:'Environment error'};
+  const conditionLabels = {real:'Real video',sim:'Simulation',text_rule:'Instructions',none:'No demo'};
+  const safeErrors = {operation_pending:'An action is pending. Wait for it to finish before submitting again.',unauthorized:'Invalid session. Open the link for this run.',forbidden:'This session does not allow that action.',stale_frame:'The view changed before execution. Refresh and select the action again.',invalid_action:'Check the action parameters against the allowed range.',invalid_request:'Invalid input. Refresh and try again.',invalid_rule_report:'Enter a valid description of your approach.',invalid_timestamps:'Enter nonnegative timestamps in seconds.',missing_timestamps:'Add timestamps for the recorded method.',rule_report_required:'Method notes are required for this run. Refresh the task instructions.',rule_report_locked:'Notes are locked for this run.',budget_exhausted:'The action budget is exhausted. End this attempt.',episode_stopped:'This attempt is no longer accepting actions.',episode_finished:'This attempt has ended.',environment_unavailable:'The environment is unavailable. Refresh to check its status.',action_execution_failed:'Execution failed. Refresh the view to check the state before retrying.',not_ready:'The environment is still loading. Refresh in a moment.'};
   const text = (value, max=120) => typeof value === 'string' ? value.slice(0,max) : '';
   const number = value => typeof value === 'number' && Number.isFinite(value);
   const fmt = value => number(value) ? (Math.abs(value) < 1e-9 ? '0' : value.toFixed(4).replace(/\.?0+$/,'')) : '—';
@@ -157,13 +157,13 @@
       for(const token of tokens) {
         const code=token.replace(/^MV_/,''); const row=document.createElement('tr');
         const name=document.createElement('th');name.textContent=code;name.scope='row';
-        const detail=document.createElement('td');detail.textContent=guide[code]||'按本次运行的公开动作定义执行。';
+        const detail=document.createElement('td');detail.textContent=guide[code]||'See the action definition for this task.';
         row.append(name,detail);body.append(row);
       }
       table.append(body);host.append(table);
     }
     const schema=state.action_schema||{},step=schema.step_mm,rotation=schema.rotation_deg;
-    $('parameter-help').textContent=(validParameter(step)?'移动范围 '+step.minimum+'–'+step.maximum+' mm；':'')+(validParameter(rotation)?'旋转范围 '+rotation.minimum+'–'+rotation.maximum+'°。':'')+' 轴方向属于公开任务坐标系，相机中的投影方向可能不同。';
+    $('parameter-help').textContent=(validParameter(step)?'Translation '+step.minimum+'–'+step.maximum+' mm · ':'')+(validParameter(rotation)?'Rotation '+rotation.minimum+'–'+rotation.maximum+'°.':'')+' Axes use the task frame. Directions may look different in the camera view.';
   }
   function renderControls() {
     if(busy||terminal.has(state.status))clearOverlays();
@@ -177,12 +177,12 @@
         for(const value of tokens) {
           const button=document.createElement('button');button.type='button';button.className='action-button';button.dataset.token=value;
           button.textContent=labels[value.replace(/^MV_/,'')]||value;
-          button.setAttribute('aria-label',(side==='left'?'左臂 Left: ':'右臂 Right: ')+button.textContent+' ('+value+')');
+          button.setAttribute('aria-label',(side==='left'?'Left arm ':'Right arm ')+button.textContent+' ('+value+')');
           button.addEventListener('click',()=>{selected[side]=value;renderControls();});panel.append(button);
         }
       }
       if(!tokens.includes(selected[side])) selected[side]=tokens.includes('STILL')?'STILL':tokens[0];
-      $(side+'-selected').textContent=labels[(selected[side]||'').replace(/^MV_/,'')]||selected[side]||'未分配动作';
+      $(side+'-selected').textContent=labels[(selected[side]||'').replace(/^MV_/,'')]||selected[side]||'Unassigned';
       for(const button of panel.children) { button.setAttribute('aria-pressed',String(button.dataset.token===selected[side]));button.disabled=busy||!active||frameId===null; }
     }
     const batchBlocked=batchUnresolved(),remaining=Number.isInteger(state.max_actions)&&Number.isInteger(state.steps)?state.max_actions-state.steps:24;
@@ -198,9 +198,9 @@
     $('evidence-seconds').disabled=busy||!active||recordLocked;
     $('done').disabled=busy||!active||frameId===null||batchBlocked;$('giveup').disabled=busy||!active||frameId===null||batchBlocked;$('stop-reason').disabled=busy||!active;
     $('refresh').disabled=busy||!token;
-    $('action-gate').textContent=terminal.has(state.status)?'本次运行已停止接收动作。':'一个 Commit 执行 '+(actionQueue.length||1)+' 对双臂动作；每对计一次物理预算。';
+    $('action-gate').textContent=terminal.has(state.status)?'This attempt has ended.':(actionQueue.length||1)+(actionQueue.length>1?' pairs':' pair')+' · One move per pair';
     renderQueue();
-    $('rule-status').textContent=reported()?'已记录':'可选记录，不影响操作';
+    $('rule-status').textContent=reported()?'Saved':'Optional';
     $('rule-status').className='small-status'+(reported()?' recorded':'');
     renderGuide(tokens);
     if($('depth-download'))$('depth-download').disabled=busy||!active||!frameId;
@@ -220,35 +220,35 @@
   function vector(value,count) { return Array.isArray(value)&&value.length===count&&value.every(number)?value.map(fmt).join(', '):'—'; }
   function renderFeedback() {
     const host=$('robot-feedback'),feedback=state.robot_feedback;host.replaceChildren();
-    if(!feedback||typeof feedback!=='object'||Array.isArray(feedback)){appendLine(host,'状态','等待公开机器人状态。');return;}
-    const full=document.createElement('details'),fullSummary=document.createElement('summary');fullSummary.textContent='机器人状态';full.append(fullSummary);host.append(full);
-    appendLine(full,'坐标系',text(feedback.coordinate_frame)||'未提供');
+    if(!feedback||typeof feedback!=='object'||Array.isArray(feedback)){appendLine(host,'State','Waiting for robot state.');return;}
+    const full=document.createElement('details'),fullSummary=document.createElement('summary');fullSummary.textContent='Robot state';full.append(fullSummary);host.append(full);
+    appendLine(full,'Frame',text(feedback.coordinate_frame)||'Unavailable');
     const units=feedback.units;
     const unitText=typeof units==='string'?text(units):units&&typeof units==='object'?['position','tcp_position','rotation','joints','joint_positions','gripper'].filter(k=>typeof units[k]==='string').map(k=>k+': '+text(units[k],24)).join(' · '):'';
-    if(unitText) appendLine(full,'单位',unitText);
+    if(unitText) appendLine(full,'Units',unitText);
     for(const side of ['left','right']) {
       const arm=feedback.arms&&feedback.arms[side],section=document.createElement('section');section.className='arm-feedback';
-      const heading=document.createElement('h3');heading.textContent=side==='left'?'左臂 Left':'右臂 Right';section.append(heading);
-      if(!arm||typeof arm!=='object'){appendLine(section,'状态','未提供');full.append(section);continue;}
+      const heading=document.createElement('h3');heading.textContent=side==='left'?'Left arm':'Right arm';section.append(heading);
+      if(!arm||typeof arm!=='object'){appendLine(section,'State','Unavailable');full.append(section);continue;}
       appendLine(section,'TCP xyz',vector(arm.tcp_position,3),'numeric');
       appendLine(section,'TCP q(wxyz)',vector(arm.tcp_quaternion_wxyz,4),'numeric');
       if(arm.tcp_position_world_m)appendLine(section,'TCP world xyz (m)',vector(arm.tcp_position_world_m,3),'numeric');
       if(arm.tcp_quaternion_world_wxyz)appendLine(section,'TCP world q(wxyz)',vector(arm.tcp_quaternion_world_wxyz,4),'numeric');
-      if(arm.finger_joint_position_units==='m')appendLine(section,'双指关节位置 (m)',vector(arm.finger_joint_positions,2),'numeric');
-      appendLine(section,'接触 / 持物','接触 '+(arm.contact_status==='not_measured'?'未测量':text(arm.contact_status)||'未提供')+'；持物 '+(arm.holding_status==='not_measured'?'未测量':text(arm.holding_status)||'未提供')+'。夹爪闭合不等于抓取成功。');
+      if(arm.finger_joint_position_units==='m')appendLine(section,'Finger positions (m)',vector(arm.finger_joint_positions,2),'numeric');
+      appendLine(section,'Contact and grasp','Contact '+(arm.contact_status==='not_measured'?'unmeasured':text(arm.contact_status)||'Unavailable')+' · Holding '+(arm.holding_status==='not_measured'?'unmeasured':text(arm.holding_status)||'Unavailable')+'. A closed gripper alone does not confirm a grasp.');
       if(arm.measured_sensors&&typeof arm.measured_sensors==='object'){
-        const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='速度与关节限位（实测）';details.append(summary);
-        for(const [key,label] of Object.entries({joint_velocities_rad_s:'关节速度 rad/s',finger_joint_velocities_m_s:'指关节速度 m/s',joint_soft_limits_rad:'关节软限位 rad',tcp_linear_velocity_task_m_s:'TCP 速度 task m/s'})){
+        const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Measured speeds and joint limits';details.append(summary);
+        for(const [key,label] of Object.entries({joint_velocities_rad_s:'Joint speed (rad/s)',finger_joint_velocities_m_s:'Finger speed (m/s)',joint_soft_limits_rad:'Joint soft limits (rad)',tcp_linear_velocity_task_m_s:'Tool speed (m/s)'})){
           const sensor=arm.measured_sensors[key];
-          appendLine(details,label,sensor&&sensor.available===true&&Array.isArray(sensor.value)?JSON.stringify(sensor.value):'未测量 / 不可用');
+          appendLine(details,label,sensor&&sensor.available===true&&Array.isArray(sensor.value)?JSON.stringify(sensor.value):'Unavailable');
         }
         section.append(details);
       }
 
       const opening=arm.gripper_open_fraction;
-      appendLine(section,'夹爪开度',number(opening)&&opening>=0&&opening<=1?(opening*100).toFixed(1)+'%':'—');
+      appendLine(section,'Gripper opening',number(opening)&&opening>=0&&opening<=1?(opening*100).toFixed(1)+'%':'—');
       if(Array.isArray(arm.joint_names)&&Array.isArray(arm.joint_positions_rad)&&arm.joint_names.length===arm.joint_positions_rad.length&&arm.joint_names.length<=64&&arm.joint_positions_rad.every(number)) {
-        const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='关节状态（rad）';details.append(summary);
+        const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Joints (rad)';details.append(summary);
         for(let i=0;i<arm.joint_names.length;i++) if(typeof arm.joint_names[i]==='string') appendLine(details,text(arm.joint_names[i],64),fmt(arm.joint_positions_rad[i]),'numeric');
         section.append(details);
       }
@@ -256,72 +256,72 @@
     }
     const action=feedback.last_action;
     if(action&&typeof action==='object') {
-      const section=document.createElement('section');section.className='last-action-feedback';const heading=document.createElement('h3');heading.textContent='最近动作';section.append(heading);
-      appendLine(section,'双臂',text(action.left,32)+' / '+text(action.right,32));
-      appendLine(section,'参数',fmt(action.step_mm)+' mm · '+fmt(action.rotation_deg)+'°');
+      const section=document.createElement('section');section.className='last-action-feedback';const heading=document.createElement('h3');heading.textContent='Last action';section.append(heading);
+      appendLine(section,'Both arms',text(action.left,32)+' / '+text(action.right,32));
+      appendLine(section,'Parameters',fmt(action.step_mm)+' mm · '+fmt(action.rotation_deg)+'°');
       const error=action.tracking_error_m;
-      if(number(error))appendLine(section,'跟踪误差',fmt(error)+' m');
-      else if(error&&typeof error==='object')appendLine(section,'跟踪误差','左 '+fmt(error.left)+' m / 右 '+fmt(error.right)+' m');
-      const more=document.createElement('details'),summary=document.createElement('summary');summary.textContent='位移与跟踪详情';more.append(summary);
+      if(number(error))appendLine(section,'Tracking error',fmt(error)+' m');
+      else if(error&&typeof error==='object')appendLine(section,'Tracking error','Left '+fmt(error.left)+' m / Right '+fmt(error.right)+' m');
+      const more=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Motion and tracking';more.append(summary);
       for(const side of ['left','right']){
         const diagnostic=(action.control_feedback||{})[side];if(!diagnostic)continue;
-        const label=side==='left'?'左臂':'右臂';
-        appendLine(section,label+'执行状态',({blocked:'受限，未达到目标',partial:'未达到目标',reached:'已达到目标'})[diagnostic.status]||'未确认');
-        appendLine(more,label+'期望位移 m',vector(diagnostic.requested_delta_m,3));
-        appendLine(more,label+'实际位移 m',vector(diagnostic.actual_delta_m,3));
-        appendLine(more,label+'原因',text(diagnostic.reason,160)||'未提供；不能仅凭受限推断碰撞');
-        if(Array.isArray(diagnostic.joint_limit_names)&&diagnostic.joint_limit_names.length)appendLine(more,label+'触及限位',diagnostic.joint_limit_names.map(x=>text(x,40)).join(', '));
+        const label=side==='left'?'Left arm':'Right arm';
+        appendLine(section,label+' status',({blocked:'Blocked',partial:'Partial',reached:'Reached'})[diagnostic.status]||'Unconfirmed');
+        appendLine(more,label+' target displacement (m)',vector(diagnostic.requested_delta_m,3));
+        appendLine(more,label+' actual displacement (m)',vector(diagnostic.actual_delta_m,3));
+        appendLine(more,label+' reason',text(diagnostic.reason,160)||'Unknown. A movement limit alone does not imply a collision.');
+        if(Array.isArray(diagnostic.joint_limit_names)&&diagnostic.joint_limit_names.length)appendLine(more,label+' joint limits',diagnostic.joint_limit_names.map(x=>text(x,40)).join(', '));
       }
       section.append(more);host.prepend(section);
-    }else appendLine(host,'动作','尚无动作回执');
+    }else appendLine(host,'Action','No actions yet');
   }
   function renderState(update) {
     for(const key of ['run_id','task_id','title','instruction','status','steps','max_actions','condition','action_schema','text_rule','demo_available','rule_reported','diagnostics_enabled','robot_feedback','observation_contract','action_batch']) if(Object.hasOwn(update,key))state[key]=update[key];
-    if(Object.hasOwn(update,'frame_id')){if(update.frame_id!==frameId){invalidatePublicObservation();clearMeasurement('观察已更新，请重新测点。');}frameId=update.frame_id;}
-    $('task-title').textContent=state.title||'任务环境';$('instruction').textContent=state.instruction||'请根据分配的示范完成当前任务。';$('task-id').textContent=state.task_id||'任务';
-    $('run-id').textContent=typeof state.run_id==='string'?'运行 '+state.run_id.slice(0,12):'独立运行';
-    $('status').textContent=statusLabels[state.status]||'等待环境';$('status-dot').className='status-dot'+(terminal.has(state.status)?' stopped':connected?' connected':'');
-    $('budget').textContent=(Number.isInteger(state.steps)?state.steps:'—')+' 步';
-    $('condition').textContent=conditionLabels[state.condition]||'待分配';$('reference-title').textContent=isText()?'任务说明':'任务示范';
+    if(Object.hasOwn(update,'frame_id')){if(update.frame_id!==frameId){invalidatePublicObservation();clearMeasurement('View updated. Select a new point.');}frameId=update.frame_id;}
+    $('task-title').textContent=state.title||'Task cameras';$('instruction').textContent=state.instruction||'Follow the task demo.';$('task-id').textContent=state.task_id||'Task';
+    $('run-id').textContent=typeof state.run_id==='string'?'Run '+state.run_id.slice(0,12):'Standalone';
+    $('status').textContent=statusLabels[state.status]||'Waiting';$('status-dot').className='status-dot'+(terminal.has(state.status)?' stopped':connected?' connected':'');
+    $('budget').textContent=(Number.isInteger(state.steps)?state.steps:'—')+(state.steps===1?' move':' moves');
+    $('condition').textContent=conditionLabels[state.condition]||'Pending';$('reference-title').textContent=isText()?'Task instructions':'Task demo';
     $('text-reference').hidden=!isText();$('video-reference').hidden=isText()||!state.demo_available;$('reference-empty').hidden=isText()||state.demo_available===true;
-    $('reference-empty').textContent='当前运行尚未提供可用示范。';$('rule-panel').hidden=isText()||state.diagnostics_enabled!==true;
+    $('reference-empty').textContent='No demo available for this run.';$('rule-panel').hidden=isText()||state.diagnostics_enabled!==true;
     $('evidence-field').hidden=isText();$('evidence-seconds').required=!isText();$('text-rule').textContent=isText()&&typeof state.text_rule==='string'?state.text_rule:'';
     renderFeedback();renderControls();configureParameter('step-mm',(state.action_schema||{}).step_mm);configureParameter('rotation-deg',(state.action_schema||{}).rotation_deg);
-    if(frameId!==null)$('frame-label').textContent='观察 '+String(frameId);
+    if(frameId!==null)$('frame-label').textContent='Frame '+String(frameId);
     if($('camera-calibration'))$('camera-calibration').textContent=JSON.stringify((state.robot_feedback||{}).camera_calibration||{},null,2);
   }
   async function request(path,body,raw=false) {
     const response=await fetch(path,{method:body===undefined?'GET':'POST',credentials:'omit',cache:'no-store',headers:{Authorization:'Bearer '+token,...(body===undefined?{}:{'Content-Type':'application/json'})},...(body===undefined?{}:{body:JSON.stringify(body)})});
     if(!response.ok){let data={};try{data=await response.json();}catch(_){}const code=typeof data.error==='string'?data.error:data.error&&data.error.code;
-      const error=new Error(safeErrors[code]||(response.status===401?safeErrors.unauthorized:response.status===409?safeErrors.stale_frame:response.status===503?safeErrors.not_ready:'请求未完成。请刷新观察确认当前状态。'));error.status=response.status;error.code=code;throw error;}
+      const error=new Error(safeErrors[code]||(response.status===401?safeErrors.unauthorized:response.status===409?safeErrors.stale_frame:response.status===503?safeErrors.not_ready:'Request incomplete. Refresh to check the current state.'));error.status=response.status;error.code=code;throw error;}
     return raw?response.blob():response.json();
   }
-  async function loadDemo(){if(demoAttempted||isText()||!state.demo_available)return;demoAttempted=true;try{demoUrl=URL.createObjectURL(await request('/demo.mp4',undefined,true));$('demo').src=demoUrl;}catch(_){$('video-note').textContent='示范暂时无法载入。可刷新观察后重试连接。';demoAttempted=false;}}
-  function renderObservation(observation){invalidatePublicObservation();clearMeasurement('观察已更新，请重新测点。');if(observation.state)renderState(observation.state);if(Object.hasOwn(observation,'frame_id')){frameId=observation.frame_id;$('frame-label').textContent='观察 '+String(frameId);}const images=observation.images||{};
-    for(const name of ['head','left_wrist','right_wrist']){const value=images[name],image=$('camera-'+name);if(typeof value==='string'&&value.length&&/^[A-Za-z0-9+/=\s]+$/.test(value)){const renderedFrame=frameId;image.dataset.measurementFrame='';image.onload=()=>{if(frameId===renderedFrame)image.dataset.measurementFrame=renderedFrame;};image.src='data:image/jpeg;base64,'+value;image.hidden=false;image.previousElementSibling.hidden=true;} else{image.dataset.measurementFrame='';image.hidden=true;image.previousElementSibling.hidden=false;image.previousElementSibling.textContent='本次观察未提供该视角，可继续使用其他视角。';}}
-    if($('depth-sensor-status'))$('depth-sensor-status').textContent=JSON.stringify((state.robot_feedback||{}).depth_sensors||{available:false,reason:'未提供仿真深度'},null,2);
+  async function loadDemo(){if(demoAttempted||isText()||!state.demo_available)return;demoAttempted=true;try{demoUrl=URL.createObjectURL(await request('/demo.mp4',undefined,true));$('demo').src=demoUrl;}catch(_){$('video-note').textContent='Could not load the demonstration. Refresh to retry.';demoAttempted=false;}}
+  function renderObservation(observation){invalidatePublicObservation();clearMeasurement('View updated. Select a new point.');if(observation.state)renderState(observation.state);if(Object.hasOwn(observation,'frame_id')){frameId=observation.frame_id;$('frame-label').textContent='Frame '+String(frameId);}const images=observation.images||{};
+    for(const name of ['head','left_wrist','right_wrist']){const value=images[name],image=$('camera-'+name);if(typeof value==='string'&&value.length&&/^[A-Za-z0-9+/=\s]+$/.test(value)){const renderedFrame=frameId;image.dataset.measurementFrame='';image.onload=()=>{if(frameId===renderedFrame)image.dataset.measurementFrame=renderedFrame;};image.src='data:image/jpeg;base64,'+value;image.hidden=false;image.previousElementSibling.hidden=true;} else{image.dataset.measurementFrame='';image.hidden=true;image.previousElementSibling.hidden=false;image.previousElementSibling.textContent='Camera unavailable. Use another view.';}}
+    if($('depth-sensor-status'))$('depth-sensor-status').textContent=JSON.stringify((state.robot_feedback||{}).depth_sensors||{available:false,reason:'Depth data unavailable'},null,2);
     bindPublicObservation(observation);renderControls();}
   async function observe(){renderObservation(await request('/api/observe'));}
-  async function refresh(){invalidatePublicObservation();if(!token){notice('缺少本次运行的会话授权，请从分配的会话链接重新打开。','error');return;}busy=true;renderControls();try{connected=true;renderState(await request('/api/state'));await observe();notice(terminal.has(state.status)?'本次操作已经结束。':'观察已更新。请查看分配的方法和当前环境。',terminal.has(state.status)?'neutral':'');await loadDemo();}catch(error){clearMeasurement('观察未确认，请刷新后重新测点。');if(error.code!=='operation_pending')connected=false;notice(error.message||'无法连接环境，请刷新查看状态。','error');}finally{busy=false;renderControls();}}
-  async function mutate(path,body,success){invalidatePublicObservation();busy=true;renderControls();notice('正在处理，请等待返回观察。');try{const result=await request(path,body);if(result.state)renderState(result.state);if(result.frame_id!==undefined||result.images)renderObservation(result);if(path==='/api/report-inferred-rule')state.rule_reported=true;
+  async function refresh(){invalidatePublicObservation();if(!token){notice('Open the session link for this run.','error');return;}busy=true;renderControls();try{connected=true;renderState(await request('/api/state'));await observe();notice(terminal.has(state.status)?'This attempt has ended.':'View updated. Check the task and cameras.',terminal.has(state.status)?'neutral':'');await loadDemo();}catch(error){clearMeasurement('Refresh the view before selecting a new point.');if(error.code!=='operation_pending')connected=false;notice(error.message||'Connection failed. Refresh to check the environment.','error');}finally{busy=false;renderControls();}}
+  async function mutate(path,body,success){invalidatePublicObservation();busy=true;renderControls();notice('Waiting for the next frame…');try{const result=await request(path,body);if(result.state)renderState(result.state);if(result.frame_id!==undefined||result.images)renderObservation(result);if(path==='/api/report-inferred-rule')state.rule_reported=true;
       if(path==='/api/action'&&Array.isArray(body.actions)){
         const receipt=result.action_batch||state.action_batch;
-        if(!receipt||receipt.batch_id!==body.batch_id||!['completed','partial'].includes(receipt.status))throw new Error('批次回执不完整；保留原批次，勿重新提交。');
+        if(!receipt||receipt.batch_id!==body.batch_id||!['completed','partial'].includes(receipt.status))throw new Error('Incomplete response. Keep the current batch and wait before submitting again.');
         batchSubmitted=false;actionQueue=[];$('batch-id').value=newBatchId();
       }
       const ending=path==='/api/done'||path==='/api/giveup';if(ending){if(!terminal.has(state.status))state.status=path==='/api/done'?'done':'give_up';renderState(state);}else if(!(path==='/api/action'&&result.images))await observe();
       const feedback=state.robot_feedback?.last_action?.control_feedback||{};
       const limited=path==='/api/action'&&Object.values(feedback).some(item=>item&&['blocked','partial'].includes(item.status));
-      notice(limited?'动作已返回，但未达到目标。请查看期望与实际位移及关节限位反馈。':success,limited?'error':ending?'neutral':'');
+      notice(limited?'Target missed. Check the actual motion and joint limits.':success,limited?'error':ending?'neutral':'');
     }catch(error){if(path==='/api/action'&&Array.isArray(body.actions)&&[400,409].includes(error.status)&&['invalid_action','stale_frame','rule_report_required'].includes(error.code))batchSubmitted=false;
-      frameId=null;clearMeasurement('操作状态未确认，请刷新后重新测点。');if(error.status===undefined||error.status>=500||[401,403,410].includes(error.status))connected=false;notice(error.message||'连接中断。请刷新观察确认状态；不要重复提交同一动作。','error');}finally{busy=false;renderControls();}}
+      frameId=null;clearMeasurement('Refresh the view to confirm the action before selecting a new point.');if(error.status===undefined||error.status>=500||[401,403,410].includes(error.status))connected=false;notice(error.message||'Connection lost. Refresh to check the state before retrying.','error');}finally{busy=false;renderControls();}}
   // Sensor queries read the current RGB-D capture; they never move the robot.
   const measurementPanel=document.createElement('details');measurementPanel.className='panel measurement-panel';
-  measurementPanel.innerHTML='<summary class="panel-heading">仿真深度</summary><div class="measurement-body"><div id="sensor-controls"><p>同帧光轴深度 Z（m）。点击图像，或输入原图 row / col。</p><label>相机 <select id="depth-camera"><option value="head">head</option><option value="left_wrist">left_wrist</option><option value="right_wrist">right_wrist</option></select></label><label>row <input id="depth-row" type="number" min="0" step="1" value="0"></label><label>col <input id="depth-col" type="number" min="0" step="1" value="0"></label><button type="button" id="depth-query">读取深度</button><button type="button" id="depth-download">下载深度与标定 JSON</button><details><summary>传感器状态</summary><pre id="depth-sensor-status"></pre></details></div><output id="measure-result">尚未读取</output><details><summary>相机内外参</summary><pre id="camera-calibration"></pre></details><details><summary>测点 JSON</summary><pre id="measurement-json">null</pre></details></div>';
+  measurementPanel.innerHTML='<summary class="panel-heading">Simulation depth</summary><div class="measurement-body"><div id="sensor-controls"><p>Read depth along the camera axis in meters. Click the image or enter the original row and column.</p><label>Camera <select id="depth-camera"><option value="head">head</option><option value="left_wrist">left_wrist</option><option value="right_wrist">right_wrist</option></select></label><label>row <input id="depth-row" type="number" min="0" step="1" value="0"></label><label>col <input id="depth-col" type="number" min="0" step="1" value="0"></label><button type="button" id="depth-query">Read depth</button><button type="button" id="depth-download">Download depth and calibration JSON</button><details><summary>Sensor status</summary><pre id="depth-sensor-status"></pre></details></div><output id="measure-result">No measurement yet</output><details><summary>Camera calibration</summary><pre id="camera-calibration"></pre></details><details><summary>Point data (JSON)</summary><pre id="measurement-json">null</pre></details></div>';
   document.querySelector('.context-column').append(measurementPanel);
   $('depth-query').addEventListener('click',()=>{
     const name=$('depth-camera').value,image=$('camera-'+name),row=Number($('depth-row').value),col=Number($('depth-col').value);
-    if(!Number.isInteger(row)||!Number.isInteger(col)||!$('depth-row').value||!$('depth-col').value){clearMeasurement('请输入原图整数 row/col。');return;}
+    if(!Number.isInteger(row)||!Number.isInteger(col)||!$('depth-row').value||!$('depth-col').value){clearMeasurement('Enter a valid integer row and column.');return;}
     measureClick(name,image,null,{row,col});
   });
   $('depth-download').addEventListener('click',async()=>{
@@ -329,10 +329,10 @@
     const body={frame_id:frameId,camera:$('depth-camera').value};busy=true;renderControls();
     try{
       const result=await request('/api/depth-map',body);
-      if(!result.valid||result.frame_id!==frameId||result.camera!==body.camera||result.measurement_source!=='simulator_depth'||result.physical_action!==false)throw new Error('没有可下载的同帧仿真深度。');
+      if(!result.valid||result.frame_id!==frameId||result.camera!==body.camera||result.measurement_source!=='simulator_depth'||result.physical_action!==false)throw new Error('No matching depth map available.');
       const blob=new Blob([JSON.stringify(result)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
       a.href=url;a.download='depth-'+body.camera+'-'+String(frameId).replace(/[^a-zA-Z0-9_-]/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-      notice('已下载当前观察的深度与标定，未执行物理动作。');
+      notice('Depth and calibration downloaded. The robot did not move.');
     }catch(error){notice(error.message,'error');}finally{busy=false;renderControls();}
   });
   function clearMeasurementJSON(){if($('measurement-json'))$('measurement-json').textContent='null';}
@@ -383,24 +383,24 @@
   }
   async function measureClick(name,image,event,explicitPoint=null){
     if(busy||!frameId||!connected)return;
-    if(image.hidden||image.dataset.measurementFrame!==frameId){clearMeasurement('图像尚未加载，请等待或刷新。');return;}
+    if(image.hidden||image.dataset.measurementFrame!==frameId){clearMeasurement('The image is loading. Wait or refresh.');return;}
     const point=explicitPoint||nativePixel(image,event);clearMeasurementJSON();
-    if(!point){$('measure-result').textContent='请点击图像内容，避开留白。';return;}
+    if(!point){$('measure-result').textContent='Click inside the image.';return;}
     const body={frame_id:frameId,camera:name,...point},imageSize={width:image.naturalWidth,height:image.naturalHeight};
     measurementPanel.open=true;$('depth-camera').value=name;$('depth-row').value=String(point.row);$('depth-col').value=String(point.col);
-    busy=true;renderControls();$('measure-result').textContent='读取同帧深度…';
+    busy=true;renderControls();$('measure-result').textContent='Reading depth…';
     try{
       const result=await request('/api/depth-point',body),envelope=sensorDepthEnvelope(result,body,imageSize,frameId);
       $('measurement-json').textContent=JSON.stringify(envelope,null,2);
-      if(!envelope.measurement.valid){$('measure-result').textContent='深度不可用：'+envelope.measurement.reason;return;}
+      if(!envelope.measurement.valid){$('measure-result').textContent='Depth unavailable · '+envelope.measurement.reason;return;}
       clearOverlays();overlayPoint(body.camera,[body.row,body.col],'Z');
       $('measure-result').textContent=body.camera+' [row '+body.row+', col '+body.col+'] · Z = '+result.depth_m.toFixed(6)+' m';
       $('camera-calibration').textContent=JSON.stringify(envelope.calibration,null,2);
-    }catch(error){clearMeasurement(error.message||'深度读取失败');}finally{busy=false;renderControls();}
+    }catch(error){clearMeasurement(error.message||'Depth reading failed');}finally{busy=false;renderControls();}
   }
   for(const name of ['head','left_wrist','right_wrist']){
     const image=$('camera-'+name);image.addEventListener('load',()=>{clearOverlays();});new ResizeObserver(()=>{clearOverlays();}).observe(image);image.addEventListener('click',event=>measureClick(name,image,event));
-    const zoom=document.createElement('button');zoom.type='button';zoom.className='camera-zoom';zoom.textContent='放大/还原';zoom.addEventListener('click',()=>{clearOverlays();image.closest('figure').classList.toggle('camera-enlarged');});image.closest('figure').querySelector('figcaption').append(zoom);
+    const zoom=document.createElement('button');zoom.type='button';zoom.className='camera-zoom';zoom.textContent='Zoom';zoom.addEventListener('click',()=>{clearOverlays();image.closest('figure').classList.toggle('camera-enlarged');});image.closest('figure').querySelector('figcaption').append(zoom);
   }
   $('refresh').addEventListener('click',refresh);
   function selectedPair(){return {left:selected.left,right:selected.right,step_mm:Number($('step-mm').value),rotation_deg:Number($('rotation-deg').value)};}
@@ -410,10 +410,10 @@
   $('action-form').addEventListener('submit',event=>{event.preventDefault();if($('commit').disabled||!$('action-form').reportValidity())return;
     const body=actionQueue.length?{frame_id:frameId,batch_id:$('batch-id').value,actions:actionQueue.map(action=>({...action}))}:{frame_id:frameId,...selectedPair()};
     if(actionQueue.length)batchSubmitted=true;
-    mutate('/api/action',body,'动作已执行。请查看更新后的环境。');});
-  $('rule-form').addEventListener('submit',event=>{event.preventDefault();if($('report-rule').disabled||!$('rule-form').reportValidity())return;const seconds=isText()?[]:$('evidence-seconds').value.split(/[,，\s]+/).filter(Boolean).map(Number);if(seconds.some(value=>!Number.isFinite(value)||value<0)||(!isText()&&!seconds.length)){notice('请填写有效的视频时间点。','error');return;}mutate('/api/report-inferred-rule',{rule:$('inferred-rule').value.trim(),evidence_seconds:seconds},'可选方法记录已保存；不提供正确性反馈。');});
-  $('done').addEventListener('click',()=>{if(!$('done').disabled)mutate('/api/done',{frame_id:frameId,summary:$('stop-reason').value.trim()},'已声明完成，停止接收动作。');});
-  $('giveup').addEventListener('click',()=>{if(!$('giveup').disabled)mutate('/api/giveup',{frame_id:frameId,reason:$('stop-reason').value.trim()},'已放弃本次尝试，停止接收动作。');});
+    mutate('/api/action',body,'Action complete. Check the updated view.');});
+  $('rule-form').addEventListener('submit',event=>{event.preventDefault();if($('report-rule').disabled||!$('rule-form').reportValidity())return;const seconds=isText()?[]:$('evidence-seconds').value.split(/[,，\s]+/).filter(Boolean).map(Number);if(seconds.some(value=>!Number.isFinite(value)||value<0)||(!isText()&&!seconds.length)){notice('Enter valid video timestamps.','error');return;}mutate('/api/report-inferred-rule',{rule:$('inferred-rule').value.trim(),evidence_seconds:seconds},'Notes saved. They do not affect the score.');});
+  $('done').addEventListener('click',()=>{if(!$('done').disabled)mutate('/api/done',{frame_id:frameId,summary:$('stop-reason').value.trim()},'Marked done. No further actions are available.');});
+  $('giveup').addEventListener('click',()=>{if(!$('giveup').disabled)mutate('/api/giveup',{frame_id:frameId,reason:$('stop-reason').value.trim()},'Attempt stopped. No further actions are available.');});
   // Status polling never cancels an in-flight request or overwrites an edit.
   // The server can finish a budget while the agent is thinking elsewhere.
   let pollingStatus=false;
@@ -427,9 +427,9 @@
       if(Number.isInteger(update.steps))state.steps=update.steps;
       $('status').textContent=statusLabels[state.status];
       $('status-dot').className='status-dot'+(terminal.has(state.status)?' stopped':' connected');
-      $('budget').textContent=(Number.isInteger(state.steps)?state.steps:'—')+' 步';
+      $('budget').textContent=(Number.isInteger(state.steps)?state.steps:'—')+(state.steps===1?' move':' moves');
       renderControls();
-      if(terminal.has(state.status))notice('本次操作已经结束。','neutral');
+      if(terminal.has(state.status))notice('This attempt has ended.','neutral');
     } catch (_) {
       // A background read failure must not turn a still-running action into a
       // terminal fault. Foreground interaction remains the authoritative path.

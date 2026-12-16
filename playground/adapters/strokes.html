@@ -8,14 +8,14 @@ const Strokes=(()=>{
   const {version}=RAL.packet.state,f=RAL.frame;
   const {depth,width,height}=await RAL.sensor('head');
   const raw=new DataView(Uint8Array.from(atob(depth),ch=>ch.charCodeAt(0)).buffer);
-  if(version!==RAL.packet.state.version)throw Error('画面已变化，请重新选点');
+  if(version!==RAL.packet.state.version)throw Error('The view changed. Select the point again.');
   const {origin:o,right:r,forward:v,up:u,focal}=f.camera;
   return points.map(([x,y],i)=>{
    const row=clamp(Math.floor(y*height),0,height-1),col=clamp(Math.floor(x*width),0,width-1);
    const z=raw.getFloat32((row*width+col)*4,true);
-   if(!Number.isFinite(z)||z<=.01||z>2.6*f.view.distance)throw Error('该点没有有效的深度');
+   if(!Number.isFinite(z)||z<=.01||z>2.6*f.view.distance)throw Error('No valid depth at this point.');
    const p=o.map((a,k)=>a+z*(v[k]+((col-width*.5)*r[k]+(height*.5-row)*u[k])/focal));
-   if(p[2]<f.table-.04)throw Error('选点位于工作台下方，请选择可见的操作面');
+   if(p[2]<f.table-.04)throw Error('That point is below the table. Select a visible surface.');
    p[2]=Math.max(f.table+.008,p[2]+(i&&drop!=null?drop:offset));
    return p;
   })
@@ -43,7 +43,7 @@ const Strokes=(()=>{
   }
   for(let i=0;i<arr.length;i++){
    const prev=i?arr[i-1].xyz:RAL.frame.arms[arm].xyz;
-   if(near(arr[i].xyz,prev)>1.2)throw Error('目标过远，请在操作台附近选点')
+   if(near(arr[i].xyz,prev)>1.2)throw Error('The target is too far away. Select a point closer to the table.')
   }
   return arr;
  }

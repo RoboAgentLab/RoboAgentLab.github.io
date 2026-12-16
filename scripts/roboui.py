@@ -65,6 +65,9 @@ def build_cases(source, target, panels):
             raise ValueError("Invalid or duplicate playground identifiers")
         if any(not entry[lang].strip() for lang in ("en", "zh") for entry in items):
             raise ValueError("Every entry needs both languages")
+        for entry in items:
+            if re.search(r"[\u3400-\u9fff\uf900-\ufaff]", entry["en"]):
+                raise ValueError(f"Non-English prompt or title in {entry['id']}")
     if {row["id"] for row in controls} != panels | {"rp-xyz", "rp-drag"}:
         raise ValueError("Interface choices do not match panel files")
     if (len(tasks), len(controls)) != (48, 20):
@@ -129,6 +132,7 @@ def assemble(root: Path, out: Path):
         html = INCLUDE.sub(include, html)
         if "<!-- inline " in html or "localhost:" in html or "127.0.0.1" in html:
             raise ValueError(f"Unresolved panel dependencies in {name}")
+        html = swap(html, "<html>", '<html lang="en">')
         html = swap(html, "<head>", "<head>" + TAG + NOTICE)
         (layout / f"{name}.html").write_text(html, encoding="utf-8")
 
@@ -149,6 +153,9 @@ def assemble(root: Path, out: Path):
     html = swap(html, "location.search||(location.hash||'').slice(1)",
                 "(location.hash||'').slice(1)||location.search")
     html = swap(html, "main().catch(failed)", bridge)
+    # Read the sample the referee just evaluated, not a later rendering tick.
+    html = swap(html, "observeLite(hits,x);return",
+                "observeLite(hits,x);if(catalog[trial.k].holding)sampleLift(hits[0]);return")
     # External controls have their own camera feeds. The physics clock and
     # referee still advance when the native viewport is behind another UI.
     html = swap(html, "if(count)render();", "if(count && !externalPanel())render();")

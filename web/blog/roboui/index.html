@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="../../site.css">
   <link rel="stylesheet" href="../blog.css?v=2">
   <script defer src="../../site.js"></script>
-  <script defer src="../blog.js?v=3"></script>
+  <script defer src="../blog.js?v=4"></script>
 </head>
 <body>
 <a class="skip-link" href="#main"><span class="en">Skip to content</span><span class="cn" lang="zh-CN">跳到正文</span></a>
@@ -30,7 +30,7 @@
 </header>
 <main class="page article" id="main">
   <div class="trail"><a data-local href="../">← Blog</a>
-    <a class="language" href="?lang=zh" hreflang="zh-CN" lang="zh-CN">中文</a>
+    <a class="language" href="?lang=zh" hreflang="zh-CN" lang="en">Chinese</a>
   </div>
   <article>
     <header class="lead">
@@ -51,7 +51,7 @@
         <button type="button" data-view="moss" aria-pressed="false">MOSS × Jev</button>
       </div>
       <a class="view-image" href="play/?task=lift&amp;ui=sky" data-local>
-        <img src="sky.png" alt="Skydive" width="1198" height="692" fetchpriority="high">
+        <img src="sky.png?v=3" alt="Skydive" width="1198" height="692" fetchpriority="high">
       </a>
       <figcaption>
         <div aria-live="polite">
@@ -73,8 +73,8 @@
       <p><span class="en">The goal is to lift the block by at least 8 cm and keep it steady for half a second. The touch display visualizes contacts in MuJoCo. A reading on both fingers is useful feedback, but the judge checks the block itself. Switching panels keeps the physical scene. Switching tasks starts over.</span><span class="cn" lang="zh-CN">目标是把红块抬高至少 8 厘米，稳定保持半秒。触觉界面显示 MuJoCo 计算出的接触信息。两指都受力是一个线索，得分还要看方块的实际状态。换界面时会保留现场，换任务会重新开始。</span></p>
       <figure class="walkthrough" id="demo">
         <div class="clip">
-          <video id="grasp" controls playsinline preload="none" poster="pickup.png" width="1280" height="800" aria-describedby="demo-note" src="pickup.mp4">
-            <a href="pickup.mp4"><span class="en">Watch the grasp</span><span class="cn" lang="zh-CN">观看抓取演示</span></a>
+          <video id="grasp" controls playsinline preload="none" poster="pickup.png?v=2" width="1280" height="800" aria-describedby="demo-note" src="pickup.mp4?v=2">
+            <a href="pickup.mp4?v=2"><span class="en">Watch the grasp</span><span class="cn" lang="zh-CN">观看抓取演示</span></a>
           </video>
           <button type="button" aria-controls="grasp" hidden>
             <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3.3C4 2.3 5 1.8 5.9 2.4L17 9.1c.8.5.8 1.3 0 1.8L5.9 17.6C5 18.2 4 17.7 4 16.7z"/></svg>
@@ -86,7 +86,7 @@
           <span class="cn" lang="zh-CN">界面演示 · 13 秒。MOSS × Jev 提起红块后，Skydive Touch 显示两指各受力 8.98 N。最后由仿真器验收抓取。这段演示未评测智能体。</span>
         </figcaption>
       </figure>
-      <p><span class="en">With the Skydive panel, you set the step size and move one axis at a time. Watch a script <a href="skydive-lift.mp4">lift the same block in ten moves</a> (25 s) or <a href="skydive-press.mp4">switch arms to press yellow, blue, then yellow</a> (35 s). You can <a data-local href="play/?task=press&amp;ui=sky">try the buttons yourself</a>.</span><span class="cn" lang="zh-CN">换到 Skydive 面板，可以自己设定步长，逐轴移动。看两段脚本演示，分别是<a href="skydive-lift.mp4">用十次动作提起红块</a>（25 秒）和<a href="skydive-press.mp4">切换双臂，按黄、蓝、黄的顺序交替按键</a>（35 秒）。也可以<a data-local href="play/?task=press&amp;ui=sky">自己试试按键任务</a>。</span></p>
+      <p><span class="en">With the Skydive panel, you set the step size and move one axis at a time. Watch a script <a href="skydive-lift.mp4?v=2">lift the same block in ten moves</a> (25 s) or <a href="skydive-press.mp4?v=2">switch arms to press yellow, blue, then yellow</a> (35 s). You can <a data-local href="play/?task=press&amp;ui=sky">try the buttons yourself</a>.</span><span class="cn" lang="zh-CN">换到 Skydive 面板，可以自己设定步长，逐轴移动。看两段脚本演示，分别是<a href="skydive-lift.mp4?v=2">用十次动作提起红块</a>（25 秒）和<a href="skydive-press.mp4?v=2">切换双臂，按黄、蓝、黄的顺序交替按键</a>（35 秒）。也可以<a data-local href="play/?task=press&amp;ui=sky">自己试试按键任务</a>。</span></p>
       <h2><span class="en">Give Skydive the same test</span><span class="cn" lang="zh-CN">把同一道题交给 Skydive</span></h2>
       <ol>
         <li><span class="en">Start a fresh attempt with one interface. Open the arrow beside <b>Copy prompt</b> to review the goal, controls and submission rules.</span><span class="cn" lang="zh-CN">选定一套界面，开始新的一轮。点<b>复制 Prompt</b> 旁的箭头，预览任务目标、操作方法和提交规则。</span></li>

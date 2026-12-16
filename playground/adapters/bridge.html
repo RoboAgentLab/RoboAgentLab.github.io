@@ -12,7 +12,7 @@ const RAL=(()=>{
  function firstImage(image,viewReady=()=>true){
   if(!waiting)return;
   waiting=false;
-  const failed=()=>port?.postMessage({startupError:'首帧未能载入，请重试。'});
+  const failed=()=>port?.postMessage({startupError:'The first frame could not load. Try again.'});
   image.addEventListener('load',()=>{
    image.removeEventListener('error',failed);
    // Include a paint after the camera and any panel-specific scene are ready.
@@ -37,7 +37,7 @@ const RAL=(()=>{
   for(const f of listeners)f(packet.state.frame,packet);
  }
  function error(e){
-  const message=typeof e==='string'?e:e?.message||'操作失败';
+  const message=typeof e==='string'?e:e?.message||'Action failed';
   port?.postMessage({error:message});
  }
  window.addEventListener('message',e=>{
@@ -61,14 +61,14 @@ const RAL=(()=>{
   try{notify()}catch(err){port.postMessage({startupError:err.message})}
  });
  function sensor(name){
-  if(!packet||pending)return Promise.reject(new Error('传感器忙'));
+  if(!packet||pending)return Promise.reject(new Error('Sensor busy'));
   return new Promise((resolve,reject)=>{
    pending={resolve,reject};
    port.postMessage({version:packet.state.version,sensor:name});
   })
  }
  function move(action,panelState){
-  if(!packet||pending)return Promise.reject(new Error('上一条动作还在执行'));
+  if(!packet||pending)return Promise.reject(new Error('Wait for the current action to finish.'));
   return new Promise((resolve,reject)=>{
    pending={resolve,reject};
    port.postMessage({version:packet.state.version,action:{arm:packet.side,...action},panelState});
@@ -80,7 +80,7 @@ const RAL=(()=>{
   if(!el)return;
   if(!url){
    if(el.tagName==='IMG'){
-    el.removeAttribute('src');el.alt='此任务未提供此相机';el.style.color='#98a2b0';
+    el.removeAttribute('src');el.alt='This task has no feed for this camera.';el.style.color='#98a2b0';
    }
    return
   }
@@ -98,7 +98,7 @@ const RAL=(()=>{
   }
  }
  function disable(el,reason){
-  if(el){el.disabled=true;el.classList.add('ral-muted');el.title=reason||'当前仿真不支持该操作';el.setAttribute('aria-disabled','true')}
+  if(el){el.disabled=true;el.classList.add('ral-muted');el.title=reason||'This action is unavailable in this simulation.';el.setAttribute('aria-disabled','true')}
  }
  function xy(e,el){let r=el.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
  return {get frame(){return packet.state.frame},get packet(){return packet},get arm(){return packet.state.frame.arms[packet.side]},

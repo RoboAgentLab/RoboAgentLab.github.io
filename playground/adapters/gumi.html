@@ -80,7 +80,7 @@
     const a=document.createElement('a');a.download='gumi-'+start+'-'+count+'.json';
     a.href=URL.createObjectURL(new Blob([JSON.stringify(dump,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     start=-1;saved++;
-   }else throw new Error('请用上方环境菜单切换任务');
+   }else throw new Error('Use the Task menu above to switch tasks.');
    return Response.json({ok:true,message:op+' · '+RAL.frame.step+' steps',executed:RAL.frame.step-count,skipped:0,state:state()})
   }catch(e){return Response.json({ok:false,message:e.message,state:state()})}
  };
@@ -88,14 +88,14 @@
   RAL.show('cam-agent',f.rgb);RAL.show('img-front',f.rgb);
   RAL.show('cam-wrist',f.images.wrist||f.images.detail);RAL.show('img-wl',f.images.left);RAL.show('img-wr',f.images.right);
   if(!f.controls.grip)RAL.disable(byId('btn-grasp'));
-  RAL.disable(byId('btn-edit'),'通过顶部任务菜单选择');
+  RAL.disable(byId('btn-edit'),'Select a task from the top bar.');
   document.querySelectorAll('button[data-token]').forEach(el=>{
    const name=el.dataset.token;
    if(name.startsWith('ROTATE')&&!f.controls.rotation||['GRASP','RELEASE'].includes(name)&&!f.controls.grip)RAL.disable(el)
   });
   if(f.images.detail&&byId('cam-wrist')){
    byId('cam-wrist').parentElement.querySelector('.tag').textContent='TCP VIEW · AUX';
-   byId('cam-wrist').alt='辅助末端相机';
+   byId('cam-wrist').alt='End-effector camera';
   }
  });
 })();
