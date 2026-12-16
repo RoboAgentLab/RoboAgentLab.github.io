@@ -1,4 +1,4 @@
-import catalog from './catalog.js?v=13';
+import catalog from './catalog.js?v=14';
 import {controls} from './controls.js?v=4';
 
 const $=id=>document.getElementById(id);
@@ -32,7 +32,7 @@ const suiteOf=k=>tasks.find(t=>t.id===k)?.family||'rp';
 const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
   fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue'],
   og:['OGBench','og-cube-single-1'],lib:['LIBERO','lib-spatial-01'],suite:['robosuite','suite-lift'],
-  zoo:['robosuite Task Zoo','zoo-tool'],hil:['gym-hil','hil-pick']};
+  zoo:['robosuite Task Zoo','zoo-tool'],hil:['gym-hil','hil-pick'],nexus:['SO101-Nexus','nexus-touch']};
 if(!tasks.some(t=>t.id===selected))selected='lift';
 if(single(selected)&&isNative(ui))ui='sky';
 let engine, surface, enginePort, panelPort, lastPacket, status, latest;
@@ -360,7 +360,7 @@ function review(){
   else if(single(selected))textBlock(tr('This fixed-layout practice uses the original task’s success condition at submission.','本次固定布局练习按提交时的状态检查原任务成功条件。'),'small');
   else textBlock(tr('Wait until the motion you want to score has settled. The native robo-panda judge checks the simulation when you confirm.',
     '等待动作完成再确认。robo-panda 的原生判定会在你确认时读取当前仿真状态。'),'small');
-  const max=taskOpt(selected).family==='hil'?taskOpt(selected).maxSteps:0;
+  const max=['hil','nexus'].includes(taskOpt(selected).family)?taskOpt(selected).maxSteps:0;
   if(max)textBlock(status.steps+tr(' control steps · ',' 个控制步 · ')+(status.steps>max?
     tr('extended practice beyond the '+max+'-step limit','已超过原版 '+max+' 步，记为延长练习'):
     tr('native limit of '+max,'原版上限 '+max+' 步')),'small');
@@ -452,6 +452,10 @@ function instructions(p){
       specific.insp=tr('Enter absolute world coordinates in mm. Adjust one axis by 5–20 mm, then click SEND TO SIM if LIVE is off.','输入世界坐标绝对位置（毫米）。每次调整一个轴 5–20 毫米，LIVE 关闭时点 SEND TO SIM。');
       specific.strands=tr('Sliders set absolute XYZ positions in mm. Start near the displayed value. Focus one slider and use the arrows to fine-tune.','滑块控制 XYZ 绝对位置（毫米）。从当前数值附近开始，聚焦滑块后用方向键微调。');
     }
+    if(task.family==='nexus'){
+      specific.insp=tr('Set the five joint targets in radians. Grip is 0–1. Click SEND TO SIM if LIVE is off.','用弧度设定五个关节，夹爪开度范围为 0–1。LIVE 关闭时点 SEND TO SIM。');
+      specific.strands=tr('The five sliders control joint angles in radians. Move the gripper slider to open or close.','用五个滑块控制关节角度，单位为弧度。夹爪滑块控制开合。');
+    }
     const notes=[specific[p.id]||p[lang]];
     if(['sky','touch','nebius','insp','strands','rpent'].includes(p.id))notes.push(dirs);
     if(!grip)notes.push(tr('The original task locks the gripper. Use translation only.','原任务锁定夹爪，仅用平移。'));
@@ -469,6 +473,12 @@ function instructions(p){
       if(selected.startsWith('suite-pick-place'))notes.push(tr('The objects in the second bin show the target compartments. After sorting, pull the gripper away.','按第二个箱子中的样品位置分拣。放好后移开夹爪。'));
       if(selected.startsWith('suite-nut-'))notes.push(tr('Grasp a nut by its tab, lower it over the matching peg and withdraw.','夹住螺母的把手，对准对应销钉放下，再移开夹爪。'));
       notes.push(tr('Click Finish while the goal is still satisfied.','保持任务目标成立时点击结束提交。'));
+    }else if(task.family==='nexus'){
+      notes.push(tr('This is a five-axis SO-101. XYZ moves adjust the wrist pitch automatically. Open the moving jaw before descending.','SO-101 有五个臂关节。XYZ 移动会自动调整腕部俯仰角，下降前先张开活动夹指。'));
+      if(['sky','touch'].includes(p.id))notes.push(tr('Use the joint sliders for direct control. J5 rolls the wrist.','可用关节滑块直接控制，J5 控制手腕翻转。'));
+      if(selected==='nexus-return')notes.push(tr('Keep the cube lifted. Return all five joints to within 5° of their starting angles and pause.','保持方块抬起，让五个关节都回到初始角度的 5° 以内并停稳。'));
+      if(selected==='nexus-place-v2')notes.push(tr('The table alone must support the cube for 0.2 simulated seconds.','方块须由桌面独立支撑并静止 0.2 秒仿真时间。'));
+      notes.push(tr('The arm stops on success. Click Finish. The native budget is ','成功时机械臂停止，请点击结束。原版限制为 ')+task.maxSteps+tr(' control steps.',' 个控制步。'));
     }else if(task.family==='hil'){
       notes.push(tr('Use XYZ and the Robotiq gripper. The wrist orientation is fixed.','使用 XYZ 和 Robotiq 夹爪，腕部姿态固定。'));
       notes.push(selected==='hil-pick'?

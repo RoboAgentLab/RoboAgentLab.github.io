@@ -1398,5 +1398,35 @@
     "en": "Match each of the five blocks to its colored target.",
     "zh": "把五个方块分别移到同色目标上。",
     "object": "block1"
+  },
+  "nexus-touch": {
+    "en": "Bring the tool tip close to the red cube.",
+    "zh": "将夹爪末端靠近红色方块。",
+    "object": "cube"
+  },
+  "nexus-lift": {
+    "en": "Grasp the red cube and raise it by more than 5 cm.",
+    "zh": "夹住红色方块并抬高超过 5 厘米。",
+    "object": "cube"
+  },
+  "nexus-return": {
+    "en": "Hold the cube above 5 cm of lift and return the arm to its starting posture.",
+    "zh": "保持方块抬高超过 5 厘米，并让机械臂回到初始关节姿态。",
+    "object": "cube"
+  },
+  "nexus-place-v1": {
+    "en": "Leave the red cube still within 25 mm of the blue target center.",
+    "zh": "将红色方块放稳在蓝色目标中心 25 毫米以内。",
+    "object": "cube"
+  },
+  "nexus-place-v2": {
+    "en": "Leave the red cube on the blue disc. Release it and let it settle on the table.",
+    "zh": "把红色方块放到蓝色圆盘上，松开并让它在桌面上静止。",
+    "object": "cube"
+  },
+  "nexus-stack": {
+    "en": "Stack the red cube on the blue cube. Release and hold still.",
+    "zh": "把红色方块放到蓝色方块上，松开并保持静止。",
+    "object": "cube"
   }
 }

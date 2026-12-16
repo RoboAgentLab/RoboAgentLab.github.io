@@ -16,7 +16,7 @@
 <script type="module">
 import catalog from './play/catalog.js';
 const family = new URL(location.href).searchParams.get('family') || 'suite';
-const [name, physics] = {suite:['robosuite','3.9.0'],zoo:['zoo','3.3.8'],hil:['hil','3.9.0']}[family];
+const [name, physics] = {suite:['robosuite','3.9.0'],zoo:['zoo','3.3.8'],hil:['hil','3.9.0'],nexus:['nexus','3.17.0']}[family];
 const moves = await (await fetch(name + '_waypoints.json')).json();
 const runs = [], rows = [], cache = new Map();
 const tasks = catalog.tasks.filter(t => t.family === family);
@@ -63,6 +63,15 @@ async function test(task, frame) {
     const n = await act({type:'jog',mm:[0,24,0]});
     const mm = 1000 * dist(n.xyz,orig);
     const rot = task.rotation ? await act({type:'jog',deg:[0,0,10]}) : null;
+    if(family==='nexus'){
+      assert(state.frame.controls.joints && n.q.length===5, 'Missing joint controls');
+      const radians=n.q.slice();
+      radians[4]+=.2;
+      const joint=await act({type:'joints',radians});
+      assert(Math.abs(joint.q[4]-radians[4])<.02,'Wrist roll missed');
+      const open=await act({type:'grip',opening:1});
+      assert(open.opening>.8,'Jaw did not open');
+    }
     const grip = await act({type:'grip',opening:0});
     assert(mm > 12 && grip.opening < .36, 'Control failed');
     if (rot) assert(dist(rot.basis[0],n.basis[0]) > .05, 'Rotation failed');

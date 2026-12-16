@@ -3917,3 +3917,19 @@ the operational-space controller to JavaScript, flattened scene XML,
 packed the meshes and added browser cameras. The original control-step
 limit is recorded separately from extended practice.
 Panda and Robotiq 2F-85 model license notices are included above.
+
+SO101-Nexus 0.12.1
+https://github.com/johnsutor/so101-nexus/tree/ba24f88eae1cdc51f7468e4cd7bf043382121de4
+SO-101 from The Robot Studio, developed by I2RT Robotics
+https://github.com/google-deepmind/mujoco_menagerie/tree/98a70c569c4c1b6da467a20012f766ee1f8dc521/robotstudio_so101
+Apache License 2.0, reproduced above. We retain the Nexus tool frame,
+finger collision changes, wrist camera and meshes. We flattened the XML,
+packed a fixed reset for each of six tasks, implemented the success checks
+in JavaScript, and added an overview camera and Cartesian controls that
+send joint targets to the native position actuators.
+
+MuJoCo 3.17.0 · browser runtime for SO101-Nexus
+https://www.npmjs.com/package/@mujoco/mujoco/v/3.17.0
+https://github.com/google-deepmind/mujoco/tree/800a109a4bdd02cb60404d565db4ae16fb04a53b
+Single-threaded JS bindings and WebAssembly binary, compressed without
+modification. Apache License 2.0, reproduced above.

@@ -1,3 +1,4 @@
+import {nexusDriver} from './nexus.mjs';
 import {oscDriver} from './osc.mjs';
 import {ogDriver} from './og.mjs';
 import {deskDriver} from './desk.mjs';
@@ -60,6 +61,7 @@ function installModel(mj, common, local){
   const geom = name => read3(d.geom_xpos,index(5,name));
   const joint = name => d.qpos[m.jnt_qposadr[index(3,name)]];
   if(['lib','suite','zoo','hil'].includes(cfg.family))return oscDriver({mj,m,d,cfg,index,site,limit,distance});
+  if(cfg.family==='nexus')return nexusDriver({mj,m,d,cfg,index,site,limit,distance});
   if(cfg.family==='og')return ogDriver({mj,m,d,cfg,index,site,geom,joint,limit,distance});
   if(cfg.family==='desk')return deskDriver({mj,m,d,cfg,index,body,site,geom,joint,limit,distance});
   const mw = cfg.family==='mw', fetchRobot = cfg.family==='fetch';

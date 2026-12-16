@@ -11,9 +11,9 @@ async function load(version='3.3.8'){
   const dir=mkdtempSync(join(tmpdir(),'roboui-check-'));
   try{
     const path=join(dir,'mujoco.mjs');
-    if(version==='3.9.0'){
-      writeFileSync(path,gunzipSync(read('vendor/mujoco-3.9.0/mujoco.js.gz')));
-      writeFileSync(join(dir,'mujoco.wasm'),gunzipSync(read('vendor/mujoco-3.9.0/mujoco.wasm.gz')));
+    if(['3.9.0','3.17.0'].includes(version)){
+      writeFileSync(path,gunzipSync(read('vendor/mujoco-'+version+'/mujoco.js.gz')));
+      writeFileSync(join(dir,'mujoco.wasm'),gunzipSync(read('vendor/mujoco-'+version+'/mujoco.wasm.gz')));
     }else writeFileSync(path,pinned.get('engine'));
     const {default:init}=await import(pathToFileURL(path));
     return await init();

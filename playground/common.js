@@ -174,6 +174,11 @@ async function dispatch(a){
     for(const commands of units(a))await moveTogether(commands);
   } else if(a.type==='paired'&&sides.length===2){
     await moveTogether(sides.map((side,i)=>({i,xyz:a[side].xyz,opening:a[side].opening})));
+  } else if(a.type==='joints'&&sides.length===1&&sim.cfg.family==='nexus'){
+    const q=a.radians;
+    if(!Array.isArray(q)||q.length!==5)throw Error('Expected five SO-101 arm joints.');
+    const joints=q.map((v,j)=>clipped(v,sim.cfg.low[j],sim.cfg.high[j]));
+    await moveTogether([{i,joints,opening:a.opening}]);
   } else if(a.type==='skill'){
     for(const cmd of skill(i,a))await moveTogether([cmd]);
   } else if(['grip','jog','waypoint','pixel'].includes(a.type)){

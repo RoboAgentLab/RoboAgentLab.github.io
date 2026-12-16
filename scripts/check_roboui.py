@@ -98,10 +98,10 @@ def check(site):
     pairings = check_hands(hand)
     assert index.pickers == article.pickers
     tasks, panels = index.pickers["task"], index.pickers["ui"]
-    assert (len(tasks), len(panels)) == (328, 20)
+    assert (len(tasks), len(panels)) == (334, 20)
     catalog = json.loads((play / "catalog.js").read_text().removeprefix("export default ").strip().removesuffix(";"))
     single = {t["id"] for t in catalog["tasks"] if "native" in t}
-    assert len(single) == 280 and {t["id"] for t in catalog["tasks"]} == tasks
+    assert len(single) == 286 and {t["id"] for t in catalog["tasks"]} == tasks
     libero = [t for t in catalog["tasks"] if t.get("family") == "lib"]
     assert len(libero) == len({t["native"] for t in libero}) == 130
     assert all(t.get("rotation") and t["successMode"] == "terminal" for t in libero)
@@ -115,6 +115,10 @@ def check(site):
     assert {t["id"] for t in hil} == {"hil-pick", "hil-arrange"}
     assert all(t["maxSteps"] == 100 and not t.get("rotation") for t in hil)
     assert all(t["runtime"] == "runtime-390" for t in hil + suite)
+    nexus = [t for t in catalog["tasks"] if t.get("family") == "nexus"]
+    assert len(nexus) == len({t["native"] for t in nexus}) == 6
+    assert all(t["runtime"] == "runtime-3170" and t["seed"] == 0 for t in nexus)
+    assert all(t["maxSteps"] == (512 if t["id"] == "nexus-touch" else 1024) for t in nexus)
     for key in catalog["hashes"]:
         assert (play / "worlds" / (key + ".pack")).is_file()
     for page in (index, article, app, hand):

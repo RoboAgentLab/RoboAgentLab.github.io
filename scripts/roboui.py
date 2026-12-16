@@ -156,22 +156,24 @@ def build_worlds(source, target):
     runtime = gzip.compress(struct.pack("<I", len(header)) + header + raw[4+n:4+n+length], mtime=0)
     (out / "runtime.pack").write_bytes(runtime)
     hashes["runtime"] = hashlib.sha256(runtime).hexdigest()
-    # robosuite 1.5.2 and gym-hil scenes use 3.9. Only fetch that runtime
-    # for those profiles. Keep the original 3.3.8 engine for other suites.
-    vendor = source / "vendor/mujoco-3.9.0"
-    binaries = {}
-    files = json.loads((source / "sources.json").read_text())["mujoco-3.9.0"]["files"]
-    for ext in ("js", "wasm"):
-        sha = files["mujoco." + ext]
-        binary = gzip.decompress((vendor / f"mujoco.{ext}.gz").read_bytes())
-        if hashlib.sha256(binary).hexdigest() != sha:
-            raise ValueError(f"Unrecognized MuJoCo runtime: {ext}")
-        binaries["engine" if ext == "js" else "wasm"] = binary
-    binaries["three"] = raw[4+n+components[0][1]:4+n+length]
-    header = json.dumps([(k, len(v)) for k, v in binaries.items()]).encode()
-    bundle = gzip.compress(struct.pack("<I", len(header)) + header + b"".join(binaries.values()), mtime=0)
-    (out / "runtime-390.pack").write_bytes(bundle)
-    hashes["runtime-390"] = hashlib.sha256(bundle).hexdigest()
+    # Only load the runtime pinned by the selected suite. Other suites keep
+    # the 3.3.8 engine from the original robo-panda bundle.
+    pins = json.loads((source / "sources.json").read_text())
+    for label, version in [("runtime-390", "3.9.0"), ("runtime-3170", "3.17.0")]:
+        vendor = source / "vendor" / ("mujoco-" + version)
+        binaries = {}
+        files = pins["mujoco-" + version]["files"]
+        for ext in ("js", "wasm"):
+            sha = files["mujoco." + ext]
+            binary = gzip.decompress((vendor / f"mujoco.{ext}.gz").read_bytes())
+            if hashlib.sha256(binary).hexdigest() != sha:
+                raise ValueError(f"Unrecognized MuJoCo runtime: {ext}")
+            binaries["engine" if ext == "js" else "wasm"] = binary
+        binaries["three"] = raw[4+n+components[0][1]:4+n+length]
+        header = json.dumps([(k, len(v)) for k, v in binaries.items()]).encode()
+        bundle = gzip.compress(struct.pack("<I", len(header)) + header + b"".join(binaries.values()), mtime=0)
+        (out / (label + ".pack")).write_bytes(bundle)
+        hashes[label] = hashlib.sha256(bundle).hexdigest()
     worlds = []
     for item in manifest["tasks"]:
         goal = goals[item["id"]]
@@ -265,7 +267,7 @@ def assemble(root: Path, out: Path):
     pins = json.loads((source / "sources.json").read_text())
     check_sources(source, pins, (target.parent / "credits.txt").read_text(encoding="utf-8"))
     panels = {f.stem for f in (source / "layouts").glob("*.html")}
-    if panels != pins.keys() - {"robopanda", "mujoco-3.9.0"}:
+    if panels != pins.keys() - {"robopanda", "mujoco-3.9.0", "mujoco-3.17.0"}:
         raise ValueError("Each panel requires a source attribution")
     build_cases(source, target, panels)
     for name in sorted(panels | {"gumi-arm"}):
@@ -309,6 +311,7 @@ def assemble(root: Path, out: Path):
     world = "\n".join((source / "mujoco" / file).read_text(encoding="utf-8") for file in modules)
     world = swap(world, "import {deskDriver} from './desk.mjs';", (source / "mujoco/desk.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {ogDriver} from './og.mjs';", (source / "mujoco/og.mjs").read_text(encoding="utf-8"))
+    world = swap(world, "import {nexusDriver} from './nexus.mjs';", (source / "mujoco/nexus.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {oscDriver} from './osc.mjs';", (source / "mujoco/osc.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {hilDriver} from './hil.mjs';", (source / "mujoco/hil.mjs").read_text(encoding="utf-8"))
     shell = ('<!doctype html><html lang="en"><head><meta charset="utf-8">' + engine_tag + NOTICE +

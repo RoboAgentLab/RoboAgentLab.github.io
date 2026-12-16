@@ -79,3 +79,32 @@ python scripts/roboui_qa/hil_checks.py --replay ~/Downloads/hil-trials.json
 ```
 
 The replay uses the registered wrapper through its 100th control step. Any remaining actions continue on the same state below TimeLimit for practice. The export keeps `pastTimeLimit` and `withinLimitSuccess` separate. The five-box example exceeds the original budget. This check uses the upstream sparse reward and verifies the gripper penalty separately.
+
+## SO101-Nexus 0.12.1
+
+Use so101-nexus 0.12.1, Gymnasium, MuJoCo 3.17.0, NumPy and Pillow.
+The six tasks use the default joint position controller and seed 0. GUI
+waypoints become five arm positions and one moving-jaw position. The
+browser samples the v2 table-support test at every physics substep.
+
+```sh
+qa=$(mktemp -d)
+export PYTHONPATH="$PWD/scripts:$PYTHONPATH"
+python scripts/export_roboui_nexus.py --snapshots "$qa/models" --traces "$qa/traces" --out "$qa/packed"
+```
+
+Copy `nexus_waypoints.json` alongside the test page in the loopback setup
+above. Open [the SO-101 check](http://127.0.0.1:18747/browser_trials.html?family=nexus)
+and download the six attempts. Compare the motion traces and replay the
+exported joint targets in both engines.
+
+```sh
+node scripts/check_roboui_nexus.mjs "$qa/traces" ~/Downloads/nexus-trials.json
+python scripts/roboui_qa/nexus_checks.py --replay ~/Downloads/nexus-trials.json
+```
+
+Both checks require the same first success step for these trajectories.
+On other releases, numerical contact differences can move the first
+successful step. For example in PickAndPlace-v1, releasing at a TCP height
+of 26 mm instead of 20 mm produced a 271 vs 272 step result on WASM vs
+macOS. The static speed limit stays at the upstream value in both.

@@ -5139,6 +5139,96 @@
       "successMode": "terminal",
       "maxSteps": 100,
       "assets": []
+    },
+    {
+      "id": "nexus-touch",
+      "family": "nexus",
+      "native": "MuJoCoTouch-v1",
+      "suite": "SO101-Nexus",
+      "robot": "SO-101",
+      "source": "johnsutor/so101-nexus",
+      "sourceVersion": "0.12.1",
+      "hasGrip": true,
+      "seed": 0,
+      "runtime": "runtime-3170",
+      "successMode": "terminal",
+      "maxSteps": 512,
+      "assets": []
+    },
+    {
+      "id": "nexus-lift",
+      "family": "nexus",
+      "native": "MuJoCoPickLift-v1",
+      "suite": "SO101-Nexus",
+      "robot": "SO-101",
+      "source": "johnsutor/so101-nexus",
+      "sourceVersion": "0.12.1",
+      "hasGrip": true,
+      "seed": 0,
+      "runtime": "runtime-3170",
+      "successMode": "terminal",
+      "maxSteps": 1024,
+      "assets": []
+    },
+    {
+      "id": "nexus-return",
+      "family": "nexus",
+      "native": "MuJoCoPickReturn-v1",
+      "suite": "SO101-Nexus",
+      "robot": "SO-101",
+      "source": "johnsutor/so101-nexus",
+      "sourceVersion": "0.12.1",
+      "hasGrip": true,
+      "seed": 0,
+      "runtime": "runtime-3170",
+      "successMode": "terminal",
+      "maxSteps": 1024,
+      "assets": []
+    },
+    {
+      "id": "nexus-place-v1",
+      "family": "nexus",
+      "native": "MuJoCoPickAndPlace-v1",
+      "suite": "SO101-Nexus",
+      "robot": "SO-101",
+      "source": "johnsutor/so101-nexus",
+      "sourceVersion": "0.12.1",
+      "hasGrip": true,
+      "seed": 0,
+      "runtime": "runtime-3170",
+      "successMode": "terminal",
+      "maxSteps": 1024,
+      "assets": []
+    },
+    {
+      "id": "nexus-place-v2",
+      "family": "nexus",
+      "native": "MuJoCoPickAndPlace-v2",
+      "suite": "SO101-Nexus",
+      "robot": "SO-101",
+      "source": "johnsutor/so101-nexus",
+      "sourceVersion": "0.12.1",
+      "hasGrip": true,
+      "seed": 0,
+      "runtime": "runtime-3170",
+      "successMode": "terminal",
+      "maxSteps": 1024,
+      "assets": []
+    },
+    {
+      "id": "nexus-stack",
+      "family": "nexus",
+      "native": "MuJoCoStackCube-v1",
+      "suite": "SO101-Nexus",
+      "robot": "SO-101",
+      "source": "johnsutor/so101-nexus",
+      "sourceVersion": "0.12.1",
+      "hasGrip": true,
+      "seed": 0,
+      "runtime": "runtime-3170",
+      "successMode": "terminal",
+      "maxSteps": 1024,
+      "assets": []
     }
   ],
   "files": {
@@ -6485,6 +6575,34 @@
     "hil": {
       "bytes": 5638652,
       "sha256": "41803c4ce406f308bd9b58aa5496bb59a45ddee6b08345adbf0c52aa99ae0c45"
+    },
+    "nexus-touch": {
+      "bytes": 9583,
+      "sha256": "f48ec63751f5ad7c769d411febad005b082c26f468fc204e7007ce0355ebfc5f"
+    },
+    "nexus-lift": {
+      "bytes": 9581,
+      "sha256": "65644a96ed10d5f98b5e84ecd464799b781469659d57c1f35c9fa9d05318cf55"
+    },
+    "nexus-return": {
+      "bytes": 9610,
+      "sha256": "8ebee5e82c56873ac98c81416af5b64a042ea037dca5dd25a2c533a45bd419bf"
+    },
+    "nexus-place-v1": {
+      "bytes": 9678,
+      "sha256": "ced9b0f29998e68db8efa292c7961154904eadcde14dbd93fbf3908a54c499d5"
+    },
+    "nexus-place-v2": {
+      "bytes": 9787,
+      "sha256": "9572ec0c585bea0fb787c180c6fbf77bf9b23736abc22b36f7fd53ba8c3c8ba6"
+    },
+    "nexus-stack": {
+      "bytes": 9835,
+      "sha256": "dd231c12de4f9c84ad736e218d07a5153ffae69c3229375018c41be39ecd164a"
+    },
+    "nexus": {
+      "bytes": 6495358,
+      "sha256": "84499f0639b6ff712a19b5427bd689eff42d28795ab37e96e64a0d0037e6147f"
     }
   }
 }

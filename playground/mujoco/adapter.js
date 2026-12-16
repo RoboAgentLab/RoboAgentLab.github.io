@@ -39,7 +39,8 @@ async function setup(req){
     wasmBinary:runtime.get('wasm'),locateFile:name=>name
   }):await engine.default();
   T=graphics;
-  if(task.runtime==='runtime-390'&&mj.mj_versionString()!=='3.9.0')throw Error('Incorrect physics runtime.');
+  const expected={'runtime-390':'3.9.0','runtime-3170':'3.17.0'}[task.runtime]||'3.3.8';
+  if(mj.mj_versionString()!==expected)throw Error('Incorrect physics runtime.');
   sim=installModel(mj,common,local);
   ({m,d,cfg,fingerIds}=sim);
   if(cfg.id!==task.id||cfg.native!==task.native)throw Error('Wrong model for '+task.native);
@@ -54,7 +55,7 @@ function start(){
   sim.reset();finished=false;sessionId++;
   overview={...defaultView};
   stats={moves:0,steps:0,started:performance.now(),inputs:[]};
-  openingTarget=usesOSC()?sim.gripCommand:['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
+  openingTarget=usesOSC()||cfg.family==='nexus'?sim.gripCommand:['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
 }
 function description(){
   return {task:cfg.id,title:task.native,suite:task.suite,goal:task.goal,side:activeSide,
@@ -63,8 +64,8 @@ function description(){
 function cameraFor(name){
   const close=name==='arm',w=close?384:720,h=close?256:480;
   const cam=new T.PerspectiveCamera(close?68:41,w/h,.002,6);
-  if(close&&(usesOSC()||cfg.family==='hil')){
-    const k=cfg.family==='hil'?cfg.wrist:sim.index(7,'robot0_eye_in_hand');
+  if(close&&(usesOSC()||cfg.wrist!=null)){
+    const k=cfg.wrist??sim.index(7,'robot0_eye_in_hand');
     const R=d.cam_xmat,base=9*k,axis=i=>new T.Vector3(R[base+i],R[base+i+3],R[base+i+6]);
     cam.position.set(...read3(d.cam_xpos,k));cam.up.copy(axis(1));
     cam.fov=m.cam_fovy[k];cam.updateProjectionMatrix();
@@ -104,10 +105,10 @@ function bindJoints(){
     Array.from({length:7},(_,j)=>prefix+(j+Number(cfg.family==='franka'))));
   return joints.map(name=>{
     const j=sim.index(3,name);
-    // The 3.9.0 JS binding cannot expose a typed array of C++ bools.
+    // The newer JS bindings cannot expose a typed array of C++ bools.
     // Read the individual joint flag once and release the borrowed view.
     let limited;
-    if(mj.mj_versionString()==='3.9.0'){
+    if(['3.9.0','3.17.0'].includes(mj.mj_versionString())){
       const joint=m.jnt(j);
       try{limited=joint.limited}finally{joint.delete()}
     }else limited=m.jnt_limited[j];
@@ -130,8 +131,8 @@ function payload(request={}){
     view:{...overview},viewDefault:defaultView,table:world.table,arms:{arm:readings()},step:stats.moves,
     reward:null,ended:finished,success:!!sim.firstHit||(cfg.family!=='og'&&sim.evaluate().success),engine:'MuJoCo '+mj.mj_versionString(),
     objects:objectPositions(),message:lastMessage,last:latestPath,
-    controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,yawOnly:!!task.yawOnly,rotation:!!cfg.rotation&&usesOSC(),joints:false}};
-  const profile={id:task.id,task:task.native,label:task.native,robot:task.robot,work:task.suite,driver:task.family};
+    controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,yawOnly:!!task.yawOnly,rotation:!!cfg.rotation&&usesOSC(),joints:cfg.family==='nexus'}};
+  const profile={id:task.id,task:task.native,label:task.native,robot:task.robot,work:task.suite,driver:cfg.family==='nexus'?'so101':task.family};
   return {side:activeSide,panel:activePanel,goal:task.goal,attached:false,
     applied:request.action,panelState:request.panelState,
     state:{id:String(sessionId),version,profile,vocabulary,seed:cfg.seed,frame}};
@@ -146,6 +147,28 @@ async function moveTogether(commands){
   let goal=cmd.xyz?tuple(cmd.xyz,4):from;
   if(cmd.mm)goal=tuple(cmd.mm,150).map((x,i)=>goal[i]+x/1000);
   if(cmd.opening!==undefined&&cfg.hasGrip)openingTarget=clipped(cmd.opening,0,1);
+  if(cfg.family==='nexus'){
+    const completed=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
+    if(sim.firstHit){lastMessage=completed;return}
+    const xyz=cmd.xyz||cmd.mm?goal:undefined;
+    const actions=[],plan=sim.plan({xyz,joints:cmd.joints,opening:openingTarget});
+    stats.moves++;
+    for(const a of plan){
+      sim.step(a);stats.steps++;actions.push(a);
+      if(sim.firstHit)break;
+      if(actions.length%24===0&&actions.length<plan.length){
+        world.sync();send({kind:'motion',rgb:capture('head').rgb});
+        await new Promise(resolve=>setTimeout(resolve,16));
+      }
+    }
+    const reached=position();
+    if(sim.firstHit)lastMessage=completed;
+    else if(xyz&&distance(goal,reached)>.01)lastMessage=tr('Motion limited by contact or reach.','接触或工作空间限制了移动。');
+    else if(sim.horizon)lastMessage=tr('Extended practice · native time limit reached.','已达到原版步数上限，进入延长练习。');
+    latestPath.push({step:stats.moves,arms:{arm:reached}});
+    stats.inputs.push({xyz,joints:cmd.joints,opening:openingTarget,steps:actions.length,actions});
+    return;
+  }
   if(cfg.family==='hil'){
     const completed=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
     const outside=tr('Cube outside the workspace. Reset to try again.','方块超出工作区，请重置。');
@@ -308,7 +331,7 @@ async function moveTogether(commands){
   stats.inputs.push({xyz:goal,opening:openingTarget,steps:count});
 }
 function verdict(){
-  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',hil=cfg.family==='hil',ok=(og||hil)?!!sim.firstHit:v.success;
+  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',hil=cfg.family==='hil',bounded=hil||cfg.family==='nexus',ok=(og||bounded)?!!sim.firstHit:v.success;
   const scale=v.unit==='m'?1000:180/Math.PI,unit=v.unit==='m'?' mm':'°';
   const termSummary=v.terms?.map(x=>x.op+'('+[x.argument,x.destination].filter((s,i,all)=>all.indexOf(s)===i).join(', ')+') '+(x.met?'✓':'✗')).join(' · ');
   const gap=termSummary||(v.error*scale).toFixed(2)+unit+(v.strict?' < ':' ≤ ')+(v.tolerance*scale).toFixed(2)+unit;
@@ -324,13 +347,13 @@ function verdict(){
     tr('The required contact or alignment was not maintained.','未满足接触或对齐条件。'):
     tr('Goal error','目标误差')+' '+(v.error*scale).toFixed(2)+unit+tr(' · required ',' · 要求 ')+
       (v.strict?'< ':'≤ ')+(v.tolerance*scale).toFixed(2)+unit;
-  const extended=hil&&stats.steps>cfg.maxSteps;
+  const extended=bounded&&stats.steps>cfg.maxSteps;
   const result=hil&&sim.out&&!ok?tr('Cube outside the workspace.','方块超出工作区。'):reason;
   return {score:ok?100:0,reason:extended?tr('Extended practice · ','延长练习 · ')+result:result,moves:stats.moves,seconds:Math.round((performance.now()-stats.started)/1000),
     suite:task.suite,native:cfg.native,seed:cfg.seed,sourceVersion:cfg.sourceVersion,physics:mj.mj_versionString(),
     simulationSeconds:d.time-cfg.time,environmentSteps:stats.steps,judgeVersion:'browser-predicate-v1',
     ...(cfg.family==='zoo'||hil?{lastReward:sim.lastReward}:{}),
-    ...(hil?{nativeTimeLimit:cfg.maxSteps,pastTimeLimit:extended,truncated:sim.horizon,
+    ...(bounded?{nativeTimeLimit:cfg.maxSteps,pastTimeLimit:extended,truncated:sim.horizon,
       withinLimitSuccess:ok&&!extended}:{}),
     check:{...v,criterion,target:cfg.target,mode:task.successMode||'final'},inputs:stats.inputs};
 }

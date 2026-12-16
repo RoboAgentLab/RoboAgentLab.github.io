@@ -1,0 +1,65 @@
+{
+  "nexus-touch": [
+    {"type": "grip", "opening": 1},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.076]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.045]}
+  ],
+  "nexus-lift": [
+    {"type": "grip", "opening": 1},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.076]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.045]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.015]},
+    {"type": "grip", "opening": 0},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.046]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.076]}
+  ],
+  "nexus-return": [
+    {"type": "grip", "opening": 1},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.076]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.045]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.015]},
+    {"type": "grip", "opening": 0},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.046]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.076]},
+    {"type": "waypoint", "xyz": [0.23, 0, 0.08]}
+  ],
+  "nexus-place-v1": [
+    {"type": "grip", "opening": 1},
+    {"type": "waypoint", "xyz": [0.192, 0.204, 0.076]},
+    {"type": "waypoint", "xyz": [0.192, 0.204, 0.045]},
+    {"type": "waypoint", "xyz": [0.192, 0.204, 0.015]},
+    {"type": "grip", "opening": 0},
+    {"type": "waypoint", "xyz": [0.192, 0.204, 0.046]},
+    {"type": "waypoint", "xyz": [0.192, 0.204, 0.076]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.076]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.056]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.02]},
+    {"type": "grip", "opening": 1}
+  ],
+  "nexus-place-v2": [
+    {"type": "grip", "opening": 1},
+    {"type": "waypoint", "xyz": [0.192, 0.204, 0.076]},
+    {"type": "waypoint", "xyz": [0.192, 0.204, 0.045]},
+    {"type": "waypoint", "xyz": [0.192, 0.204, 0.015]},
+    {"type": "grip", "opening": 0},
+    {"type": "waypoint", "xyz": [0.192, 0.204, 0.046]},
+    {"type": "waypoint", "xyz": [0.192, 0.204, 0.076]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.076]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.056]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.026]},
+    {"type": "grip", "opening": 1}
+  ],
+  "nexus-stack": [
+    {"type": "grip", "opening": 1},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.076]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.045]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.015]},
+    {"type": "grip", "opening": 0},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.046]},
+    {"type": "waypoint", "xyz": [0.316, 0.146, 0.076]},
+    {"type": "waypoint", "xyz": [0.192, 0.204, 0.076]},
+    {"type": "waypoint", "xyz": [0.192, 0.204, 0.056]},
+    {"type": "waypoint", "xyz": [0.192, 0.204, 0.051]},
+    {"type": "grip", "opening": 1}
+  ]
+}
