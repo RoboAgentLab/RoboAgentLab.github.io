@@ -6,7 +6,7 @@
 <script>
 const RAL=(()=>{
  let packet,port,pending,init;
- const ready=new Promise(resolve=>init=resolve),listeners=[];
+ const ready=new Promise(resolve=>init=resolve),listeners=[],timedListeners=[];
  // A connected channel can precede the first usable camera or point cloud.
  let waiting=true;
  function firstImage(image,viewReady=()=>true){
@@ -44,6 +44,7 @@ const RAL=(()=>{
   if(e.source!==parent||!e.ports[0]||port)return;
   port=e.ports[0];packet=e.data;port.onmessage=event=>{
    if(event.data.motion){
+    if(event.data.timeline)for(const f of timedListeners)f(event.data.timeline,event.data.wrist);
     for(const el of document.querySelectorAll('[data-live-main]')){
      if(el.tagName==='CANVAS'){
       const im=new Image();im.onload=()=>{if(pending)el.getContext('2d').drawImage(im,0,0,el.width,el.height)};im.src=event.data.motion;
@@ -103,6 +104,8 @@ const RAL=(()=>{
  function xy(e,el){let r=el.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
  return {get frame(){return packet.state.frame},get packet(){return packet},get arm(){return packet.state.frame.arms[packet.side]},
     get busy(){return !!pending},reset:()=>port.postMessage({reset:true,version:packet.state.version}),
+    onTimeline:fn=>timedListeners.push(fn),
+    timeline:change=>{if(pending)port.postMessage({version:packet.state.version,change})},
     move,sensor,act:action=>{if(!pending)move(action).catch(error)},error,ready,observe,show,firstImage,disable,xy};
 })();
 </script>

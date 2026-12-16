@@ -98,7 +98,7 @@ def check(site):
     pairings = check_hands(hand)
     assert index.pickers == article.pickers
     tasks, panels = index.pickers["task"], index.pickers["ui"]
-    assert (len(tasks), len(panels)) == (590, 20)
+    assert (len(tasks), len(panels)) == (590, 21) and "timed" in panels
     catalog = json.loads((play / "catalog.js").read_text().removeprefix("export default ").strip().removesuffix(";"))
     single = {t["id"] for t in catalog["tasks"] if "native" in t}
     assert len(single) == 542 and {t["id"] for t in catalog["tasks"]} == tasks

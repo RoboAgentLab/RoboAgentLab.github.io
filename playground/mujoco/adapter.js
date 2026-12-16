@@ -137,6 +137,28 @@ function payload(request={}){
     applied:request.action,panelState:request.panelState,
     state:{id:String(sessionId),version,profile,vocabulary,seed:cfg.seed,frame}};
 }
+function timelineDriver(){
+  const step=timedServo(sim,openingTarget);
+  return {
+    dt:m.opt.timestep*cfg.steps,gripper:cfg.hasGrip,
+    ended:()=>!!(sim.firstHit||sim.out),
+    sync:()=>world.sync(),
+    write(point,record){
+      const {action,width}=step(point);
+      openingTarget=width;
+      if(point.first)stats.moves++;
+      stats.steps++;
+      record.actions.push(action);
+    },
+    finish(plan,stopped){
+      if(sim.firstHit)lastMessage=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
+      else if(sim.out)lastMessage=tr('Episode ended. Submit this attempt.','回合已结束，请提交本轮。');
+      else if(sim.horizon)lastMessage=tr('Native time limit reached.','已达到原版步数上限。');
+      else if(!stopped && distance(position(),plan.plan.at(-1).slice(0,3).map(x=>x/1000))>.014)
+        lastMessage=tr('Contact, speed or reach limited the motion.','接触、速度或工作空间限制了移动。');
+    }
+  };
+}
 async function moveTogether(commands){
   if(commands.length!==1||commands[0].i!==0)throw Error('This environment uses a single arm.');
   const cmd=commands[0],from=position();
@@ -386,6 +408,7 @@ async function handle(req){
   }else throw Error('Unknown simulation command.');
 }
 webLink.port1.onmessage=e=>{
+  if(e.data.kind==='timeline'){timedControl(e.data);return}
   serial=serial.then(()=>handle(e.data)).catch(error=>{
     send({kind:!sim||e.data.kind==='init'?'fatal':'error',message:String(error.message||error)});
   });

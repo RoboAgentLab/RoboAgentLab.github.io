@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timed Waypoints</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#101518;--panel:#192125;--line:#314046;--text:#eef5f5;--dim:#a5b6bb;--mint:#94e3c7;--blue:#92caff;--radius:11px}
+body{margin:0;color:var(--text);background:var(--base);font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit;min-width:0;border:1px solid #3e4e54;background:#222d32;border-radius:7px;padding:8px}
+button,select{cursor:pointer}
+button{font-weight:570;white-space:nowrap;padding:9px 14px}
+button:enabled:hover,select:enabled:hover{background:#324349;border-color:#69878c}
+button:disabled,select:disabled,input:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+button.primary{color:#0d2d25;background:var(--mint);border-color:transparent;font-weight:680}
+button.primary:enabled:hover{background:#beffea}
+button.danger{color:#ffb19d}
+small,.mono,output,.head,.index,.foot{font:12px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.025em;color:var(--dim)}
+h1,h2{margin:0;letter-spacing:-.025em;font-weight:630}
+h1{font-size:20px}h2{font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(490px,1fr);gap:14px;padding:14px;height:100dvh;max-width:1980px;margin:auto}
+.column{min-height:0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.box{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.bar.stretch{justify-content:space-between}
+.scene{position:relative;flex:1;min-height:180px;display:grid;place-items:center;background:#0a0f11}
+.scene img,.scene svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.scene svg{pointer-events:none}
+.scene .bar{position:absolute;inset:auto 12px 12px auto;gap:4px;background:#0d1519dc;padding:4px;border-radius:9px}
+.scene button{border-color:transparent;background:transparent;padding:6px 12px;font-size:12px}
+.scene [aria-pressed="true"]{background:#405759}
+.badge{position:absolute;top:12px;left:12px;border:1px solid #ffffff2a;border-radius:7px;background:#10181ed9;color:white;padding:6px 10px;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.info{display:grid;grid-template-columns:32% 1fr}
+.camera{min-width:0;position:relative;background:#0a0f11}
+.camera img{display:block;width:100%;height:100%;max-height:188px;object-fit:contain}
+.read{padding:14px 16px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+#actual{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#actual div{display:flex;flex-direction:column;border-left:2px solid var(--blue);padding-left:9px}
+#actual div+b,#actual div:nth-child(2){border-color:var(--mint)}
+#actual div:last-child{border-color:#f5c687}
+output{color:var(--text);font-size:clamp(17px,1.55vw,27px);font-weight:520;letter-spacing:-.05em}
+#status{color:var(--mint)}
+.jog,.plan,.transport{padding:16px}
+.jog .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.jog button{padding:9px 3px;font-family:ui-monospace,monospace}
+.jog label{margin-left:auto;color:var(--dim);font-size:13px}
+.plan{flex:1;min-height:236px;display:flex;flex-direction:column;gap:10px}
+#scroll{overflow-y:auto;min-height:0;flex:1;scrollbar-width:thin}
+.line{display:grid;grid-template-columns:24px repeat(3,minmax(0,1fr)) minmax(54px,.8fr) minmax(80px,1.14fr) 28px;align-items:center;gap:5px}
+.line input,.line select{width:100%;padding:9px 3px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.line input{appearance:textfield;font-family:ui-monospace,monospace}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.line input:enabled:invalid{border-color:#fa9e84}
+.line button{padding:7px 0;font-size:17px;border:0;background:transparent}
+.line[data-state="active"] .index,.line[data-state="active"] input,.line[data-state="active"] select{color:var(--mint);border-color:#54a989;opacity:1}
+.line[data-state="done"] .index{color:var(--mint)}
+.head{position:sticky;top:0;background:var(--panel);z-index:1;padding:6px 0}
+#rows{text-align:center;display:grid;gap:7px;padding:0 3px 5px}
+#add{width:100%;border:1px dashed #4e686f;color:var(--mint);background:transparent}
+#progress{appearance:none;margin:13px 0;width:100%;height:5px;border:0;border-radius:5px;overflow:hidden;background:#394548;display:block}
+progress::-webkit-progress-bar{background:#394548}
+progress::-webkit-progress-value{background:var(--mint)}
+#planRun,#stop{flex:1}
+#message{font-size:13px;min-height:18px;color:#c0ced3}
+#message.warn{color:#ffc3a3}
+[hidden]{display:none!important}
+@media(max-width:900px){
+ main{height:auto;grid-template-columns:1fr;padding:8px;gap:8px}.column{gap:8px}
+ .scene{height:clamp(220px,43vh,440px);flex:none}.plan{max-height:420px}.camera img{max-height:125px}
+ .jog,.plan,.transport,.read{padding:10px}
+ .line{gap:3px;grid-template-columns:20px repeat(3,minmax(0,1fr)) 52px 74px 22px}
+ .line input,.line select{font-size:13px}
+}
+</style></head>
+<body><main>
+<section class="column">
+  <div class="box scene">
+    <img id="main" alt="External camera">
+    <svg id="overlay" viewBox="0 0 720 480" aria-hidden="true"></svg>
+    <span class="badge mono" id="camName">Workspace</span>
+    <div class="bar" id="views"><button id="home" aria-pressed="true">Home</button><button id="top" aria-pressed="false">Top</button><button id="side" aria-pressed="false">Side</button><button id="path" aria-pressed="true">Path</button></div>
+  </div>
+  <div class="box info">
+    <div class="camera"><img id="near" alt="Wrist camera"><span class="badge mono">Wrist</span></div>
+    <div class="read">
+      <div class="bar stretch"><h2>Tool position</h2><small>World · mm</small></div>
+      <div id="actual"><div><small>X</small><output>—</output></div><div><small>Y</small><output>—</output></div><div><small>Z</small><output>—</output></div></div>
+      <div class="bar stretch"><small id="handName"></small><small id="grip"></small></div>
+    </div>
+  </div>
+</section>
+<section class="column">
+  <div class="box plan">
+    <div class="bar stretch"><h1>Timed Waypoints</h1><div class="bar"><button id="capture">+ Current pose</button><button id="clear">Clear</button></div></div>
+    <div id="scroll"><div id="rows"></div><button id="add">+ Add point</button></div>
+    <div class="bar stretch foot"><span>World XYZ · mm</span><span id="count"></span></div>
+  </div>
+  <div class="box transport">
+    <div class="bar stretch"><h2 id="status" aria-live="polite">Ready</h2><span id="elapsed" class="mono"></span></div>
+    <progress id="progress" max="1" value="0"></progress>
+    <div class="bar">
+      <select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+      <button id="next">Run next</button><button id="planRun" class="primary">▶ Run plan</button>
+      <button id="pause" hidden>Pause</button><button id="stop" class="danger" hidden>Stop motion</button>
+    </div>
+  </div>
+  <div class="box jog">
+    <div class="bar"><h2>Jog</h2><button id="open">Open</button><button id="close">Close</button>
+      <label>Step <select id="size"><option>1</option><option>5</option><option selected>10</option><option>25</option><option>50</option></select> mm</label>
+    </div>
+    <div class="grid" id="jogs"></div>
+  </div>
+  <div id="message" role="status">Set travel time in seconds. Only future points can be edited during playback.</div>
+</section>
+</main>
+<!-- inline adapters/bridge.html -->
+<!-- inline adapters/timed.html -->
+</body></html>

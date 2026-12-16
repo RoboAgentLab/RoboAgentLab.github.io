@@ -170,6 +170,8 @@ async function dispatch(a){
   if(i<0)throw Error('Select an available arm.');
   if(a.type==='view'){
     overview={yaw:clipped(a.yaw,-360,360),pitch:clipped(a.pitch,-89,-6),distance:clipped(a.distance,.24,2.6)};
+  } else if(a.type==='timed'){
+    await runTimed(a,i);
   } else if(a.type==='gumi'){
     for(const commands of units(a))await moveTogether(commands);
   } else if(a.type==='paired'&&sides.length===2){

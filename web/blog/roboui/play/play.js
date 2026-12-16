@@ -1,5 +1,5 @@
 import catalog from './catalog.js?v=16';
-import {controls} from './controls.js?v=4';
+import {controls} from './controls.js?v=5';
 
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
@@ -59,7 +59,7 @@ const caseURL=(task=selected,method=ui,arm=hand,language=lang)=>{
 const wristByPanel={
   'rp-xyz':'jog','rp-drag':'drag',sky:'jog',touch:'jog',
   gumi:'keys',nebius:'keys',roboclock:'keys',bigym:'drag',
-  via:'gizmo',rss:'gizmo',yam:'gizmo',ui:'path',arc:'path',urai:'path',
+  via:'gizmo',rss:'gizmo',yam:'gizmo',ui:'path',arc:'path',urai:'path',timed:'path',
   tidy:'point',butler:'point',moss:'point',rpent:'pose',insp:'pose',strands:'sliders'
 };
 function linkHands(){
@@ -229,6 +229,10 @@ function panelRequest(event){
   if(msg.error){toast(msg.error);return}
   if(msg.reference){guide();return}
   if(msg.reset){confirmChange('reset');return}
+  if(msg.change && ui==='timed' && holding){
+    enginePort.postMessage({kind:'timeline',version:msg.version,change:msg.change});
+    return;
+  }
   if(!msg.action&&!msg.sensor)return;
   if(loading||holding||ended||failure)return;
   holding=true;
@@ -271,7 +275,12 @@ function change(kind,method=ui,task=selected,arm=hand){
 }
 function receive(event){
   const msg=event.data;
-  if(msg.kind==='motion'){panelPort?.postMessage({motion:msg.rgb});return}
+  if(msg.kind==='motion'){
+    if(msg.timeline && ui==='timed' && holding){
+      watchdog?.();watchdog=deadline(90000,()=>fail(tr('Motion interrupted.','动作中断。')));
+    }
+    panelPort?.postMessage({motion:msg.rgb,timeline:msg.timeline,wrist:msg.wrist});return
+  }
   if(msg.kind==='fatal'){fail(msg.message);return}
   if(msg.status)status=msg.status;
   if(msg.kind==='ready'){
@@ -476,7 +485,7 @@ function instructions(p){
       specific.strands=tr('The five sliders control joint angles in radians. Move the gripper slider to open or close.','用五个滑块控制关节角度，单位为弧度。夹爪滑块控制开合。');
     }
     const notes=[specific[p.id]||p[lang]];
-    if(['sky','touch','nebius','insp','strands','rpent'].includes(p.id))notes.push(dirs);
+    if(['sky','touch','nebius','insp','strands','rpent','timed'].includes(p.id))notes.push(dirs);
     if(!grip)notes.push(tr('The original task locks the gripper. Use translation only.','原任务锁定夹爪，仅用平移。'));
     else if(['sky','touch','rss','yam'].includes(p.id))notes.push(tr('Use the gripper controls to open or close the fingers.','用夹爪控件开合双指。'));
     if(task.family==='desk'){

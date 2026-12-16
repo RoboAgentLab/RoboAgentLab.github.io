@@ -211,6 +211,7 @@ def build_cases(source, target, panels):
     for dest in (target.parent.parent / "index.html", target.parent / "index.html"):
         page = dest.read_text(encoding="utf-8")
         page = page.replace("{{task_count}}", f"{len(tasks):,}").replace("{{case_count}}", f"{case_count:,}")
+        page = page.replace("{{interface_count}}", str(len(controls))).replace("{{shared_count}}", str(len(panels)))
         page = swap(page, "<!-- task-options -->", selection(tasks, "lift"))
         page = swap(page, "<!-- ui-options -->", selection(controls, "rp-xyz"))
         dest.write_text(page, encoding="utf-8")
@@ -267,7 +268,8 @@ def assemble(root: Path, out: Path):
     pins = json.loads((source / "sources.json").read_text())
     check_sources(source, pins, (target.parent / "credits.txt").read_text(encoding="utf-8"))
     panels = {f.stem for f in (source / "layouts").glob("*.html")}
-    if panels != pins.keys() - {"robopanda", "mujoco-3.9.0", "mujoco-3.17.0"}:
+    # Timed Waypoints is an in-house implementation. No third-party files.
+    if panels != (pins.keys() - {"robopanda", "mujoco-3.9.0", "mujoco-3.17.0"}) | {"timed"}:
         raise ValueError("Each panel requires a source attribution")
     build_cases(source, target, panels)
     for name in sorted(panels | {"gumi-arm"}):
@@ -288,6 +290,9 @@ def assemble(root: Path, out: Path):
         raise ValueError("robo-panda checksum does not match the pinned source")
     css = (source / "engine.css").read_text(encoding="utf-8")
     common = (source / "common.js").read_text(encoding="utf-8")
+    timeline = (source / "timeline.mjs").read_text(encoding="utf-8")
+    common += swap(timeline, "export { timedPath, timedServo };", "")
+    common += (source / "timed-player.js").read_text(encoding="utf-8")
     bridge = common + (source / "engine.js").read_text(encoding="utf-8")
     # This Emscripten build creates JS function wrappers for MuJoCo bindings.
     # Keep that permission in the opaque, network-disabled physics sandbox.
@@ -298,6 +303,7 @@ def assemble(root: Path, out: Path):
     html = swap(html, "location.search||(location.hash||'').slice(1)",
                 "(location.hash||'').slice(1)||location.search")
     html = swap(html, "main().catch(failed)", bridge)
+    html = swap(html, "function advance(){", "function advance(){activeTimeline?.beforeStep();")
     # Read the sample the referee just evaluated, not a later rendering tick.
     html = swap(html, "observeLite(hits,x);return",
                 "observeLite(hits,x);if(catalog[trial.k].holding)sampleLift(hits[0]);return")

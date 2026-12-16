@@ -114,6 +114,25 @@ function targetFor(i,cmd){
   return {goal,grip:cmd.opening===undefined?a.grip:1-clipped(cmd.opening,0,1)};
 }
 const nowArms=()=>Object.fromEntries(sides.map((s,i)=>[s,position(i)]));
+function timelineDriver(i){
+  let previousTick=tick;
+  return {
+    dt:m.opt.timestep,gripper:true,continuous:true,ended:()=>mode!=='live',sync:render,
+    // Account for the upstream animation loop's own advances. Apply the
+    // same bounded catch-up as moveTogether on displays below 18 fps.
+    catchUp(ms,complete){
+      const through=previousTick+Math.min(140,Math.floor(Math.max(0,ms)/2));
+      while(tick<through && !complete())advance();
+      previousTick=tick;
+    },
+    write(point){
+      const target=targetFor(i,point);
+      arms[i].goal=target.goal;arms[i].grip=target.grip;
+      if(point.first){countMove();bars()}
+    },
+    finish(){}
+  };
+}
 async function moveTogether(commands){
   const targets=commands.map(cmd=>targetFor(cmd.i,cmd));
   let duration=0;
@@ -190,6 +209,7 @@ async function handle(request){
     mode='done';++runId;
     send({kind:'result',status:description(),result:{...result,moves:record.moves,
       seconds:record.seconds,lifts:stats.lifts,losses:stats.losses,judgeVersion,
+      ...(stats.inputs?{inputs:stats.inputs}:{}),
       ...(stats.liftSample&&!stats.bad?{liftCheck:stats.liftSample}:{})}});
   } else if(kind==='action'){
     if(request.version!==version)throw Error('View changed. Try again with the latest image.');
@@ -207,6 +227,7 @@ function reportFailure(error){
   send({kind:'fatal',message:$('info').textContent});
 }
 webLink.port1.onmessage=e=>{
+  if(e.data.kind==='timeline'){timedControl(e.data);return}
   serial=serial.then(()=>handle(e.data)).catch(error=>{
     const message=String(error.message||error);
     if(mode==='error')send({kind:'fatal',message});

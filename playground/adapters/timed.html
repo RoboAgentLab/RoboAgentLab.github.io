@@ -1,0 +1,163 @@
+<script>
+(()=>{
+  const el=id=>document.getElementById(id);
+  const button=(id,fn)=>el(id).addEventListener('click',fn);
+  const ns='http://www.w3.org/2000/svg';
+  let points=[],cursor=0,locked=-1,live=false,frozen=false,base=0,onlyJog=false,cam='home',path=true;
+  const atTool=()=>[...RAL.arm.xyz.map(x=>Math.round(x*1000)),0.6,'Stop'];
+  function note(message,warn=false){
+    el('message').textContent=message;
+    el('message').className=warn?'warn':'';
+  }
+  function read(xyz){
+    document.querySelectorAll('#actual output').forEach((o,i)=>o.textContent=(xyz[i]*1000).toFixed(1));
+  }
+  function project(p){
+    const {origin,right,up,forward,width,height,focal}=RAL.frame.camera;
+    const dot=v=>v.reduce((sum,x,i)=>sum+x*(p[i]/1000-origin[i]),0);
+    const z=dot(forward);
+    if(z<.005)return null;
+    return [width/2+focal*dot(right)/z,height/2-focal*dot(up)/z];
+  }
+  function paint(){
+    const svg=el('overlay');svg.replaceChildren();
+    if(!path||!points.length)return;
+    const camera=RAL.frame.camera;
+    svg.setAttribute('viewBox',[0,0,camera.width,camera.height].join(' '));
+    const make=(name,attrs)=>{
+      const n=document.createElementNS(ns,name);
+      for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+      svg.append(n);return n;
+    };
+    const xy=[atTool(),...points.slice(cursor)].map(project);
+    if(xy.some(p=>!p||!p.every(Number.isFinite)))return;
+    const poly=xy.map(p=>p.join(',')).join(' ');
+    make('polyline',{points:poly,fill:'none',stroke:'#18242c',opacity:.7,'stroke-width':4});
+    make('polyline',{points:poly,fill:'none',stroke:'#adffe6','stroke-dasharray':'5 4','stroke-width':2});
+    xy.slice(1).forEach(([x,y],j)=>{
+      const i=cursor+j;
+      make('circle',{cx:x,cy:y,r:10,stroke:'#233740','stroke-width':1.5,fill:i===locked?'#ffd599':'#b3ffe8'});
+      make('text',{x,y:y+4,'text-anchor':'middle','font-size':11,'font-weight':'bold',fill:'#112923'}).textContent=i+1;
+    });
+  }
+  function buttons(){
+    const done=cursor>=points.length;
+    for(const id of ['clear','add','capture','speed','open','close','size','home','top','side'])el(id).disabled=live||RAL.busy;
+    for(const b of el('jogs').children)b.disabled=live||RAL.busy;
+    for(const id of ['next','planRun']){el(id).hidden=live;el(id).disabled=done||RAL.busy}
+    for(const id of ['pause','stop'])el(id).hidden=!live;
+    el('pause').textContent=frozen?'Resume':'Pause';
+    el('add').disabled=el('capture').disabled=live||points.length>=24||RAL.busy;
+    el('count').textContent=cursor+' / '+points.length+' completed';
+    document.querySelectorAll('#rows .entry').forEach((n,i)=>{
+      n.dataset.state=i<cursor?'done':i===locked?'active':'future';
+      n.firstChild.textContent=i<cursor?'✓':i+1;
+      n.querySelectorAll('input,select').forEach(f=>f.disabled=i<cursor||i<=locked||onlyJog);
+      n.lastChild.disabled=live||i<cursor;
+    });
+  }
+  function build(){
+    const host=el('rows');host.replaceChildren();
+    const header=document.createElement('div');header.className='line head';
+    for(const s of ['#','X','Y','Z','sec','End','']){
+      const h=document.createElement('span');h.textContent=s;header.append(h);
+    }
+    host.append(header);
+    points.forEach((p,i)=>{
+      const line=document.createElement('div');line.className='line entry';
+      const num=document.createElement('span');num.className='index';line.append(num);
+      for(let k=0;k<5;k++){
+        const f=document.createElement(k===4?'select':'input');
+        f.setAttribute('aria-label','Point '+(i+1)+' '+['X','Y','Z','seconds','action'][k]);
+        if(k===4){
+          for(const name of ['Stop','Pass',...(RAL.frame.controls.grip?['Open','Close']:[])])
+            f.add(new Option(name,name));
+        }else{
+          f.type='number';f.required=true;f.min=k===3?0.1:-4000;f.max=k===3?8:4000;f.step='any';
+          f.onkeydown=e=>{
+            if(e.key==='Escape'){f.value=p[k];f.blur()}
+            if(e.key==='Enter')f.blur();
+          };
+        }
+        f.value=p[k];
+        f.onchange=()=>{
+          if(i<=locked||i<cursor||!f.checkValidity()){
+            f.value=p[k];note('Use XYZ within ±4000 mm and a travel time of 0.1 to 8 seconds.',true);return;
+          }
+          p[k]=k===4?f.value:f.valueAsNumber;
+          if(live)RAL.timeline({kind:'edit',index:i-base,row:p.slice()});
+          paint();note('Point '+(i+1)+' updated.');
+        };
+        line.append(f);
+      }
+      const drop=document.createElement('button');drop.textContent='×';
+      drop.setAttribute('aria-label','Delete point '+(i+1));
+      drop.onclick=()=>{points.splice(i,1);build()};
+      line.append(drop);host.append(line);
+    });
+    buttons();paint();
+  }
+  function add(current){
+    if(points.length>=24)return;
+    const p=current||!points.length||cursor===points.length?atTool():points.at(-1).slice();
+    p[4]='Stop';points.push(p);build();el('scroll').scrollTop=el('scroll').scrollHeight;
+  }
+  let sent=0;
+  async function run(rows,jog=false){
+    if(live||RAL.busy||!rows.length)return;
+    live=true;frozen=false;onlyJog=jog;base=cursor;sent=rows.length;
+    locked=jog?-1:base;el('progress').value=0;el('elapsed').textContent='0.00 s';
+    el('status').textContent='Starting';buttons();note('The highlighted point is locked. You can edit later points.');
+    try{
+      const frame=await RAL.move({type:'timed',rows:rows.map(r=>r.slice()),speed:Number(el('speed').value)});
+      const end=RAL.packet.applied.outcome;
+      if(!jog)cursor=base+end.completed;
+      el('progress').value=end.completed/sent;
+      el('elapsed').textContent=end.elapsed.toFixed(2)+' s';
+      el('status').textContent=end.stopped?'Stopped':end.completed===sent?'Ready':'Episode ended';
+      note(frame.message||'Motion ended. Check the live position and wrist view.');
+    }catch(e){el('status').textContent='Stopped';note(e.message,true)}
+    finally{live=false;onlyJog=frozen=false;locked=-1;build()}
+  }
+  button('capture',()=>add(true));button('add',()=>add(false));
+  button('clear',()=>{points=[];cursor=0;el('progress').value=0;el('elapsed').textContent='';build()});
+  button('next',()=>run(points.slice(cursor,cursor+1)));button('planRun',()=>run(points.slice(cursor)));
+  button('pause',()=>RAL.timeline({kind:frozen?'resume':'pause'}));
+  button('stop',()=>RAL.timeline({kind:'stop'}));
+  for(const [i,axis] of ['X','Y','Z'].entries())for(const sign of [-1,1]){
+    const b=document.createElement('button');b.textContent=axis+(sign<0?'−':'+');
+    b.onclick=()=>{const p=atTool();p[i]+=sign*Number(el('size').value);p[3]=.4;run([p],true)};
+    el('jogs').append(b);
+  }
+  for(const action of ['Open','Close'])button(action.toLowerCase(),()=>run([[...atTool().slice(0,3),.1,action]],true));
+  for(const key of ['home','side','top'])button(key,async()=>{
+    if(live||RAL.busy)return;
+    const view={...RAL.frame.viewDefault};
+    if(key==='side'){view.yaw+=view.yaw>255?-270:90;view.pitch=-18}
+    if(key==='top'){view.yaw=0;view.pitch=-89}
+    try{
+      const pending=RAL.move({type:'view',...view});buttons();await pending;cam=key;
+      for(const k of ['home','side','top'])el(k).setAttribute('aria-pressed',String(k===cam));
+    }catch(e){note(e.message,true)}finally{buttons()}
+  });
+  button('path',()=>{path=!path;el('path').setAttribute('aria-pressed',String(path));paint()});
+  RAL.onTimeline((s,wrist)=>{
+    frozen=s.paused;
+    if(!onlyJog){cursor=base+s.index;locked=cursor}
+    el('status').textContent=frozen?'Paused':onlyJog?'Jogging':'Point '+(locked+1);
+    el('progress').value=(s.index+s.fraction)/sent;
+    el('elapsed').textContent=s.elapsed.toFixed(2)+' s';
+    read(s.xyz);if(wrist)el('near').src=wrist;
+    if(s.warning){note(s.warning,true);if(!onlyJog){points.splice(base,s.rows.length,...s.rows);build()}}
+    buttons();paint();
+  });
+  RAL.observe((frame,packet)=>{
+    RAL.show('main',frame.rgb);RAL.show('near',frame.images.wrist);
+    el('handName').textContent=packet.side==='arm'?packet.state.profile.robot:packet.side.toUpperCase()+' ARM';
+    el('grip').textContent=frame.controls.grip?'Opening '+Math.round(RAL.arm.opening*100)+'%':'Gripper locked';
+    el('open').hidden=el('close').hidden=!frame.controls.grip;
+    read(RAL.arm.xyz);paint();
+  });
+  RAL.ready.then(()=>add(true));
+})();
+</script>

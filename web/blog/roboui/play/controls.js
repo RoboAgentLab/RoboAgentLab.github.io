@@ -81,6 +81,14 @@ export const controls = [
     "en": "Focus the camera. Select 1 for left, 2 for right, 3 for both. Use W/S, A/D and R/F to move in 20 mm steps. Hold Shift for 5 mm. Space toggles grip and Q/E turns the hand. The on-screen keycaps work too."
   },
   {
+    "id": "timed",
+    "name": "Timed Waypoints",
+    "source": "RoboAgentLab/RoboAgentLab.github.io/tree/main/playground",
+    "family": "target",
+    "en": "Read the live tool position in world mm. Add point copies the current or last planned position. Edit X, Y, Z and travel seconds. Stop settles, Pass moves through, and Open or Close changes the gripper after arrival when available. Run next executes one point. Run plan executes the remaining rows. You can pause or edit future rows during motion. Use the wrist picture to check contact.",
+    "zh": "读取末端的世界坐标（毫米）。点 Add point 复制当前位置或最后一个计划点，编辑 X、Y、Z 和运动秒数。Stop 停稳，Pass 连续经过，夹爪可动时 Open 或 Close 在到达后执行。Run next 执行一点，Run plan 执行剩余点。运动中可以暂停或修改后续行。通过腕部图像核对接触。"
+  },
+  {
     "id": "via",
     "name": "VIA",
     "source": "hengyuan-hu/via",
