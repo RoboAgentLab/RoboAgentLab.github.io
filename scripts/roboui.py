@@ -86,6 +86,12 @@ def build_hands(source, target):
             suite, task = cfg["id"].split("-", 1)
             assert suite == cfg["suite"] and file.name == cfg["id"] + ".json.gz"
             assert (file.parent / (cfg["model"] + ".mjb.gz")).is_file()
+            if suite == "dexjoco":
+                assert (file.parent / "dex340.wasm.gz").is_file()
+                assert (file.parent / "dexjoco-visuals.json.gz").is_file()
+                for geom in cfg["geoms"]:
+                    if geom.get("texture"):
+                        assert (file.parent / geom["texture"]).is_file()
             protocol = "web-adaptation" if suite == "bench2dex" else "fixed-reset-first-success"
             modes = WRIST if cfg["hands"][0].get("bounds") else ("sliders", "jog", "keys", "drag", "pose", "path")
             for mode in FEEDBACK:

@@ -7,7 +7,7 @@ from itertools import product
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from roboui import EXERCISES, FEEDBACK, HANDS, HAND_URL, PLAY_URL
+from roboui import EXERCISES, FEEDBACK, HANDS, HAND_URL, PLAY_URL, WRIST
 
 
 class Page(HTMLParser):
@@ -63,17 +63,30 @@ def check_hands(hand):
         for key, lang in (("url", "en"), ("url_zh", "zh")):
             assert row[key] == f"{HAND_URL}?robot={robot}&task={task}&mode={mode}&lang={lang}"
     assert not expected
+    with hand.path.with_name("wrist.csv").open(encoding="utf-8", newline="") as f:
+        desk = list(csv.DictReader(f))
+    supported = [r["case_id"] for r in rows if r["task_id"] != "pose"]
+    assert len(desk) == len(supported) * len(WRIST)
+    assert {(r["case_id"], r["wrist"]) for r in desk} == set(product(supported, WRIST))
+    for r in desk:
+        robot, task, mode = r["case_id"].split("__")
+        for col, lang in (("url", "en"), ("url_zh", "zh")):
+            assert r[col] == f'{HAND_URL}?robot={robot}&task={task}&mode={mode}&wrist={r["wrist"]}&lang={lang}'
     with hand.path.with_name("benchmarks.csv").open(encoding="utf-8", newline="") as f:
         pairings = list(csv.DictReader(f))
     assert len({r["url"] for r in pairings}) == len(pairings)
     assert len({r["url_zh"] for r in pairings}) == len(pairings)
     tasks = {(r["suite"], r["task"]) for r in pairings}
-    assert {("bench2dex", "79"), ("shadow", "reach"), ("adroit", "door")} <= tasks
+    assert {("bench2dex", "79"), ("shadow", "reach"), ("adroit", "door"),
+            ("dexjoco", "bimanual_unlock_ipad"), ("dexjoco", "click_mouse")} <= tasks
+    assert sum(s == "dexjoco" for s, _ in tasks) == 11
     for suite, task in tasks:
         for mode in FEEDBACK:
             wrists = {r["wrist"] for r in pairings if (r["suite"], r["task"], r["feedback"]) == (suite, task, mode)}
             assert {"jog", "keys", "drag", "pose", "sliders", "path"} <= wrists
-    print(f"Verified {len(rows)} hand cases, two probe modes, {len(tasks)} suite tasks and {len(pairings)} pairings")
+            if suite in ("bench2dex", "dexjoco"):
+                assert {"gizmo", "point"} <= wrists
+    print(f"Verified {len(rows)} hand cases, {len(desk)} tabletop wrist combinations, two probe modes, {len(tasks)} suite tasks and {len(pairings)} pairings")
     return pairings
 
 

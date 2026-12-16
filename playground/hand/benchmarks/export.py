@@ -58,7 +58,7 @@ written = {}
 meshes = defaultdict(dict)
 
 
-def visuals(m, family):
+def visuals(m, family, prepare=None):
     geoms = []
     for i in range(m.ngeom):
         group, typ, body, mid = map(int, [m.geom_group[i], m.geom_type[i], m.geom_bodyid[i], m.geom_matid[i]])
@@ -72,6 +72,9 @@ def visuals(m, family):
             continue
         obj = dict(id=body, name=m.geom(i).name, material=mat, color=color.astype(float).round(4),
                    type=typ, size=m.geom_size[i], pos=m.geom_pos[i], quat=m.geom_quat[i])
+        if prepare and prepare(m,i,obj):
+            geoms.append(obj)
+            continue
         if typ == 7:
             mesh = int(m.geom_dataid[i])
             a, b = int(m.mesh_vertadr[mesh]), int(m.mesh_faceadr[mesh])
@@ -79,6 +82,15 @@ def visuals(m, family):
             faces = m.mesh_face[b:b+m.mesh_facenum[mesh]]
             tag = hashlib.sha256(pts.tobytes()+faces.tobytes()).hexdigest()[:16]
             if tag not in meshes[family]:
+                if family == "dexjoco":
+                    # Franka OBJ parts have repeated vertices along almost
+                    # every edge. Decimating separate triangles creates holes.
+                    _, which, remap = np.unique(pts.round(7), axis=0,
+                                                return_index=True, return_inverse=True)
+                    pts = pts[which]
+                    faces = remap[faces].astype(np.int32)
+                    faces = faces[(faces[:, 0] != faces[:, 1]) & (faces[:, 1] != faces[:, 2])
+                                  & (faces[:, 2] != faces[:, 0])]
                 if len(faces) > 3600:
                     import fast_simplification
                     pts, faces = fast_simplification.simplify(pts.copy(), faces.copy(), target_count=3600)

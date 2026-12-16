@@ -1,4 +1,4 @@
-import { suites } from './benchmarks/catalog.js'
+import { suites } from './benchmarks/catalog.js?v=8'
 const picker=document.getElementById('suite')
 for(const [key,{name}] of Object.entries(suites))picker.add(new Option(name,key))
 const query=new URLSearchParams(location.search)
@@ -12,5 +12,5 @@ picker.onchange=()=>{
   if(picker.value!=='lab')dest.set('suite',picker.value)
   location.search=dest
 }
-if(bench)await import('./benchmarks/app.js')
-else await import('./app.js?v=4')
+if(bench)await import('./benchmarks/app.js?v=8')
+else await import('./app.js?v=8')

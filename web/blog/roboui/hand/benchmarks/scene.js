@@ -1,4 +1,5 @@
 import { Studio, mesh, move, colours } from '../scene.js?v=6'
+import { dexViews,dexColor,DexScene } from './dex-scene.js'
 import { asset } from '../math.js'
 
 const T=window.THREE
@@ -88,6 +89,13 @@ export class TaskScene extends Studio {
     const [center,h,w,yaw,pitch]=c.camera||framing[this.piano?'piano':c.tips?'reach':c.suite==='shadow'?'shadow':c.id]
     this.presets=[[center,h,w,yaw,pitch],[center,h,w,0,1.56],[center,h,w,1.28,.3],[center,h*1.65,w*1.6,yaw,.54]]
     if(this.piano)this.presets.push([[-.16,.081,.835],.32,.42,0,1.26],[[.286,.081,.835],.32,.42,0,1.26])
+    if(c.family==='dexjoco') {
+      this.presets=dexViews(c)
+      this.dex=new DexScene(c,label)
+      await this.dex.load()
+      this.camera.near=.015
+      this.camera.updateProjectionMatrix()
+    }
     const lamp=this.lamp, l=Math.max(h,w)
     lamp.castShadow=true
     lamp.position.set(center[0]+.29,center[1]-.45,center[2]+.89)
@@ -124,11 +132,13 @@ export class TaskScene extends Studio {
     const visuals=this.piano?null:await asset('benchmarks/'+c.family+'-visuals.json.gz')
     for(const g of c.geoms) {
       const body=c.bodies[g.id], name=g.name
+      if(this.dex&&(/^(wall_|target)/.test(name)||/^target/.test(body)))continue
       const robot=g.material.endsWith('MatViz')
       let color=wood[g.material]|| (robot?jointColor(body):
         'rgb('+g.color.slice(0,3).map(v=>Math.round(255*v)).join(',')+')')
       const ghost=g.id===c.phantom
       if(body==='object')color='#e19238'
+      if(this.dex)color=dexColor(g,body,color)
       if(ghost)color='#3ab577'
       const opacity=ghost?.43:g.color[3]
       const material={color,roughness:.55,metalness:robot?.26:.09,opacity,transparent:opacity<1,depthWrite:opacity>.8}
@@ -149,8 +159,10 @@ export class TaskScene extends Studio {
           item.add(chip)
         }
       }
+      this.dex?.part(item,g)
       add(g.id,item)
     }
+    this.dex?.setupLens(add)
     if(c.tips)for(let i=0;i<5;i++) {
       const target=new T.Mesh(new T.SphereGeometry(.009,18,12),new T.MeshBasicMaterial({
         color:colours[[1,2,3,4,0][i]],opacity:.7,transparent:true,depthWrite:false,wireframe:true
@@ -180,6 +192,14 @@ export class TaskScene extends Studio {
     this.zoom=1
     this.render()
   }
+  render() {
+    super.render()
+    if(this.ready&&!this.gone)this.dex?.inset(this.renderer)
+  }
+  dispose() {
+    this.dex?.dispose()
+    super.dispose()
+  }
   update(state) {
     const cfg=this.config
     for(const {object,id} of this.entries) {
@@ -199,6 +219,8 @@ export class TaskScene extends Studio {
         obj.material.color.set(pressed?'#ffb84e':current.includes(k)?(k<30?'#a4c4ff':'#8ee4ce'):color)
       }
     }
+    this.dex?.update(state.metrics)
+    this.dex?.capture(this,state)
     if(!this.ready){this.ready=true;this.view(0)}
     else this.render()
   }

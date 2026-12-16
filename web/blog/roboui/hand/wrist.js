@@ -1,4 +1,4 @@
-import { wristModes } from './wrist-modes.js'
+import { wristModes } from './wrist-modes.js?v=8'
 import { clip } from './math.js'
 import { WristOverlay } from './wrist-overlay.js'
 
@@ -60,6 +60,8 @@ export class Wrist {
   }
   select(id) {
     this.mode=this.settings.wrist=id
+    this.fineAxis=2
+    this.rotate=!!this.settings.rotate
     $('wristUI').title=wristModes[id][2]+' · '+wristModes[id][this.settings.zh?3:4]
     this.stage.drag=null
     this.draft=null
@@ -163,7 +165,7 @@ export class Wrist {
   build() {
     const {mode,t,container:c}=this
     const point=mode==='point'||mode==='path'
-    if(point)this.rotate=this.settings.rotate=false
+    if(point)this.rotate=this.fineAxis>=3
     $('wrist').dataset.mode=mode
     c.replaceChildren()
     this.inputs=[]
@@ -179,6 +181,14 @@ export class Wrist {
       toggle.title=t('切换平移 / 旋转','Switch move / rotate')
     }
     if(['jog','keys','path','point'].includes(mode)){
+      if(point){
+        const axis=node(c,'select','wristAxis')
+        axis.setAttribute('aria-label',t('微调轴','Fine adjustment axis'))
+        box(axis,[2,0,1,3,4,5].map(i=>[axes[i],axes[i]]),axes[this.fineAxis],v=>{
+          this.fineAxis=axes.indexOf(v)
+          this.build()
+        })
+      }
       const step=node(c,'select','increment')
       step.setAttribute('aria-label',t('腕部步长','Wrist step'))
       const choices=this.rotate?[1,2,5,10,15,30]:[1,5,10,20,40]
@@ -189,10 +199,10 @@ export class Wrist {
       const bar=node(c,'div','axes')
       bar.className='row'
       for(let i=point?2:0;i<3;i++)for(const sign of [-1,1]){
-        const j=i+this.base
+        const j=point?this.fineAxis:i+this.base
         const key=keyPairs[2*i+(sign===1?1:0)]
         const label=axes[j]+(sign===1?'+':'−')
-        const button=btn(bar,'',label,()=>this.jog(j,sign,point))
+        const button=btn(bar,'',point?label.slice(-1):label,()=>this.jog(j,sign,point))
         button.setAttribute('aria-label',label)
         if(mode==='keys')node(button,'kbd','',key.toUpperCase())
       }
@@ -267,6 +277,7 @@ export class Wrist {
     const text=fmt3(v.slice(0,3),' mm')+' · '+fmt3(v.slice(3),'°')
     const out=$('offset')
     const showBoth=this.mode==='pose'||this.mode==='gizmo'||this.mode==='drag'
+      ||(['point','path'].includes(this.mode)&&v.slice(3).some(r=>r!==0))
     out.textContent=showBoth?text:this.rotate?fmt3(v.slice(3),'°'):fmt3(v.slice(0,3),' mm')
     out.title=text+(this.measured?'\n'+this.t('实测 ','Measured ')+fmt3(this.measured,' mm'):'')
     out.classList.toggle('preview',!!this.draft)

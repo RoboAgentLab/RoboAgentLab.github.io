@@ -1,11 +1,11 @@
-import { Wrist } from './wrist.js'
+import { Wrist } from './wrist.js?v=8'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
 import { Studio } from './scene.js?v=4'
 import { Editor } from './editor.js?v=3'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=4'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=8'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)

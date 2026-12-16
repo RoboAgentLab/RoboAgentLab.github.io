@@ -6,6 +6,12 @@
 #wrist #wristTurn{color:#174eb7;background:#edf4ff;border-color:#c5d8fa}
 #wrist #wristTurn[aria-pressed=true]{color:#764411;background:#fff2da;border-color:#ead2ab}
 #wristInputs #axes button{min-width:35px}
+#motion #wrist #wristAxis{width:51px;font-weight:650;color:var(--focus)}
+#motion #wrist #wristAxis~#axes button{min-width:25px;padding-inline:4px}
+#wrist:is([data-mode=path],[data-mode=point]) #offset{max-width:146px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+@container motion (max-width:710px){
+  #wrist[data-mode=path] #offset{display:none}
+}
 #wristInputs #axes button kbd{font-size:10px;color:#2357c9;font-weight:650}
 #wristInputs label{min-width:55px;flex:1;font-size:11px;font-weight:650}
 #wristInputs label:nth-child(2){color:#bd3431}

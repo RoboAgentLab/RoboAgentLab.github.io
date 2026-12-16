@@ -1,4 +1,4 @@
-import { wristText } from './wrist-modes.js'
+import { wristText } from './wrist-modes.js?v=8'
 const goals={
   pose:[
     '食指与拇指指腹中心距保持在 25–35 mm，静止 0.3 秒。',

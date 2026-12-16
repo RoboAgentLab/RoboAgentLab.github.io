@@ -1,3 +1,4 @@
+import {dexReport} from './dex-report.js'
 import { colours } from '../scene.js'
 
 export function node(parent,tag,text='',className='') {
@@ -106,6 +107,7 @@ export function scorer(cfg,t) {
   const out=document.getElementById('progress')
   out.replaceChildren()
   out.hidden=false
+  if(cfg.family==='dexjoco')return dexReport(cfg,t,out)
   if(cfg.family==='piano') {
     out.className='readout duet'
     const rows=['L','R'].map(l=>{

@@ -101,3 +101,7 @@
   .bench #bodyCard:has(.pad.linked) #live{min-height:415px}
   .bench #view .pad.linked{gap:2px}
 }
+.bench #progress.dexReport{font-size:12px;font-weight:600;line-height:1.55;white-space:pre-line;min-width:0;
+  padding:6px 10px;bottom:9px;left:9px;right:auto;box-shadow:0 2px 7px #091f3515;font-variant-numeric:tabular-nums}
+.bench #progress.dexReport.fail{color:#a12920}
+.bench #progress.dexReport.ok{color:#13735d}

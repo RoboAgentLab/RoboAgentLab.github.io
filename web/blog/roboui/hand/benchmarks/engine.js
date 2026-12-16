@@ -1,4 +1,5 @@
 import { clip, digits, inv, mat, RAD, smooth } from '../math.js'
+import { DexHand } from './dex.js'
 import { adroit, shadow, Melody } from './judge.js'
 
 const round=x=>Math.round(x*1e4)/1e4
@@ -179,8 +180,8 @@ export class Session {
     d.time=time
     mj.mj_forward(m,d)
     d.qacc_warmstart.set(qacc_warmstart)
-    const Driver=cfg.suite==='bench2dex'?Keys:GymHand
-    this.driver=new Driver(mj,m,d,cfg)
+    const Driver=cfg.suite==='bench2dex'?Keys:cfg.family==='dexjoco'?DexHand:GymHand
+    this.driver=new Driver(mj,m,d,cfg,rangeDegrees)
     this.steps=0
     this.commands=0
     this.motion=false
@@ -198,19 +199,21 @@ export class Session {
     const {d,cfg,driver}=this
     const steps=driver.plan(action)
     const keys=driver.traceKeys?[]:undefined
+    const native=cfg.family==='dexjoco'?[]:undefined
     const every=Math.max(1,Math.round(.032/(cfg.timestep*cfg.frames)))
     this.commands++
     this.motion||=action.type!=='hold'
     for(let i=0;i<steps;i++) {
       driver.step(i)
+      if(native)native.push(driver.lastAction)
       this.steps++
       if(keys)keys.push(driver.traceKeys.map(j=>d.qpos[j]))
       this.metrics=driver.read()
-      this.ended=!!this.metrics.success||this.steps>=cfg.budget
+      this.ended=!!this.metrics.success||!!this.metrics.failure||this.steps>=cfg.budget
       const last=i===steps-1||this.ended
       if(last||((i+1)%every)===0) {
         if(!d.qpos.every(Number.isFinite)||d.time<=cfg.start.time)throw Error('solver reset')
-        yield {last,state:this.snapshot(),qpos:Array.from(d.qpos),keys:keys?.splice(0)}
+        yield {last,state:this.snapshot(),qpos:Array.from(d.qpos),keys:keys?.splice(0),native:native?.splice(0)}
       }
       if(this.ended)break
     }

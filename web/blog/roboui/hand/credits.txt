@@ -5068,3 +5068,14 @@ removed from the solver. Visual meshes are quantized, colored and rendered
 separately. Each task starts from its seed-0 reset. The browser ends the
 episode on first native success or the original time limit. Sensor panels
 include simulated readings where the policy observation may omit them.
+
+DexJoCo 1.1 · https://github.com/brave-eai/dexjoco/tree/b7ed939d594ab9e0c128315ba0a1076604e3684e/dexjoco1
+Panda and Allegro models, props, task definitions and controllers.
+Initial conditions · https://huggingface.co/datasets/DexJoCo/DexJoCo-Datasets-v1.1/tree/077bbed4a3c9807ae88dad06842b7989533ab2bc
+Each reset uses the initial state of episode 0 of the corresponding rand_obj
+task. The browser controls the hand in a MuJoCo 3.4.0 build with a port
+of the operational-space controller and each task’s success test.
+Visual meshes are reduced, with separate lighting, materials, labels and
+cameras. Simulated fingertip loads and local forces are computed from
+contacts. Models and data are used under the upstream terms. See
+benchmarks/licenses.txt for source and runtime notices.

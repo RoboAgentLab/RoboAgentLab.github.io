@@ -1,9 +1,17 @@
 import init from '../media/mujoco.js'
 import { asset } from '../math.js'
-import { loadModel, Session } from './engine.js'
+import { loadModel, Session } from './engine.js?v=8'
 
 let session,active=false
 async function boot(cfg,tactile) {
+  if(cfg.suite==='dexjoco') {
+    const [{kernel},wasm,bytes]=await Promise.all([
+      import('./dex-kernel.js'),asset('benchmarks/dex340.wasm.gz'),asset('benchmarks/'+cfg.model+'.mjb.gz')
+    ])
+    const {mj,model}=await kernel(wasm,bytes)
+    session=new Session(mj,model,cfg,tactile)
+    return
+  }
   const [mj,bytes]=await Promise.all([
     asset('mujoco.wasm.gz').then(wasmBinary=>init({wasmBinary})),
     asset('benchmarks/'+cfg.model+'.mjb.gz')
