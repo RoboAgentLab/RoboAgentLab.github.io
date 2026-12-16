@@ -17316,5 +17316,32 @@
       }
     ],
     "scope_note": "A 9B vision-language-action policy interleaves free-form reasoning and native robot action tokens, directly driving two arms. DFlash2 is a speculative token drafter, not a separate action planner. The open release includes policy and drafter checkpoints; the technical report is listed as forthcoming. This work is unrelated to ORA: Open Robot-Use Agents."
+  },
+  {
+    "id": "mady2026dexscale",
+    "short_name": "DexScale",
+    "title": "DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.04162",
+    "project_url": "https://dex-scale-framework.github.io/",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Training",
+      "Self-Evolver / Rewards",
+      "Self-Evolver / Model"
+    ],
+    "authors": [
+      "Sam Mady",
+      "Mohak Bhardwaj",
+      "Asif Rana",
+      "Nicholas Blauch",
+      "Jessica Yin",
+      "Jayjun Lee",
+      "Patrick Yin",
+      "Karl Van Wyk",
+      "Ankur Handa",
+      "Nathan Ratliff"
+    ],
+    "scope_note": "The LLM agent inspects training metrics, revises rewards and curricula, and selects checkpoints for subsequent policy training. The nine-day campaign records 1,021 training launches for eight simulated Unitree H2 tasks; human researchers reviewed rollout videos and reported their observations. The launch count includes unsuccessful jobs, and hardware transfer was not tested. The project lists the code as coming soon."
   }
 ]
