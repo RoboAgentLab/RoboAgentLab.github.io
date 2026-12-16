@@ -17360,5 +17360,29 @@
         "url": "https://huggingface.co/datasets/yufeizhu/InterHarness"
       }
     ]
+  },
+  {
+    "id": "jia2026superservo",
+    "short_name": "SuperServo",
+    "title": "SuperServo: How Can Precise Control Empower Foundation Models for Robotics?",
+    "authors": [
+      "Jindou Jia",
+      "Tuo An",
+      "Kuangji Zuo",
+      "Zhuoyuan Yu",
+      "Jingliang Li",
+      "Bofan Lyu",
+      "Jiaqi Bai",
+      "Jiahua Dong",
+      "Jianfei Yang"
+    ],
+    "year": 2026,
+    "url": "https://jiajindou.com/precise-control/SuperServo.pdf",
+    "source_type": "Technical Report",
+    "project_url": "https://jiajindou.com/precise-control/",
+    "categories": [
+      "O2 / A1 Code"
+    ],
+    "scope_note": "Skydive uses depth-derived geometry and outputs timed 3D waypoints and gripper targets for a fixed trajectory and tracking stack; it can edit future waypoints in motion. The conveyor demonstration runs at 0.25x simulation speed. No real-robot validation is reported."
   }
 ]
