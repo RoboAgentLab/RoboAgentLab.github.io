@@ -17247,5 +17247,25 @@
     "categories": [],
     "supporting_list": "infrastructure",
     "scope_note": "Deployment evaluation across five industrial and data-center tasks on a physical bimanual YAM station and in synchronous and asynchronous simulation. The protocol contrasts pausing or continuing simulated dynamics during inference and requires verified task completion within the time limit. This is an evaluation reference, not a novel Actor configuration."
+  },
+  {
+    "id": "li2026robodive",
+    "short_name": "Robodive",
+    "title": "Robodive: Real-Time Zero-Oracle Robot-Use Agent Harness",
+    "authors": [
+      "Yancheng Li",
+      "Chengzhuo Tong",
+      "Zhipeng Xu",
+      "Lingfeng He"
+    ],
+    "year": 2026,
+    "url": "https://robodives.github.io/",
+    "project_url": "https://robodives.github.io/",
+    "code_url": "https://github.com/OpenDCAI/Robodive",
+    "source_type": "Project",
+    "categories": [
+      "O2 / A1 Code"
+    ],
+    "scope_note": "The VLM consumes supplied RGB-D geometry and streams numeric end-effector and gripper phases. A fixed executor starts validated prefixes during decoding, tracks targets, and blends trajectories. Five benchmark families were evaluated in simulation; the reported 1.25 ms in one redirection demo is stream cancellation, not physical stop time."
   }
 ]
