@@ -220,21 +220,10 @@ body.probes{background:#09121d;color:#f0f6fa;min-height:100vh}
 .probes #load b{color:white}
 @media(min-width:1490px){
   :root{--gap:16px}
-  .pose #curve{height:clamp(198px,calc(100svh - 636px),490px)}
-  #joints .bar{margin-bottom:12px}
-  #digits section div{margin:9px 0}
   #liveSensors,.sensors{font-size:11px}
   .sensor{padding:4px 8px 6px}
   .sensor header{margin-bottom:4px}
   .sensor header span,.sensor strong,.sensor small,.labels{font-size:11px}
-}
-@media(min-width:1011px) and (max-height:780px){
-  body.pose{--gap:8px}
-  .pose #joints{padding:9px 12px}
-  .pose #joints section div{margin-top:4px}
-  .pose .card{padding:8px 12px}
-  .pose #digits{margin-top:7px}
-  .pose #digits section{padding-block:5px}
 }
 @media(max-width:1210px){
   .primary{gap:12px;padding:9px 12px}
@@ -456,4 +445,95 @@ dialog:has(.magnified,.taxels) #dismiss{color:#d9e6f7;background:#203242}
   #live .sensor header{margin:0}
   #live .axes{line-height:1}
   #live .readings canvas{max-height:54px}
+}
+/* On desktop, reserve space for every finger control before sizing the viewer. */
+@media(min-width:1011px){
+  body:not(.probes){
+    --gap:clamp(8px,calc(3svh - 14px),16px);
+    --pad:clamp(5px,calc(1.9svh - 8px),12px);
+    height:100vh;height:100dvh;
+    display:grid;grid-template-rows:auto minmax(0,1fr);
+    grid-template-columns:minmax(0,1fr)
+  }
+  body:not(.probes) main{
+    width:100%;margin:0 auto;min-height:0;
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(348px,1fr) auto auto;
+    padding-bottom:var(--pad)
+  }
+  body:not(.probes) #top{min-height:0;grid-template-rows:minmax(0,1fr)}
+  #workspace,#bodyCard,#chart,#live,#liveSensors,#liveMap{min-height:0}
+  #command{flex:none;padding-block:var(--pad)}
+  #angles{scrollbar-width:none}
+  #chart{position:relative}
+  #chart #curve{position:absolute;left:12px;top:0;width:calc(100% - 24px);height:calc(100% - 10px)}
+  #joints{padding-block:var(--pad)}
+  #joints .bar{margin-bottom:0}
+  #digits{margin-top:var(--pad)}
+  #digits section{padding-block:clamp(4px,.7svh,8px)}
+  #digits section div{margin:clamp(3px,calc(1.75svh - 10px),9px) 0 0}
+  #digits input[type=number]{padding-block:clamp(1px,calc(.9svh - 5.5px),3px)}
+  body:not(.probes) footer{padding-block:var(--pad) 0}
+  #live{grid-template-rows:minmax(0,1fr);padding:var(--pad);gap:var(--pad)}
+  #liveMap canvas{height:0;min-height:0;flex:1;margin:5px auto}
+  #live .sensor{min-height:0}
+  #live .readings{min-height:0;grid-template-rows:minmax(0,1fr)}
+  #live .readings canvas{height:100%;max-height:100%}
+}
+@media(min-width:1011px) and (max-height:1199px){
+  /* Put force and moment side by side so all six axes stay legible. */
+  #live{grid-template-columns:minmax(0,2.22fr) minmax(0,1fr)}
+  #liveSensors{
+    --name:62px;--wrench:clamp(145px,12.25vw,210px);--spacing:clamp(3px,.42vw,8px);
+    gap:clamp(3px,.48svh,6px);font-size:clamp(9px,1.28svh,11px)
+  }
+  #liveSensors .sensor{display:grid;grid-template-columns:var(--name) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:var(--spacing);padding:2px 6px}
+  #liveSensors .sensor header{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;line-height:1.14;margin:0;white-space:nowrap}
+  #liveSensors .sensor header>*{font-size:inherit}
+  #liveSensors .sensor header strong{min-width:0;font-size:1.06em}
+  #liveSensors .readings,#liveSensors .labels{grid-template-columns:repeat(3,minmax(0,1fr)) var(--wrench);gap:var(--spacing)}
+  #liveSensors .labels{padding-left:calc(7px + var(--name) + var(--spacing));font-size:10px}
+  #liveSensors .labels span:not(:last-child){text-align:center}
+  #liveSensors .axes{grid-template-columns:repeat(2,1.22em 4.68em minmax(0,1fr));line-height:1.14;gap:1px 3px}
+  #liveSensors .axes :nth-child(3n){min-width:0}
+  #liveSensors .axes :nth-child(n+10):nth-child(-n+12){order:1}
+  #liveSensors .axes :nth-child(n+4):nth-child(-n+6){order:2}
+  #liveSensors .axes :nth-child(n+13):nth-child(-n+15){order:3}
+  #liveSensors .axes :nth-child(n+7):nth-child(-n+9){order:4}
+  #liveSensors .axes :nth-child(n+16){order:5}
+  #liveSensors.w01 .readings,#liveSensors.w01 .labels{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(175px,1.65fr)}
+  #liveSensors.w01 .readings canvas{width:100%;max-width:90px}
+  #liveSensors.w01 .slip{text-align:center}
+}
+@media(min-width:1011px) and (max-width:1210px) and (max-height:1199px){
+  #liveSensors{--name:55px;--wrench:138px;font-size:9px}
+  #liveSensors .labels{font-size:9px}
+  #liveSensors .sensor{padding-inline:4px}
+  #liveSensors .labels{padding-inline:calc(5px + var(--name) + var(--spacing)) 5px}
+}
+@media(min-width:1011px) and (max-height:910px){
+  body:not(.probes) .primary{padding-block:6px;min-height:47px}
+  body:not(.probes) .context{padding-block:4px}
+  #workspace .head{padding-block:6px 3px}
+  #motion:not([hidden]){margin-top:6px;padding-top:6px}
+  #command .bar+.bar{margin-top:5px}
+  #angles{padding-block:5px}
+  #mini{padding-block:6px}
+}
+@media(min-width:1011px) and (max-height:765px){
+  #joints{padding-block:5px}
+  #joints .bar button{padding-block:3px}
+  #joints #digits section{padding-block:3px}
+  #joints #digits section div{margin-top:2px}
+  #joints #digits input[type=number]{padding-block:1px}
+  #motion select,#motion button{padding-block:4px}
+  #workspace .head{padding-block:4px 2px}
+  #liveSensors .sensor{padding-block:1px}
+  #liveSensors .axes{gap:0 3px;line-height:1.08}
+  #liveMap{padding-block:5px}
+  #liveMap output{line-height:1.5}
+  #liveMap header,#liveMap output,#liveMap output b{font-size:10px}
+  .tabs button{padding-block:4px}
+  #chart #curve{height:calc(100% - 6px)}
+  #command .bar+.bar{margin-top:4px}
+  #angles,#command #execute{padding-block:4px}
 }
