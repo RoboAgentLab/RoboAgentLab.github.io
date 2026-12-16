@@ -5,7 +5,7 @@ let mj,T,sim,world,m,d,cfg,task,renderer,scene,defaultView,overview,fingerIds,vo
 let activePanel,sessionId=0,version=0,stats,openingTarget,finished,zh=false;
 const tr=(en,cn)=>zh?cn:en;
 const position=()=>sim.tcp();
-const usesOSC=()=>cfg.family==='lib'||cfg.family==='suite';
+const usesOSC=()=>['lib','suite','zoo'].includes(cfg.family);
 function objectPositions(){
   if(sim.objects)return sim.objects();
   if(/^(fetch-reach|mw-reach(-wall)?)$/.test(cfg.id)){
@@ -300,6 +300,7 @@ function verdict(){
   return {score:ok?100:0,reason,moves:stats.moves,seconds:Math.round((performance.now()-stats.started)/1000),
     suite:task.suite,native:cfg.native,seed:cfg.seed,sourceVersion:cfg.sourceVersion,physics:mj.mj_versionString(),
     simulationSeconds:d.time-cfg.time,environmentSteps:stats.steps,judgeVersion:'browser-predicate-v1',
+    ...(cfg.family==='zoo'?{lastReward:sim.lastReward}:{}),
     check:{...v,criterion,target:cfg.target,mode:task.successMode||'final'},inputs:stats.inputs};
 }
 async function handle(req){

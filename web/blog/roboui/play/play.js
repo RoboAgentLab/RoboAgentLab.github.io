@@ -1,4 +1,4 @@
-import catalog from './catalog.js?v=12';
+import catalog from './catalog.js?v=13';
 import {controls} from './controls.js?v=4';
 
 const $=id=>document.getElementById(id);
@@ -31,7 +31,8 @@ const single=k=>!!tasks.find(t=>t.id===k)?.native;
 const suiteOf=k=>tasks.find(t=>t.id===k)?.family||'rp';
 const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
   fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue'],
-  og:['OGBench','og-cube-single-1'],lib:['LIBERO','lib-spatial-01'],suite:['robosuite','suite-lift']};
+  og:['OGBench','og-cube-single-1'],lib:['LIBERO','lib-spatial-01'],suite:['robosuite','suite-lift'],
+  zoo:['robosuite Task Zoo','zoo-tool']};
 if(!tasks.some(t=>t.id===selected))selected='lift';
 if(single(selected)&&isNative(ui))ui='sky';
 let engine, surface, enginePort, panelPort, lastPacket, status, latest;
@@ -464,6 +465,12 @@ function instructions(p){
       if(selected.startsWith('suite-pick-place'))notes.push(tr('The objects in the second bin show the target compartments. After sorting, pull the gripper away.','按第二个箱子中的样品位置分拣。放好后移开夹爪。'));
       if(selected.startsWith('suite-nut-'))notes.push(tr('Grasp a nut by its tab, lower it over the matching peg and withdraw.','夹住螺母的把手，对准对应销钉放下，再移开夹爪。'));
       notes.push(tr('Click Finish while the goal is still satisfied.','保持任务目标成立时点击结束提交。'));
+    }else if(task.family==='zoo'){
+      if(['sky','touch'].includes(p.id))notes.push(tr('Use Rx, Ry and Rz for small orientation changes.','使用 Rx、Ry、Rz 微调姿态。'));
+      if(['zoo-multi-0','zoo-multi-1','zoo-multi-5','zoo-multi-8'].includes(selected))notes.push(tr('The drawer opens during your first action. Start by opening the gripper and look at the new frame.','第一次操作时抽屉会自动打开。先开夹爪，重新观察。'));
+      if(selected==='zoo-kitchen')notes.push(tr('The stove must turn on at least once before you turn it off.','炉灶必须先打开一次，再关闭。'));
+      if(selected==='zoo-hammer')notes.push(tr('Open the drawer before picking up the hammer.','先打开抽屉，再拿锤子。'));
+      notes.push(tr('The arm stops at the first successful step. Submit with Finish.','首次成功后机械臂停止，请点击「结束并验收」。'));
     }else if(task.family==='lib'){
       notes.push(tr('One Panda arm. Open the gripper before reaching for an object. Close around it, lift, then move.','单臂 Panda。接近物体前张开夹爪，夹紧后抬起再移动。'));
       if(['sky','touch'].includes(p.id))notes.push(tr('Use Rx, Ry and Rz for small orientation changes.','使用 Rx、Ry、Rz 微调姿态。'));

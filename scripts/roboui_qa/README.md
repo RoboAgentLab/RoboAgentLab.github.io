@@ -33,3 +33,29 @@ PYTHONPATH="$PWD/scripts:$PYTHONPATH" python scripts/roboui_qa/robosuite_checks.
 ```
 
 The replay feeds each native 7D control to a fresh upstream environment in the same order. It checks the step count, records the first hit, compares final success to the browser score and exits with a failure on disagreement. Contact trajectories can diverge across platforms. Practice allows extended episodes with `ignore_done=True`. In particular, the full four-object sorting example exceeds 1,000 control steps. Practice scores should not be reported as benchmark results.
+
+## robosuite Task Zoo
+
+Install the upstream Task Zoo package from [74eab7f](https://github.com/ARISE-Initiative/robosuite-task-zoo/tree/74eab7f88214c21ca1ae8617c2b2f8d19718a9ed) with robosuite 1.4.1, MuJoCo 3.1.6, NumPy and Pillow. Use a separate environment from the robosuite 1.5.2 check. The Panda uses the supported OSC_POSE controller with a 20 Hz policy rate and seed 0.
+
+```sh
+qa=$(mktemp -d)
+export PYTHONPATH="$PWD/scripts:$PYTHONPATH"
+python scripts/export_roboui_zoo.py --snapshots "$qa/models" --traces "$qa/traces" --out "$qa/packed"
+python scripts/roboui_qa/zoo_checks.py --traces "$qa/traces"
+node scripts/check_roboui_zoo.mjs "$qa/traces"
+```
+
+The browser uses MuJoCo 3.3.8. The short traces check time as well as arm and object state. Four kitchen variants open a drawer during the first external command, so that command covers six control intervals. The kitchen fixtures check switch history separately from the final position.
+
+Use the same loopback server setup as above, also copying `zoo_waypoints.json`. Open [the Task Zoo check](http://127.0.0.1:18747/browser_trials.html?family=zoo), download its output, then run
+
+```sh
+PYTHONPATH="$PWD/scripts:$PYTHONPATH" python scripts/roboui_qa/zoo_checks.py --replay ~/Downloads/zoo-trials.json
+```
+
+Each trial replays the entire sequence of native actions. A contact can begin at a different step under a different engine. The default check flags differences in success, reward, first hit or duration. At the reference reset the hammer clears the drawer threshold at step 453 in Python and 455 in WASM, within the same push. The strict comparison reports that difference. Pass `--timing command` to additionally compare outcomes at the GUI command level. This still checks the final goal, the final native reward, the first successful GUI command and the total simulated time.
+
+A switch can finish a kitchen task on a step whose reward is still zero. The upstream environment computes the reward before updating the switch. It computes task success afterwards. The browser scores the success predicate and records the last raw reward in the export.
+
+The tool task scores contact and proximity of the cube and pot. Its demonstration picks up the cube directly. No tool-use claim is implied.

@@ -4898,6 +4898,217 @@
         "suite-set-64fedefdb2d0335a",
         "suite-set-d09caa23db404e87"
       ]
+    },
+    {
+      "id": "zoo-tool",
+      "family": "zoo",
+      "suite": "robosuite Task Zoo",
+      "native": "ToolUseEnv",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite-task-zoo",
+      "sourceVersion": "74eab7f · robosuite 1.4.1",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "assets": [
+        "zoo-set-340f4d22b2cf858e"
+      ]
+    },
+    {
+      "id": "zoo-hammer",
+      "family": "zoo",
+      "suite": "robosuite Task Zoo",
+      "native": "HammerPlaceEnv",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite-task-zoo",
+      "sourceVersion": "74eab7f · robosuite 1.4.1",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "assets": [
+        "zoo-set-648bc3b60ace2c1e"
+      ]
+    },
+    {
+      "id": "zoo-kitchen",
+      "family": "zoo",
+      "suite": "robosuite Task Zoo",
+      "native": "KitchenEnv",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite-task-zoo",
+      "sourceVersion": "74eab7f · robosuite 1.4.1",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "assets": [
+        "zoo-set-5ce5cd48243141e1",
+        "zoo-set-648bc3b60ace2c1e"
+      ]
+    },
+    {
+      "id": "zoo-multi-0",
+      "family": "zoo",
+      "suite": "robosuite Task Zoo",
+      "native": "MultitaskKitchenDomain-task0",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite-task-zoo",
+      "sourceVersion": "74eab7f · robosuite 1.4.1",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "assets": [
+        "zoo-set-340f4d22b2cf858e",
+        "zoo-set-5ce5cd48243141e1",
+        "zoo-set-648bc3b60ace2c1e"
+      ]
+    },
+    {
+      "id": "zoo-multi-1",
+      "family": "zoo",
+      "suite": "robosuite Task Zoo",
+      "native": "MultitaskKitchenDomain-task1",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite-task-zoo",
+      "sourceVersion": "74eab7f · robosuite 1.4.1",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "assets": [
+        "zoo-set-340f4d22b2cf858e",
+        "zoo-set-5ce5cd48243141e1",
+        "zoo-set-648bc3b60ace2c1e"
+      ]
+    },
+    {
+      "id": "zoo-multi-2",
+      "family": "zoo",
+      "suite": "robosuite Task Zoo",
+      "native": "MultitaskKitchenDomain-task2",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite-task-zoo",
+      "sourceVersion": "74eab7f · robosuite 1.4.1",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "assets": [
+        "zoo-set-340f4d22b2cf858e",
+        "zoo-set-5ce5cd48243141e1",
+        "zoo-set-648bc3b60ace2c1e"
+      ]
+    },
+    {
+      "id": "zoo-multi-3",
+      "family": "zoo",
+      "suite": "robosuite Task Zoo",
+      "native": "MultitaskKitchenDomain-task3",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite-task-zoo",
+      "sourceVersion": "74eab7f · robosuite 1.4.1",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "assets": [
+        "zoo-set-340f4d22b2cf858e",
+        "zoo-set-5ce5cd48243141e1",
+        "zoo-set-648bc3b60ace2c1e"
+      ]
+    },
+    {
+      "id": "zoo-multi-4",
+      "family": "zoo",
+      "suite": "robosuite Task Zoo",
+      "native": "MultitaskKitchenDomain-task4",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite-task-zoo",
+      "sourceVersion": "74eab7f · robosuite 1.4.1",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "assets": [
+        "zoo-set-340f4d22b2cf858e",
+        "zoo-set-5ce5cd48243141e1",
+        "zoo-set-648bc3b60ace2c1e"
+      ]
+    },
+    {
+      "id": "zoo-multi-5",
+      "family": "zoo",
+      "suite": "robosuite Task Zoo",
+      "native": "MultitaskKitchenDomain-task5",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite-task-zoo",
+      "sourceVersion": "74eab7f · robosuite 1.4.1",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "assets": [
+        "zoo-set-340f4d22b2cf858e",
+        "zoo-set-5ce5cd48243141e1",
+        "zoo-set-648bc3b60ace2c1e"
+      ]
+    },
+    {
+      "id": "zoo-multi-6",
+      "family": "zoo",
+      "suite": "robosuite Task Zoo",
+      "native": "MultitaskKitchenDomain-task6",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite-task-zoo",
+      "sourceVersion": "74eab7f · robosuite 1.4.1",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "assets": [
+        "zoo-set-340f4d22b2cf858e",
+        "zoo-set-5ce5cd48243141e1",
+        "zoo-set-648bc3b60ace2c1e"
+      ]
+    },
+    {
+      "id": "zoo-multi-7",
+      "family": "zoo",
+      "suite": "robosuite Task Zoo",
+      "native": "MultitaskKitchenDomain-task7",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite-task-zoo",
+      "sourceVersion": "74eab7f · robosuite 1.4.1",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "assets": [
+        "zoo-set-340f4d22b2cf858e",
+        "zoo-set-5ce5cd48243141e1",
+        "zoo-set-648bc3b60ace2c1e"
+      ]
+    },
+    {
+      "id": "zoo-multi-8",
+      "family": "zoo",
+      "suite": "robosuite Task Zoo",
+      "native": "MultitaskKitchenDomain-task8",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite-task-zoo",
+      "sourceVersion": "74eab7f · robosuite 1.4.1",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "assets": [
+        "zoo-set-340f4d22b2cf858e",
+        "zoo-set-5ce5cd48243141e1",
+        "zoo-set-648bc3b60ace2c1e"
+      ]
     }
   ],
   "files": {
@@ -6168,6 +6379,70 @@
     "suite": {
       "bytes": 7178566,
       "sha256": "e7de46ea1d3b75723126e926e5ab10390bcb62c7ead8449fc7d196ab8485ed07"
+    },
+    "zoo-tool": {
+      "bytes": 8973,
+      "sha256": "dfcfe0c79230f33cc72167a95fd0afec5dee4ed6bed45a7f2f127c017191240a"
+    },
+    "zoo-set-340f4d22b2cf858e": {
+      "bytes": 201463,
+      "sha256": "06fa35cdcabe91497fecc29b88f5cc1c3812c56ce9406d4dd7663a31cd1d437b"
+    },
+    "zoo-hammer": {
+      "bytes": 308711,
+      "sha256": "880f75ff9d3371f1ecd13e91038d78037a390a35df351f6831e64834b29ccc0c"
+    },
+    "zoo-set-648bc3b60ace2c1e": {
+      "bytes": 381507,
+      "sha256": "7f051208a298374c9d66d5dd63e1607ce7572c49dccef3b43f1f327f56214061"
+    },
+    "zoo-kitchen": {
+      "bytes": 9714,
+      "sha256": "7a901d17130639fe88d05c980d679f5097720dc5c46cf3717ebcf28cde58e1b0"
+    },
+    "zoo-set-5ce5cd48243141e1": {
+      "bytes": 529899,
+      "sha256": "3808f2483ea63b693bc24cd07c3c4824b4fb64fa99d52560a07d02af5de0c3fc"
+    },
+    "zoo-multi-0": {
+      "bytes": 10279,
+      "sha256": "6a8d1f9aae30ae263b375dba8b9850d42c7d19be5f892a4fd27c2fa51e347e33"
+    },
+    "zoo-multi-1": {
+      "bytes": 10404,
+      "sha256": "9c88727ccf6e4f23cfb800ed071e3f3e8057e38b9c02af4704af3008e76f6266"
+    },
+    "zoo-multi-2": {
+      "bytes": 10404,
+      "sha256": "64f1b41089b0ff04801025c6e6db12682de43d199ada6d26ae152206df04b436"
+    },
+    "zoo-multi-3": {
+      "bytes": 10279,
+      "sha256": "dc88c690bf1e57cfad566486458a55a2cb590351bf8823ec15c111ed5092d47e"
+    },
+    "zoo-multi-4": {
+      "bytes": 10280,
+      "sha256": "4212f9ef745d7d23695e8045fbd22a2ef2410e04ffddbca7ea7a1b88cc305cbb"
+    },
+    "zoo-multi-5": {
+      "bytes": 10280,
+      "sha256": "1ab60d0bfca62a4bec52ac298b61971283dddc796661b2acd2eed3878c1ac6ca"
+    },
+    "zoo-multi-6": {
+      "bytes": 10405,
+      "sha256": "0f80f63362951c8aaab21aee69b2df505f903338d173cf3528f8d7c919fd584d"
+    },
+    "zoo-multi-7": {
+      "bytes": 10405,
+      "sha256": "e7e19b5b705081831d3e7c5d40250917ae0e352026a02e07438a624d22da7948"
+    },
+    "zoo-multi-8": {
+      "bytes": 10402,
+      "sha256": "564173f5261c995b864f0f8f0faec724ba7a225d75324a72f2c755c2a302560e"
+    },
+    "zoo": {
+      "bytes": 7837057,
+      "sha256": "8933e46ffbd9ecff3ed0cdf8e5190eaf890746130872a1204e09e6cee21a4fab"
     }
   }
 }

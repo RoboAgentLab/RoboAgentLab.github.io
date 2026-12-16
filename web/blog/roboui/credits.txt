@@ -3874,3 +3874,35 @@ https://github.com/google-deepmind/mujoco/tree/237c17e48539b6c90bf90d3161547cbdc
 Copyright 2021 DeepMind Technologies Limited.
 The single-threaded JS bindings and WebAssembly binary are distributed
 unchanged apart from compression. Apache License 2.0, reproduced above.
+
+robosuite Task Zoo
+-----------------
+https://github.com/ARISE-Initiative/robosuite-task-zoo/tree/74eab7f88214c21ca1ae8617c2b2f8d19718a9ed
+https://github.com/ARISE-Initiative/robosuite/tree/v1.4.1
+These scenes use robosuite 1.4.1 with the upstream OSC_POSE controller
+selected for the Panda. Panda resources and controller behavior share the
+robosuite MIT grant above. Task Zoo supplies the tasks, layouts and props.
+The browser adaptation uses a fixed initial state, repacked meshes, reduced
+texture resolution and the original task-specific completion conditions.
+
+MIT License
+
+Copyright (c) 2021 ARISE Initiative
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

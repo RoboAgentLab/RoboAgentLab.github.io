@@ -4,7 +4,7 @@
 function drawWorld(T,sim){
   const {m,d,cfg}=sim;
   const family=cfg.family, isFetch=family==='fetch', isMW=family==='mw';
-  const nativeCamera=family==='lib'||family==='suite',desk=family==='desk',og=family==='og',table=nativeCamera?cfg.table:desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
+  const nativeCamera=['lib','suite','zoo'].includes(family),desk=family==='desk',og=family==='og',table=nativeCamera?cfg.table:desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
   const center=og?[.402,0,.114]:desk?[0,.666,.866]:isFetch?[slide?1.24:1.365,.79,.508]:isMW?[0,.677,.102]:[slide?.792:.63,-.012,.123];
   // Look into cabinets, housings and receptacles from the open side.
   const frontal=/^mw-(shelf|door|drawer|coffee|button|window|handle|peg-insert|pick-place-wall|push-wall|reach-wall|stick|soccer)/.test(cfg.id);
@@ -17,6 +17,10 @@ function drawWorld(T,sim){
     home.yaw=Math.atan2(z[1],z[0])*180/Math.PI;
     home.distance=(loc[2]-table-.09)/Math.max(.2,z[2]);
     for(let i=0;i<3;i++)center[i]=loc[i]-home.distance*z[i];
+  }
+  if(family==='zoo'){
+    center[0]=-.042;center[1]=cfg.rule.kind==='drawer'?.05:-.032;center[2]=.988;
+    Object.assign(home,{yaw:14,pitch:-50,distance:.963});
   }
   if(family==='suite'){
     // Frame the gripper and both bins on a landscape display. Keep the
@@ -175,6 +179,17 @@ function drawWorld(T,sim){
     });
     scene.add(goal);
   }
+  // Task Zoo draws its serving plate as an MJCF site with no collision
+  // geometry. Keep it visible in RGB and out of the depth/point selection.
+  if(family==='zoo'&&cfg.rule.kind==='kitchen'){
+    const id=sim.index(6,'ServingRegionRed_plate');
+    const box=new T.BoxGeometry(...read3(m.site_size,id).map(v=>v*2));
+    const plate=highlight(box,.92);
+    plate.position.set(...read3(d.site_xpos,id));
+    const mat=new T.Matrix4().setFromMatrix3(new T.Matrix3().fromArray(d.site_xmat,9*id).transpose());
+    plate.setRotationFromMatrix(mat);
+    scene.add(goal);
+  }
   let burner;
   if(nativeCamera&&cfg.burner){
     const [id]=cfg.burner;
@@ -182,12 +197,12 @@ function drawWorld(T,sim){
     const ring=new T.CylinderGeometry(a[0],a[0],2*a[1],48);
     ring.rotateX(Math.PI/2);
     burner=new T.Mesh(ring,new T.MeshBasicMaterial({color:0xff5233,transparent:true,opacity:.8}));
-    scene.add(burner);
+    burner.layers.set(1);scene.add(burner);
   }
   function sync(){
     if(burner){
       const [id,address]=cfg.burner;
-      burner.visible=d.qpos[address]>=.5;
+      burner.visible=family==='zoo'?sim.stoveOn:d.qpos[address]>=.5;
       burner.position.set(...read3(d.site_xpos,id));
     }
     const p=d.geom_xpos,r=d.geom_xmat;

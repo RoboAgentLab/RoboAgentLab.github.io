@@ -1328,5 +1328,65 @@
     "en": "Put the can in the matching compartment and move the hand away.",
     "zh": "将罐头放入对应的格子，移开夹爪。",
     "object": "Can"
+  },
+  "zoo-tool": {
+    "en": "Put the blue cube in the pot. You can use the L-shaped tool.",
+    "zh": "把蓝色方块放进锅中。可以借助 L 形工具。",
+    "object": "cube"
+  },
+  "zoo-hammer": {
+    "en": "Put the hammer in the drawer and close it.",
+    "zh": "将锤子收入抽屉，再关上抽屉。",
+    "object": "hammer"
+  },
+  "zoo-kitchen": {
+    "en": "Turn the stove on, put the bread in the pot, move the pot to the red serving area and turn the stove off.",
+    "zh": "打开炉灶，将面包放入锅中，移锅到红色上菜区并关火。",
+    "object": "bread"
+  },
+  "zoo-multi-0": {
+    "en": "Put the bread in the pot. Place the pot on the stove. Close the drawer.",
+    "zh": "把面包放进锅里。将锅放到炉灶上。关好抽屉。",
+    "object": "bread"
+  },
+  "zoo-multi-1": {
+    "en": "Put the bread in the pot. Move the pot to the red serving area. Close the drawer. Leave the stove off.",
+    "zh": "把面包放进锅里。把锅移到红色上菜区。关好抽屉。关火。",
+    "object": "bread"
+  },
+  "zoo-multi-2": {
+    "en": "Put the bread in the pot. Move the pot to the red serving area. Leave the stove on.",
+    "zh": "把面包放进锅里。把锅移到红色上菜区。保持开火。",
+    "object": "bread"
+  },
+  "zoo-multi-3": {
+    "en": "Put the bread in the pot. Move the pot to the red serving area.",
+    "zh": "把面包放进锅里。把锅移到红色上菜区。",
+    "object": "bread"
+  },
+  "zoo-multi-4": {
+    "en": "Put the bread in the pot. Place the pot on the stove.",
+    "zh": "把面包放进锅里。将锅放到炉灶上。",
+    "object": "bread"
+  },
+  "zoo-multi-5": {
+    "en": "Put the bread in the pot. Move the pot to the red serving area. Close the drawer.",
+    "zh": "把面包放进锅里。把锅移到红色上菜区。关好抽屉。",
+    "object": "bread"
+  },
+  "zoo-multi-6": {
+    "en": "Put the bread in the pot. Place the pot on the stove. Leave the stove on.",
+    "zh": "把面包放进锅里。将锅放到炉灶上。保持开火。",
+    "object": "bread"
+  },
+  "zoo-multi-7": {
+    "en": "Put the bread in the pot. Move the pot to the red serving area. Close the drawer. Leave the stove off.",
+    "zh": "把面包放进锅里。把锅移到红色上菜区。关好抽屉。关火。",
+    "object": "bread"
+  },
+  "zoo-multi-8": {
+    "en": "Put the bread in the pot. Move the pot to the red serving area. Close the drawer. Leave the stove off.",
+    "zh": "把面包放进锅里。把锅移到红色上菜区。关好抽屉。关火。",
+    "object": "bread"
   }
 }

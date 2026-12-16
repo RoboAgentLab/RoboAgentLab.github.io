@@ -15,9 +15,11 @@
 <a hidden download="robosuite-trials.json">Download native commands</a>
 <script type="module">
 import catalog from './play/catalog.js';
-const moves = await (await fetch('robosuite_waypoints.json')).json();
+const family = new URL(location.href).searchParams.get('family') || 'suite';
+const [name, physics] = {suite:['robosuite','3.9.0'],zoo:['zoo','3.3.8']}[family];
+const moves = await (await fetch(name + '_waypoints.json')).json();
 const runs = [], rows = [], cache = new Map();
-const tasks = catalog.tasks.filter(t => t.family === 'suite');
+const tasks = catalog.tasks.filter(t => t.family === family);
 function assert(ok, message) {
   if (!ok) throw Error(message);
 }
@@ -49,7 +51,7 @@ async function test(task, frame) {
     port.postMessage({kind, ...body}, transfer);
   });
   try {
-    const packs = await Promise.all([task.runtime, task.family, task.id, ...task.assets].map(read));
+    const packs = await Promise.all([task.runtime || 'runtime', task.family, task.id, ...task.assets].map(read));
     await call('init', {lang:'en', task:{...task,goal:task.objective.en}, packs}, packs);
     const panel = 'sky';
     let {data:{state}} = await call('switch', {panel});
@@ -72,7 +74,7 @@ async function test(task, frame) {
     state = await reset();
     for (const action of moves[task.id]) await act(action);
     const {result} = await call('finish');
-    assert(result.physics === '3.9.0' && result.native === task.native, 'Wrong profile');
+    assert(result.physics === physics && result.native === task.native, 'Wrong profile');
     runs.push(result);
     const tile = document.createElement('section');
     tile.textContent = task.id + ' · ' + result.score;
@@ -108,6 +110,7 @@ for (const task of tasks) {
   document.querySelector('h1').textContent = rows.length + ' / ' + tasks.length;
 }
 const link = document.querySelector('a');
+link.download = name + '-trials.json';
 link.href = URL.createObjectURL(new Blob([JSON.stringify(runs)], {type:'application/json'}));
 link.hidden = false;
 document.body.dataset.done = rows.every(r => r.score === 100) ? 'passed' : 'failed';

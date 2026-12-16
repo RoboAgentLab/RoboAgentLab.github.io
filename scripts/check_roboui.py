@@ -98,16 +98,19 @@ def check(site):
     pairings = check_hands(hand)
     assert index.pickers == article.pickers
     tasks, panels = index.pickers["task"], index.pickers["ui"]
-    assert (len(tasks), len(panels)) == (314, 20)
+    assert (len(tasks), len(panels)) == (326, 20)
     catalog = json.loads((play / "catalog.js").read_text().removeprefix("export default ").strip().removesuffix(";"))
     single = {t["id"] for t in catalog["tasks"] if "native" in t}
-    assert len(single) == 266 and {t["id"] for t in catalog["tasks"]} == tasks
+    assert len(single) == 278 and {t["id"] for t in catalog["tasks"]} == tasks
     libero = [t for t in catalog["tasks"] if t.get("family") == "lib"]
     assert len(libero) == len({t["native"] for t in libero}) == 130
     assert all(t.get("rotation") and t["successMode"] == "terminal" for t in libero)
     suite = [t for t in catalog["tasks"] if t.get("family") == "suite"]
     assert len(suite) == len({t["native"] for t in suite}) == 11
     assert all(t.get("rotation") and t["successMode"] == "final" for t in suite)
+    zoo = [t for t in catalog["tasks"] if t.get("family") == "zoo"]
+    assert len(zoo) == len({t["native"] for t in zoo}) == 12
+    assert all(t.get("rotation") and t["successMode"] == "terminal" for t in zoo)
     for key in catalog["hashes"]:
         assert (play / "worlds" / (key + ".pack")).is_file()
     for page in (index, article, app, hand):

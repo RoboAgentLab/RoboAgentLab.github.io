@@ -1,15 +1,18 @@
-// Operational-space pose controller for the Panda in LIBERO (1.4) and robosuite (1.5).
+// Operational-space pose controller for the Panda in LIBERO, robosuite and Task Zoo.
 // Index arrays are checked by the exporter. No IK teleport, mocap target,
 // state injection or success shortcut is used during a policy step.
 function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
-  const suite=cfg.family==='suite';
+  const suite=cfg.family==='suite',zoo=cfg.family==='zoo';
+  // Cabinet and stove joints may precede the arm. The exporter checks
+  // that the arm is a contiguous independent chain in qpos and qvel.
+  const offset=cfg.armOffset??0;
   const ee=index(6,cfg.tcp),fingerIds=cfg.fingers.map(s=>index(1,s));
   const jp=new mj.DoubleBuffer(3*m.nv),jr=new mj.DoubleBuffer(3*m.nv);
   const tcp=()=>site(cfg.tcp);
-  const opening=()=>limit((d.qpos[7]-d.qpos[8])/.08,0,1);
+  const opening=()=>limit((d.qpos[offset+7]-d.qpos[offset+8])/.08,0,1);
   const pos=(p,i)=>[p[3*i],p[3*i+1],p[3*i+2]];
   const objects=()=>suite&&cfg.rule.kind==='door'?{handle:pos(d.site_xpos,cfg.rule.handle)}:Object.fromEntries(Object.entries(cfg.bodies).map(([k,id])=>[k,pos(d.xpos,id)]));
-  const object=()=>suite?Object.values(objects())[0]:pos(d.xpos,cfg.rules[0].body??cfg.bodies[cfg.rules[0].parent]);
+  const object=()=>suite||zoo?Object.values(objects())[0]:pos(d.xpos,cfg.rules[0].body??cfg.bodies[cfg.rules[0].parent]);
   const basis=()=>Array.from(d.site_xmat.subarray(ee*9,ee*9+9));
   const matrix=(n,k=n)=>Array.from({length:n},()=>new Float64Array(k));
   const matVec=(M,v)=>M.map(row=>dot(row,v));
@@ -84,18 +87,18 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     return B.map(row=>row.subarray(n));
   }
   const J=matrix(6,7),M=matrix(7),K=matrix(6);
-  let goalRot,grip,firstHit;
+  let goalRot,grip,firstHit,stoveOn,usedStove,policySteps,lastReward;
   function control(goal,sign){
     mj.mj_jacSite(m,d,jp,jr,ee);
     for(let i=0;i<3;i++){
-      const j=i*m.nv;
+      const j=i*m.nv+offset;
       J[i].set(jp.GetView().subarray(j,j+7));
       J[i+3].set(jr.GetView().subarray(j,j+7));
     }
-    const qM=d.qM,adr=m.dof_Madr,parent=m.dof_parentid,q=d.qpos,v=d.qvel;
+    const qM=d.qM,adr=m.dof_Madr,parent=m.dof_parentid,q=d.qpos.subarray(offset),v=d.qvel.subarray(offset);
     for(let i=0;i<7;i++){
-      let k=adr[i];
-      for(let j=i;j>=0;j=parent[j])M[i][j]=M[j][i]=qM[k++];
+      let k=adr[offset+i];
+      for(let j=offset+i;j>=offset;j=parent[j])M[i][j-offset]=M[j-offset][i]=qM[k++];
     }
     const Minv=inverse(M),Y=J.map(r=>matVec(Minv,r));
     for(let i=0;i<6;i++)for(let j=0;j<=i;j++)K[i][j]=K[j][i]=dot(J[i],Y[j]);
@@ -105,7 +108,7 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     const rest=cfg.arm0.map((p,i)=>10*(p-q[i])-2*Math.sqrt(10)*v[i]);
     const nullPart=matVec(inverse(K),matVec(J,rest)),bias=d.qfrc_bias,ctrl=d.ctrl,bounds=m.actuator_ctrlrange;
     for(let i=0;i<7;i++){
-      let torque=bias[i]+dot(M[i],rest);
+      let torque=bias[offset+i]+dot(M[i],rest);
       for(let j=0;j<6;j++)torque+=J[j][i]*(wrench[j]-nullPart[j]);
       ctrl[i]=limit(torque,bounds[2*i],bounds[2*i+1]);
     }
@@ -163,14 +166,42 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
         term('move away from',o.name,1-Math.tanh(10*distance(p,tcp()))<.6)];
     });
   }
+  function zooTerms(r){
+    const term=(op,argument,met,destination=argument)=>({op,argument,destination,met});
+    const closed=()=>term('close','drawer',d.qpos[r.drawer]>-.01);
+    if(r.kind==='drawer'){
+      const [,y,z]=pos(d.xpos,r.body);
+      return [term('place','hammer',y>.22&&z>.94&&z<1,'drawer'),closed()];
+    }
+    const pot=pos(d.xpos,r.pot),touching=contact(r.a,r.b);
+    if(r.kind==='tool'){
+      const cube=pos(d.xpos,r.food);
+      return [term('touch','cube',touching,'pot'),term('align','cube',
+        Math.hypot(pot[0]-cube[0],pot[1]-cube[1])<.06&&Math.abs(pot[2]-cube[2])<.05,'pot')];
+    }
+    const i=r.variant,terms=[term('touch','bread',touching,'pot')];
+    if([0,4,6].includes(i)){
+      const [x,y,z]=pot;
+      terms.push(term('place','pot',x>.05-.08&&x<.05+.08&&y>.2-.08&&y<.2+.08&&z>.90&&z<.925,'stove'));
+    }else{
+      const target=pos(d.xpos,r.serving);
+      terms.push(term('place','pot',pot.every((v,j)=>Math.abs(v-target[j])<(j===1?.10:.05)),'serving area'));
+    }
+    if([0,1,5,7,8].includes(i))terms.push(closed());
+    if([2,6].includes(i))terms.push(term('turn on','stove',stoveOn));
+    if(i===-1)terms.push(term('used','stove',usedStove));
+    if([-1,1,7,8].includes(i))terms.push(term('turn off','stove',!stoveOn));
+    return terms;
+  }
   function evaluate(){
-    const terms=suite?suiteTerms(cfg.rule):cfg.rules.map(r=>({op:r.op,argument:r.argument,destination:r.destination,met:rule(r)}));
+    const terms=zoo?zooTerms(cfg.rule):suite?suiteTerms(cfg.rule):cfg.rules.map(r=>({op:r.op,argument:r.argument,destination:r.destination,met:rule(r)}));
     return {terms,success:terms.every(x=>x.met)};
   }
   function reset(){
     mj.mj_resetData(m,d);
     for(const [k,v] of Object.entries(cfg.state))if(v.length)d[k].set(v);
     d.time=cfg.time;goalRot=cfg.rotation0.slice();grip=0;firstHit=null;
+    stoveOn=false;usedStove=false;policySteps=0;lastReward=null;
     mj.mj_forward(m,d);
   }
   // MuJoCo 3.9 returns a vector owned by MjData. 3.3 returns a copy.
@@ -189,6 +220,26 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     if(firstHit)throw Error('The task is complete. Reset for another attempt.');
     if(raw.length!==7||!raw.every(Number.isFinite))throw Error('Expected a 7D pose and gripper command.');
     const a=cfg.scale.map((v,i)=>v*limit(raw[i],-1,1));
+    // Task Zoo opens the drawer on the first public step of these four
+    // variants. Replicate the upstream six control intervals, including
+    // its three explicit drawer updates, before checking termination.
+    const prime=zoo&&policySteps===0&&[0,1,5,8].includes(cfg.rule.variant);
+    for(let k=0;k<(prime?6:1);k++){
+      if(k>=3)d.qpos[cfg.rule.drawer]=-.10;
+      advance(raw,a);
+      // Task Zoo computes reward before updating the stove bit. It then
+      // checks task completion again after that update. Export both.
+      if(zoo)lastReward=Number(evaluate().success);
+      if(zoo&&cfg.rule.kind==='kitchen'){
+        stoveOn=d.qpos[cfg.rule.button]>=0;
+        usedStove||=stoveOn;
+      }
+    }
+    policySteps++;
+    const result=evaluate();if(!suite&&result.success)firstHit=result;
+    return result;
+  }
+  function advance(raw,a){
     let goal;
     for(let s=0;s<cfg.steps;s++){
       // Native robosuite 1.5 uses split stepping, one gripper command
@@ -204,12 +255,10 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     }
     // Native bddl_base_domain evaluates before the next mj_forward.
     checkWarnings();
-    const result=evaluate();if(!suite&&result.success)firstHit=result;
-    return result;
   }
   reset();
   return {cfg,m,d,index,reset,step,tcp,basis,rotateBy,rotationError,object,objects,opening,evaluate,
-    fingerIds,get firstHit(){return firstHit},get gripCommand(){return (1+grip)*.5},
+    fingerIds,get lastReward(){return lastReward},get stoveOn(){return stoveOn},get firstHit(){return firstHit},get gripCommand(){return (1+grip)*.5},
     dispose(){jp.delete();jr.delete();d.delete();m.delete()}};
 }
 
