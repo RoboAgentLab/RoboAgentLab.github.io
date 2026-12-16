@@ -87,6 +87,11 @@ def selection(items, default):
             suite = row["suite"]
             key = (suite, suite) if suite == "robo-panda" or "native" in row else (suite + " inspired", suite + " 灵感任务")
             en, zh = row["en"], row["zh"]
+            if row.get("family") == "lib":
+                _, suite_id, number = row["id"].split("-")
+                label = "LIBERO-" + suite_id.title()
+                key = (label, label)
+                en, zh = (number + " · " + row["objective"][lang] for lang in ("en", "zh"))
         selected = " selected" if row["id"] == default else ""
         if "native" in row:
             selected += " data-single"
@@ -129,7 +134,8 @@ def build_worlds(source, target):
     worlds = []
     for item in manifest["tasks"]:
         goal = goals[item["id"]]
-        assert item["id"] in hashes and item["family"] in hashes
+        keys = [item["id"], item["family"], *item.get("assets", [])]
+        assert len(set(keys)) == len(keys) and all(k in hashes for k in keys)
         assert not re.search(r"[\u3400-\u9fff]", goal["en"])
         worlds.append(dict(**item, en=item["native"], zh=item["native"], object=goal["object"],
                            objective={"en": goal["en"], "zh": goal["zh"]}))
@@ -155,7 +161,7 @@ def build_cases(source, target, panels):
                 raise ValueError(f"Non-English prompt or title in {entry['id']}")
     if {row["id"] for row in controls} != panels | {"rp-xyz", "rp-drag"}:
         raise ValueError("Interface choices do not match panel files")
-    if (len(tasks), len(controls)) != (173, 20):
+    if (len(tasks), len(controls)) != (303, 20):
         raise ValueError("Update the article, case list and labels for the new catalog")
     for dest in (target.parent.parent / "index.html", target.parent / "index.html"):
         page = dest.read_text(encoding="utf-8")
@@ -259,6 +265,7 @@ def assemble(root: Path, out: Path):
     world = "\n".join((source / "mujoco" / file).read_text(encoding="utf-8") for file in modules)
     world = swap(world, "import {deskDriver} from './desk.mjs';", (source / "mujoco/desk.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {ogDriver} from './og.mjs';", (source / "mujoco/og.mjs").read_text(encoding="utf-8"))
+    world = swap(world, "import {oscDriver} from './osc.mjs';", (source / "mujoco/osc.mjs").read_text(encoding="utf-8"))
     shell = ('<!doctype html><html lang="en"><head><meta charset="utf-8">' + engine_tag + NOTICE +
              '<title>MuJoCo</title></head><body><script type="module">\n' +
              common + world + '\n</script></body></html>')

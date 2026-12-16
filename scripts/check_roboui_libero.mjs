@@ -1,0 +1,57 @@
+// Run each scene in a fresh WASM instance as the page does. The browser
+// adapter and these tests import precisely the same controller and predicates.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+
+const [dir,key]=process.argv.slice(2);
+if(!dir)throw Error('Supply a directory of native LIBERO test traces.');
+const text=path=>JSON.parse(readFileSync(path,'utf8'));
+const delta=(a,b)=>a.reduce((d,v,i)=>Math.max(d,Math.abs(v-b[i])),0);
+if(!key){
+  const tasks=text(new URL('../playground/mujoco/packs/index.json',import.meta.url)).tasks.filter(t=>t.family==='lib');
+  assert.equal(tasks.length,130);
+  const rows=tasks.map(t=>JSON.parse(execFileSync(process.execPath,[fileURLToPath(import.meta.url),dir,t.id],{encoding:'utf8'})));
+  console.log(JSON.stringify({tested:rows.length,steps:rows.reduce((n,r)=>n+r.steps,0),checks:rows.reduce((n,r)=>n+r.checks,0),
+    maxTcp:Math.max(...rows.map(r=>r.tcp)),maxJoint:Math.max(...rows.map(r=>r.arm)),maxActuator:Math.max(...rows.map(r=>r.u)),
+    maxArena:Math.max(...rows.map(r=>r.arena)),rows},null,2));
+}else{
+  const {mj,pack,manifest}=await import('./roboui_qa/wasm.mjs');
+  const {installModel}=await import('../playground/mujoco/physics.mjs');
+  const meta=manifest.tasks.find(x=>x.id===key);
+  const files=new Map(pack('lib'));
+  for(const part of meta.assets)for(const [k,v] of pack(part))files.set(k,v);
+  const s=installModel(mj,files,pack(key));
+  const out={id:key,tcp:0,q:0,arm:0,u:0,steps:0,checks:0};
+  function check(r,where){
+    const v=s.evaluate();
+    assert.deepEqual(v.terms.map(x=>x.met),r.rules,key+' predicate mismatch at '+where);
+    assert.equal(v.success,r.hit,key+' goal mismatch at '+where);
+  }
+  for(const r of text(join(dir,key+'.json'))){
+    if(r.action){s.step(r.action);out.steps++}
+    check(r,'step '+out.steps);
+    out.tcp=Math.max(out.tcp,delta(r.xyz,s.tcp()));
+    out.arm=Math.max(out.arm,delta(r.q.slice(0,9),s.d.qpos));
+    out.u=Math.max(out.u,delta(r.u,s.d.ctrl));
+    out.q=Math.max(out.q,delta(r.q,s.d.qpos));
+  }
+  out.arena=Number(s.d.maxuse_arena);
+  assert.ok(out.tcp<1e-5&&out.arm<1e-4&&out.u<1e-3&&out.q<1e-4,key+' trajectory drift');
+  // Isolated tests of goal evaluation, never played as successful trajectories.
+  const checks=text(join(dir,key+'.checks.json'));
+  assert.ok(checks.some(t=>t.hit)&&checks.some(t=>!t.hit),key+' needs both cases');
+  for(const [i,r] of checks.entries()){
+    s.reset();
+    s.d.qpos.set(r.q);
+    mj.mj_forward(s.m,s.d);
+    check(r,'fixture '+i);
+    out.checks++;
+  }
+  s.reset();
+  assert.ok(!s.evaluate().success&&!s.firstHit);
+  s.dispose();
+  console.log(JSON.stringify(out));
+}

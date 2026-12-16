@@ -90,10 +90,12 @@ function touchReadings(){
         const row=hit.efc_address;
         if(row<0||forces[row]<=1e-6)continue;
         for(const body of [bodies[hit.geom1],bodies[hit.geom2]]){
-          const i=fingerIds.indexOf(body);
+          // Some Panda models attach the contact pads to fixed child bodies.
+          let i=fingerIds.indexOf(body);
+          if(i<0&&m.body_jntnum[body]===0)i=fingerIds.indexOf(m.body_parentid[body]);
           if(i<0)continue;
-          const p=hit.pos, origin=slice3(d.xpos,body), R=d.xmat;
-          const local=k=>origin.reduce((a,n,l)=>a+(p[l]-n)*R[body*9+l*3+k],0);
+          const padBody=fingerIds[i],p=hit.pos,origin=slice3(d.xpos,padBody),R=d.xmat;
+          const local=k=>origin.reduce((a,n,l)=>a+(p[l]-n)*R[padBody*9+l*3+k],0);
           const u=clamp(.5+local(0)/.024,0,1), v=clamp(1-(local(2)-.032)/.026,0,1);
           pads[i].force+=forces[row];pads[i].contacts.push({u,v,force:forces[row]});
         }

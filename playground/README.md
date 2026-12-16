@@ -35,7 +35,7 @@ On **Lift the tray** and **Lift a block**, the exported `liftCheck` records the 
 
 ### Single-arm scenes
 
-The manifests in `mujoco/packs/index.json` and `mujoco/goals.json` cover Meta-World v3, Gymnasium Robotics Fetch v4, Panda MuJoCo Gym sparse v0, RoboDesk 1.0.0 and OGBench 1.2.2. The parent verifies each download against SHA-256 and passes the engine, family assets and task data to the sandbox. Projects share the runtime. Each family stores shared models once. The browser receives no scripted policies, solution paths or Python.
+The manifests in `mujoco/packs/index.json` and `mujoco/goals.json` cover Meta-World v3, Gymnasium Robotics Fetch v4, Panda MuJoCo Gym sparse v0, RoboDesk 1.0.0, OGBench 1.2.2 and LIBERO. The parent verifies each download against SHA-256 and passes the engine, family assets and task data to the sandbox. Projects share the runtime. Each family stores shared models once. The browser receives no scripted policies, solution paths or Python.
 
 For a rebuild, use a separate Python 3.11 environment with MuJoCo 3.3.7, metaworld 3.0.0 and gymnasium-robotics 1.4.2. Put checkout `e9881d993234875ee1d55d717176bf7999bdb583` of [Panda MuJoCo Gym](https://github.com/zichunxx/panda_mujoco_gym) on PYTHONPATH. Run from the repository root with Node 22 or newer.
 
@@ -65,6 +65,20 @@ node scripts/check_roboui_ogbench.mjs /tmp/roboui-og
 ~~~
 
 The WASM driver commands the UR5e and 2F-85 through joint actuators. Colored cube outlines and target rings are RGB annotations, excluded from depth picking. The first successful pre-action check ends the scene. Browser practice omits the Gym time limit. The regression test replays physical waypoint targets with position feedback within the registered horizons. It compares the button states and termination step, and checks the predicate separately on reference states. These scripted trials do not measure agent performance.
+
+### LIBERO
+
+Use the [upstream checkout](https://github.com/Lifelong-Robot-Learning/LIBERO/tree/8f1084e3132a39270c3a13ebe37270a43ece2a01) with robosuite 1.4.0, MuJoCo 3.2.3, Pillow and the matching LIBERO configuration. The five suites share one canonical reset per BDDL definition (seed 42). Practice scores apply to that reset only. This does not reproduce a distribution of benchmark evaluation trials.
+
+~~~sh
+python scripts/export_roboui_libero.py --snapshots /tmp/lib-scenes --traces /tmp/lib-traces
+PYTHONPATH="scripts:$PYTHONPATH" python scripts/roboui_qa/libero_checks.py --snapshots /tmp/lib-scenes --traces /tmp/lib-traces
+node scripts/check_roboui_libero.mjs /tmp/lib-traces
+~~~
+
+Only the packaged scenes and metadata belong in the site. Local snapshots reference the exporting machine's asset paths. The exporter shares identical resources across task subsets, preserves mesh geometry and uses display textures up to 512 pixels. The sandbox compiles the scene with a 64 MiB dynamic arena and treats engine warnings as errors. The Panda receives 20 Hz actions through the 6D pose controller, including the signed gripper command. Each action advances 25 physics steps. Scoring uses the conjunction of the BDDL predicates on the same step, then stops motion.
+
+The test suite compares arm motion, actuator controls and object state against native trajectories. It also evaluates positive and negative static fixtures separately. Those fixtures are never shipped as solutions. To compare a manual run, use the normalized actions in the downloaded attempt, in order, on the same native reset.
 
 ### Two-arm scenes and controls
 

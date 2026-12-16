@@ -3567,3 +3567,267 @@ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
 ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+LIBERO · browser practice environments
+---------------------------------------
+https://github.com/Lifelong-Robot-Learning/LIBERO/tree/8f1084e3132a39270c3a13ebe37270a43ece2a01
+Lifelong Robot Learning, 2023. LIBERO Spatial, Object, Goal, 10 and 90.
+Original BDDL goal descriptions, scene layouts and simulation resources from
+LIBERO. Browser adaptations use one seeded reset, MuJoCo WebAssembly, an
+independent operational-space controller and a Three.js display. Pack names,
+model file references, texture resolution and memory allocation are adapted.
+This is a practice interface and is not an official benchmark evaluation.
+Upstream dataset attribution (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Original object sources include Google Scanned Objects, NVIDIA HOPE and the
+objects distributed in LIBERO's turbosquid_objects directory. Source filenames
+follow below. Asset-specific terms remain with the respective creators.
+
+MIT License
+
+Copyright (c) 2023 Lifelong Robot Learning
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+robosuite 1.4.0 (Panda resources and control behavior)
+https://github.com/ARISE-Initiative/robosuite/tree/v1.4.0
+
+MIT License
+
+Copyright (c) 2022 Stanford Vision and Learning Lab and UT Robot Perception and Learning Lab
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+This software includes the partial implementation of Deepmind Mujoco https://github.com/deepmind/mujoco.
+Deepmind Mujoco is licensed under the Apache License, Version 2.0 (the "License");
+you may not use the files except in compliance with the License.
+
+You may obtain a copy of the License at
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Model and texture paths relative to the corresponding source distribution
+
+libero/libero/assets/articulated_objects/flat_stove/metal.png
+libero/libero/assets/articulated_objects/flat_stove/stove_burner/burnerplate.stl
+libero/libero/assets/articulated_objects/flat_stove/stove_knob_base/visual/stove_knob_base_vis.msh
+libero/libero/assets/articulated_objects/flat_stove/stove_knob_button/visual/stove_knob_button_vis.msh
+libero/libero/assets/articulated_objects/meshes/microwave/micro.stl
+libero/libero/assets/articulated_objects/meshes/microwave/microbutton.stl
+libero/libero/assets/articulated_objects/meshes/microwave/microdoor.stl
+libero/libero/assets/articulated_objects/meshes/microwave/microfeet.stl
+libero/libero/assets/articulated_objects/meshes/microwave/microhandle.stl
+libero/libero/assets/articulated_objects/meshes/microwave/microwindow.stl
+libero/libero/assets/articulated_objects/textures/metal1.png
+libero/libero/assets/articulated_objects/white_cabinet/metal.png
+libero/libero/assets/articulated_objects/white_cabinet/white_cabinet_base/visual/white_cabinet_base_vis.msh
+libero/libero/assets/articulated_objects/white_cabinet/white_cabinet_bottom/visual/white_cabinet_bottom_vis.msh
+libero/libero/assets/articulated_objects/white_cabinet/white_cabinet_bottom_handle/visual/white_cabinet_bottom_handle_vis.msh
+libero/libero/assets/articulated_objects/white_cabinet/white_cabinet_middle/visual/white_cabinet_middle_vis.msh
+libero/libero/assets/articulated_objects/white_cabinet/white_cabinet_middle_handle/visual/white_cabinet_middle_handle_vis.msh
+libero/libero/assets/articulated_objects/white_cabinet/white_cabinet_top/visual/white_cabinet_top_vis.msh
+libero/libero/assets/articulated_objects/white_cabinet/white_cabinet_top_handle/visual/white_cabinet_top_handle_vis.msh
+libero/libero/assets/articulated_objects/white_cabinet/white_wood.png
+libero/libero/assets/articulated_objects/wooden_cabinet/dark_fine_wood.png
+libero/libero/assets/articulated_objects/wooden_cabinet/metal.png
+libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_base/visual/wooden_cabinet_base_vis.msh
+libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_bottom/visual/wooden_cabinet_bottom_vis.msh
+libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_bottom_handle/visual/wooden_cabinet_bottom_handle_vis.msh
+libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle/visual/wooden_cabinet_middle_vis.msh
+libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle_handle/visual/wooden_cabinet_middle_handle_vis.msh
+libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top/visual/wooden_cabinet_top_vis.msh
+libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top_handle/visual/wooden_cabinet_top_handle_vis.msh
+libero/libero/assets/scenes/../textures/gray_ceramic_tile.png
+libero/libero/assets/scenes/../textures/light-gray-floor-tile.png
+libero/libero/assets/scenes/../textures/light-gray-plaster.png
+libero/libero/assets/scenes/../textures/martin_novak_wood_table.png
+libero/libero/assets/scenes/../textures/seamless_wood_planks_floor.png
+libero/libero/assets/scenes/../textures/yellow_linen_wall_texture.png
+libero/libero/assets/scenes/black_book/black_book_texture.png
+libero/libero/assets/scenes/black_book/visual/black_book_vis.msh
+libero/libero/assets/scenes/desk/desk_texture.png
+libero/libero/assets/scenes/desk/visual/desk_vis.msh
+libero/libero/assets/scenes/floor_lamp/lamp_texture.png
+libero/libero/assets/scenes/floor_lamp/visual/floor_lamp_vis.msh
+libero/libero/assets/scenes/fridge/metal.png
+libero/libero/assets/scenes/fridge/visual/fridge_vis.msh
+libero/libero/assets/scenes/kitchen_background/kitchen_background.png
+libero/libero/assets/scenes/kitchen_background/visual/kitchen_background_vis.msh
+libero/libero/assets/scenes/kitchen_background_hot_pot/visual/kitchen_background_hot_pot_vis.msh
+libero/libero/assets/scenes/kitchen_background_pot/kitchen_background_pot.png
+libero/libero/assets/scenes/kitchen_background_pot/visual/kitchen_background_pot_vis.msh
+libero/libero/assets/scenes/kitchen_background_stove/kitchen_background_stove.png
+libero/libero/assets/scenes/kitchen_background_stove/visual/kitchen_background_stove_vis.msh
+libero/libero/assets/scenes/living_room/living_room_wall_unit.png
+libero/libero/assets/scenes/living_room/visual/living_room_vis.msh
+libero/libero/assets/scenes/living_room_table/living_room_table_texture.png
+libero/libero/assets/scenes/living_room_table/visual/living_room_table_vis.msh
+libero/libero/assets/scenes/office_book_shelf/ceramic.png
+libero/libero/assets/scenes/office_book_shelf/visual/office_book_shelf_vis.msh
+libero/libero/assets/scenes/plant/plant_texture.png
+libero/libero/assets/scenes/plant/visual/plant_vis.msh
+libero/libero/assets/scenes/study_wall_painting/study_wall_painting.png
+libero/libero/assets/scenes/study_wall_painting/visual/study_wall_painting_vis.msh
+libero/libero/assets/scenes/wall_decoration/visual/wall_decoration_vis.msh
+libero/libero/assets/scenes/wall_decoration/wall_decoration_texture.png
+libero/libero/assets/stable_hope_objects/alphabet_soup/texture_map.png
+libero/libero/assets/stable_hope_objects/alphabet_soup/visual/textured_vis.msh
+libero/libero/assets/stable_hope_objects/bbq_sauce/texture_map.png
+libero/libero/assets/stable_hope_objects/bbq_sauce/visual/bbq_sauce_vis.msh
+libero/libero/assets/stable_hope_objects/butter/texture_map.png
+libero/libero/assets/stable_hope_objects/butter/visual/butter_vis.msh
+libero/libero/assets/stable_hope_objects/chocolate_pudding/texture_map.png
+libero/libero/assets/stable_hope_objects/chocolate_pudding/visual/textured_vis.msh
+libero/libero/assets/stable_hope_objects/cookies/texture_map.png
+libero/libero/assets/stable_hope_objects/cookies/visual/cookies_vis.msh
+libero/libero/assets/stable_hope_objects/cream_cheese/texture_map.png
+libero/libero/assets/stable_hope_objects/cream_cheese/visual/cream_cheese_vis.msh
+libero/libero/assets/stable_hope_objects/ketchup/texture_map.png
+libero/libero/assets/stable_hope_objects/ketchup/visual/textured_vis.msh
+libero/libero/assets/stable_hope_objects/milk/texture_map.png
+libero/libero/assets/stable_hope_objects/milk/visual/textured_vis.msh
+libero/libero/assets/stable_hope_objects/new_salad_dressing/texture_map.png
+libero/libero/assets/stable_hope_objects/new_salad_dressing/visual/textured_vis.msh
+libero/libero/assets/stable_hope_objects/orange_juice/texture_map.png
+libero/libero/assets/stable_hope_objects/orange_juice/visual/textured_vis.msh
+libero/libero/assets/stable_hope_objects/salad_dressing/texture_map.png
+libero/libero/assets/stable_hope_objects/salad_dressing/visual/textured_vis.msh
+libero/libero/assets/stable_hope_objects/tomato_sauce/texture_map.png
+libero/libero/assets/stable_hope_objects/tomato_sauce/visual/textured_vis.msh
+libero/libero/assets/stable_scanned_objects/akita_black_bowl/texture.png
+libero/libero/assets/stable_scanned_objects/akita_black_bowl/visual/akita_black_bowl_vis.msh
+libero/libero/assets/stable_scanned_objects/basket/texture.png
+libero/libero/assets/stable_scanned_objects/basket/visual/basket_vis.msh
+libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/texture.png
+libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/visual/chefmate_8_frypan_vis.msh
+libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/texture.png
+libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/visual/glazed_rim_porcelain_ramekin_vis.msh
+libero/libero/assets/stable_scanned_objects/plate/texture.png
+libero/libero/assets/stable_scanned_objects/plate/visual/model_vis.msh
+libero/libero/assets/stable_scanned_objects/white_bowl/texture.png
+libero/libero/assets/stable_scanned_objects/white_bowl/visual/model_vis.msh
+libero/libero/assets/turbosquid_objects/black_book/black_book_texture.png
+libero/libero/assets/turbosquid_objects/black_book/visual/black_book_vis.msh
+libero/libero/assets/turbosquid_objects/desk_caddy/desk_caddy_texture.png
+libero/libero/assets/turbosquid_objects/desk_caddy/visual/desk_caddy_vis.msh
+libero/libero/assets/turbosquid_objects/moka_pot/metal_diff.png
+libero/libero/assets/turbosquid_objects/moka_pot/rubber_black.png
+libero/libero/assets/turbosquid_objects/moka_pot/visual/moka_pot_body_vis.msh
+libero/libero/assets/turbosquid_objects/moka_pot/visual/moka_pot_handle_vis.msh
+libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug_texture.png
+libero/libero/assets/turbosquid_objects/porcelain_mug/visual/porcelain_mug_vis.msh
+libero/libero/assets/turbosquid_objects/red_coffee_mug/red_coffee_mug_texture.png
+libero/libero/assets/turbosquid_objects/red_coffee_mug/visual/red_coffee_mug_vis.msh
+libero/libero/assets/turbosquid_objects/white_yellow_mug/visual/white_yellow_mug_vis.msh
+libero/libero/assets/turbosquid_objects/white_yellow_mug/white_yellow_mug_texture.png
+libero/libero/assets/turbosquid_objects/wine_bottle/cork_texture.png
+libero/libero/assets/turbosquid_objects/wine_bottle/label_wine.png
+libero/libero/assets/turbosquid_objects/wine_bottle/visual/wine_bottle_red_cork_vis.msh
+libero/libero/assets/turbosquid_objects/wine_bottle/visual/wine_bottle_red_logo_vis.msh
+libero/libero/assets/turbosquid_objects/wine_bottle/visual/wine_bottle_red_main_vis.msh
+libero/libero/assets/turbosquid_objects/wine_rack/light-wood.png
+libero/libero/assets/turbosquid_objects/wine_rack/mahogany.png
+libero/libero/assets/turbosquid_objects/wine_rack/visual/wine_rack_planes_vis.msh
+libero/libero/assets/turbosquid_objects/wine_rack/visual/wine_rack_stand_vis.msh
+libero/libero/assets/turbosquid_objects/wine_rack/visual/wine_rack_stoppers_vis.msh
+libero/libero/assets/turbosquid_objects/wooden_tray/crate_mat_BaseColor.png
+libero/libero/assets/turbosquid_objects/wooden_tray/visual/wooden_tray_vis.msh
+libero/libero/assets/turbosquid_objects/wooden_two_layer_shelf/dark_fine_wood.png
+libero/libero/assets/turbosquid_objects/wooden_two_layer_shelf/visual/wooden_two_layer_shelf_vis.msh
+libero/libero/assets/turbosquid_objects/yellow_book/visual/yellow_book_vis.msh
+libero/libero/assets/turbosquid_objects/yellow_book/yellow_book.png
+robosuite/models/assets/grippers/meshes/panda_gripper/finger.stl
+robosuite/models/assets/grippers/meshes/panda_gripper/finger_longer.stl
+robosuite/models/assets/grippers/meshes/panda_gripper/finger_vis.stl
+robosuite/models/assets/grippers/meshes/panda_gripper/hand.stl
+robosuite/models/assets/grippers/meshes/panda_gripper/hand_vis.stl
+robosuite/models/assets/mounts/meshes/rethink_mount/pedestal.stl
+robosuite/models/assets/robots/panda/meshes/link0.stl
+robosuite/models/assets/robots/panda/meshes/link1.stl
+robosuite/models/assets/robots/panda/meshes/link2.stl
+robosuite/models/assets/robots/panda/meshes/link3.stl
+robosuite/models/assets/robots/panda/meshes/link4.stl
+robosuite/models/assets/robots/panda/meshes/link5.stl
+robosuite/models/assets/robots/panda/meshes/link6.stl
+robosuite/models/assets/robots/panda/meshes/link7.stl
+robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_0.obj
+robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_1.obj
+robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_10.obj
+robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_11.obj
+robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_2.obj
+robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_3.obj
+robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_4.obj
+robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_5.obj
+robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_6.obj
+robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_7.obj
+robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_8.obj
+robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_9.obj
+robosuite/models/assets/robots/panda/obj_meshes/link1_vis/link1_vis.obj
+robosuite/models/assets/robots/panda/obj_meshes/link2_vis/link2_vis.obj
+robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_0.obj
+robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_1.obj
+robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_2.obj
+robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_3.obj
+robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_0.obj
+robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_1.obj
+robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_2.obj
+robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_3.obj
+robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_0.obj
+robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_1.obj
+robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_2.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_0.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_1.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_10.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_11.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_12.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_13.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_14.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_15.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_16.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_2.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_3.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_4.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_5.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_6.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_7.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_8.obj
+robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_9.obj
+robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_0.obj
+robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_1.obj
+robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_2.obj
+robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_3.obj
+robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_4.obj
+robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_5.obj
+robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_6.obj
+robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_7.obj

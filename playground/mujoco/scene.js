@@ -4,12 +4,20 @@
 function drawWorld(T,sim){
   const {m,d,cfg}=sim;
   const family=cfg.family, isFetch=family==='fetch', isMW=family==='mw';
-  const desk=family==='desk',og=family==='og',table=desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
+  const libero=family==='lib',desk=family==='desk',og=family==='og',table=libero?cfg.table:desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
   const center=og?[.402,0,.114]:desk?[0,.666,.866]:isFetch?[slide?1.24:1.365,.79,.508]:isMW?[0,.677,.102]:[slide?.792:.63,-.012,.123];
   // Look into cabinets, housings and receptacles from the open side.
   const frontal=/^mw-(shelf|door|drawer|coffee|button|window|handle|peg-insert|pick-place-wall|push-wall|reach-wall|stick|soccer)/.test(cfg.id);
   const home=og?{yaw:0,pitch:cfg.kind==='scene'?-48:-57,distance:cfg.kind==='scene'?1.02:.94}:desk?{yaw:-115,pitch:-51,distance:1.46}:{yaw:isMW?(frontal?-42:12):slide?-52:15,pitch:isMW?-47:-40,
     distance:isFetch?(slide?1.27:.93):isMW?1.04:.91};
+  if(libero){
+    const k=cfg.camera,R=d.cam_xmat,loc=read3(d.cam_xpos,k);
+    const z=[2,5,8].map(i=>R[k*9+i]);
+    home.pitch=-Math.asin(z[2])*180/Math.PI;
+    home.yaw=Math.atan2(z[1],z[0])*180/Math.PI;
+    home.distance=(loc[2]-table-.09)/Math.max(.2,z[2]);
+    for(let i=0;i<3;i++)center[i]=loc[i]-home.distance*z[i];
+  }
   const scene = new T.Scene();
   scene.background=new T.Color(0xd6dfea);
   const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',alpha:false});
@@ -88,7 +96,7 @@ function drawWorld(T,sim){
   }
   for(let i=0;i<m.ngeom;i++){
     // Native default group visibility. Avoid duplicate collision approximations.
-    if(m.geom_group[i]>2||m.body_mocapid[m.geom_bodyid[i]]>=0)continue;
+    if((libero?m.geom_group[i]!==1:m.geom_group[i]>2)||m.body_mocapid[m.geom_bodyid[i]]>=0)continue;
     const mat=m.geom_matid[i],type=m.geom_type[i];
     const explicit=Array.from(m.geom_rgba.subarray(i*4,i*4+4));
     const useMaterial=mat>=0&&explicit.every((c,j)=>c===(j===3?1:.5));
@@ -100,7 +108,8 @@ function drawWorld(T,sim){
       const map=mat>=0?texture(m.mat_texid[numRoles*mat+1],mat,type):null;
       const color=new T.Color().setRGB(...rgba.slice(0,3)).convertSRGBToLinear();
       // Preserve contrast on Fetch's nearly white table and fingers.
-      if(desk)color.setRGB(...rgba.slice(0,3).map(x=>.65*Math.min(x,1))).convertSRGBToLinear();
+      if(libero)color.multiplyScalar(.55);
+      else if(desk)color.setRGB(...rgba.slice(0,3).map(x=>.65*Math.min(x,1))).convertSRGBToLinear();
       else if(isFetch&&type===6&&m.geom_size[i*3]>.15)color.multiplyScalar(.48);
       else if(isFetch)color.multiplyScalar(.78);
       if(map&&!useMaterial&&type!==0)color.lerp(new T.Color(0xffffff),.1);
@@ -158,7 +167,21 @@ function drawWorld(T,sim){
     });
     scene.add(goal);
   }
+  let burner;
+  if(libero&&cfg.burner){
+    const [id]=cfg.burner;
+    const a=Array.from(m.site_size.subarray(3*id,3*id+3));
+    const ring=new T.CylinderGeometry(a[0],a[0],2*a[1],48);
+    ring.rotateX(Math.PI/2);
+    burner=new T.Mesh(ring,new T.MeshBasicMaterial({color:0xff5233,transparent:true,opacity:.8}));
+    scene.add(burner);
+  }
   function sync(){
+    if(burner){
+      const [id,address]=cfg.burner;
+      burner.visible=d.qpos[address]>=.5;
+      burner.position.set(...read3(d.site_xpos,id));
+    }
     const p=d.geom_xpos,r=d.geom_xmat;
     for(const [i,part] of parts){
       if(og&&(lit.has(i)||cfg.handles?.includes(m.geom_matid[i]))){

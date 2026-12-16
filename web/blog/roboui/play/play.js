@@ -1,4 +1,4 @@
-import catalog from './catalog.js?v=10';
+import catalog from './catalog.js?v=11';
 import {controls} from './controls.js?v=4';
 
 const $=id=>document.getElementById(id);
@@ -31,7 +31,7 @@ const single=k=>!!tasks.find(t=>t.id===k)?.native;
 const suiteOf=k=>tasks.find(t=>t.id===k)?.family||'rp';
 const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
   fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue'],
-  og:['OGBench','og-cube-single-1']};
+  og:['OGBench','og-cube-single-1'],lib:['LIBERO','lib-spatial-01']};
 if(!tasks.some(t=>t.id===selected))selected='lift';
 if(single(selected)&&isNative(ui))ui='sky';
 let engine, surface, enginePort, panelPort, lastPacket, status, latest;
@@ -82,6 +82,12 @@ function refreshTasks(){
   $('suite').value=suite;
   for(const t of tasks){
     if((t.family||'rp')!==suite)continue;
+    if(t.family==='lib'){
+      const [_,suiteLabel,number]=t.id.split('-');
+      const group='LIBERO-'+suiteLabel.charAt(0).toUpperCase()+suiteLabel.slice(1);
+      (groups[group]??=[]).push([t.id,group+' '+number+' · '+t.goal]);
+      continue;
+    }
     const label=t.family==='og'?t.suite+' · '+t.native.split('-singletask-')[0]:t.native?t.suite+' · '+t.robot:t.suite==='robo-panda'?'robo-panda':t.suite+tr(' inspired',' 灵感任务');
     (groups[label]??=[]).push([t.id,t.family==='og'?t.id.slice(3,-2)+' · '+t.name:t.title]);
   }
@@ -301,7 +307,7 @@ window.addEventListener('message',e=>{
       if(actual!==hash)throw Error('Asset version mismatch. Reload this page.');
       return bytes;
     };
-    Promise.all(['runtime',task.family,task.id].map(load)).then(packs=>{
+    Promise.all(['runtime',task.family,task.id,...(task.assets||[])].map(load)).then(packs=>{
       if(port===enginePort)port.postMessage({kind:'init',lang,task,packs},packs);
     }).catch(e=>{if(port===enginePort)fail(e.message)});
   }
@@ -349,6 +355,7 @@ function review(){
   textBlock(status.goal);
   if(taskOpt(selected).successMode==='once')textBlock(tr('RoboDesk records the first time the goal is reached during this attempt.','RoboDesk 在本轮内首次达到目标时即记录成功。'),'small');
   else if(taskOpt(selected).successMode==='pre')textBlock(tr('OGBench stops at the first successful pre-action check.','OGBench 每步动作开始前检查目标，首次成功时停止。'),'small');
+  else if(taskOpt(selected).successMode==='terminal')textBlock(tr('LIBERO ends when all goal conditions hold in the same step.','LIBERO 在所有目标条件同时成立时结束。'),'small');
   else if(single(selected))textBlock(tr('This fixed-layout practice uses the original task’s success condition at submission.','本次固定布局练习按提交时的状态检查原任务成功条件。'),'small');
   else textBlock(tr('Wait until the motion you want to score has settled. The native robo-panda judge checks the simulation when you confirm.',
     '等待动作完成再确认。robo-panda 的原生判定会在你确认时读取当前仿真状态。'),'small');
@@ -452,6 +459,10 @@ function instructions(p){
       if(selected.startsWith('og-scene'))notes.push(tr('The left switch controls the drawer, the right controls the window. Red locks the handle. White unlocks it.','左侧按钮控制抽屉，右侧控制窗户。红色锁定，白色解锁。'));
       if(selected.startsWith('og-puzzle'))notes.push(tr('Close the gripper to press. Raise it clear of the button before moving sideways.','合拢夹爪后按下，横移前先抬起离开按钮。'));
       notes.push(tr('The arm stops when OGBench detects success. Submit with Finish.','OGBench 判定成功后机械臂停止，请点击「结束并验收」。'));
+    }else if(task.family==='lib'){
+      notes.push(tr('One Panda arm. Open the gripper before reaching for an object. Close around it, lift, then move.','单臂 Panda。接近物体前张开夹爪，夹紧后抬起再移动。'));
+      if(['sky','touch'].includes(p.id))notes.push(tr('Use Rx, Ry and Rz for small orientation changes.','使用 Rx、Ry、Rz 微调姿态。'));
+      notes.push(tr('All task conditions must hold together. The arm stops on success. Click Finish to submit.','所有任务条件需同时满足。成功时机械臂停止，点击结束提交。'));
     }else notes.push(tr('Single arm, fixed tool orientation.','单臂，末端姿态固定。'));
     return notes.join(' ');
   }

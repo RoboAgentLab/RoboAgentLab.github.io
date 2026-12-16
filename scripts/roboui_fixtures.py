@@ -43,6 +43,11 @@ def save(out, inventory, records):
                         raise ValueError("Shared asset has different content: " + name)
             packages[key] = pack(files)
         packages[family] = pack(shared)
+    write_packages(out, inventory, records, packages)
+
+
+def write_packages(out, inventory, records, packages):
+    out.mkdir(exist_ok=True, parents=True)
     manifest = {k: dict(bytes=len(v), sha256=hashlib.sha256(v).hexdigest()) for k, v in packages.items()}
     for key, blob in packages.items():
         (out / (key + ".pack")).write_bytes(blob)
@@ -59,7 +64,7 @@ def save(out, inventory, records):
                 entries.setdefault(group, [])
             else:
                 entries.setdefault(group, []).append(item)
-                for k in (item["id"], group):
+                for k in (item["id"], group, *item.get("assets", [])):
                     existing[k] = old["files"][k]
     for record in records:
         entries.setdefault(record["family"], []).append(record)
@@ -68,7 +73,8 @@ def save(out, inventory, records):
     files = {}
     for group, items in entries.items():
         for task in items:
-            files[task["id"]] = info[task["id"]]
+            for key in (task["id"], *task.get("assets", [])):
+                files[key] = info[key]
         if items:
             files[group] = info[group]
     index.write_text(json.dumps(dict(tasks=all_records, files=files), ensure_ascii=False, indent=2) + "\n")

@@ -28,7 +28,11 @@ async function moduleFrom(bytes){
 async function setup(req){
   if(sim)throw Error('Already initialized.');
   task=req.task;zh=req.lang==='zh';
-  const [runtime,common,local]=await Promise.all(req.packs.map(decompress));
+  const [runtime,common,local,...parts]=await Promise.all(req.packs.map(decompress));
+  for(const part of parts)for(const [key,value] of part){
+    if(common.has(key)||local.has(key))throw Error('Duplicate simulator resource.');
+    common.set(key,value);
+  }
   const [engine,graphics]=await Promise.all([moduleFrom(runtime.get('engine')),moduleFrom(runtime.get('three'))]);
   mj=await engine.default();T=graphics;
   sim=installModel(mj,common,local);
@@ -44,7 +48,7 @@ function start(){
   sim.reset();finished=false;sessionId++;
   overview={...defaultView};
   stats={moves:0,steps:0,started:performance.now(),inputs:[]};
-  openingTarget=['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
+  openingTarget=cfg.family==='lib'?sim.gripCommand:['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
 }
 function description(){
   return {task:cfg.id,title:task.native,suite:task.suite,goal:task.goal,side:activeSide,
@@ -53,7 +57,13 @@ function description(){
 function cameraFor(name){
   const close=name==='arm',w=close?384:720,h=close?256:480;
   const cam=new T.PerspectiveCamera(close?68:41,w/h,.002,6);
-  if(close&&cfg.family==='desk'){
+  if(close&&cfg.family==='lib'){
+    const k=sim.index(7,'robot0_eye_in_hand');
+    const R=d.cam_xmat,base=9*k,axis=i=>new T.Vector3(R[base+i],R[base+i+3],R[base+i+6]);
+    cam.position.set(...read3(d.cam_xpos,k));cam.up.copy(axis(1));
+    cam.fov=m.cam_fovy[k];cam.updateProjectionMatrix();
+    cam.lookAt(cam.position.clone().sub(axis(2)));
+  }else if(close&&cfg.family==='desk'){
     // Stay to the side of the palm, looking along the changing finger axis.
     const p=new T.Vector3(...position()),basis=d.site_xmat,i=9*sim.index(6,'end_effector');
     const axis=k=>new T.Vector3(basis[i+k],basis[i+3+k],basis[i+6+k]);
@@ -68,6 +78,7 @@ function cameraFor(name){
     cam.position.copy(p).add(new T.Vector3(dist*Math.cos(a),dist*Math.sin(a),.106));
     cam.up.set(-Math.cos(a),-Math.sin(a),0);cam.lookAt(p.clone().add(new T.Vector3(0,0,-.019)));
   }else{
+    if(cfg.family==='lib'){cam.fov=m.cam_fovy[cfg.camera];cam.updateProjectionMatrix()}
     const view=name==='back'?{yaw:153,pitch:-55,distance:defaultView.distance}:overview;
     const yaw=view.yaw*deg2rad,pitch=-view.pitch*deg2rad;
     const center=new T.Vector3(...world.center);
@@ -105,7 +116,7 @@ function payload(request={}){
     view:{...overview},viewDefault:defaultView,table:world.table,arms:{arm:readings()},step:stats.moves,
     reward:null,ended:finished,success:!!sim.firstHit||(cfg.family!=='og'&&sim.evaluate().success),engine:'MuJoCo '+mj.mj_versionString(),
     objects:objectPositions(),message:lastMessage,last:latestPath,
-    controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,yawOnly:!!task.yawOnly,rotation:false,joints:false}};
+    controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,yawOnly:!!task.yawOnly,rotation:!!cfg.rotation&&cfg.family==='lib',joints:false}};
   const profile={id:task.id,task:task.native,label:task.native,robot:task.robot,work:task.suite,driver:task.family};
   return {side:activeSide,panel:activePanel,goal:task.goal,attached:false,
     applied:request.action,panelState:request.panelState,
@@ -116,11 +127,42 @@ async function moveTogether(commands){
   const cmd=commands[0],from=position();
   const desk=cfg.family==='desk',og=cfg.family==='og';
   const rot=cmd.deg?tuple(cmd.deg,180):[0,0,0];
-  if(rot.some((v,i)=>Math.abs(v)>.0001&&!((desk||og)&&i===2)))throw Error(og?'Only tool yaw is available.':desk?
+  if(cfg.family!=='lib'&&rot.some((v,i)=>Math.abs(v)>.0001&&!((desk||og)&&i===2)))throw Error(og?'Only tool yaw is available.':desk?
     'Only wrist joint 7 can rotate independently.':'This task has a fixed wrist orientation.');
   let goal=cmd.xyz?tuple(cmd.xyz,4):from;
   if(cmd.mm)goal=tuple(cmd.mm,150).map((x,i)=>goal[i]+x/1000);
   if(cmd.opening!==undefined&&cfg.hasGrip)openingTarget=clipped(cmd.opening,0,1);
+  if(cfg.family==='lib'){
+    const completed=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
+    if(sim.firstHit){lastMessage=completed;return}
+    const turn=rot.some(x=>Math.abs(x)>.0001);
+    const target=sim.rotateBy(rot.map(v=>v*deg2rad),sim.basis());
+    const cap=Math.min(88,Math.max(18,Math.ceil(distance(from,goal)/.011)+14,
+      Math.ceil(Math.hypot(...rot)/6)+14));
+    const actions=[];
+    let prev=from,stable=0,angle=0;
+    stats.moves++;
+    for(let j=0;j<cap;j++){
+      const p=position(),delta=goal.map((v,i)=>v-p[i]);
+      const a=delta.map((v,i)=>clamp((v-1.6*(p[i]-prev[i]))/cfg.scale[i],-1,1));
+      const b=turn?sim.rotationError(target,sim.basis()):[0,0,0];
+      const level=openingTarget-sim.gripCommand;
+      const raw=[...a,...b.map((x,i)=>clamp(x/cfg.scale[3+i],-1,1)),Math.abs(level)<.0625?0:-Math.sign(level)];
+      prev=p;
+      sim.step(raw);stats.steps++;actions.push(raw);
+      if(sim.firstHit)break;
+      const now=position();
+      angle=turn?Math.hypot(...sim.rotationError(target,sim.basis())):0;
+      stable=distance(goal,now)<.002&&distance(now,p)<.0007&&angle<.018?stable+1:0;
+      if(stable>=2&&j>=(cmd.opening===undefined?3:15)&&Math.abs(level)<=.063)break;
+    }
+    const reached=position();
+    if(sim.firstHit)lastMessage=completed;
+    else if(distance(goal,reached)>.014||angle>.10)lastMessage=tr('Motion limited by contact or reach.','接触或工作空间限制了移动。');
+    latestPath.push({step:stats.moves,arms:{arm:reached}});
+    stats.inputs.push({xyz:goal,degrees:rot,opening:openingTarget,steps:actions.length,actions});
+    return;
+  }
   const mw=cfg.family==='mw', fetchRobot=cfg.family==='fetch';
   let delta=goal.map((x,i)=>x-from[i]);
   // Integrate Meta-World displacements at the mocap body; Fetch and Franka
@@ -227,9 +269,12 @@ async function moveTogether(commands){
 function verdict(){
   const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',ok=og?!!sim.firstHit:v.success;
   const scale=v.unit==='m'?1000:180/Math.PI,unit=v.unit==='m'?' mm':'°';
-  const gap=(v.error*scale).toFixed(2)+unit+(v.strict?' < ':' ≤ ')+(v.tolerance*scale).toFixed(2)+unit;
+  const termSummary=v.terms?.map(x=>x.op+'('+[x.argument,x.destination].filter((s,i,all)=>all.indexOf(s)===i).join(', ')+') '+(x.met?'✓':'✗')).join(' · ');
+  const gap=termSummary||(v.error*scale).toFixed(2)+unit+(v.strict?' < ':' ≤ ')+(v.tolerance*scale).toFixed(2)+unit;
   const criterion=og?[cfg.kind!=='puzzle'&&gap,cfg.targetButtons.length&&('button mismatches: '+v.wrong)].filter(Boolean).join(' · '):gap;
-  const reason=og&&v.wrong?
+  const reason=termSummary?(ok?tr('All task conditions met.','所有任务条件已满足。'):tr('Still needed: ','仍需完成 ')+
+    v.terms.filter(x=>!x.met).map(x=>x.op+' '+[x.argument,x.destination].filter((s,i,all)=>all.indexOf(s)===i)
+      .map(k=>k.replaceAll('_',' ')).join(' → ')).join(' · ')):og&&v.wrong?
     tr('Buttons still out of place: ','尚未匹配的按钮数量为 ')+v.wrong:
     (og||cfg.family==='desk')?(ok?
     tr('Goal reached at step '+v.step+'.','第 '+v.step+' 步达到了目标。'):
