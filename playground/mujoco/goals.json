@@ -283,5 +283,95 @@
     "object": "puck",
     "en": "Slide the puck to the distant red ring.",
     "zh": "将圆盘滑到远处的红色目标圈。"
+  },
+  "desk-open-slide": {
+    "object": "slide",
+    "en": "Slide the cabinet door to the right until it is open.",
+    "zh": "把滑门向右推开。"
+  },
+  "desk-open-drawer": {
+    "object": "drawer",
+    "en": "Pull the front drawer out toward you.",
+    "zh": "把前面的抽屉向外拉开。"
+  },
+  "desk-stack": {
+    "object": "upright_block",
+    "en": "Stack the upright block on top of the flat block.",
+    "zh": "把竖块叠在扁块上。"
+  },
+  "desk-push-blue": {
+    "object": "blue_button",
+    "en": "Press the blue button far enough to turn on its light.",
+    "zh": "向下按蓝色按钮，触发对应的指示灯。"
+  },
+  "desk-push-red": {
+    "object": "red_button",
+    "en": "Press the red button far enough to turn on its light.",
+    "zh": "向下按红色按钮，触发对应的指示灯。"
+  },
+  "desk-push-green": {
+    "object": "green_button",
+    "en": "Press the green button far enough to turn on its light.",
+    "zh": "向下按绿色按钮，触发对应的指示灯。"
+  },
+  "desk-lift-upright-block": {
+    "object": "upright_block",
+    "en": "Grasp the upright block and lift it clear of the desk.",
+    "zh": "抓住竖块，把它举离桌面。"
+  },
+  "desk-upright-block-in-bin": {
+    "object": "upright_block",
+    "en": "Put the upright block in the bin on the right of the desk.",
+    "zh": "把竖块放进桌子右侧的箱子里。"
+  },
+  "desk-upright-block-in-shelf": {
+    "object": "upright_block",
+    "en": "Put the upright block inside the right-hand shelf at the back of the desk.",
+    "zh": "把竖块放在桌面后方的右侧架子里。"
+  },
+  "desk-upright-block-off-table": {
+    "object": "upright_block",
+    "en": "Push the upright block off the desk. Leave the other two objects in place.",
+    "zh": "把竖块推下桌面，保持另外两件物体不动。"
+  },
+  "desk-lift-flat-block": {
+    "object": "flat_block",
+    "en": "Grasp the flat block and lift it clear of the desk.",
+    "zh": "抓住扁块，把它举离桌面。"
+  },
+  "desk-flat-block-in-bin": {
+    "object": "flat_block",
+    "en": "Put the flat block in the bin on the right of the desk.",
+    "zh": "把扁块放进桌子右侧的箱子里。"
+  },
+  "desk-flat-block-in-shelf": {
+    "object": "flat_block",
+    "en": "Put the flat block inside the right-hand shelf at the back of the desk.",
+    "zh": "把扁块放在桌面后方的右侧架子里。"
+  },
+  "desk-flat-block-off-table": {
+    "object": "flat_block",
+    "en": "Push the flat block off the desk. Leave the other two objects in place.",
+    "zh": "把扁块推下桌面，保持另外两件物体不动。"
+  },
+  "desk-lift-ball": {
+    "object": "ball",
+    "en": "Grasp the ball and lift it clear of the desk.",
+    "zh": "抓住球，把它举离桌面。"
+  },
+  "desk-ball-in-bin": {
+    "object": "ball",
+    "en": "Put the ball in the bin on the right of the desk.",
+    "zh": "把球放进桌子右侧的箱子里。"
+  },
+  "desk-ball-in-shelf": {
+    "object": "ball",
+    "en": "Put the ball inside the right-hand shelf at the back of the desk.",
+    "zh": "把球放在桌面后方的右侧架子里。"
+  },
+  "desk-ball-off-table": {
+    "object": "ball",
+    "en": "Push the ball off the desk. Leave the other two objects in place.",
+    "zh": "把球推下桌面，保持另外两件物体不动。"
   }
 }

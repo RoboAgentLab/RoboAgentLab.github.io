@@ -35,7 +35,7 @@ On **Lift the tray** and **Lift a block**, the exported `liftCheck` records the 
 
 ### Single-arm scenes
 
-The manifests in `mujoco/packs/index.json` and `mujoco/goals.json` cover Meta-World v3, Gymnasium Robotics Fetch v4 and Panda MuJoCo Gym sparse v0. The parent verifies each download against SHA-256 and passes the engine, family assets and task data to the sandbox. Projects share the runtime. Each family stores shared models once. The browser receives no scripted policies, solution paths or Python.
+The manifests in `mujoco/packs/index.json` and `mujoco/goals.json` cover Meta-World v3, Gymnasium Robotics Fetch v4, Panda MuJoCo Gym sparse v0 and RoboDesk 1.0.0. The parent verifies each download against SHA-256 and passes the engine, family assets and task data to the sandbox. Projects share the runtime. Each family stores shared models once. The browser receives no scripted policies, solution paths or Python.
 
 For a rebuild, use a separate Python 3.11 environment with MuJoCo 3.3.7, metaworld 3.0.0 and gymnasium-robotics 1.4.2. Put checkout `e9881d993234875ee1d55d717176bf7999bdb583` of [Panda MuJoCo Gym](https://github.com/zichunxx/panda_mujoco_gym) on PYTHONPATH. Run from the repository root with Node 22 or newer.
 
@@ -45,6 +45,15 @@ node scripts/check_roboui_dynamics.mjs /tmp/roboui-traces
 ```
 
 Python exports the post-reset MJCF dependencies and state at seed 42. The differential test replays actions from the upstream Meta-World policies and seven local control fixtures in `scripts/roboui_qa` through MuJoCo WASM. It compares the goal predicate on identical states and the final outcome of each trajectory. Small solver differences can change the first successful step. This test exercises physics and scoring. Test the visible controls separately and keep these checks separate from agent trials.
+
+For [RoboDesk](https://github.com/google-research/robodesk), run the second exporter in an isolated Python 3.11 environment with robodesk 1.0.0, dm_control 1.0.34 and mujoco 3.3.7. Exporting one suite preserves the other suite manifests.
+
+~~~sh
+python scripts/export_roboui_desk.py --traces /tmp/roboui-desk
+node scripts/check_roboui_dynamics.mjs /tmp/roboui-traces /tmp/roboui-desk
+~~~
+
+RoboDesk uses the original success mode with action repeat 1. A successful native step stays recorded through submission. The driver solves positional IK on six hinges, applies the wrist and finger commands, and compensates for gravity at each substep. In Skydive and Skydive Touch, J7 turns the wrist. The close-up camera follows the hand. The offline checks separate physically driven trajectories from synthetic states used solely to test both sides of each predicate. No fixtures ship in the browser.
 
 ### Two-arm scenes and controls
 

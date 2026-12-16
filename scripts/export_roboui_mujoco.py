@@ -6,14 +6,11 @@ The Pages build only needs the exported data. The optional verification traces
 are local test inputs. They never go into a production build.
 """
 import argparse
-from collections import Counter, defaultdict
-import gzip
-import hashlib
+from collections import defaultdict
 from importlib.metadata import version
 import json
 from pathlib import Path
 import random
-import struct
 import xml.etree.ElementTree as ET
 
 import gymnasium as gym
@@ -25,29 +22,15 @@ import mujoco
 import numpy as np
 import panda_mujoco_gym
 
+from roboui_fixtures import OUT, dump, save
+
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "playground/mujoco"
 SEED = 42
 SUITES = {
     "mw": ("Meta-World", "Sawyer", "3.0.0", "Farama-Foundation/Metaworld"),
     "fetch": ("Gymnasium Robotics", "Fetch", "1.4.2", "Farama-Foundation/Gymnasium-Robotics"),
     "franka": ("Panda MuJoCo Gym", "Franka Panda", "e9881d9", "zichunxx/panda_mujoco_gym"),
 }
-
-
-def dump(obj):
-    def plain(x):
-        if isinstance(x, (np.ndarray, np.generic)):
-            return x.tolist()
-        raise TypeError(type(x))
-    return json.dumps(obj, default=plain, separators=(",", ":"), allow_nan=False, ensure_ascii=False)
-
-
-def pack(files):
-    entries = sorted(files.items())
-    header = dump([(k, len(v)) for k, v in entries]).encode()
-    body = struct.pack("<I", len(header)) + header + b"".join(v for _, v in entries)
-    return gzip.compress(body, compresslevel=9, mtime=0)
 
 
 def list_tasks():
@@ -217,26 +200,7 @@ def main():
         finally:
             env.close()
 
-    # Share all common resources once per robot. All other assets are fetched
-    # with their individual task, with larger shared textures stored only once.
-    packages = {}
-    for family, tasks in inventory.items():
-        use = Counter(k for files in tasks.values() for k in files if k != "reset.json")
-        shared = {}
-        for key, files in tasks.items():
-            for name in list(files):
-                if use[name] > 1:
-                    value = files.pop(name)
-                    if shared.setdefault(name, value) != value:
-                        raise ValueError("Shared asset has different content: " + name)
-            packages[key] = pack(files)
-        packages[family] = pack(shared)
-    manifest = {k: dict(bytes=len(v), sha256=hashlib.sha256(v).hexdigest()) for k, v in packages.items()}
-    for key, blob in packages.items():
-        (args.out / (key + ".pack")).write_bytes(blob)
-    (args.out / "index.json").write_text(json.dumps(
-        dict(tasks=records, files=manifest), ensure_ascii=False, indent=2) + "\n")
-    print(f"{len(records)} native resets, {sum(map(len, packages.values())) / 2**20:.2f} MiB")
+    save(args.out, inventory, records)
 
 
 if __name__ == "__main__":

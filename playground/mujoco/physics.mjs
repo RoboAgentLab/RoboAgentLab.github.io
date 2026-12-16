@@ -1,3 +1,4 @@
+import {deskDriver} from './desk.mjs';
 // The same functions are exercised by the offline Python↔WASM differential test.
 // Only the official environment action enters the physics step. A GUI command
 // can contain several such steps. Neither scoring nor scene rendering writes poses.
@@ -55,6 +56,7 @@ function installModel(mj, common, local){
   const body = name => read3(d.xpos,index(1,name));
   const geom = name => read3(d.geom_xpos,index(5,name));
   const joint = name => d.qpos[m.jnt_qposadr[index(3,name)]];
+  if(cfg.family==='desk')return deskDriver({mj,m,d,cfg,index,body,site,geom,joint,limit,distance});
   const mw = cfg.family==='mw', fetchRobot = cfg.family==='fetch';
   const fingerIds = (mw ? ['leftpad','rightpad'] : fetchRobot ?
     ['robot0:l_gripper_finger_link','robot0:r_gripper_finger_link'] :

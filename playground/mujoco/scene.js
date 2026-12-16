@@ -4,11 +4,11 @@
 function drawWorld(T,sim){
   const {m,d,cfg}=sim;
   const family=cfg.family, isFetch=family==='fetch', isMW=family==='mw';
-  const table=isFetch?.4:0, slide=cfg.id.endsWith('-slide');
-  const center=isFetch?[slide?1.24:1.365,.79,.508]:isMW?[0,.677,.102]:[slide?.792:.63,-.012,.123];
+  const desk=family==='desk',table=desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
+  const center=desk?[0,.666,.866]:isFetch?[slide?1.24:1.365,.79,.508]:isMW?[0,.677,.102]:[slide?.792:.63,-.012,.123];
   // Look into cabinets, housings and receptacles from the open side.
   const frontal=/^mw-(shelf|door|drawer|coffee|button|window|handle|peg-insert|pick-place-wall|push-wall|reach-wall|stick|soccer)/.test(cfg.id);
-  const home={yaw:isMW?(frontal?-42:12):slide?-52:15,pitch:isMW?-47:-40,
+  const home=desk?{yaw:-115,pitch:-51,distance:1.46}:{yaw:isMW?(frontal?-42:12):slide?-52:15,pitch:isMW?-47:-40,
     distance:isFetch?(slide?1.27:.93):isMW?1.04:.91};
   const scene = new T.Scene();
   scene.background=new T.Color(0xd6dfea);
@@ -100,7 +100,8 @@ function drawWorld(T,sim){
       const map=mat>=0?texture(m.mat_texid[numRoles*mat+1],mat,type):null;
       const color=new T.Color().setRGB(...rgba.slice(0,3)).convertSRGBToLinear();
       // Preserve contrast on Fetch's nearly white table and fingers.
-      if(isFetch&&type===6&&m.geom_size[i*3]>.15)color.multiplyScalar(.48);
+      if(desk)color.setRGB(...rgba.slice(0,3).map(x=>.65*Math.min(x,1))).convertSRGBToLinear();
+      else if(isFetch&&type===6&&m.geom_size[i*3]>.15)color.multiplyScalar(.48);
       else if(isFetch)color.multiplyScalar(.78);
       if(map&&!useMaterial&&type!==0)color.lerp(new T.Color(0xffffff),.1);
       const metallic=mat<0?.04:Math.max(.02,Math.min(.36,m.mat_specular[mat]*.44));
@@ -117,11 +118,11 @@ function drawWorld(T,sim){
     const mesh=new T.Mesh(geometry,new T.MeshBasicMaterial({color:0xf71d22,transparent:true,opacity,depthWrite:false}));
     mesh.layers.set(1);goal.add(mesh);return mesh;
   }
-  const [x,y,z]=cfg.target;
+  const [x,y,z]=cfg.target||[];
   const radius=isMW?.017:.022;
   // Some tests express the goal as a joint angle or an internal landmark.
   // Their physical object (not an unrelated floating target) indicates the goal.
-  if(!/^(mw-(hammer|lever-pull|dial-turn|assembly|disassemble|faucet-|door-|handle-|button-|window-|coffee-button|drawer-|peg-|stick-|basketball))/.test(cfg.id)){
+  if(cfg.target&&!/^(mw-(hammer|lever-pull|dial-turn|assembly|disassemble|faucet-|door-|handle-|button-|window-|coffee-button|drawer-|peg-|stick-|basketball))/.test(cfg.id)){
     if(z-table>radius*2.2){
       highlight(new T.SphereGeometry(radius,24,16),.75).position.set(x,y,z);
       const halo=highlight(new T.TorusGeometry(radius,.00145,10,48),.93);

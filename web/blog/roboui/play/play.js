@@ -1,4 +1,4 @@
-import catalog from './catalog.js?v=7';
+import catalog from './catalog.js?v=9';
 import {controls} from './controls.js?v=4';
 
 const $=id=>document.getElementById(id);
@@ -30,7 +30,7 @@ const tasks=catalog.tasks.map(t=>({...t,title:t[lang],goal:t.objective?.[lang]})
 const single=k=>!!tasks.find(t=>t.id===k)?.native;
 const suiteOf=k=>tasks.find(t=>t.id===k)?.family||'rp';
 const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
-  fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place']};
+  fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue']};
 if(!tasks.some(t=>t.id===selected))selected='lift';
 if(single(selected)&&isNative(ui))ui='sky';
 let engine, surface, enginePort, panelPort, lastPacket, status, latest;
@@ -346,7 +346,8 @@ function confirmChange(which,next=selected){
 function review(){
   openDialog(status.title,tr('Ready for scoring?','现在验收本轮？'));
   textBlock(status.goal);
-  if(single(selected))textBlock(tr('This fixed-layout practice uses the original task’s success condition at submission.','本次固定布局练习按提交时的状态检查原任务成功条件。'),'small');
+  if(taskOpt(selected).successMode==='once')textBlock(tr('RoboDesk records the first time the goal is reached during this attempt.','RoboDesk 在本轮内首次达到目标时即记录成功。'),'small');
+  else if(single(selected))textBlock(tr('This fixed-layout practice uses the original task’s success condition at submission.','本次固定布局练习按提交时的状态检查原任务成功条件。'),'small');
   else textBlock(tr('Wait until the motion you want to score has settled. The native robo-panda judge checks the simulation when you confirm.',
     '等待动作完成再确认。robo-panda 的原生判定会在你确认时读取当前仿真状态。'),'small');
   button(tr('Continue','继续操作'),closeDialog);
@@ -413,7 +414,9 @@ function instructions(p){
       ui:tr('Choose a motion and step size for the single arm. Add it to the queue, then click Commit. Check the new camera views.','为单臂选择动作与步长，点 Add 加入队列，再点 Commit 执行并查看画面。'),
     };
     const grip=task.hasGrip;
-    const dirs=lastPacket?.state?.frame?.viewDefault?.yaw<0?
+    const yaw=lastPacket?.state?.frame?.viewDefault?.yaw;
+    const dirs=yaw< -90?
+      tr('In the initial view, +X goes up-right and +Y goes up-left.','在初始视角中，+X 朝右上，+Y 朝左上。'):yaw<0?
       tr('In the initial view, +X goes down-right and +Y goes up-right.','在初始视角中，+X 朝右下，+Y 朝右上。'):
       tr('In the initial view, +X goes down and slightly left, +Y right and slightly down.','在初始视角中，+X 向下略偏左，+Y 向右略偏下。');
     specific.touch=specific.sky+' '+tr('Compare the two finger force readings to check contact.','比较两侧指尖的接触力。');
@@ -437,7 +440,10 @@ function instructions(p){
     if(['sky','touch','nebius','insp','strands','rpent'].includes(p.id))notes.push(dirs);
     if(!grip)notes.push(tr('The original task locks the gripper. Use translation only.','原任务锁定夹爪，仅用平移。'));
     else if(['sky','touch','rss','yam'].includes(p.id))notes.push(tr('Use the gripper controls to open or close the fingers.','用夹爪控件开合双指。'));
-    notes.push(tr('Single arm, fixed tool orientation.','单臂，末端姿态固定。'));
+    if(task.family==='desk'){
+      if(['sky','touch'].includes(p.id))notes.push(tr('J7 turns the wrist. Rx and Ry are unavailable.','J7 可以旋转腕关节，Rx 和 Ry 不可用。'));
+      notes.push(tr('The first time you reach the goal counts, even if a button springs back.','本轮首次达到目标时即记为完成，按钮弹回不影响结果。'));
+    }else notes.push(tr('Single arm, fixed tool orientation.','单臂，末端姿态固定。'));
     return notes.join(' ');
   }
   return ui==='butler'&&selected==='dual-lift'?tr(

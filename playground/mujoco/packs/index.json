@@ -626,6 +626,240 @@
       "sourceVersion": "e9881d9",
       "seed": 42,
       "hasGrip": false
+    },
+    {
+      "id": "desk-open-slide",
+      "native": "open_slide",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-open-drawer",
+      "native": "open_drawer",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-push-green",
+      "native": "push_green",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-stack",
+      "native": "stack",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-upright-block-off-table",
+      "native": "upright_block_off_table",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-flat-block-in-bin",
+      "native": "flat_block_in_bin",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-flat-block-in-shelf",
+      "native": "flat_block_in_shelf",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-lift-upright-block",
+      "native": "lift_upright_block",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-lift-ball",
+      "native": "lift_ball",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-push-blue",
+      "native": "push_blue",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-push-red",
+      "native": "push_red",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-flat-block-off-table",
+      "native": "flat_block_off_table",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-ball-off-table",
+      "native": "ball_off_table",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-upright-block-in-bin",
+      "native": "upright_block_in_bin",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-ball-in-bin",
+      "native": "ball_in_bin",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-upright-block-in-shelf",
+      "native": "upright_block_in_shelf",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-ball-in-shelf",
+      "native": "ball_in_shelf",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
+    },
+    {
+      "id": "desk-lift-flat-block",
+      "native": "lift_flat_block",
+      "family": "desk",
+      "suite": "RoboDesk",
+      "robot": "Franka Panda",
+      "source": "google-research/robodesk",
+      "sourceVersion": "1.0.0",
+      "seed": 42,
+      "hasGrip": true,
+      "wristYaw": true,
+      "successMode": "once"
     }
   ],
   "files": {
@@ -868,6 +1102,82 @@
     "franka": {
       "bytes": 4953192,
       "sha256": "138cecf763e7e2151020e94fc2e5f5122ad1e981eca6e3fc15d04443926f1f81"
+    },
+    "desk-open-slide": {
+      "bytes": 750,
+      "sha256": "d3c5b9ea56a0452ea226229b5aa4e72a4d4cbe0c60e476ac03b0ffb0213cc47e"
+    },
+    "desk-open-drawer": {
+      "bytes": 751,
+      "sha256": "0b663956b640e7c6ba74598d7d7a66b4195c15d534cf4bf1dd282196edaca8d5"
+    },
+    "desk-push-green": {
+      "bytes": 757,
+      "sha256": "4e6cf99a8548a5a8fc4bcb33d97c4d4a934257b6d1a1ad5e6485b4ff0c87535e"
+    },
+    "desk-stack": {
+      "bytes": 742,
+      "sha256": "04f78648629f5370fabe0952701fbf3f908af7414165de0d04a02182516d81ff"
+    },
+    "desk-upright-block-off-table": {
+      "bytes": 757,
+      "sha256": "0f786cc7e0ed18d4b6824a9aa6351f24ea17a4f33b64587bce4b350b6a363e8e"
+    },
+    "desk-flat-block-in-bin": {
+      "bytes": 755,
+      "sha256": "ca47eab3a750fb29fcfc6137b07fa23ce3c32aca1bb7f3c8af3b8a0cb983e8f7"
+    },
+    "desk-flat-block-in-shelf": {
+      "bytes": 755,
+      "sha256": "cf773fdbb6a6b3018fa3ac63952fdad088d4d58b6089874022824d01e0c24843"
+    },
+    "desk-lift-upright-block": {
+      "bytes": 750,
+      "sha256": "47e0e09edb8a8bd95f0a5d2609ad6a70e2110c0cebba1d3091f4ea787fc74fe5"
+    },
+    "desk-lift-ball": {
+      "bytes": 747,
+      "sha256": "be411981f61d98a441d817033636ca741292866abd80b8565fd5468334063489"
+    },
+    "desk-push-blue": {
+      "bytes": 755,
+      "sha256": "57eb4417140886291baa3ebd9fa134d1481dac1892be5535e8842c1e64100382"
+    },
+    "desk-push-red": {
+      "bytes": 755,
+      "sha256": "2b22d41405b5297804088194c9506c1e86ea063999c6f9cd9a75cfebea1ad61d"
+    },
+    "desk-flat-block-off-table": {
+      "bytes": 756,
+      "sha256": "b07370ee4baa6b5a7e9d0d2be3b79b621a65fabad2ba49a700e7cf388ffc7787"
+    },
+    "desk-ball-off-table": {
+      "bytes": 754,
+      "sha256": "65e271087adb674fb015ade505ae167ce3a9b615219c6fbe2abd832bc3bffda0"
+    },
+    "desk-upright-block-in-bin": {
+      "bytes": 754,
+      "sha256": "8b5297077ec62195c3aebe0fb504aa156ce64cb73bda409c072ac78f81479b36"
+    },
+    "desk-ball-in-bin": {
+      "bytes": 751,
+      "sha256": "45ac2010f659be406edae494cc0a0a1cb2f9b311abe87d26b56d204095a3605c"
+    },
+    "desk-upright-block-in-shelf": {
+      "bytes": 758,
+      "sha256": "386139ee70427fc90e001f7dce6e3f3f1dbca818cdb63e85cea4640b9cded44b"
+    },
+    "desk-ball-in-shelf": {
+      "bytes": 753,
+      "sha256": "dd7f1fe1592b51933e6b14b80d68f069b94bab4d144be3361441d1e9643e82d6"
+    },
+    "desk-lift-flat-block": {
+      "bytes": 750,
+      "sha256": "ea1364165a3177fce9d23fd459a6513fe25b1172f895fc4a3edcd14beb900a5e"
+    },
+    "desk": {
+      "bytes": 5580948,
+      "sha256": "bfcfe8a3d2c89cb492cfcfef7623a60d6d7fc2e59b8801544f2b8ec60273fda5"
     }
   }
 }

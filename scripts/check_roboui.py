@@ -74,10 +74,10 @@ def check(site):
     check_hands(hand)
     assert index.pickers == article.pickers
     tasks, panels = index.pickers["task"], index.pickers["ui"]
-    assert (len(tasks), len(panels)) == (105, 20)
+    assert (len(tasks), len(panels)) == (123, 20)
     catalog = json.loads((play / "catalog.js").read_text().removeprefix("export default ").strip().removesuffix(";"))
     single = {t["id"] for t in catalog["tasks"] if "native" in t}
-    assert len(single) == 57 and {t["id"] for t in catalog["tasks"]} == tasks
+    assert len(single) == 75 and {t["id"] for t in catalog["tasks"]} == tasks
     for key in catalog["hashes"]:
         assert (play / "worlds" / (key + ".pack")).is_file()
     for page in (index, article, app, hand):
