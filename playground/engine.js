@@ -125,7 +125,12 @@ async function moveTogether(commands){
     a.goal=b.goal;a.grip=b.grip;
   }
   countMove();bars();
-  const stop=tick+Math.ceil(duration)+112;
+  // Give an upward, closed-hand motion enough simulation time to settle
+  // before returning control. The referee requires 25 samples at 50 Hz.
+  // Use a fixed interval regardless of contact, score or rendering speed.
+  const raised=catalog[trial.k].holding&&commands.some(({i},j)=>
+    targets[j].grip>.5&&targets[j].goal[2]>arms[i].now[2]+.0005);
+  const stop=tick+Math.ceil(duration)+(raised?360:112);
   const animate=!['via','arc','ui'].includes(activePanel);
   let lastPaint=performance.now(), previousTick=tick, previousTime=lastPaint;
   while(tick<stop){
