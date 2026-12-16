@@ -10,10 +10,15 @@ const [dir,key]=process.argv.slice(2);
 if(!dir)throw Error('Supply a directory of native LIBERO test traces.');
 const text=path=>JSON.parse(readFileSync(path,'utf8'));
 const delta=(a,b)=>a.reduce((d,v,i)=>Math.max(d,Math.abs(v-b[i])),0);
-if(!key){
-  const tasks=text(new URL('../playground/mujoco/packs/index.json',import.meta.url)).tasks.filter(t=>t.family==='lib');
-  assert.equal(tasks.length,130);
-  const rows=tasks.map(t=>JSON.parse(execFileSync(process.execPath,[fileURLToPath(import.meta.url),dir,t.id],{encoding:'utf8'})));
+if(!key||key==='--variants'){
+  const variants=key==='--variants';
+  const works={lpro:'libero-pro',boss:'boss',lgap:'langgap'};
+  const tasks=text(new URL('../playground/mujoco/packs/index.json',import.meta.url)).tasks.filter(t=>t.family==='lib'&&!!t.variant===variants);
+  assert.equal(tasks.length,variants?436:130);
+  const rows=tasks.map(t=>{
+    const folder=variants?join(dir,works[t.variant],'traces'):dir;
+    return JSON.parse(execFileSync(process.execPath,[fileURLToPath(import.meta.url),folder,t.id],{encoding:'utf8'}));
+  });
   console.log(JSON.stringify({tested:rows.length,steps:rows.reduce((n,r)=>n+r.steps,0),checks:rows.reduce((n,r)=>n+r.checks,0),
     maxTcp:Math.max(...rows.map(r=>r.tcp)),maxJoint:Math.max(...rows.map(r=>r.arm)),maxActuator:Math.max(...rows.map(r=>r.u)),
     maxArena:Math.max(...rows.map(r=>r.arena)),rows},null,2));
@@ -24,6 +29,7 @@ if(!key){
   const files=new Map(pack('lib'));
   for(const part of meta.assets)for(const [k,v] of pack(part))files.set(k,v);
   const s=installModel(mj,files,pack(key));
+  for(const name of ['id','suite','native','sourceVersion','seed'])assert.equal(s.cfg[name],meta[name],key+' '+name);
   const out={id:key,tcp:0,q:0,arm:0,u:0,steps:0,checks:0};
   function check(r,where){
     const v=s.evaluate();
@@ -52,6 +58,17 @@ if(!key){
   }
   s.reset();
   assert.ok(!s.evaluate().success&&!s.firstHit);
+  if(s.cfg.cachedOSC){
+    assert.equal(meta.variant,'lgap');
+    const extra=text(join(dir,'..','initial',key+'.diag.json'));
+    assert.equal(extra.length,3);
+    for(const r of extra){
+      s.step(r.action);
+      check(r,'nonzero initial motion');
+      assert.ok(delta(r.q,s.d.qpos)<1e-4&&delta(r.xyz,s.tcp())<1e-5&&delta(r.u,s.d.ctrl)<1e-3,key+' cached reset drift');
+    }
+    out.firstControlChecks=extra.length;
+  }
   s.dispose();
   console.log(JSON.stringify(out));
 }

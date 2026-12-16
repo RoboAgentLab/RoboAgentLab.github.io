@@ -98,12 +98,27 @@ def check(site):
     pairings = check_hands(hand)
     assert index.pickers == article.pickers
     tasks, panels = index.pickers["task"], index.pickers["ui"]
-    assert (len(tasks), len(panels)) == (590, 21) and "timed" in panels
+    assert len(panels) == 21 and "timed" in panels
     catalog = json.loads((play / "catalog.js").read_text().removeprefix("export default ").strip().removesuffix(";"))
     single = {t["id"] for t in catalog["tasks"] if "native" in t}
-    assert len(single) == 542 and {t["id"] for t in catalog["tasks"]} == tasks
+    variants = {"lpro": ("LIBERO-PRO", 285), "boss": ("BOSS", 99), "lgap": ("LangGap", 52)}
+    extras = sum(n for _, n in variants.values())
+    assert len(single) == 542 + extras and len(tasks) == 590 + extras
+    assert {t["id"] for t in catalog["tasks"]} == tasks
     libero = [t for t in catalog["tasks"] if t.get("family") == "lib"]
-    assert len(libero) == len({t["native"] for t in libero}) == 130
+    original = [t for t in libero if not t.get("variant")]
+    assert len(original) == len({t["native"] for t in original}) == 130
+    seen = set()
+    for variant, (name, size) in variants.items():
+        group = [t for t in libero if t.get("variant") == variant]
+        assert len(group) == len({t["native"] for t in group}) == size
+        for i, task in enumerate(group, 1):
+            sha = task["definitionSha256"]
+            assert re.fullmatch(r"[a-f0-9]{64}", sha) and sha not in seen
+            assert task["id"] == variant + "-" + sha[:14] and task["suite"] == name
+            assert task["ordinal"] == i and task["subset"] and task["objective"]["en"]
+            seen.add(sha)
+    assert len(seen) == extras and len(libero) == len(original) + extras
     assert all(t.get("rotation") and t["successMode"] == "terminal" for t in libero)
     suite = [t for t in catalog["tasks"] if t.get("family") == "suite"]
     assert len(suite) == len({t["native"] for t in suite}) == 11

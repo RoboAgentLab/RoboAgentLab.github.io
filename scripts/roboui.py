@@ -112,7 +112,11 @@ def selection(items, default):
             suite = row["suite"]
             key = (suite, suite) if suite == "robo-panda" or "native" in row else (suite + " inspired", suite + " 灵感任务")
             en, zh = row["en"], row["zh"]
-            if row.get("family") == "lib":
+            if row.get("variant"):
+                label = suite + " · " + row["subset"]
+                key = (label, label)
+                en, zh = (f'{row["ordinal"]:03d} · ' + row["objective"][lang] for lang in ("en", "zh"))
+            elif row.get("family") == "lib":
                 _, suite_id, number = row["id"].split("-")
                 label = "LIBERO-" + suite_id.title()
                 key = (label, label)

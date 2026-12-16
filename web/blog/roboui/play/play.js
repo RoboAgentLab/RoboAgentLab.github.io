@@ -1,4 +1,4 @@
-import catalog from './catalog.js?v=16';
+import catalog from './catalog.js?v=17';
 import {controls} from './controls.js?v=5';
 
 const $=id=>document.getElementById(id);
@@ -27,13 +27,18 @@ const wanted=query.get('ui')||query.get('gui');
 let ui=findPanel(wanted)?.id||'rp-xyz', hand=query.get('arm')==='right'?'right':'left';
 let selected=query.get('task')?.replace(/^rp-/,'')||'lift';
 const tasks=catalog.tasks.map(t=>({...t,title:t[lang],goal:t.objective?.[lang]}));
-const single=k=>!!tasks.find(t=>t.id===k)?.native;
-const suiteOf=k=>tasks.find(t=>t.id===k)?.family||'rp';
+const taskIndex=new Map(tasks.map(t=>[t.id,t]));
+const taskOpt=k=>taskIndex.get(k);
+const single=k=>!!taskOpt(k)?.native;
+const suiteOf=k=>taskOpt(k)?.variant||taskOpt(k)?.family||'rp';
 const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
   fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue'],
   og:['OGBench','og-cube-single-1'],lib:['LIBERO','lib-spatial-01'],suite:['robosuite','suite-lift'],
   compo:['CompoSuite','compo-panda-box-none-push'],zoo:['robosuite Task Zoo','zoo-tool'],hil:['gym-hil','hil-pick'],nexus:['SO101-Nexus','nexus-touch']};
-if(!tasks.some(t=>t.id===selected))selected='lift';
+// A new collection can share the controller and assets without inheriting
+// the original task list, goal, reset or suite name.
+for(const t of tasks)if(t.variant&&!Object.hasOwn(suites,t.variant))suites[t.variant]=[t.suite,t.id];
+if(!taskIndex.has(selected))selected='lift';
 if(single(selected)&&isNative(ui))ui='sky';
 let engine, surface, enginePort, panelPort, lastPacket, status, latest;
 let holding=false, loading=true, failure=false, ended=false, historyOfPanels=[], spinTimer,toastTimer;
@@ -48,7 +53,6 @@ function readAttempts(){
     if(Array.isArray(saved))log=saved.filter(r=>r?.task&&findPanel(r.start)&&Number.isFinite(r.score)).slice(-5000);
   }catch{}
 }
-const taskOpt=k=>tasks.find(t=>t.id===k);
 const caseURL=(task=selected,method=ui,arm=hand,language=lang)=>{
   const href=new URL('./',location.href);
   href.search=new URLSearchParams({task,ui:method,...(single(task)?{}:{arm}),lang:language});
@@ -94,7 +98,11 @@ function refreshTasks(){
   const suite=suiteOf(selected);
   $('suite').value=suite;
   for(const t of tasks){
-    if((t.family||'rp')!==suite)continue;
+    if(suiteOf(t.id)!==suite)continue;
+    if(t.variant){
+      (groups[t.suite+' · '+t.subset]??=[]).push([t.id,String(t.ordinal).padStart(3,'0')+' · '+t.goal]);
+      continue;
+    }
     if(t.family==='compo'){
       const [robot,item,obstacle,kind]=t.native.split('_');
       const name=robot+' · '+item+' · '+kind+' · '+(obstacle==='None'?tr('No obstacle','无障碍物'):obstacle);
@@ -439,7 +447,7 @@ function showResult(reopen=false){
   if(!savedHere)textBlock(tr('Storage disabled. Export before closing this tab.','浏览器储存不可用，请关闭前导出记录。'),'small');
   button(tr('Export JSON','导出 JSON'),()=>download([r],'roboui-'+r.case_id+'-'+r.attempt_id+'.json'));
   button(tr('Retry','重试'),()=>change('reset',ui,selected,hand));
-  const family=tasks.filter(t=>(t.family||'rp')===suiteOf(selected));
+  const family=tasks.filter(t=>suiteOf(t.id)===suiteOf(selected));
   const next=family[(family.findIndex(t=>t.id===selected)+1)%family.length];
   button(tr('Next task','下一任务'),()=>change('start',ui,next.id,'left'),true);
 }

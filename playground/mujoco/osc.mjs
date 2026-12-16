@@ -95,27 +95,32 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
   }
   const J=matrix(6,7),M=matrix(7),K=matrix(6);
   let overLift,goalRot,grip,firstHit,stoveOn,usedStove,policySteps,lastReward;
-  function inertia(){
-    mj.mj_jacSite(m,d,jp,jr,ee);
-    for(let i=0;i<3;i++){
-      const j=i*m.nv+offset;
-      J[i].set(jp.GetView().subarray(j,j+7));
-      J[i+3].set(jr.GetView().subarray(j,j+7));
-    }
-    const qM=d.qM,adr=m.dof_Madr,parent=m.dof_parentid;
-    for(let i=0;i<7;i++){
-      let k=adr[offset+i];
-      for(let j=offset+i;j>=offset;j=parent[j])M[i][j-offset]=M[j-offset][i]=qM[k++];
+  function inertia(first){
+    if(first){
+      for(let i=0;i<6;i++)J[i].set(first.J[i]);
+      for(let i=0;i<7;i++)M[i].set(first.M[i]);
+    }else{
+      mj.mj_jacSite(m,d,jp,jr,ee);
+      for(let i=0;i<3;i++){
+        const j=i*m.nv+offset;
+        J[i].set(jp.GetView().subarray(j,j+7));
+        J[i+3].set(jr.GetView().subarray(j,j+7));
+      }
+      const qM=d.qM,adr=m.dof_Madr,parent=m.dof_parentid;
+      for(let i=0;i<7;i++){
+        let k=adr[offset+i];
+        for(let j=offset+i;j>=offset;j=parent[j])M[i][j-offset]=M[j-offset][i]=qM[k++];
+      }
     }
     const Minv=inverse(M),Y=J.map(r=>matVec(Minv,r));
     for(let i=0;i<6;i++)for(let j=0;j<=i;j++)K[i][j]=K[j][i]=dot(J[i],Y[j]);
     return Y;
   }
-  function control(goal,sign){
-    inertia();
-    const q=d.qpos.subarray(offset),v=d.qvel.subarray(offset);
-    const err=tcp().map((x,i)=>goal[i]-x).concat(rotationError(goalRot,basis()));
-    const F=err.map((e,i)=>cfg.kp[i]*e-cfg.kd[i]*dot(J[i],v));
+  function control(goal,sign,first){
+    inertia(first);
+    const q=first?.q??d.qpos.subarray(offset),v=first?.v??d.qvel.subarray(offset);
+    const err=(first?.p??tcp()).map((x,i)=>goal[i]-x).concat(rotationError(goalRot,first?.R??basis()));
+    const F=err.map((e,i)=>cfg.kp[i]*e-cfg.kd[i]*(first?.twist[i]??dot(J[i],v)));
     const wrench=matVec(inverse(K,3),F.slice(0,3)).concat(matVec(inverse(K,3,3),F.slice(3)));
     const rest=cfg.arm0.map((p,i)=>10*(p-q[i])-2*Math.sqrt(10)*v[i]);
     const nullPart=matVec(inverse(K),matVec(J,rest)),bias=d.qfrc_bias,ctrl=d.ctrl,bounds=m.actuator_ctrlrange;
@@ -287,13 +292,16 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     for(let s=0;s<cfg.steps;s++){
       // Native robosuite 1.5 uses split stepping, one gripper command
       // per policy step, and updates the reference from achieved orientation.
+      // robosuite 1.4.0 leaves one cached OSC update after loading an external
+      // initial state. Gravity compensation still uses the current MuJoCo state.
+      const first=policySteps===0&&s===0&&cfg.family==='lib'?cfg.cachedOSC:null;
       if(suite)mj.mj_step1(m,d);
-      else {mj.mj_forward(m,d);mj.mj_forward(m,d)}
+      else {mj.mj_forward(m,d);if(!first)mj.mj_forward(m,d)}
       if(!s){
-        goal=tcp().map((x,i)=>x+a[i]);
-        if(suite||a.slice(3).some(x=>Math.abs(x)>1e-8))goalRot=rotateBy(a.slice(3),basis());
+        goal=(first?.p??tcp()).map((x,i)=>x+a[i]);
+        if(suite||a.slice(3).some(x=>Math.abs(x)>1e-8))goalRot=rotateBy(a.slice(3),first?.R??basis());
       }
-      control(goal,suite&&s?0:Math.sign(raw[6]));
+      control(goal,suite&&s?0:Math.sign(raw[6]),first);
       if(suite)mj.mj_step2(m,d);else mj.mj_step(m,d);
     }
     // Native bddl_base_domain evaluates before the next mj_forward.

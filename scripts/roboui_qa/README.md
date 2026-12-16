@@ -1,5 +1,49 @@
 # RoboUI browser checks
 
+## Timed Waypoints and the LIBERO collections
+
+Run `node scripts/roboui_qa/timed_checks.mjs` from the repository root with Node 24 or later.
+This checks a queued lift, a deliberately missed grasp and a live edit, then
+advances every supported single-arm scene. The motion checks test whether the
+controller and environment work together. Only an agent operating the panel
+can produce an agent trial.
+
+LIBERO-PRO, BOSS and LangGap share the LIBERO controller. Each scene keeps
+its own goal, robot state and object layout. The variant ID combines the
+collection prefix with the first 14 hexadecimal digits of the task-definition
+hash, excluding language. The full digest is stored in the task catalog.
+These fixed resets support interactive practice. Applying the original
+benchmark protocol would also require its trial distribution and budgets.
+
+With the corresponding offline native exports, set `base` to the original
+LIBERO trace directory and `variants` to the directory containing
+`libero-pro`, `boss`, `langgap` and `assets`. Each collection needs
+`results`, `snaps`, `pack`, `idle`, `wasm` and `traces`. For LangGap
+resets with a cached first control step, supply `initial` and `patched` too.
+Trace and fixture files are kept outside the public build.
+
+```sh
+node scripts/check_roboui_libero.mjs "$base"
+node scripts/check_roboui_libero.mjs "$variants" --variants
+```
+
+The comparison loads each committed scene in a fresh WebAssembly instance.
+It checks joint positions, end-effector positions, control signals and goal
+decisions against native traces. Separate goal fixtures exercise positive
+and negative states. LangGap also checks nonzero actions after a reset for
+the scenes that require robosuite's cached first controller update.
+
+To rebuild the variants in isolation, use the exporter with Python and NumPy.
+Point `scratch` at an empty directory. Only the manifests and shared LIBERO
+resources are needed from the base build.
+
+```sh
+mkdir -p "$scratch/packs"
+cp playground/mujoco/goals.json "$scratch/"
+cp playground/mujoco/packs/index.json playground/mujoco/packs/lib.pack playground/mujoco/packs/lib-set-*.pack "$scratch/packs/"
+python scripts/export_roboui_variants.py "$variants" --out "$scratch"
+```
+
 ## robosuite 1.5.2 on Panda
 
 Use the upstream checkout at `5ce6643`, MuJoCo 3.9.0, NumPy and Pillow in an isolated Python environment. Run these commands from the repository root. All generated traces stay outside the site.
