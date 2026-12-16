@@ -4702,6 +4702,202 @@
         "lib-set-d3cbd122bb8fbc9c",
         "lib-set-f3eb0c67c9a30d03"
       ]
+    },
+    {
+      "id": "suite-lift",
+      "family": "suite",
+      "suite": "robosuite",
+      "native": "Lift/Panda",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite",
+      "sourceVersion": "1.5.2 · 5ce6643",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "final",
+      "runtime": "runtime-390",
+      "assets": [
+        "suite-set-5dae2e99a11bc023"
+      ]
+    },
+    {
+      "id": "suite-stack",
+      "family": "suite",
+      "suite": "robosuite",
+      "native": "Stack/Panda",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite",
+      "sourceVersion": "1.5.2 · 5ce6643",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "final",
+      "runtime": "runtime-390",
+      "assets": [
+        "suite-set-5dae2e99a11bc023"
+      ]
+    },
+    {
+      "id": "suite-door",
+      "family": "suite",
+      "suite": "robosuite",
+      "native": "Door/Panda",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite",
+      "sourceVersion": "1.5.2 · 5ce6643",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "final",
+      "runtime": "runtime-390",
+      "assets": [
+        "suite-set-0c4d7b908d7b09bb",
+        "suite-set-64fedefdb2d0335a"
+      ]
+    },
+    {
+      "id": "suite-nut-assembly",
+      "family": "suite",
+      "suite": "robosuite",
+      "native": "NutAssembly/Panda",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite",
+      "sourceVersion": "1.5.2 · 5ce6643",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "final",
+      "runtime": "runtime-390",
+      "assets": [
+        "suite-set-0c4d7b908d7b09bb",
+        "suite-set-d25b85116d526d1f"
+      ]
+    },
+    {
+      "id": "suite-nut-assembly-round",
+      "family": "suite",
+      "suite": "robosuite",
+      "native": "NutAssemblyRound/Panda",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite",
+      "sourceVersion": "1.5.2 · 5ce6643",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "final",
+      "runtime": "runtime-390",
+      "assets": [
+        "suite-set-0c4d7b908d7b09bb",
+        "suite-set-d25b85116d526d1f"
+      ]
+    },
+    {
+      "id": "suite-nut-assembly-square",
+      "family": "suite",
+      "suite": "robosuite",
+      "native": "NutAssemblySquare/Panda",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite",
+      "sourceVersion": "1.5.2 · 5ce6643",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "final",
+      "runtime": "runtime-390",
+      "assets": [
+        "suite-set-0c4d7b908d7b09bb",
+        "suite-set-d25b85116d526d1f"
+      ]
+    },
+    {
+      "id": "suite-pick-place",
+      "family": "suite",
+      "suite": "robosuite",
+      "native": "PickPlace/Panda",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite",
+      "sourceVersion": "1.5.2 · 5ce6643",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "final",
+      "runtime": "runtime-390",
+      "assets": [
+        "suite-set-64fedefdb2d0335a",
+        "suite-set-d09caa23db404e87"
+      ]
+    },
+    {
+      "id": "suite-pick-place-milk",
+      "family": "suite",
+      "suite": "robosuite",
+      "native": "PickPlaceMilk/Panda",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite",
+      "sourceVersion": "1.5.2 · 5ce6643",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "final",
+      "runtime": "runtime-390",
+      "assets": [
+        "suite-set-64fedefdb2d0335a",
+        "suite-set-d09caa23db404e87"
+      ]
+    },
+    {
+      "id": "suite-pick-place-bread",
+      "family": "suite",
+      "suite": "robosuite",
+      "native": "PickPlaceBread/Panda",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite",
+      "sourceVersion": "1.5.2 · 5ce6643",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "final",
+      "runtime": "runtime-390",
+      "assets": [
+        "suite-set-64fedefdb2d0335a",
+        "suite-set-d09caa23db404e87"
+      ]
+    },
+    {
+      "id": "suite-pick-place-cereal",
+      "family": "suite",
+      "suite": "robosuite",
+      "native": "PickPlaceCereal/Panda",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite",
+      "sourceVersion": "1.5.2 · 5ce6643",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "final",
+      "runtime": "runtime-390",
+      "assets": [
+        "suite-set-64fedefdb2d0335a",
+        "suite-set-d09caa23db404e87"
+      ]
+    },
+    {
+      "id": "suite-pick-place-can",
+      "family": "suite",
+      "suite": "robosuite",
+      "native": "PickPlaceCan/Panda",
+      "robot": "Franka Panda",
+      "source": "ARISE-Initiative/robosuite",
+      "sourceVersion": "1.5.2 · 5ce6643",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "final",
+      "runtime": "runtime-390",
+      "assets": [
+        "suite-set-64fedefdb2d0335a",
+        "suite-set-d09caa23db404e87"
+      ]
     }
   ],
   "files": {
@@ -5904,6 +6100,74 @@
     "lib": {
       "bytes": 5693784,
       "sha256": "39d2f100cd801c0ab8b4af7b34d4aedddbc81f36ecf8a4499c2d57a69ce1d1a2"
+    },
+    "suite-lift": {
+      "bytes": 8268,
+      "sha256": "c8932645e6722868cfa1ec296a60c779fc48d0604cf6617f803b1763616150a0"
+    },
+    "suite-set-5dae2e99a11bc023": {
+      "bytes": 253594,
+      "sha256": "38dc3d7c256609191a9cbe564a93570cd2d66904b22e1d54cfacb791ec2c6fff"
+    },
+    "suite-stack": {
+      "bytes": 92593,
+      "sha256": "92ba9a59bbb71e79e8a7048283b7aedacc0632a38d60d84ece489d6988007f94"
+    },
+    "suite-door": {
+      "bytes": 8888,
+      "sha256": "f25925566ec7a87081c4729200121be357102741ee423c6422f4fd4d345096ca"
+    },
+    "suite-set-0c4d7b908d7b09bb": {
+      "bytes": 527561,
+      "sha256": "6f774247711d170f5b77d2413f4e8248b9adb7b38631d6e082b7006d0619938e"
+    },
+    "suite-set-64fedefdb2d0335a": {
+      "bytes": 537444,
+      "sha256": "2e95b34728db117d0e3f5c58d8034b0598cf85de1c84c557d39f45ca063adbef"
+    },
+    "suite-nut-assembly": {
+      "bytes": 8888,
+      "sha256": "8023f892f6a0a2f7119517bb6ceb98850967a5ad4b0d8a5792c6930e6bb776fd"
+    },
+    "suite-set-d25b85116d526d1f": {
+      "bytes": 391440,
+      "sha256": "41cac0919e2fe1894e657cf47b315b6ab42b6f76bb8ef3577879c9c85d17635f"
+    },
+    "suite-nut-assembly-round": {
+      "bytes": 8836,
+      "sha256": "554cad9b0a16b04cd585c36e89d41e429d14407d1a39a16c03d7fbae320218fb"
+    },
+    "suite-nut-assembly-square": {
+      "bytes": 8831,
+      "sha256": "91e683d62d164e538d42d813a190b25fc9050bf2bf3fc84255bae2bd1f0075c4"
+    },
+    "suite-pick-place": {
+      "bytes": 9419,
+      "sha256": "5e26f8bfaae83c5af478160f75272c8a7ac18abffcca69690c1893bc86346108"
+    },
+    "suite-set-d09caa23db404e87": {
+      "bytes": 1087059,
+      "sha256": "3599cc3111f06ee4a07d4aad564b73d936a8ecd85b5d66feb307b1356e17c764"
+    },
+    "suite-pick-place-milk": {
+      "bytes": 9224,
+      "sha256": "69aadfac542fead3708465e34a40a534f9638bf498871db50c669dfecbe7539f"
+    },
+    "suite-pick-place-bread": {
+      "bytes": 9230,
+      "sha256": "0162e2cf4816801e0f4f8777e1dea4b83c21fa63f2e84d030b0d7379daa13ac3"
+    },
+    "suite-pick-place-cereal": {
+      "bytes": 9228,
+      "sha256": "3d43f9178d67f21ddb60b8cdd0382b1868e42c7d101f1dbbd60308c2fafc51c4"
+    },
+    "suite-pick-place-can": {
+      "bytes": 9223,
+      "sha256": "aef44431bf1d78cbe1552681640a0df70947e20bcc7cf254236f385552bbd80d"
+    },
+    "suite": {
+      "bytes": 7178566,
+      "sha256": "e7de46ea1d3b75723126e926e5ab10390bcb62c7ead8449fc7d196ab8485ed07"
     }
   }
 }

@@ -1,4 +1,4 @@
-import catalog from './catalog.js?v=11';
+import catalog from './catalog.js?v=12';
 import {controls} from './controls.js?v=4';
 
 const $=id=>document.getElementById(id);
@@ -31,7 +31,7 @@ const single=k=>!!tasks.find(t=>t.id===k)?.native;
 const suiteOf=k=>tasks.find(t=>t.id===k)?.family||'rp';
 const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
   fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue'],
-  og:['OGBench','og-cube-single-1'],lib:['LIBERO','lib-spatial-01']};
+  og:['OGBench','og-cube-single-1'],lib:['LIBERO','lib-spatial-01'],suite:['robosuite','suite-lift']};
 if(!tasks.some(t=>t.id===selected))selected='lift';
 if(single(selected)&&isNative(ui))ui='sky';
 let engine, surface, enginePort, panelPort, lastPacket, status, latest;
@@ -307,7 +307,7 @@ window.addEventListener('message',e=>{
       if(actual!==hash)throw Error('Asset version mismatch. Reload this page.');
       return bytes;
     };
-    Promise.all(['runtime',task.family,task.id,...(task.assets||[])].map(load)).then(packs=>{
+    Promise.all([task.runtime||'runtime',task.family,task.id,...(task.assets||[])].map(load)).then(packs=>{
       if(port===enginePort)port.postMessage({kind:'init',lang,task,packs},packs);
     }).catch(e=>{if(port===enginePort)fail(e.message)});
   }
@@ -459,6 +459,11 @@ function instructions(p){
       if(selected.startsWith('og-scene'))notes.push(tr('The left switch controls the drawer, the right controls the window. Red locks the handle. White unlocks it.','左侧按钮控制抽屉，右侧控制窗户。红色锁定，白色解锁。'));
       if(selected.startsWith('og-puzzle'))notes.push(tr('Close the gripper to press. Raise it clear of the button before moving sideways.','合拢夹爪后按下，横移前先抬起离开按钮。'));
       notes.push(tr('The arm stops when OGBench detects success. Submit with Finish.','OGBench 判定成功后机械臂停止，请点击「结束并验收」。'));
+    }else if(task.family==='suite'){
+      if(['sky','touch'].includes(p.id))notes.push(tr('Use Rx, Ry and Rz for small orientation changes.','使用 Rx、Ry、Rz 微调姿态。'));
+      if(selected.startsWith('suite-pick-place'))notes.push(tr('The objects in the second bin show the target compartments. After sorting, pull the gripper away.','按第二个箱子中的样品位置分拣。放好后移开夹爪。'));
+      if(selected.startsWith('suite-nut-'))notes.push(tr('Grasp a nut by its tab, lower it over the matching peg and withdraw.','夹住螺母的把手，对准对应销钉放下，再移开夹爪。'));
+      notes.push(tr('Click Finish while the goal is still satisfied.','保持任务目标成立时点击结束提交。'));
     }else if(task.family==='lib'){
       notes.push(tr('One Panda arm. Open the gripper before reaching for an object. Close around it, lift, then move.','单臂 Panda。接近物体前张开夹爪，夹紧后抬起再移动。'));
       if(['sky','touch'].includes(p.id))notes.push(tr('Use Rx, Ry and Rz for small orientation changes.','使用 Rx、Ry、Rz 微调姿态。'));

@@ -1,0 +1,115 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Browser manipulation checks</title>
+<!-- Developer fixture, deliberately outside the website. See README.md. -->
+<style>
+  body {font:15px system-ui;color:#172022;margin:18px}
+  main {display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
+  img {width:100%;display:block}
+  iframe{border:0;position:absolute;top:0;left:-400px}
+  pre{white-space:pre-wrap}
+</style>
+<h1>Checking browser controls</h1>
+<main></main>
+<pre></pre>
+<a hidden download="robosuite-trials.json">Download native commands</a>
+<script type="module">
+import catalog from './play/catalog.js';
+const moves = await (await fetch('robosuite_waypoints.json')).json();
+const runs = [], rows = [], cache = new Map();
+const tasks = catalog.tasks.filter(t => t.family === 'suite');
+function assert(ok, message) {
+  if (!ok) throw Error(message);
+}
+assert(tasks.length && tasks.length === Object.keys(moves).length, 'Incomplete task list');
+async function read(key) {
+  if (!cache.has(key)) {
+    const r = await fetch('play/worlds/' + key + '.pack?v=' + catalog.hashes[key].slice(0,12));
+    assert(r.ok, 'Failed to load ' + key);
+    cache.set(key, await r.arrayBuffer());
+  }
+  return cache.get(key).slice(0);
+}
+const dist = (p,q) => Math.hypot(...p.map((x,i) => x - q[i]));
+async function test(task, frame) {
+  const port = await new Promise(resolve => {
+    window.onmessage = e => {
+      if (e.source === frame.contentWindow && e.data.kind === 'roboui-engine') resolve(e.ports[0]);
+    };
+    frame.src = 'play/mujoco.html';
+  });
+  // Same sequence of requests as the playground. Never access the engine's
+  // memory, adjust a score, or reposition an object to make the tasks pass.
+  const call = (kind, body = {}, transfer = []) => new Promise((resolve, reject) => {
+    port.onmessage = ({data:d}) => {
+      if (d.kind === 'motion') return;
+      if (['fatal','error'].includes(d.kind)) reject(Error(d.message));
+      else resolve(d);
+    };
+    port.postMessage({kind, ...body}, transfer);
+  });
+  try {
+    const packs = await Promise.all([task.runtime, task.family, task.id, ...task.assets].map(read));
+    await call('init', {lang:'en', task:{...task,goal:task.objective.en}, packs}, packs);
+    const panel = 'sky';
+    let {data:{state}} = await call('switch', {panel});
+    const orig = state.frame.arms.arm.xyz;
+    const act = async action => {
+      state = (await call('action',{action, version:state.version})).data.state;
+      return state.frame.arms.arm;
+    };
+    const n = await act({type:'jog',mm:[0,24,0]});
+    const mm = 1000 * dist(n.xyz,orig);
+    const rot = await act({type:'jog',deg:[0,0,10]});
+    const grip = await act({type:'grip',opening:0});
+    assert(mm > 12 && grip.opening < .36 && dist(rot.basis[0],n.basis[0]) > .05, 'Control failed');
+    assert(state.frame.rgb.startsWith('data:image') && state.frame.images.wrist.length > 640, 'Missing RGB');
+    const reset = async () => (await call('reset',{panel})).data.state;
+    state = await reset();
+    assert(dist(state.frame.arms.arm.xyz,orig) < 1e-5, 'Wrong reset pose');
+    const empty = (await call('finish')).result;
+    assert(empty.score === 0 && empty.environmentSteps === 0, 'Reset earned credit');
+    state = await reset();
+    for (const action of moves[task.id]) await act(action);
+    const {result} = await call('finish');
+    assert(result.physics === '3.9.0' && result.native === task.native, 'Wrong profile');
+    runs.push(result);
+    const tile = document.createElement('section');
+    tile.textContent = task.id + ' · ' + result.score;
+    for (const src of [state.frame.rgb, state.frame.images.wrist]) {
+      const image = new Image();
+      image.src = src;
+      if (tile.children.length) image.style.width = '40%';
+      tile.append(image);
+    }
+    document.querySelector('main').append(tile);
+    assert(result.score === 100, 'Goal failed');
+    return {id:task.id, score:result.score, steps:result.environmentSteps, moves:result.moves};
+  } finally {
+    port.close();
+  }
+}
+for (const task of tasks) {
+  const frame = document.createElement('iframe');
+  frame.sandbox = 'allow-scripts';
+  document.body.append(frame);
+  let timer;
+  try {
+    const timeout = new Promise((_,reject) => { timer = setTimeout(() => reject(Error('timeout')),120000) });
+    rows.push(await Promise.race([test(task,frame),timeout]));
+  } catch(error) {
+    rows.push({id:task.id,fail:String(error)});
+  } finally {
+    clearTimeout(timer);
+    frame.remove();
+    window.onmessage = null;
+  }
+  document.querySelector('pre').textContent = rows.map(row => JSON.stringify(row)).join('\n');
+  document.querySelector('h1').textContent = rows.length + ' / ' + tasks.length;
+}
+const link = document.querySelector('a');
+link.href = URL.createObjectURL(new Blob([JSON.stringify(runs)], {type:'application/json'}));
+link.hidden = false;
+document.body.dataset.done = rows.every(r => r.score === 100) ? 'passed' : 'failed';
+document.title = document.body.dataset.done;
+</script>

@@ -150,10 +150,26 @@ def build_worlds(source, target):
     runtime = gzip.compress(struct.pack("<I", len(header)) + header + raw[4+n:4+n+length], mtime=0)
     (out / "runtime.pack").write_bytes(runtime)
     hashes["runtime"] = hashlib.sha256(runtime).hexdigest()
+    # robosuite 1.5.2 scenes were validated on 3.9. Only fetch that runtime
+    # for those profiles. Keep the original 3.3.8 engine for other suites.
+    vendor = source / "vendor/mujoco-3.9.0"
+    binaries = {}
+    files = json.loads((source / "sources.json").read_text())["mujoco-3.9.0"]["files"]
+    for ext in ("js", "wasm"):
+        sha = files["mujoco." + ext]
+        binary = gzip.decompress((vendor / f"mujoco.{ext}.gz").read_bytes())
+        if hashlib.sha256(binary).hexdigest() != sha:
+            raise ValueError(f"Unrecognized MuJoCo runtime: {ext}")
+        binaries["engine" if ext == "js" else "wasm"] = binary
+    binaries["three"] = raw[4+n+components[0][1]:4+n+length]
+    header = json.dumps([(k, len(v)) for k, v in binaries.items()]).encode()
+    bundle = gzip.compress(struct.pack("<I", len(header)) + header + b"".join(binaries.values()), mtime=0)
+    (out / "runtime-390.pack").write_bytes(bundle)
+    hashes["runtime-390"] = hashlib.sha256(bundle).hexdigest()
     worlds = []
     for item in manifest["tasks"]:
         goal = goals[item["id"]]
-        keys = [item["id"], item["family"], *item.get("assets", [])]
+        keys = [item["id"], item["family"], item.get("runtime", "runtime"), *item.get("assets", [])]
         assert len(set(keys)) == len(keys) and all(k in hashes for k in keys)
         assert not re.search(r"[\u3400-\u9fff]", goal["en"])
         worlds.append(dict(**item, en=item["native"], zh=item["native"], object=goal["object"],
@@ -180,10 +196,13 @@ def build_cases(source, target, panels):
                 raise ValueError(f"Non-English prompt or title in {entry['id']}")
     if {row["id"] for row in controls} != panels | {"rp-xyz", "rp-drag"}:
         raise ValueError("Interface choices do not match panel files")
-    if (len(tasks), len(controls)) != (303, 20):
-        raise ValueError("Update the article, case list and labels for the new catalog")
+    def available(task, panel):
+        return "native" not in task or not panel["id"].startswith("rp-")
+
+    case_count = sum(available(t, c) for t in tasks for c in controls)
     for dest in (target.parent.parent / "index.html", target.parent / "index.html"):
         page = dest.read_text(encoding="utf-8")
+        page = page.replace("{{task_count}}", f"{len(tasks):,}").replace("{{case_count}}", f"{case_count:,}")
         page = swap(page, "<!-- task-options -->", selection(tasks, "lift"))
         page = swap(page, "<!-- ui-options -->", selection(controls, "rp-xyz"))
         dest.write_text(page, encoding="utf-8")
@@ -193,7 +212,7 @@ def build_cases(source, target, panels):
         for task in tasks:
             for panel in controls:
                 t, p = task["id"], panel["id"]
-                if "native" in task and p.startswith("rp-"):
+                if not available(task, panel):
                     continue
                 params = {"task": t, "ui": p}
                 if "native" not in task:
@@ -240,7 +259,7 @@ def assemble(root: Path, out: Path):
     pins = json.loads((source / "sources.json").read_text())
     check_sources(source, pins, (target.parent / "credits.txt").read_text(encoding="utf-8"))
     panels = {f.stem for f in (source / "layouts").glob("*.html")}
-    if panels != pins.keys() - {"robopanda"}:
+    if panels != pins.keys() - {"robopanda", "mujoco-3.9.0"}:
         raise ValueError("Each panel requires a source attribution")
     build_cases(source, target, panels)
     for name in sorted(panels | {"gumi-arm"}):

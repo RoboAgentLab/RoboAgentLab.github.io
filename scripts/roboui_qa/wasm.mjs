@@ -7,11 +7,14 @@ import {unpackBytes} from '../../playground/mujoco/physics.mjs';
 
 const read = path=>readFileSync(new URL('../../playground/'+path,import.meta.url));
 const pinned = unpackBytes(gunzipSync(read('vendor/panda/payload.gz')));
-const dir=mkdtempSync(join(tmpdir(),'roboui-check-'));
-async function load(){
+async function load(version='3.3.8'){
+  const dir=mkdtempSync(join(tmpdir(),'roboui-check-'));
   try{
     const path=join(dir,'mujoco.mjs');
-    writeFileSync(path,pinned.get('engine'));
+    if(version==='3.9.0'){
+      writeFileSync(path,gunzipSync(read('vendor/mujoco-3.9.0/mujoco.js.gz')));
+      writeFileSync(join(dir,'mujoco.wasm'),gunzipSync(read('vendor/mujoco-3.9.0/mujoco.wasm.gz')));
+    }else writeFileSync(path,pinned.get('engine'));
     const {default:init}=await import(pathToFileURL(path));
     return await init();
   }finally{rmSync(dir,{recursive:true,force:true})}
@@ -22,4 +25,4 @@ function pack(key){
   return cache.get(key);
 }
 const manifest=JSON.parse(read('mujoco/packs/index.json'));
-export {mj, pack, manifest};
+export {mj, pack, manifest, load};

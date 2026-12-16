@@ -1,10 +1,11 @@
 // Inside the same opaque sandbox as the original two-arm controller. Pack
 // loading happens in the parent. Only the private MessagePort accepts inputs.
 const sides=['arm'],activeSide='arm',worldUp=[0,0,1],deg2rad=Math.PI/180,clamp=limit;
-let mj,T,sim,world,m,d,cfg,task,renderer,scene,defaultView,overview,fingerIds,vocabulary;
+let mj,T,sim,world,m,d,cfg,task,renderer,scene,defaultView,overview,fingerIds,vocabulary,armJoints;
 let activePanel,sessionId=0,version=0,stats,openingTarget,finished,zh=false;
 const tr=(en,cn)=>zh?cn:en;
 const position=()=>sim.tcp();
+const usesOSC=()=>cfg.family==='lib'||cfg.family==='suite';
 function objectPositions(){
   if(sim.objects)return sim.objects();
   if(/^(fetch-reach|mw-reach(-wall)?)$/.test(cfg.id)){
@@ -34,10 +35,15 @@ async function setup(req){
     common.set(key,value);
   }
   const [engine,graphics]=await Promise.all([moduleFrom(runtime.get('engine')),moduleFrom(runtime.get('three'))]);
-  mj=await engine.default();T=graphics;
+  mj=runtime.has('wasm')?await engine.default({
+    wasmBinary:runtime.get('wasm'),locateFile:name=>name
+  }):await engine.default();
+  T=graphics;
+  if(task.runtime==='runtime-390'&&mj.mj_versionString()!=='3.9.0')throw Error('Incorrect physics runtime.');
   sim=installModel(mj,common,local);
   ({m,d,cfg,fingerIds}=sim);
   if(cfg.id!==task.id||cfg.native!==task.native)throw Error('Wrong model for '+task.native);
+  armJoints=bindJoints();
   world=drawWorld(T,sim);
   ({renderer,scene,home:defaultView}=world);
   vocabulary=[...Object.keys(directions),...(cfg.hasGrip?['GRASP','RELEASE']:[])];
@@ -48,7 +54,7 @@ function start(){
   sim.reset();finished=false;sessionId++;
   overview={...defaultView};
   stats={moves:0,steps:0,started:performance.now(),inputs:[]};
-  openingTarget=cfg.family==='lib'?sim.gripCommand:['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
+  openingTarget=usesOSC()?sim.gripCommand:['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
 }
 function description(){
   return {task:cfg.id,title:task.native,suite:task.suite,goal:task.goal,side:activeSide,
@@ -57,7 +63,7 @@ function description(){
 function cameraFor(name){
   const close=name==='arm',w=close?384:720,h=close?256:480;
   const cam=new T.PerspectiveCamera(close?68:41,w/h,.002,6);
-  if(close&&cfg.family==='lib'){
+  if(close&&usesOSC()){
     const k=sim.index(7,'robot0_eye_in_hand');
     const R=d.cam_xmat,base=9*k,axis=i=>new T.Vector3(R[base+i],R[base+i+3],R[base+i+6]);
     cam.position.set(...read3(d.cam_xpos,k));cam.up.copy(axis(1));
@@ -78,7 +84,7 @@ function cameraFor(name){
     cam.position.copy(p).add(new T.Vector3(dist*Math.cos(a),dist*Math.sin(a),.106));
     cam.up.set(-Math.cos(a),-Math.sin(a),0);cam.lookAt(p.clone().add(new T.Vector3(0,0,-.019)));
   }else{
-    if(cfg.family==='lib'){cam.fov=m.cam_fovy[cfg.camera];cam.updateProjectionMatrix()}
+    if(usesOSC()){cam.fov=m.cam_fovy[cfg.camera];cam.updateProjectionMatrix()}
     const view=name==='back'?{yaw:153,pitch:-55,distance:defaultView.distance}:overview;
     const yaw=view.yaw*deg2rad,pitch=-view.pitch*deg2rad;
     const center=new T.Vector3(...world.center);
@@ -91,17 +97,25 @@ function cameraFor(name){
   return {w,h,cam,camera:{origin:cam.position.toArray(),right:v.slice(0,3),up:v.slice(4,7),
     forward:v.slice(8,11).map(n=>-n),focal:h/(2*Math.tan(cam.fov*deg2rad*.5)),width:w,height:h}};
 }
-function readings(){
-  const q=[],ranges=[];
+function bindJoints(){
   const prefix=cfg.family==='mw'?'right_j':cfg.family==='fetch'?'robot0:':'joint';
   const joints=cfg.joints||(cfg.family==='fetch'?
     ['shoulder_pan','shoulder_lift','upperarm_roll','elbow_flex','forearm_roll','wrist_flex','wrist_roll'].map(s=>prefix+s+'_joint'):
     Array.from({length:7},(_,j)=>prefix+(j+Number(cfg.family==='franka'))));
-  for(const name of joints){
+  return joints.map(name=>{
     const j=sim.index(3,name);
-    q.push(d.qpos[m.jnt_qposadr[j]]);
-    ranges.push(m.jnt_limited[j]?[m.jnt_range[2*j],m.jnt_range[2*j+1]]:[-2*Math.PI,2*Math.PI]);
-  }
+    // The 3.9.0 JS binding cannot expose a typed array of C++ bools.
+    // Read the individual joint flag once and release the borrowed view.
+    let limited;
+    if(mj.mj_versionString()==='3.9.0'){
+      const joint=m.jnt(j);
+      try{limited=joint.limited}finally{joint.delete()}
+    }else limited=m.jnt_limited[j];
+    return {index:m.jnt_qposadr[j],range:limited?[m.jnt_range[2*j],m.jnt_range[2*j+1]]:[-2*Math.PI,2*Math.PI]};
+  });
+}
+function readings(){
+  const q=armJoints.map(j=>d.qpos[j.index]),ranges=armJoints.map(j=>j.range);
   const body=sim.index(1,cfg.hand||(cfg.family==='fetch'?'robot0:gripper_link':'hand'));
   const basis=[0,1,2].map(j=>read3(d.xmat,3*body+j));
   return {xyz:position(),basis,opening:sim.opening(),targetOpening:openingTarget,
@@ -116,7 +130,7 @@ function payload(request={}){
     view:{...overview},viewDefault:defaultView,table:world.table,arms:{arm:readings()},step:stats.moves,
     reward:null,ended:finished,success:!!sim.firstHit||(cfg.family!=='og'&&sim.evaluate().success),engine:'MuJoCo '+mj.mj_versionString(),
     objects:objectPositions(),message:lastMessage,last:latestPath,
-    controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,yawOnly:!!task.yawOnly,rotation:!!cfg.rotation&&cfg.family==='lib',joints:false}};
+    controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,yawOnly:!!task.yawOnly,rotation:!!cfg.rotation&&usesOSC(),joints:false}};
   const profile={id:task.id,task:task.native,label:task.native,robot:task.robot,work:task.suite,driver:task.family};
   return {side:activeSide,panel:activePanel,goal:task.goal,attached:false,
     applied:request.action,panelState:request.panelState,
@@ -127,15 +141,15 @@ async function moveTogether(commands){
   const cmd=commands[0],from=position();
   const desk=cfg.family==='desk',og=cfg.family==='og';
   const rot=cmd.deg?tuple(cmd.deg,180):[0,0,0];
-  if(cfg.family!=='lib'&&rot.some((v,i)=>Math.abs(v)>.0001&&!((desk||og)&&i===2)))throw Error(og?'Only tool yaw is available.':desk?
+  if(!usesOSC()&&rot.some((v,i)=>Math.abs(v)>.0001&&!((desk||og)&&i===2)))throw Error(og?'Only tool yaw is available.':desk?
     'Only wrist joint 7 can rotate independently.':'This task has a fixed wrist orientation.');
   let goal=cmd.xyz?tuple(cmd.xyz,4):from;
   if(cmd.mm)goal=tuple(cmd.mm,150).map((x,i)=>goal[i]+x/1000);
   if(cmd.opening!==undefined&&cfg.hasGrip)openingTarget=clipped(cmd.opening,0,1);
-  if(cfg.family==='lib'){
+  if(usesOSC()){
     const completed=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
     if(sim.firstHit){lastMessage=completed;return}
-    const turn=rot.some(x=>Math.abs(x)>.0001);
+    const turn=cfg.family==='suite'||rot.some(x=>Math.abs(x)>.0001);
     const target=sim.rotateBy(rot.map(v=>v*deg2rad),sim.basis());
     const cap=Math.min(88,Math.max(18,Math.ceil(distance(from,goal)/.011)+14,
       Math.ceil(Math.hypot(...rot)/6)+14));

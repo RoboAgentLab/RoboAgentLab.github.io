@@ -1,14 +1,15 @@
-// Operational-space pose controller for the Panda in robosuite 1.4.
+// Operational-space pose controller for the Panda in LIBERO (1.4) and robosuite (1.5).
 // Index arrays are checked by the exporter. No IK teleport, mocap target,
 // state injection or success shortcut is used during a policy step.
-function oscDriver({mj,m,d,cfg,index,site,limit}){
+function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
+  const suite=cfg.family==='suite';
   const ee=index(6,cfg.tcp),fingerIds=cfg.fingers.map(s=>index(1,s));
   const jp=new mj.DoubleBuffer(3*m.nv),jr=new mj.DoubleBuffer(3*m.nv);
   const tcp=()=>site(cfg.tcp);
   const opening=()=>limit((d.qpos[7]-d.qpos[8])/.08,0,1);
   const pos=(p,i)=>[p[3*i],p[3*i+1],p[3*i+2]];
-  const objects=()=>Object.fromEntries(Object.entries(cfg.bodies).map(([k,id])=>[k,pos(d.xpos,id)]));
-  const object=()=>pos(d.xpos,cfg.rules[0].body??cfg.bodies[cfg.rules[0].parent]);
+  const objects=()=>suite&&cfg.rule.kind==='door'?{handle:pos(d.site_xpos,cfg.rule.handle)}:Object.fromEntries(Object.entries(cfg.bodies).map(([k,id])=>[k,pos(d.xpos,id)]));
+  const object=()=>suite?Object.values(objects())[0]:pos(d.xpos,cfg.rules[0].body??cfg.bodies[cfg.rules[0].parent]);
   const basis=()=>Array.from(d.site_xmat.subarray(ee*9,ee*9+9));
   const matrix=(n,k=n)=>Array.from({length:n},()=>new Float64Array(k));
   const matVec=(M,v)=>M.map(row=>dot(row,v));
@@ -142,25 +143,47 @@ function oscDriver({mj,m,d,cfg,index,site,limit}){
     return Math.abs(x)<r.size[0]&&Math.abs(y)<r.size[1]&&z>r.size[2]-.005&&z<r.size[2]+.1&&
       (!r.a||contact(r.a,r.b));
   }
+  function suiteTerms(r){
+    const term=(op,argument,met,destination=argument)=>({op,argument,destination,met});
+    if(r.kind==='lift')return [term('lift','cube',d.xpos[3*r.body+2]>r.z)];
+    if(r.kind==='door')return [term('open','door',d.qpos[r.addr]>.3)];
+    if(r.kind==='stack')return [
+      term('lift','red cube',d.xpos[3*r.body+2]>r.z),
+      term('stack','red cube',contact(r.a,r.b),'green cube'),
+      term('release','red cube',!(contact(r.a,r.left)&&contact(r.a,r.right)))];
+    if(r.kind!=='peg'&&r.kind!=='bin')throw Error('Unsupported goal.');
+    return r.parts.flatMap(o=>{
+      const p=pos(d.xpos,o.body);
+      let placed;
+      if(r.kind==='peg'){
+        const q=pos(d.xpos,o.peg);
+        placed=Math.abs(p[0]-q[0])<.03&&Math.abs(p[1]-q[1])<.03&&p[2]<o.z;
+      }else placed=p.every((v,i)=>v>o.low[i]&&v<o.high[i]);
+      return [term('place',o.name,placed,'matching '+r.kind),
+        term('move away from',o.name,1-Math.tanh(10*distance(p,tcp()))<.6)];
+    });
+  }
   function evaluate(){
-    const terms=cfg.rules.map(r=>({op:r.op,argument:r.argument,destination:r.destination,met:rule(r)}));
+    const terms=suite?suiteTerms(cfg.rule):cfg.rules.map(r=>({op:r.op,argument:r.argument,destination:r.destination,met:rule(r)}));
     return {terms,success:terms.every(x=>x.met)};
   }
   function reset(){
     mj.mj_resetData(m,d);
-    for(const [k,v] of Object.entries(cfg.state))d[k].set(v);
+    for(const [k,v] of Object.entries(cfg.state))if(v.length)d[k].set(v);
     d.time=cfg.time;goalRot=cfg.rotation0.slice();grip=0;firstHit=null;
     mj.mj_forward(m,d);
   }
+  // MuJoCo 3.9 returns a vector owned by MjData. 3.3 returns a copy.
+  const warningView=mj.mj_versionString()==='3.9.0'?d.warning:null;
   function checkWarnings(){
-    const list=d.warning;
+    const list=warningView??d.warning;
     try{
       for(let i=0;i<list.size();i++){
         const entry=list.get(i);
         try{if(entry.number)throw Error('MuJoCo warning '+i+' during simulation. Reset this attempt.')}
         finally{entry.delete()}
       }
-    }finally{list.delete()}
+    }finally{if(!warningView)list.delete()}
   }
   function step(raw){
     if(firstHit)throw Error('The task is complete. Reset for another attempt.');
@@ -168,18 +191,20 @@ function oscDriver({mj,m,d,cfg,index,site,limit}){
     const a=cfg.scale.map((v,i)=>v*limit(raw[i],-1,1));
     let goal;
     for(let s=0;s<cfg.steps;s++){
-      mj.mj_forward(m,d);
-      mj.mj_forward(m,d);
+      // Native robosuite 1.5 uses split stepping, one gripper command
+      // per policy step, and updates the reference from achieved orientation.
+      if(suite)mj.mj_step1(m,d);
+      else {mj.mj_forward(m,d);mj.mj_forward(m,d)}
       if(!s){
         goal=tcp().map((x,i)=>x+a[i]);
-        if(a.slice(3).some(x=>Math.abs(x)>1e-8))goalRot=rotateBy(a.slice(3),basis());
+        if(suite||a.slice(3).some(x=>Math.abs(x)>1e-8))goalRot=rotateBy(a.slice(3),basis());
       }
-      control(goal,Math.sign(raw[6]));
-      mj.mj_step(m,d);
+      control(goal,suite&&s?0:Math.sign(raw[6]));
+      if(suite)mj.mj_step2(m,d);else mj.mj_step(m,d);
     }
     // Native bddl_base_domain evaluates before the next mj_forward.
     checkWarnings();
-    const result=evaluate();if(result.success)firstHit=result;
+    const result=evaluate();if(!suite&&result.success)firstHit=result;
     return result;
   }
   reset();

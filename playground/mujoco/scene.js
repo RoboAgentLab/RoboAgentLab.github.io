@@ -4,19 +4,26 @@
 function drawWorld(T,sim){
   const {m,d,cfg}=sim;
   const family=cfg.family, isFetch=family==='fetch', isMW=family==='mw';
-  const libero=family==='lib',desk=family==='desk',og=family==='og',table=libero?cfg.table:desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
+  const nativeCamera=family==='lib'||family==='suite',desk=family==='desk',og=family==='og',table=nativeCamera?cfg.table:desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
   const center=og?[.402,0,.114]:desk?[0,.666,.866]:isFetch?[slide?1.24:1.365,.79,.508]:isMW?[0,.677,.102]:[slide?.792:.63,-.012,.123];
   // Look into cabinets, housings and receptacles from the open side.
   const frontal=/^mw-(shelf|door|drawer|coffee|button|window|handle|peg-insert|pick-place-wall|push-wall|reach-wall|stick|soccer)/.test(cfg.id);
   const home=og?{yaw:0,pitch:cfg.kind==='scene'?-48:-57,distance:cfg.kind==='scene'?1.02:.94}:desk?{yaw:-115,pitch:-51,distance:1.46}:{yaw:isMW?(frontal?-42:12):slide?-52:15,pitch:isMW?-47:-40,
     distance:isFetch?(slide?1.27:.93):isMW?1.04:.91};
-  if(libero){
+  if(nativeCamera){
     const k=cfg.camera,R=d.cam_xmat,loc=read3(d.cam_xpos,k);
     const z=[2,5,8].map(i=>R[k*9+i]);
     home.pitch=-Math.asin(z[2])*180/Math.PI;
     home.yaw=Math.atan2(z[1],z[0])*180/Math.PI;
     home.distance=(loc[2]-table-.09)/Math.max(.2,z[2]);
     for(let i=0;i<3;i++)center[i]=loc[i]-home.distance*z[i];
+  }
+  if(family==='suite'){
+    // Frame the gripper and both bins on a landscape display. Keep the
+    // original eye-in-hand camera and calibrate clicks on the displayed view.
+    const bin=cfg.rule.kind==='bin',door=cfg.rule.kind==='door';
+    [center[0],center[1],center[2]]=bin?[-.01,-.025,.989]:door?[-.18,-.19,1.08]:cfg.rule.kind==='peg'?[.01,0,.954]:[-.048,0,.967];
+    Object.assign(home,bin?{yaw:0,pitch:-42,distance:1.19}:door?{yaw:23,pitch:-30,distance:1.09}:{yaw:13,pitch:-32,distance:.84});
   }
   const scene = new T.Scene();
   scene.background=new T.Color(0xd6dfea);
@@ -81,7 +88,8 @@ function drawWorld(T,sim){
     const key=material+'/'+type;
     if(textures.has(key))return textures.get(key);
     const w=m.tex_width[id],h=Math.min(m.tex_height[id],w*2),channels=m.tex_nchannel[id];
-    const data=m.tex_data, start=m.tex_adr[id], rgba=new Uint8Array(4*w*h);
+    // MuJoCo 3.9 exposes texture offsets as 64-bit integers.
+    const data=m.tex_data, start=Number(m.tex_adr[id]), rgba=new Uint8Array(4*w*h);
     for(let i=0;i<w*h;i++){
       const j=start+channels*i;
       rgba[4*i]=data[j];rgba[4*i+1]=data[j+1];rgba[4*i+2]=data[j+2];rgba[4*i+3]=255;
@@ -96,7 +104,7 @@ function drawWorld(T,sim){
   }
   for(let i=0;i<m.ngeom;i++){
     // Native default group visibility. Avoid duplicate collision approximations.
-    if((libero?m.geom_group[i]!==1:m.geom_group[i]>2)||m.body_mocapid[m.geom_bodyid[i]]>=0)continue;
+    if((nativeCamera?m.geom_group[i]!==1:m.geom_group[i]>2)||m.body_mocapid[m.geom_bodyid[i]]>=0)continue;
     const mat=m.geom_matid[i],type=m.geom_type[i];
     const explicit=Array.from(m.geom_rgba.subarray(i*4,i*4+4));
     const useMaterial=mat>=0&&explicit.every((c,j)=>c===(j===3?1:.5));
@@ -108,7 +116,7 @@ function drawWorld(T,sim){
       const map=mat>=0?texture(m.mat_texid[numRoles*mat+1],mat,type):null;
       const color=new T.Color().setRGB(...rgba.slice(0,3)).convertSRGBToLinear();
       // Preserve contrast on Fetch's nearly white table and fingers.
-      if(libero)color.multiplyScalar(.55);
+      if(nativeCamera)color.multiplyScalar(.55);
       else if(desk)color.setRGB(...rgba.slice(0,3).map(x=>.65*Math.min(x,1))).convertSRGBToLinear();
       else if(isFetch&&type===6&&m.geom_size[i*3]>.15)color.multiplyScalar(.48);
       else if(isFetch)color.multiplyScalar(.78);
@@ -168,7 +176,7 @@ function drawWorld(T,sim){
     scene.add(goal);
   }
   let burner;
-  if(libero&&cfg.burner){
+  if(nativeCamera&&cfg.burner){
     const [id]=cfg.burner;
     const a=Array.from(m.site_size.subarray(3*id,3*id+3));
     const ring=new T.CylinderGeometry(a[0],a[0],2*a[1],48);

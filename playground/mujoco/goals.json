@@ -1273,5 +1273,60 @@
     "object": "yellow_book_1",
     "en": "Pick up the book on the right and place it under the cabinet shelf.",
     "zh": "Pick up the book on the right and place it under the cabinet shelf."
+  },
+  "suite-lift": {
+    "en": "Lift the red cube clear of the table.",
+    "zh": "把红色方块举离桌面。",
+    "object": "cube"
+  },
+  "suite-stack": {
+    "en": "Stack the red cube on the green cube and release.",
+    "zh": "将红色方块叠到绿色方块上并松开。",
+    "object": "cubeA"
+  },
+  "suite-door": {
+    "en": "Turn the handle and open the door.",
+    "zh": "转动门把手并打开门。",
+    "object": "handle"
+  },
+  "suite-nut-assembly": {
+    "en": "Fit both nuts over their matching pegs and move the hand away.",
+    "zh": "把两个螺母放到对应的销钉上，移开夹爪。",
+    "object": "SquareNut"
+  },
+  "suite-nut-assembly-round": {
+    "en": "Fit the round nut onto its peg and move the hand away.",
+    "zh": "把圆螺母放到对应的销钉上，移开夹爪。",
+    "object": "RoundNut"
+  },
+  "suite-nut-assembly-square": {
+    "en": "Fit the square nut onto its peg and move the hand away.",
+    "zh": "把方螺母放到对应的销钉上，移开夹爪。",
+    "object": "SquareNut"
+  },
+  "suite-pick-place": {
+    "en": "Sort all four objects into their matching compartments. Move the hand away.",
+    "zh": "将四个物体分放到对应的格子里，移开夹爪。",
+    "object": "Milk"
+  },
+  "suite-pick-place-milk": {
+    "en": "Put the milk in the matching compartment and move the hand away.",
+    "zh": "将牛奶放入对应的格子，移开夹爪。",
+    "object": "Milk"
+  },
+  "suite-pick-place-bread": {
+    "en": "Put the bread in the matching compartment and move the hand away.",
+    "zh": "将面包放入对应的格子，移开夹爪。",
+    "object": "Bread"
+  },
+  "suite-pick-place-cereal": {
+    "en": "Put the cereal in the matching compartment and move the hand away.",
+    "zh": "将麦片放入对应的格子，移开夹爪。",
+    "object": "Cereal"
+  },
+  "suite-pick-place-can": {
+    "en": "Put the can in the matching compartment and move the hand away.",
+    "zh": "将罐头放入对应的格子，移开夹爪。",
+    "object": "Can"
   }
 }

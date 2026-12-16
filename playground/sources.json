@@ -196,5 +196,14 @@
       "webgesture/web/style.css": "e9e31f6a0114366fd3ee42d45af51ac278ab718cd9b505d328fdcf305d058c09",
       "LICENSE": "8e42e2dcdcdbb049103aa5aacd9a5c0ce4b9df6167b67fbbb4b6af4c5aa12a97"
     }
+  },
+  "mujoco-3.9.0": {
+    "repo": "google-deepmind/mujoco",
+    "commit": "237c17e48539b6c90bf90d3161547cbdcbfaa1e0",
+    "package": "@mujoco/mujoco@3.9.0",
+    "files": {
+      "mujoco.js": "1b74d494f7b0c8aa42629d105de4707a361c7b01065e47d3a100790d2951e008",
+      "mujoco.wasm": "9eb895c79cb4d4a6d88bf2d9a449081a5a5c132e6a705ed90252a14b7f21ade8"
+    }
   }
 }

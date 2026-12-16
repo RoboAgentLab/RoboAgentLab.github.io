@@ -4,24 +4,18 @@ Run with the upstream LIBERO checkout at 8f1084e3132a39270c3a13ebe37270a43ece2a0
 robosuite 1.4.0 and mujoco 3.2.3. LIBERO_CONFIG_PATH must point to its configuration.
 """
 import argparse
-from collections import defaultdict
-from functools import lru_cache
-import hashlib
-import io
-import json
 from pathlib import Path
 import random
 import re
-import xml.etree.ElementTree as ET
 
-from PIL import Image
 import mujoco
 import numpy as np
 import robosuite
 from libero.libero import get_libero_path
 from libero.libero.benchmark import task_maps
 from libero.libero.envs.env_wrapper import ControlEnv
-from roboui_fixtures import OUT, base_state, dump, pack, write_packages
+from roboui_fixtures import OUT, base_state, dump
+from roboui_assets import assemble
 
 SEED = 42
 GROUPS = ["spatial", "object", "goal", "10", "90"]
@@ -163,83 +157,6 @@ def export(out, traces, pattern="."):
             w.close()
 
 
-@lru_cache(maxsize=None)
-def resource(path):
-    f = Path(path)
-    if not f.is_file() or f.suffix not in (".png", ".obj", ".msh", ".stl"):
-        raise ValueError("Unknown simulation resource: " + path)
-    if f.suffix == ".png":
-        # Display-only texture level. Keep the mesh triangles and collision assets exact.
-        with Image.open(f) as im:
-            if max(im.size) > 512:
-                im.thumbnail((512, 512), Image.Resampling.LANCZOS)
-                buff = io.BytesIO()
-                im.save(buff, "PNG")
-                return buff.getvalue()
-    return f.read_bytes()
-
-
-@lru_cache(maxsize=None)
-def asset_id(path):
-    return "a" + hashlib.sha256(resource(path)).hexdigest() + Path(path).suffix
-
-
-def assemble(snapshots, out):
-    """Deduplicate by content, then bundle assets needed by the same set of tasks."""
-    users, files, info, raw, goals = defaultdict(set), {}, {}, {}, {}
-    for group, number, t in cases():
-        key = f"lib-{group}-{number:02d}"
-        x = json.loads((snapshots / (key + ".json")).read_text())
-        meta = x["meta"]
-        assert key == meta["id"]
-        info[key] = dict(meta, assets=[])
-        xml = ET.fromstring(x["xml"])
-        xml.find("compiler").attrib.pop("meshdir", None)
-        # robosuite's legacy 5000 x 5000 reservation consumes ~1.3 GiB per
-        # instance in WASM. Use the dynamic arena; fail loudly on a warning.
-        arena = xml.find("size")
-        for legacy in ("nconmax", "njmax", "nstack"):
-            arena.attrib.pop(legacy, None)
-        arena.set("memory", "64M")
-        for el in xml.iter():
-            if "file" not in el.attrib:
-                continue
-            assert el.tag in ("texture", "mesh") and el.get("name")
-            path = el.attrib["file"]
-            path_key = asset_id(path)
-            el.set("file", path_key)
-            files[path_key] = resource(path)
-            users[path_key].add(key)
-        raw[key] = {"world.xml": ET.tostring(xml), "reset.json": dump(x["cfg"]).encode()}
-        if any(b"/Users/" in data or b"/home/" in data for data in raw[key].values()):
-            raise ValueError("Local path in scene archive")
-        goals[key] = x["label"]
-    assert len(info) == 130
-    raw["lib"] = {}
-    for name, keys in sorted(users.items()):
-        if len(keys) == 1:
-            raw[next(iter(keys))][name] = files[name]
-        elif len(keys) == len(info):
-            raw["lib"][name] = files[name]
-        else:
-            bundle = "lib-set-" + hashlib.sha256(dump(sorted(keys)).encode()).hexdigest()[:16]
-            if bundle not in raw:
-                raw[bundle] = {}
-                for key in keys:
-                    info[key]["assets"].append(bundle)
-            raw[bundle][name] = files[name]
-    packs = {k: pack(f) for k, f in raw.items()}
-    for meta in info.values():
-        meta["assets"].sort()
-    sizes = [sum(len(packs[k]) for k in ("lib", t["id"], *t["assets"])) / 2**20 for t in info.values()]
-    print("Assets, sets, MiB (min/median/max):", len(files), len(raw)-len(info),
-          *(round(x, 2) for x in [min(sizes), np.median(sizes), max(sizes)]))
-    write_packages(out / "packs", {"lib"}, list(info.values()), packs)
-    f = out / "goals.json"
-    old = json.loads(f.read_text()) if f.exists() else {}
-    f.write_text(json.dumps({**old, **goals}, ensure_ascii=False, indent=2) + "\n")
-
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshots", required=True, type=Path)
@@ -249,4 +166,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not args.package_only:
         export(args.snapshots, args.traces)
-    assemble(args.snapshots, args.out)
+    keys = [f"lib-{group}-{number:02d}" for group, number, _ in cases()]
+    assert len(keys) == 130
+    assemble(args.snapshots, args.out, "lib", keys)

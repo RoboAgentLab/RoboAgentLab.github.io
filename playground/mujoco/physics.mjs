@@ -36,7 +36,7 @@ function installModel(mj, common, local){
       fs.writeFile(path,data);
     }
   }
-  const m = mj.MjModel.loadFromXML(base+cfg.xml);
+  const m = (mj.MjModel.mj_loadXML??mj.MjModel.loadFromXML)(base+cfg.xml);
   if(!m)throw Error('MuJoCo could not compile this task.');
   if([m.nbody,m.ngeom,m.njnt,m.nsite,m.nq,m.nv,m.nu,m.nmocap].some((v,i)=>v!==cfg.shape[i])){
     m.delete(); throw Error('The compiled model does not match this task.');
@@ -59,7 +59,7 @@ function installModel(mj, common, local){
   const body = name => read3(d.xpos,index(1,name));
   const geom = name => read3(d.geom_xpos,index(5,name));
   const joint = name => d.qpos[m.jnt_qposadr[index(3,name)]];
-  if(cfg.family==='lib')return oscDriver({mj,m,d,cfg,index,site,limit,distance});
+  if(cfg.family==='lib'||cfg.family==='suite')return oscDriver({mj,m,d,cfg,index,site,limit,distance});
   if(cfg.family==='og')return ogDriver({mj,m,d,cfg,index,site,geom,joint,limit,distance});
   if(cfg.family==='desk')return deskDriver({mj,m,d,cfg,index,body,site,geom,joint,limit,distance});
   const mw = cfg.family==='mw', fetchRobot = cfg.family==='fetch';
