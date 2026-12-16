@@ -537,3 +537,57 @@ dialog:has(.magnified,.taxels) #dismiss{color:#d9e6f7;background:#203242}
   #command .bar+.bar{margin-top:4px}
   #angles,#command #execute{padding-block:4px}
 }
+
+/* Dock the same live sensor elements below the viewport in curve + touch. */
+.loadDelta{display:none}
+#view:has(>#live:not([hidden])) #stage{min-height:186px}
+#view>#live{
+  flex:none;display:block;padding:clamp(5px,.8vh,10px);
+  --tileGap:clamp(4px,.4vw,8px);--thumb:clamp(25px,3.25vw,54px);
+  background:#111e2b;container-type:inline-size
+}
+#view #liveMap,#view #liveSensors .labels,#view #liveSensors .axes{display:none}
+#view #liveSensors{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto;
+  gap:var(--tileGap);font-size:clamp(10px,1.67cqw,13px)
+}
+#view #liveSensors .sensor{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;
+  min-height:0;padding:5px;gap:4px;position:relative;background:#19293b;
+  border:1px solid #344559;border-radius:7px;--accent:color-mix(in srgb,var(--digit) 56%,white)
+}
+#view #liveSensors .sensor[data-finger="0"]{order:1}
+#view #liveSensors .sensor.pressed{background:color-mix(in srgb,var(--digit) 18%,#19293b);border-color:var(--accent)}
+#view #liveSensors .sensor:hover,#view #liveSensors .sensor.drawing{outline:2px solid var(--accent);outline-offset:1px}
+#view #liveSensors .sensor header{
+  display:flex;flex-flow:row wrap;gap:2px 3px;justify-content:space-between;line-height:1.25;
+  align-items:center;text-transform:none;font-size:inherit;margin:0
+}
+#view #liveSensors .sensor header span{font:600 1em/1.2 system-ui,sans-serif;color:var(--accent)}
+#view #liveSensors .sensor strong{color:white;margin:0;min-width:0;font-size:1.1em}
+#view #liveSensors .readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+#view #liveSensors .readings canvas{height:var(--thumb);width:100%;max-height:none;background:#0d1825;object-fit:contain}
+#view #liveSensors.w01 .readings{grid-template-columns:minmax(0,1fr) auto}
+#view #liveSensors .readings .slip{font-size:.94em;text-align:right;white-space:nowrap;line-height:1.35}
+#view #liveSensors header small{display:none}
+#view #liveSensors .loadDelta{display:block;color:#9caec0;font-size:.94em;white-space:nowrap}
+#view #liveSensors .loadDelta.change{color:#e2f5ff}
+#tabs{display:flex;white-space:nowrap}
+@container (min-width:610px){
+  #view #liveSensors .sensor header small:not(:empty){display:block;position:absolute;bottom:5px;right:5px;font-size:.92em;line-height:1.15}
+}
+@container (max-width:504px){
+  #view #liveSensors .sensor{padding:4px 2px}
+  #view #liveSensors .sensor header{flex-direction:column;gap:1px}
+  #view #liveSensors .sensor .loadDelta{text-align:center;font-size:9px}
+  #view #liveSensors .readings{grid-template-columns:1fr 1fr}
+  #view #liveSensors:not(.w01) .readings canvas:nth-child(2){display:none}
+  #view #liveSensors.w01 .readings{grid-template-columns:1fr}
+  #view #liveSensors.w01 .slip{font-size:9px;text-align:center}
+}
+@media(max-width:1210px){#tabs button{padding-inline:8px}#workspace .head span{font-size:10px}}
+@media(max-width:630px){
+  #workspace .head{flex-wrap:wrap;gap:4px}
+  #workspace .head span{max-width:100%}
+  #view:has(>#live:not([hidden])) #stage{min-height:228px}
+}

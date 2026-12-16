@@ -196,6 +196,8 @@ export class Editor {
   }
   cancel() {
     this.pending=this.pen=null
+    this.highlight?.classList.remove('drawing')
+    this.highlight=null
     by('adjust').value=0
     by('shift').textContent='0°'
     if(this.base.length) this.fields(this.base)
@@ -210,6 +212,12 @@ export class Editor {
     const {left,top,x,y,dx,dy}=this.box()
     const k=clip((e.clientX-left-x)/dx,0,this.n-.0001)
     const z=clip(1-(e.clientY-top-y)/dy,0,1)
+    const finger=order[this.rows[Math.floor(k)].g]
+    if(this.highlight?.dataset.finger!==String(finger)){
+      this.highlight?.classList.remove('drawing')
+      this.highlight=by('liveSensors').querySelector('[data-finger="'+finger+'"]')
+      this.highlight?.classList.add('drawing')
+    }
     const prev=this.pen.last||[k,z]
     for(let i=Math.floor(Math.min(k,prev[0]));i<=Math.floor(Math.max(k,prev[0]));i++) {
       const t=i===Math.floor(k)||k===prev[0]?1:clip((i+.5-prev[0])/(k-prev[0]),0,1)

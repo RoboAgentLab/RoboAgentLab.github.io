@@ -67,8 +67,8 @@ export function controlText(settings,details) {
       'Drag the 3D view to orbit and scroll to zoom. Wait for Ready after each action. Physics advances on commands and freezes between them. Use Hold 0.5 s to advance time.'),
     t('在手型曲线上横向画一笔，松手同步执行，Esc 取消。每列独立映射到对应关节限位。实心点为目标，空心点表示实测角度或画线前的目标。可用下方滑块、角度框或 ±5° 联动勾选的关节。',
       'Draw horizontally across the joint curve and release to apply. Esc cancels. Each column spans that joint’s limits. Solid dots are targets. Hollow dots show measured angles or the previous targets during a stroke. Edit one angle with a slider or number box. The ±5° controls affect checked joints.'),
-    t('切换到「手型曲线」后，整组输入以度为单位。依次填写食指、中指、无名指、小指、拇指，每指从 J0 开始，合计 '+details.joints.length+' 项。用空格或逗号分隔，点「同步执行」。',
-      'In Joint curve, All joints takes '+details.joints.length+' angles in degrees. Enter index, middle, ring, little, then thumb, starting each at J0. Separate with spaces or commas and choose Apply.')
+    t('曲线下方可整组输入角度。依次填写食指、中指、无名指、小指、拇指，每指从 J0 开始，合计 '+details.joints.length+' 项。用空格或逗号分隔，点「同步执行」。',
+      'Below the curve, All joints takes '+details.joints.length+' angles in degrees. Enter index, middle, ring, little, then thumb, starting each at J0. Separate with spaces or commas and choose Apply.')
   ]
   if(!pose) message.unshift(t(
     '手腕沿桌面坐标点动，先选步长再点方向。俯视时 +X 向右、+Y 向上，+Z 抬起。高度和目标偏差以毫米显示。偏差为物体中心减去目标中心。抓握比例控制手型，0% 回到初始手型，100% 收紧。',
@@ -76,6 +76,9 @@ export function controlText(settings,details) {
   if(mode==='touch'&&settings.robot==='revo')message.push(t(
     '点掌面图查看原始编号和局部响应。指尖压深按接触重叠和局部弹簧估算，图像上限 4 mm。阵列颜色反映归一化响应。',
     'Select the hand map for sample IDs and regional readings. Estimated indentation uses contact overlap and local spring compression, displayed up to 4 mm. Color denotes normalized response.'))
+  if(mode==='touch')message.push(t(
+    '选「曲线 + 触觉」。相机下的指尖与曲线同色同序。先看各指法向力和 Δ（相对上次动作前的变化），再只改对应手指的曲线。悬空的手指可小幅屈曲，受力陡增或杯子倾倒时回退。画线中保留实测读数，松手才执行并更新触觉。等就绪后再比较。',
+    'Choose Curve + touch. Match fingertip tiles below the camera to the curve by color and order. Check normal load and Δ (change since the last command began). Adjust only the relevant finger, flexing slightly if clear of the object or backing off if load jumps or the object tips. Drawing keeps the last measured contact. Release to move and update touch, then compare when Ready.'))
   if(mode==='touch')message.push(t(
     '触觉页显示每指法向力和指节局部坐标中的三轴力与力矩。力的单位是 N，力矩是 N·mm。点指尖可放大查看。离散采样点可能漏掉窄接触，请同时看指尖力。',
     'Touch displays normal load and three force and three torque components per fingertip in link coordinates. Forces are in N, torques in N·mm. Select any fingertip for a close-up. Discrete samples can miss narrow contacts. Check the load as well.'))

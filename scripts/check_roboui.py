@@ -48,7 +48,7 @@ def check_hands(hand):
     for file in hand.path.parent.glob("*.js"):
         script = file.read_text(encoding="utf-8")
         for path in re.findall(r"(?:from |new URL\()['\"]([.][^'\"]+)['\"]", script):
-            target = file.parent / path
+            target = file.parent / urlsplit(path).path
             if path.endswith("/"):
                 target /= "index.html"
             assert target.is_file(), path

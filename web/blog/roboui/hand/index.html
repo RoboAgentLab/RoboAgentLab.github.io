@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#132725">
   <meta name="description" content="Draw a joint curve, try a tactile grasp or inspect a ten-probe sweep. Control Revo 3 and Sharpa hands directly in RoboAgentLab with MuJoCo WebAssembly.">
   <link rel="icon" href="../../../assets/logo.png">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <title>RoboUI Hands · RoboAgentLab</title>
   <script defer src="media/three.min.js"></script>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=3"></script>
 </head>
 <body>
 <header id="toolbar">
@@ -84,6 +84,7 @@
       <section id="bodyCard">
         <div class="head">
           <div id="tabs" class="tabs">
+            <button id="bothTab" data-zh="曲线 + 触觉" hidden>Curve + touch</button>
             <button id="drawTab" data-zh="手型曲线">Joint curve</button>
             <button id="touchTab" data-zh="触觉">Touch</button>
           </div>

@@ -1,9 +1,10 @@
+import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
 import { Studio } from './scene.js'
-import { Editor } from './editor.js'
+import { Editor } from './editor.js?v=3'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=3'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -47,7 +48,8 @@ function translate() {
 translate()
 
 let settings, worker, studio, editor, sensors, palms, forces, state, details, result, pending
-let sessionId, historyLog, ready=false, working=false, dual=false, desk=false, touchView=false
+let sessionId, historyLog, ready=false, working=false, dual=false, desk=false
+let panel='both', strip, beforeAction
 let playing=false, requested=false, cursor=0, lastTick=0, lastFrame=0, animation, toastTimer
 const locked=()=>!ready||working||state?.busy||!!result||(!dual&&state?.score.outcome!=='running')
 const terminal=()=>!dual&&state?.score.outcome!=='running'
@@ -113,24 +115,19 @@ function syncToolbar() {
     terminal()?t('物体掉落','Dropped'):t('就绪','Ready')
   $('steps').textContent=state.steps+t(' 次动作',' actions')+' · '+elapsed(state.ms)
 }
-function tab(on) {
-  touchView=on&&settings.mode==='touch'&&!dual
-  active($('drawTab'),!touchView)
-  active($('touchTab'),touchView)
-  $('live').hidden=!touchView
-  $('chart').hidden=touchView
-  $('caption').textContent=touchView?t('法向力 · 六轴力矩 · 触觉响应','Normal load · Wrench · Touch'):
-    t('横向画线，松手执行 · Esc 取消','Draw across joints · Release to apply · Esc cancels')
+function tab(view) {
+  panel=selectView(view,settings,desk)
   if(!state)return
-  if(touchView) updateSensors()
-  else editor?.draw()
+  if(panel!=='curve')updateSensors()
+  if(panel!=='touch')editor?.draw()
 }
 function updateSensors() {
   if(!state.touch)return
   forces(state.touch)
-  if(touchView) {
+  if(panel!=='curve') {
     sensors[0].update(state.touch)
-    palms[0]?.update(state.touch.pressure)
+    strip(state.touch.force,beforeAction)
+    if(panel==='touch')palms[0]?.update(state.touch.pressure)
   }
 }
 
@@ -143,25 +140,25 @@ function setGrip(p) {
 function send(action) {
   if(locked()||dual)return
   working=true
+  beforeAction=state.touch?.force.slice()
   pending=action
   syncToolbar()
   worker.postMessage({type:'act',action})
 }
 function buildControls() {
   const canSense=settings.mode==='touch'
-  $('touchTab').hidden=!canSense
   $('liveMap').hidden=!canSense||settings.robot==='sharpa'
-  $('mini').hidden=!canSense||!desk
   if(canSense) {
     sensors.push(new Sensors($('liveSensors'),settings))
     if(details.map) {
       palms.push(new Palm($('liveMap'),details.map,1,zh))
       $('mapLabel').textContent=settings.variant+' · '+details.map.at(-1).stop
     }
+    strip=feedbackStrip(sensors[0].rows)
     forces=forceCells($('forces'),zh)
   }
   editor=new Editor(details,settings,send,invalid,locked)
-  tab(desk&&canSense&&params.get('view')!=='curve'||!desk&&params.get('view')==='touch')
+  tab(params.get('view'))
   $('axes').replaceChildren()
   for(const [i,name] of ['X','Y','Z'].entries()){
     for (const sign of [-1,1]) {
@@ -309,7 +306,7 @@ function address(language=lang) {
   const uri=new URL('./',location.href)
   uri.search=new URLSearchParams({lang:language,robot:$('robot').value,task:$('task').value,mode:$('mode').value})
   if(dual && !playing)uri.searchParams.set('time',String(Number(cursor.toFixed(5))))
-  if(!dual && settings.mode==='touch')uri.searchParams.set('view',touchView?'touch':'curve')
+  if(!dual && settings.mode==='touch')uri.searchParams.set('view',panel)
   return uri.href
 }
 
@@ -329,7 +326,7 @@ function switchLanguage(event) {
   if(working){toast(t('动作结束后再切换语言。','Finish the movement before switching languages.'));return}
   const linked=editor?.selected, draft=$('angles').value
   const grip=$('gripValue').textContent.endsWith('%')?Number($('grip').value):null
-  params.set('view',touchView?'touch':'curve')
+  params.set('view',panel)
   zh=!zh
   settings.zh=zh
   lang=t('zh','en')
@@ -361,7 +358,10 @@ async function start(change) {
   studio?.dispose()
   editor=studio=pending=state=result=null
   historyLog=[];sensors=[];palms=[]
-  ready=working=requested=touchView=false
+  ready=working=requested=false
+  beforeAction=strip=null
+  $('live').hidden=true
+  $('bodyCard').append($('live'))
   cursor=lastFrame=0
   if($('task').value==='probes'&&$('robot').value==='sharpa') {
     if(change==='robot')$('task').value='lift'
@@ -553,17 +553,17 @@ function save() {
 }
 
 for (const name of ['task','robot','mode'])$(name).onchange=()=>{params.delete('time');params.delete('view');start(name)}
-for(const id of ['drawTab','touchTab'])$(id).onclick=()=>{
-  tab(id==='touchTab')
-  params.set('view',touchView?'touch':'curve')
+wireViews(view=>{
+  tab(view)
+  params.set('view',panel)
   updateLink()
-}
+})
 $('grip').oninput=()=>setGrip(Number($('grip').value))
 $('grip').onchange=()=>send({type:'grip',percent:Number($('grip').value)})
 $('pause').onclick=$('still').onclick=()=>send({type:'wait'})
 $('seek').oninput=()=>{if(playing)setPlaying(false);seek(Number($('seek').value))}
 $('play').onclick=()=>playing?freeze(0):setPlaying(true)
-$('reset').onclick=$('retry').onclick=()=>{params.delete('time');params.set('view',touchView?'touch':'curve');start()}
+$('reset').onclick=$('retry').onclick=()=>{params.delete('time');params.set('view',panel);start()}
 $('finish').onclick=()=>{
   if(!ready||working||dual||result)return
   working=true
