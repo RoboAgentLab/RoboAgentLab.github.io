@@ -42,6 +42,7 @@ HAND_URL = "https://roboagentlab.github.io/blog/roboui/hand/"
 HANDS = {"revo": "Revo 3 MT", "mx": "Revo 3 MX", "sharpa": "Sharpa W01"}
 EXERCISES = ("pose", "lift", "gentle", "nest", "insert")
 FEEDBACK = ("touch", "vision")
+WRIST = ("jog", "keys", "drag", "gizmo", "point", "path", "pose", "sliders")
 
 
 def build_hands(source, target):
@@ -61,6 +62,19 @@ def build_hands(source, target):
                     link = HAND_URL + "?" + urlencode({"robot": robot, "task": task, "mode": mode})
                     writer.writerow((f"{robot}__{task}__{mode}", robot, label, task, mode,
                                      link + "&lang=en", link + "&lang=zh"))
+
+    with (target / "wrist.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(("case_id", "wrist", "url", "url_zh"))
+        for robot in HANDS:
+            for task in EXERCISES:
+                if task == "pose":
+                    continue
+                for mode in FEEDBACK:
+                    for wrist in WRIST:
+                        query = {"robot": robot, "task": task, "mode": mode, "wrist": wrist}
+                        link = HAND_URL + "?" + urlencode(query)
+                        writer.writerow((f"{robot}__{task}__{mode}", wrist, link + "&lang=en", link + "&lang=zh"))
 
 
 def selection(items, default):

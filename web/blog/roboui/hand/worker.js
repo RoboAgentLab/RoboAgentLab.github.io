@@ -1,6 +1,6 @@
 // Physics stays off the UI thread. One worker owns exactly one live session.
 import init from './media/mujoco.js'
-import { Rig } from './engine.js'
+import { Rig } from './engine.js?v=4'
 import { asset } from './math.js'
 import { Sweep, projection } from './sweep.js'
 
@@ -21,6 +21,8 @@ async function start({robot,variant,task,mode}) {
     postMessage({type:'ready',details,state:simulation.frame(0)})
   } else {
     simulation=new Rig(mj,cfg,layout)
+    details.mount=cfg.mount
+    details.bounds=simulation.bounds
     details.ranges=simulation.ranges
     reset({task,mode,variant})
   }

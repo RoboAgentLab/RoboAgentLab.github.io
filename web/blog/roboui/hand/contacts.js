@@ -37,6 +37,7 @@ export class Contacts {
   read(d) {
     const {mj,m,cfg}=this
     this.force=[0,0,0,0,0]
+    this.nonTip=[0,0,0,0,0]
     this.axes=digits.map(()=>[0,0,0,0,0,0])
     this.patches=digits.map(()=>[])
     this.fingers=new Set()
@@ -56,6 +57,8 @@ export class Contacts {
         if (w[0]<1e-4) continue
         if (probe>=0 && (a<OBJECT || b===ROBOT)) this.probeLoads[probe]+=w[0]
         const pad=this.pads[g]
+        // A proximal phalanx can hit the cup with a completely clear pad.
+        if(a<OBJECT && pad<0 && b<=TABLE)this.nonTip[a]+=w[0]
         if (pad>=0 && b<=TABLE) {
           this.force[pad]+=w[0]
           const link=cfg.tips[pad], R=mat(d,link)

@@ -1,10 +1,11 @@
+import { Wrist } from './wrist.js'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
-import { Studio } from './scene.js'
+import { Studio } from './scene.js?v=4'
 import { Editor } from './editor.js?v=3'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=3'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=4'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -40,7 +41,7 @@ function translate() {
   $('preview').setAttribute('aria-label',t('预览 Skydive 提示词','Preview Skydive prompt'))
   $('curve').setAttribute('aria-label',t('手型曲线','Joint curve'))
   for (const [id,a,b] of [['robot','灵巧手','Hand'],['task','任务','Task'],['mode','反馈','Feedback'],
-      ['increment','腕部步长','Wrist step'],['angles','整组角度','Joint targets'],['seek','仿真时间','Time'],
+      ['angles','整组角度','Joint targets'],['seek','仿真时间','Time'],
       ['rate','速度','Speed'],['adjust','勾选关节联动','Adjust linked joints'],['grip','抓握比例','Grip percentage']]) {
     $(id).setAttribute('aria-label',t(a,b))
   }
@@ -49,7 +50,7 @@ translate()
 
 let settings, worker, studio, editor, sensors, palms, forces, state, details, result, pending
 let sessionId, historyLog, ready=false, working=false, dual=false, desk=false
-let panel='both', strip, beforeAction
+let panel='both', strip, beforeAction, wrist
 let playing=false, requested=false, cursor=0, lastTick=0, lastFrame=0, animation, toastTimer
 const locked=()=>!ready||working||state?.busy||!!result||(!dual&&state?.score.outcome!=='running')
 const terminal=()=>!dual&&state?.score.outcome!=='running'
@@ -85,6 +86,7 @@ function invalid(error) {
     reach:t('手腕超出可达范围。请缩小步长或改变方向。','Outside wrist range. Try a smaller step or a different direction.'),
     vector:t('请输入 '+details.joints.length+' 个角度，用空格或逗号分隔。','Enter '+details.joints.length+' angles separated by spaces or commas.'),
     range:t('动作超出范围。','Command outside limits.'),
+    unchanged:t('手腕已在目标位置。','The wrist is at this target.'),
     closed:t('回合已结束。','This attempt is closed.')
   }
   toast(messages[key]||error)
@@ -113,7 +115,7 @@ function syncToolbar() {
   $('phase').textContent=result?result.score+' / 100':
     working?t('执行中','Moving'):success?t('已达标','Goal met'):
     terminal()?t('物体掉落','Dropped'):t('就绪','Ready')
-  $('steps').textContent=state.steps+t(' 次动作',' actions')+' · '+elapsed(state.ms)
+  $('steps').textContent=state.steps+t(' 次动作',state.steps===1?' action':' actions')+' · '+elapsed(state.ms)
 }
 function tab(view) {
   panel=selectView(view,settings,desk)
@@ -159,16 +161,9 @@ function buildControls() {
   }
   editor=new Editor(details,settings,send,invalid,locked)
   tab(params.get('view'))
-  $('axes').replaceChildren()
-  for(const [i,name] of ['X','Y','Z'].entries()){
-    for (const sign of [-1,1]) {
-      makeButton(name+(sign===1?'+':'−'),()=>{
-        const mm=[0,0,0]
-        mm[i]=sign*parseInt($('increment').value,10)
-        send({type:'move',mm})
-      },$('axes'))
-    }
-  }
+  if(desk)wrist=new Wrist({studio,settings,details,locked,toast,send,
+    change:id=>{params.set('wrist',id);updateLink()}
+  })
   $('grips').replaceChildren()
   for(const percent of [0,50,80,100])
     makeButton(percent+'%',()=>send({type:'grip',percent}),$('grips')).value=percent
@@ -221,8 +216,9 @@ function updateProbe() {
 
 function record(action) {
   const {steps,ms,score,target,measured,offset,distance,touch}=state
-  const entry={steps,ms,action,score,offset_mm:offset,targets_deg:target,measured_deg:measured,span_mm:distance}
-  if(touch) Object.assign(entry,{force_N:touch.force,peak_N:touch.peak,wrench:touch.axes})
+  const entry={steps,ms,action,score,offset_mm:offset,rotation_deg:state.rotation,wrist_measured_mm:state.wrist_mm,
+    wrist_ui:settings.wrist,targets_deg:target,measured_deg:measured,span_mm:distance}
+  if(touch) Object.assign(entry,{force_N:touch.force,non_tip_N:touch.nonTip,peak_N:touch.peak,wrench:touch.axes})
   historyLog.push(entry)
 }
 function update(snapshot) {
@@ -233,7 +229,6 @@ function update(snapshot) {
   const {score,busy}=state
   if(!desk) $('dist').textContent=format(state.distance)
   else {
-    $('offset').textContent=state.offset.join(' / ')+' mm'
     $('objectZ').innerHTML=t('提起 ','Lift ')+'<b>'+format(Math.max(0,score.height))+'</b> mm'
     const show=['nest','insert'].includes(settings.task)
     $('delta').hidden=!show
@@ -252,6 +247,7 @@ function update(snapshot) {
     }
     syncToolbar()
   }
+  wrist?.sync(state,!busy)
 }
 
 function updateLink() {
@@ -305,6 +301,7 @@ function animate(now) {
 function address(language=lang) {
   const uri=new URL('./',location.href)
   uri.search=new URLSearchParams({lang:language,robot:$('robot').value,task:$('task').value,mode:$('mode').value})
+  if(desk&&settings.wrist)uri.searchParams.set('wrist',settings.wrist)
   if(dual && !playing)uri.searchParams.set('time',String(Number(cursor.toFixed(5))))
   if(!dual && settings.mode==='touch')uri.searchParams.set('view',panel)
   return uri.href
@@ -334,6 +331,8 @@ function switchLanguage(event) {
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
   $('goal').textContent=goal(settings)
   $('source').textContent=note(settings)
+  wrist?.dispose()
+  wrist=null
   editor?.dispose()
   sensors=[];palms=[]
   buildPanels()
@@ -354,6 +353,8 @@ async function start(change) {
   const idleRig=ready&&!working&&!dual&&settings
   ready=false
   setPlaying(false)
+  wrist?.dispose()
+  wrist=null
   editor?.dispose()
   studio?.dispose()
   editor=studio=pending=state=result=null
@@ -372,7 +373,7 @@ async function start(change) {
   desk=!dual&&$('task').value!=='pose'
   if(dual)$('mode').value='touch'
   settings={robot:model==='sharpa'?'sharpa':'revo',variant:model==='mx'?'MX':'MT',
-    task:$('task').value,mode:$('mode').value,zh}
+    task:$('task').value,mode:$('mode').value,zh,wrist:params.get('wrist')||'jog'}
   const reuse=idleRig&&!dual&&idleRig.robot===settings.robot&&
     (idleRig.task==='insert')===(settings.task==='insert')
   if(!reuse)worker?.terminate()
@@ -405,7 +406,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=4',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return
@@ -464,7 +465,7 @@ async function start(change) {
       }
       if(data.type==='error') {
         if(data.fatal)failure(data.error)
-        else {pending=null;working=false;syncToolbar();invalid(data.error)}
+        else {pending=null;working=false;wrist?.reject();syncToolbar();invalid(data.error)}
       }
     } catch(e) { console.error(e);failure(e.message) }
   }
@@ -520,6 +521,7 @@ function save() {
   if(dual)freeze(0)
   const meta={schema:'roboui.hands.v1',session_id:sessionId,simulator:'MuJoCo '+details.version,
     robot_id:$('robot').value,hand:handName(settings),case_url:address(),task:settings.task,feedback:settings.mode,lang,
+    wrist_ui:desk?settings.wrist:null,
     case_id:dual?null:[$('robot').value,settings.task,settings.mode].join('__'),
     goal:goal(settings),description:note(settings),wrench_axes:['Fx_N','Fy_N','Fz_N','Tx_Nmm','Ty_Nmm','Tz_Nmm'],
     digits:['thumb','index','middle','ring','little']}

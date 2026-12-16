@@ -1,0 +1,57 @@
+#wrist,#wristInputs{display:flex;align-items:center;min-width:0;gap:6px}
+#wristInputs{flex:1}
+#wrist label{display:flex;align-items:center;gap:4px}
+#wristUI{width:clamp(88px,8.4vw,128px);text-overflow:ellipsis}
+#wrist #wristApply{background:var(--focus);color:white;border-color:var(--focus)}
+#wrist #wristTurn{color:#174eb7;background:#edf4ff;border-color:#c5d8fa}
+#wrist #wristTurn[aria-pressed=true]{color:#764411;background:#fff2da;border-color:#ead2ab}
+#wristInputs #axes button{min-width:35px}
+#wristInputs #axes button kbd{font-size:10px;color:#2357c9;font-weight:650}
+#wristInputs label{min-width:55px;flex:1;font-size:11px;font-weight:650}
+#wristInputs label:nth-child(2){color:#bd3431}
+#wristInputs label:nth-child(3){color:#0b7761}
+#wristInputs label:nth-child(4){color:#2458c1}
+#wristInputs input[type=range]{min-width:20px;flex:1;accent-color:currentColor}
+#wristInputs span{font-size:11px}
+#wristPose{flex:1;min-width:116px;background:#f7f9fc;font:12px ui-monospace,Menlo,monospace}
+#poseLabel{order:-1}
+#wrist #offset{font-size:clamp(10px,.76vw,12px)}
+#wrist #offset.preview{color:#1651be}
+#wrist #offset.outside{color:#b32e18}
+#wrist[data-mode=pose] #offset{display:none}
+#stage>.wristOverlay{pointer-events:none;z-index:0;background:none}
+#progress,#distance{z-index:1;pointer-events:none}
+#motion{container:motion / inline-size}
+#motion #wrist select,#motion #wrist button{padding-inline:8px}
+@container motion (max-width:730px){
+  #motion #wrist select,#motion #wrist button{padding-inline:5px}
+  #wristInputs #axes button{min-width:30px}
+  #wristUI{width:94px}
+  #wristInputs,#wrist{gap:4px}
+  #wristInputs #axes{gap:5px}
+}
+@container motion (max-width:640px){
+  #wristInputs #axes button{min-width:29px;gap:2px}
+  #wristUI{width:82px}
+  #wrist[data-mode=keys] #offset,#wrist[data-mode=path] #offset,#poseLabel{display:none}
+  #wrist #offset{font-size:10px}
+  #wristHint{max-width:132px}
+}
+@container motion (max-width:546px){
+  #wrist #offset{display:none}
+  #motion #wrist select,#motion #wrist button{padding-inline:4px}
+  #wrist[data-mode=path] label,#wrist[data-mode=keys] label{display:none}
+  #wristInputs #axes button{min-width:28px}
+}
+@container motion (max-width:456px){
+  #wrist{flex-wrap:wrap}
+  #wrist #offset{display:block;order:0}
+  #wristInputs{order:1;flex:1 0 100%;flex-wrap:wrap}
+  #wristUI{width:135px}
+  #wristInputs #axes{flex:1}
+  #wristInputs #axes button{flex:1}
+  #wrist[data-mode=drag] #offset,#wrist[data-mode=gizmo] #offset{display:none}
+  #wristHint{max-width:none}
+}
+#wristReport{position:absolute;bottom:10px;right:10px;max-width:62%;font:600 11px/1.5 system-ui,sans-serif;
+  z-index:1;color:#753701;background:#fff5ddea;border:1px solid #e0b566;white-space:pre-line;padding:4px 8px;border-radius:7px;pointer-events:none}

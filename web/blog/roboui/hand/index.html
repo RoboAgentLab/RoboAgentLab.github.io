@@ -7,10 +7,11 @@
   <meta name="theme-color" content="#132725">
   <meta name="description" content="Draw a joint curve, try a tactile grasp or inspect a ten-probe sweep. Control Revo 3 and Sharpa hands directly in RoboAgentLab with MuJoCo WebAssembly.">
   <link rel="icon" href="../../../assets/logo.png">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="wrist.css?v=4">
   <title>RoboUI Hands · RoboAgentLab</title>
   <script defer src="media/three.min.js"></script>
-  <script type="module" src="app.js?v=3"></script>
+  <script type="module" src="app.js?v=4"></script>
 </head>
 <body>
 <header id="toolbar">
@@ -105,10 +106,10 @@
           <div class="bar"><textarea rows="1" id="angles" spellcheck="false" autocomplete="off" aria-label="Joint targets"></textarea><button class="primaryBtn" id="execute" data-zh="同步执行 ↵">Apply ↵</button></div>
         </div>
         <div id="motion" hidden>
-          <div class="bar">
-            <strong data-zh="手腕">Wrist</strong>
-            <select id="increment" aria-label="Wrist step"><option>1 mm</option><option>5 mm</option><option>10 mm</option><option>20 mm</option><option selected>40 mm</option></select>
-            <div class="row" id="axes"></div>
+          <div class="bar" id="wrist">
+            <label for="wristUI"><strong data-zh="手腕">Wrist</strong></label>
+            <select id="wristUI" aria-label="Wrist control"></select>
+            <div id="wristInputs"></div>
             <output id="offset"></output>
           </div>
           <div class="bar">

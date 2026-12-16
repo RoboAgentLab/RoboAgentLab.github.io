@@ -219,6 +219,7 @@ export class Studio {
     camera.position.copy(this.target).addScaledVector(dir,dist)
     camera.lookAt(this.target)
     this.renderer.render(this.scene,camera)
+    this.onRender?.()
   }
   dispose() {
     this.gone=true

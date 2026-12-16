@@ -10,7 +10,7 @@ In **Joint curve**, drag across joints or use the per-joint sliders. The curve s
 
 ## Scored exercises
 
-Each exercise has three hand configurations and two observation modes. The feedback setting controls which sensors the operator sees. The simulator, initial pose and referee stay fixed for each hand and task. MT and MX share one Revo 3 mechanism with different sensor layouts. Revo uses a three-axis wrist stage. Sharpa uses the D01-S right arm with inverse kinematics. The tabletop exercises start with an open hand around the object.
+Each exercise has three hand configurations and two observation modes. The feedback setting controls which sensors the operator sees. The simulator, initial pose and referee stay fixed for each hand and task. MT and MX share one Revo 3 mechanism with different sensor layouts. Revo uses a simulated wrist stand with XYZ translation and three hinges. Sharpa uses the D01-S right arm with inverse kinematics. The tabletop exercises start with an open hand around the object.
 
 | Task | Criterion |
 | --- | --- |
@@ -23,6 +23,27 @@ Each exercise has three hand configurations and two observation modes. The feedb
 The [referee](../../web/blog/roboui/hand/contacts.js) samples every 5 ms at a 1 ms physics step. Any break resets the hold timer. These are RoboUI browser exercises. Cup and peg assets originate in [Real2Worlds2Real](https://github.com/real2worlds2real/real2worlds2real). Scores apply only to this implementation.
 
 **Finish** closes the attempt. Download the JSON before starting another. The `case_id` joins the bilingual CSV. Each export records the initial state, submitted actions, targets and measured angles, simulated times, hold progress and the verdict. Touch mode includes per-action normal loads, peaks, local wrenches and the final sensor snapshot. Vision-only exports omit the sensor channels. A case link starts the same configuration fresh.
+
+## Wrist controls
+
+Use the wrist selector in any tabletop exercise. It preserves finger targets, contact state and score. The `wrist` link parameter selects one of eight interaction patterns. These reuse RoboUI design ideas with a shared wrist implementation. The [wrist CSV](https://roboagentlab.github.io/blog/roboui/hand/wrist.csv) enumerates interface variants separately from the underlying tasks.
+
+| Link value | Interaction | Reference UI |
+| --- | --- | --- |
+| `jog` | Move or rotate in discrete steps | Skydive |
+| `keys` | A/D, S/W, Q/E, one step per key press | GUMI |
+| `drag` | Plane drag and vertical rail | Panda Drag |
+| `gizmo` | Projected axes or rotation handles | RoboSimStudio |
+| `point` | Project a pixel to the wrist plane, check height, execute | TidyBot |
+| `path` | Record, preview and execute ordered wrist targets | RoboARCade and UIverse |
+| `pose` | Six absolute values relative to home | InSpatio |
+| `sliders` | Direct XYZ or angle targets | Strands |
+
+All wrist commands share the same physical trajectory planner. Positions are millimetres from the initial mount. Rx, Ry and Rz are degrees with rotation composed as Rz Ry Rx. The projected dot is the wrist, so finger contact occurs at a hand-dependent offset. Rotation on Revo is provided by the simulated mount. An unreachable Sharpa target is rejected. A path stops at the first rejected target, terminal outcome or cancellation after the current segment. No waypoint teleports the hand or an object. JSON exports retain the selected method and the measured wrist displacement.
+
+The default `view=both` puts fingertip feedback in curve order below the camera. Δ is the change in normal load since the current command began. An uncommitted stroke leaves all readings unchanged. Non-tip contact is reported separately. `view=touch` opens full detail and `view=curve` gives the compact force strip. The vision-only condition never receives tactile arrays.
+
+Run `node playground/hand/wrist-check.mjs` to compare current and target palm frames in free space and reproduce contact on a proximal phalanx.
 
 ## Revo touch
 

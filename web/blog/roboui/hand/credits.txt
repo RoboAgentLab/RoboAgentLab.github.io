@@ -13,7 +13,8 @@ no hardware calibration. There is no real-robot control path.
 
 BrainCo Revo 3
 https://github.com/BrainCoTech/brainco-description/tree/e85cf1f7bb593551fca5152f4241b59edcda6b59/revo3_system/optimized/right_20261027
-Apache License 2.0. The optimized right hand is mounted on a 3-axis stage.
+Apache License 2.0. The optimized right hand uses a simulated XYZ and ZYX gimbal stand.
+The six base axes belong to the browser rig, separate from the 21 hand axes.
 Visual geometry is simplified. Collision geometry, control gains and
 scene objects are packaged for the browser.
 

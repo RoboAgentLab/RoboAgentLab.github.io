@@ -1,7 +1,7 @@
 import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
-import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js'
+import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=4'
 
-const homeRotation = [[0,1,0],[0,0,1],[1,0,0]]
+import { mountRevo, mountBounds, rotatedFrame } from './mount.js'
 const finite = Number.isFinite
 const rounded = x => Math.round(x*1e4)/1e4
 
@@ -28,7 +28,9 @@ function compile(mj, cfg) {
 export class Rig {
   constructor(mj,cfg,layout) {
     this.mj=mj
+    cfg=mountRevo(cfg)
     this.cfg=cfg
+    this.bounds=mountBounds(cfg.mount)
     this.revo=cfg.robot==='revo'
     this.m=compile(mj,cfg)
     const m=this.m
@@ -61,6 +63,7 @@ export class Rig {
     this.steps=this.ms=0
     this.busy=this.closed=false
     this.offset=[0,0,0]
+    this.rotation=[0,0,0]
     if(this.revo) {
       this.regions=this.layout[variant].right.regions.map(r=>({...r,bodyId:cfg.bodies.indexOf(r.body)}))
       this.diffuse=mode==='touch'?buildDiffusion(this.regions):null
@@ -79,7 +82,8 @@ export class Rig {
     this.score.held=0
     return this.frame()
   }
-  ik(target) {
+  ik(target,rotation) {
+    const homeRotation=rotatedFrame(rotation)
     const {m,mj,cfg,scratch:d}=this, bid=cfg.palm
     let q=this.target.slice(5,12)
     for (let it=0;it<42;it++) {
@@ -104,7 +108,7 @@ export class Rig {
   plan(action) {
     if(this.busy || this.closed || this.score.outcome!=='running') throw Error('closed')
     const {cfg,ranges}=this
-    let steps=450, pause=150, offset=this.offset, goal=this.target.slice()
+    let steps=450, pause=150, offset=this.offset, rotation=this.rotation, goal=this.target.slice()
     if(action.type==='angles') {
       const v=action.deg
       if(!Array.isArray(v) || v.length!==ranges.length) throw Error('vector')
@@ -119,17 +123,23 @@ export class Rig {
       const k=p<=50?0:p<=80?1:2
       const stops=[0,50,80,100]
       const g=mix(cfg.grasps[k],cfg.grasps[k+1],(p-stops[k])/(stops[k+1]-stops[k]))
-      for(let i=0;i<g.length;i++) goal[i+(this.revo?3:12)]=g[i]
-    } else if(action.type==='move' && this.task!=='pose') {
-      const mm=action.mm
-      if(!Array.isArray(mm) || mm.length!==3 || !mm.every(finite) || !(length(mm)>0 && length(mm)<=40)) throw Error('range')
-      if(length(mm)>20) { steps=350; pause=150 }
-      else { steps=225; pause=125 }
-      offset=add(this.offset,mm)
-      const point=add(cfg.mount,scale(offset,.001))
-      if(point.some((x,i)=>x<[.284,-.313,.773][i] || x>[.585,.178,1.024][i])) throw Error('reach')
-      if(this.revo) goal.splice(0,3,...scale(offset,.001))
-      else goal.splice(5,7,...this.ik(point))
+      for(let i=0;i<g.length;i++) goal[i+(this.revo?6:12)]=g[i]
+    } else if((action.type==='move'||action.type==='wrist') && this.task!=='pose') {
+      const mm=action.mm, abs=action.type==='wrist'
+      if(!Array.isArray(mm)||mm.length!==3||!mm.every(finite)) throw Error('range')
+      if(!abs&&!(length(mm)>0&&length(mm)<=40))throw Error('range')
+      offset=abs?mm.slice():add(this.offset,mm)
+      if(abs) {
+        if(!Array.isArray(action.deg)||action.deg.length!==3||!action.deg.every(finite))throw Error('range')
+        rotation=action.deg.slice()
+      }
+      if([...offset,...rotation].some((x,i)=>x<this.bounds[i][0]||x>this.bounds[i][1]))throw Error('reach')
+      const dist=Math.max(length(sub(offset,this.offset)),2*length(sub(rotation,this.rotation)))
+      if(dist<1e-8)throw Error('unchanged')
+      steps=dist<=20?225:Math.max(350,Math.ceil(dist/40*70)*5)
+      pause=!this.revo&&abs&&length(sub(rotation,this.rotation))>.1?350:dist<=20?125:150
+      if(this.revo)goal.splice(0,6,...scale(offset,.001),...scale(rotation,RAD).reverse())
+      else goal.splice(5,7,...this.ik(add(cfg.mount,scale(offset,.001)),rotation))
     } else if(action.type==='wait') {
       steps=500; pause=0
     } else throw Error('action')
@@ -138,6 +148,7 @@ export class Rig {
     this.prev=this.target
     this.target=goal
     this.offset=offset
+    this.rotation=rotation
     this.motion=steps
     this.duration=steps+pause
     this.tick=0
@@ -174,11 +185,12 @@ export class Rig {
     const measured=cfg.order.map(id=>rounded(d.qpos[id]/RAD))
     const state={
       xpos:d.xpos.slice(),xmat:d.xmat.slice(),tip,distance,measured,target,
-      ms:this.ms,steps:this.steps,busy:this.busy,offset:this.offset,
+      ms:this.ms,steps:this.steps,busy:this.busy,offset:this.offset,rotation:this.rotation,
+      wrist_mm:sub(Array.from(pos(d,cfg.palm)),cfg.mount).map(v=>rounded(v*1000)),
       score:{...score,achieved:score.achieved}
     }
     if (this.mode==='touch') {
-      state.touch={force:c.force.slice(),peak:c.peak.slice(),axes:c.axes}
+      state.touch={force:c.force.slice(),nonTip:c.nonTip.slice(),peak:c.peak.slice(),axes:c.axes}
       if(this.revo) {
         Object.assign(state.touch,this.diffuse(revoSamples(cfg,this.regions,d)))
         state.touch.patches=c.patches
