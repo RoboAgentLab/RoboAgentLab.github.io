@@ -8,6 +8,10 @@
 #readings input {font-family:ui-monospace,monospace}
 #viewport{position:relative} #touchSource:disabled{opacity:1}
 #mainView{touch-action:none;cursor:grab}
+.step button {padding-inline:0}
+.step-field input[aria-invalid="true"] {color:#b92340}
+.step-field input {font-variant-numeric:tabular-nums}
+.step[hidden] {display:none!important}
 </style>
 <script>
 (()=>{
@@ -64,7 +68,7 @@ function nudge(i,sign){
  const input=byId(i<3?'transStep':'rotStep');
  const degrees=i>=3;
  const step=Number(input.value);
- if(!Number.isFinite(step)||step<=0||step>(degrees?28:100)){RAL.error(degrees?'旋转步长为 0–28°':'平移步长为 0–100 mm');return}
+ if(!Number.isFinite(step)||step<=0||step>(degrees?28:100)){RAL.error(degrees?'旋转步长应大于 0 且不超过 28°':'平移步长应大于 0 且不超过 100 mm');return}
  push(chord.map((_,j)=>j===i?sign*step:0));
 }
 const readings=['X','Y','Z','Rx','Ry','Rz'].map((name,i)=>{
@@ -76,7 +80,44 @@ const readings=['X','Y','Z','Rx','Ry','Rz'].map((name,i)=>{
  $(i<3?'#trans .keypad':'#rot .keypad').append(pair);
  return field.querySelector('strong')
 });
+// The original step rows reserve six cells for presets. Populate them
+// before disabling operations that the active simulator cannot provide.
+function stepPicker(id,values,max){
+ const input=byId(id),box=input.closest('.step-field'),group=box.closest('.step');
+ const name=group.getAttribute('aria-label'),unit=box.querySelector('span').textContent;
+ let committed=input.value;
+ const presets=values.map(n=>{
+  const button=document.createElement('button');
+  button.type='button';button.textContent=String(n);button.dataset.step=String(n);
+  button.setAttribute('aria-label',name+' '+n+' '+unit);
+  button.onclick=()=>{input.value=String(n);refresh(true)};
+  group.insertBefore(button,box);return button;
+ });
+ function refresh(commit){
+  const step=Number(input.value),valid=Number.isFinite(step)&&step>0&&step<=max;
+  input.setAttribute('aria-invalid',String(!valid));
+  box.classList.toggle('custom',!values.includes(step));
+  presets.forEach((el,i)=>el.setAttribute('aria-pressed',String(step===values[i])));
+  if(commit&&valid)input.value=committed=String(step);
+  return valid;
+ }
+ input.onfocus=()=>input.select();
+ input.oninput=()=>refresh(false);
+ input.onkeydown=e=>{
+  if(e.isComposing)return;
+  if(e.key==='Escape')input.value=committed;
+  if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();input.blur()}
+ };
+ input.onblur=()=>{
+  if(!refresh(true))RAL.error(name+'应大于 0 且不超过 '+max+' '+unit);
+ };
+ refresh(true);
+}
 function setup(f,data){
+ const angles=[0.1,0.5,1,2,5,10];
+ stepPicker('transStep',[1,2,5,10,20,50],100);
+ stepPicker('rotStep',angles,28);
+ stepPicker('jointStep',angles,360);
  const arm=RAL.arm;
  text('instruction',data.state.profile.task);text('sceneTitle',data.state.profile.label);
  text('sceneRef',data.state.profile.robot);
@@ -104,6 +145,7 @@ function setup(f,data){
  on('recenter',()=>RAL.act({type:'view',...RAL.frame.viewDefault}));
  on('jointEye',()=>groupToggle('.joints','joint'));on('eeEye',()=>groupToggle('.cartesian','ee'));
  if(f.controls.joints)groupToggle('.joints','joint');
+ else byId('jointStep').closest('.step').hidden=true;
  const joints=arm.q.map((v,i)=>{
    const row=document.createElement('div');row.className='joint';
    const name='J'+(i+1);const bounds=arm.ranges[i]||[-Math.PI,Math.PI];
@@ -119,7 +161,10 @@ function setup(f,data){
    r.onchange=()=>move(Number(r.value));
    field.onchange=()=>move(Number(field.value));
    field.onkeydown=e=>{if(e.key==='Enter')field.blur()};
-   for(const sign of [-1,1])row.append(btn(name,sign,()=>move(Number(r.value)+sign*Number($('#jointStep').value)),'nudge'));
+   for(const sign of [-1,1])row.append(btn(name,sign,()=>{
+    const degrees=Number(byId('jointStep').value);
+    if(degrees>0&&degrees<=360)move(Number(r.value)+sign*degrees);
+   },'nudge'));
    if(!f.controls.joints)row.querySelectorAll('button,input').forEach(el=>RAL.disable(el,'只读关节位置'));
    $('#joints').append(row);return {r,field}
  });

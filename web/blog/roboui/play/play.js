@@ -1,4 +1,4 @@
-import {controls} from './controls.js';
+import {controls} from './controls.js?v=3';
 
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
@@ -199,7 +199,7 @@ function attachPanel(data){
   if(!data){ready();return}
   const stamp=requestId;
   lastPacket=data;
-  surface=frame('surface','panels/'+ui+'.html?v=2',findPanel(ui).name);
+  surface=frame('surface','panels/'+ui+'.html'+new URL(import.meta.url).search,findPanel(ui).name);
   surface.addEventListener('load',()=>{
     if(stamp!==requestId)return;
     const wire=new MessageChannel();

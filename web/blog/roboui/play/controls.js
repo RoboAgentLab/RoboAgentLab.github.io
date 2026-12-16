@@ -39,19 +39,19 @@ export const controls = [
     "id": "sky",
     "name": "Skydive",
     "source": "619lyz/skydive-in-robotics",
-    "zh": "主视角和末端近景可以互换。设定步长后点击 X、Y、Z 的 − 或 +，按毫米即时移动。Rx、Ry、Rz 按角度微调。用夹爪按钮控制开合。",
+    "zh": "主视角和末端近景可以互换。点平移步长（1、2、5、10、20、50 mm），或输入自定义值（大于 0，最多 100 mm）。点 X、Y、Z 的 − 或 + 移动。初始主视角下，X+ 朝画面下方，Y+ 朝右，Z+ 抬高。Rx、Ry、Rz 按角度微调。用夹爪按钮控制开合。",
     "family": "step",
     "embedded": false,
-    "en": "Choose a step size in millimeters. Use the + and − buttons on X, Y, Z for translation. Rx, Ry, Rz tilt the wrist in degrees. Use the gripper buttons to open or close. Swap the main and detail views to check alignment. Joint readings are read-only."
+    "en": "Select a translation step (1, 2, 5, 10, 20 or 50 mm) or type a positive value up to 100 mm. Click + or − on X, Y or Z to move. In the initial main view, X+ moves down the image, Y+ moves right, and Z+ raises the hand. Rx, Ry, Rz tilt the wrist in degrees. Use the gripper buttons to open or close. Swap the main and detail views to check alignment. Joint readings are read-only."
   },
   {
     "id": "touch",
     "name": "Skydive Touch",
     "source": "gulucaptain/skydive-GUI",
-    "zh": "主视角和末端近景可以互换。设定步长后点击 X、Y、Z 的 − 或 +，按毫米即时移动。Rx、Ry、Rz 按角度微调。用夹爪按钮控制开合。触觉面板显示两侧指尖接触力，注意观察数值和画面。",
+    "zh": "主视角和末端近景可以互换。点平移步长（1、2、5、10、20、50 mm），或输入自定义值（大于 0，最多 100 mm）。点 X、Y、Z 的 − 或 + 移动。初始主视角下，X+ 朝画面下方，Y+ 朝右，Z+ 抬高。Rx、Ry、Rz 按角度微调。用夹爪按钮控制开合。触觉面板显示两侧指尖接触力，注意观察数值和画面。",
     "family": "step",
     "embedded": false,
-    "en": "Choose a step size in millimeters. Use the + and − buttons on X, Y, Z for translation. Rx, Ry, Rz tilt the wrist in degrees. Use the gripper buttons to open or close. Swap the main and detail views to check alignment. Joint readings are read-only. Watch the two finger contact readings in newtons. Verify the grasp visually before lifting."
+    "en": "Select a translation step (1, 2, 5, 10, 20 or 50 mm) or type a positive value up to 100 mm. Click + or − on X, Y or Z to move. In the initial main view, X+ moves down the image, Y+ moves right, and Z+ raises the hand. Rx, Ry, Rz tilt the wrist in degrees. Use the gripper buttons to open or close. Swap the main and detail views to check alignment. Joint readings are read-only. Watch the two finger contact readings in newtons. Verify the grasp visually before lifting."
   },
   {
     "id": "nebius",
