@@ -5049,3 +5049,22 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
+
+Benchmark tasks and their notices
+https://roboagentlab.github.io/blog/roboui/hand/benchmarks/licenses.txt
+
+Bench2Dex · https://github.com/Bench2Dex/Bench2Dex/tree/1ef5581a0559526c87e923b4f7e1751840c57d94
+Task 79 uses a new MuJoCo keyboard reconstructed from measured dimensions
+of Objects/325_digital_piano in Bench2Dex/Assets at revision
+bf65215f844d1fca30750e4cc70d7266650abf0a. No original USD or texture files
+are included. The left hand mirrors the Revo 3 right hand. Original note
+sequences, trigger thresholds and dwell criterion are reproduced in JS.
+This is an adaptation, not an Isaac Lab benchmark result.
+
+Gymnasium-Robotics · https://github.com/Farama-Foundation/Gymnasium-Robotics/tree/600a0b425b5a8df64927c88feb9f8b36d9bfeeb6
+Shadow Hand and Adroit physics and task definitions, Farama Foundation.
+Models are compiled to MuJoCo 3.17.0 binaries with visual-only geometry
+removed from the solver. Visual meshes are quantized, colored and rendered
+separately. Each task starts from its seed-0 reset. The browser ends the
+episode on first native success or the original time limit. Sensor panels
+include simulated readings where the policy observation may omit them.

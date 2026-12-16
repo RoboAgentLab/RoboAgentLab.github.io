@@ -76,6 +76,25 @@ def build_hands(source, target):
                         link = HAND_URL + "?" + urlencode(query)
                         writer.writerow((f"{robot}__{task}__{mode}", wrist, link + "&lang=en", link + "&lang=zh"))
 
+    with (target / "benchmarks.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(("suite", "task", "native_id", "protocol", "seed", "feedback", "wrist", "url", "url_zh"))
+        for file in sorted((media / "benchmarks").glob("*.json.gz")):
+            if file.name.endswith("-visuals.json.gz"):
+                continue
+            cfg = json.loads(gzip.decompress(file.read_bytes()))
+            suite, task = cfg["id"].split("-", 1)
+            assert suite == cfg["suite"] and file.name == cfg["id"] + ".json.gz"
+            assert (file.parent / (cfg["model"] + ".mjb.gz")).is_file()
+            protocol = "web-adaptation" if suite == "bench2dex" else "fixed-reset-first-success"
+            modes = WRIST if cfg["hands"][0].get("bounds") else ("sliders", "jog", "keys", "drag", "pose", "path")
+            for mode in FEEDBACK:
+                for wrist in modes:
+                    query = {"suite": suite, "task": task, "mode": mode, "wrist": wrist}
+                    link = HAND_URL + "?" + urlencode(query)
+                    writer.writerow((suite, task, cfg["native"], protocol, cfg.get("seed", ""), mode, wrist,
+                                     link + "&lang=en", link + "&lang=zh"))
+
 
 def selection(items, default):
     groups = {}

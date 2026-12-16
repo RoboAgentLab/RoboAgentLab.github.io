@@ -29,8 +29,11 @@ export class Editor {
     this.locked=locked
     this.ranges=ranges
     this.n=ranges.length
-    this.groupSizes=[4,4,4,this.sharpa?5:4,5]
+    this.groupSizes=details.groups||[4,4,4,this.sharpa?5:4,5]
+    this.labels=details.labels
+    this.fingers=details.fingers||order
     this.names=this.zh?['食指','中指','无名指','小指','拇指']:['Index','Middle','Ring','Little','Thumb']
+    this.names=this.fingers.map(i=>this.names[order.indexOf(i)])
     this.base=[]
     this.rows=[]
     this.selected=Array(this.n).fill(true)
@@ -41,8 +44,8 @@ export class Editor {
     this.groupSizes.forEach((count,g)=>{
       const offset=this.rows.length
       const section=document.createElement('section')
-      section.style.setProperty('--digit',colours[order[g]])
-      section.innerHTML='<header><b>'+this.names[g]+' <small>'+abbrev[g]+'</small></b><button></button></header>'
+      section.style.setProperty('--digit',colours[this.fingers[g]])
+      section.innerHTML='<header><b>'+this.names[g]+' <small>'+abbrev[order.indexOf(this.fingers[g])]+'</small></b><button></button></header>'
       const toggle=section.querySelector('button')
       toggle.onclick=()=>{
         const all=this.selected.slice(offset,offset+count).every(Boolean)
@@ -129,6 +132,7 @@ export class Editor {
     this.resize.observe(this.canvas)
   }
   axis(g,j) {
+    if(this.labels)return this.labels[this.groupSizes.slice(0,g).reduce((a,b)=>a+b,0)+j]
     if(g===4) {
       const a=this.sharpa?['对掌','侧摆','近屈','侧摆','末屈']:['对掌','旋转','根屈','中屈','末屈']
       const b=this.sharpa?['CMC','Abd','MCP','Abd','IP']:['CMP','CMR','MCP','PIP','DIP']
@@ -212,7 +216,7 @@ export class Editor {
     const {left,top,x,y,dx,dy}=this.box()
     const k=clip((e.clientX-left-x)/dx,0,this.n-.0001)
     const z=clip(1-(e.clientY-top-y)/dy,0,1)
-    const finger=order[this.rows[Math.floor(k)].g]
+    const finger=this.fingers[this.rows[Math.floor(k)].g]
     if(this.highlight?.dataset.finger!==String(finger)){
       this.highlight?.classList.remove('drawing')
       this.highlight=by('liveSensors').querySelector('[data-finger="'+finger+'"]')
@@ -244,7 +248,7 @@ export class Editor {
     const px=i=>x+(i+.5)*dx
     const py=(i,v)=>y+dy*(1-(v-this.ranges[i][0])/(this.ranges[i][1]-this.ranges[i][0]))
     for(const {offset,count} of this.toggles) {
-      const g=this.rows[offset].g, col=colours[order[g]]
+      const g=this.rows[offset].g, col=colours[this.fingers[g]]
       ctx.fillStyle=col+'0c'
       ctx.fillRect(x+offset*dx,y-8,count*dx,dy+16)
       ctx.strokeStyle='#dae0e8'
@@ -277,7 +281,7 @@ export class Editor {
     if(this.pen) line(this.pen.path.map(([k,z])=>[x+k*dx,y+dy*(1-z)]),'#182c42',2)
     else line(trace(vals),'#6f839b',1.45)
     this.rows.forEach(({g,j},i)=>{
-      const col=colours[order[g]]
+      const col=colours[this.fingers[g]]
       ctx.fillStyle='#263d54'
       ctx.font='600 '+(dx<21?9:11)+'px system-ui'
       ctx.fillText(String(Math.round(vals[i])),px(i),28,dx-1)

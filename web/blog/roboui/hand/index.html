@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:">
   <meta name="theme-color" content="#132725">
-  <meta name="description" content="Draw a joint curve, try a tactile grasp or inspect a ten-probe sweep. Control Revo 3 and Sharpa hands directly in RoboAgentLab with MuJoCo WebAssembly.">
+  <meta name="description" content="Draw hand motions and inspect touch while controlling dexterous hands in RoboAgentLab. Try Bench2Dex adaptations, Shadow Hand and Adroit with MuJoCo WebAssembly.">
   <link rel="icon" href="../../../assets/logo.png">
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="wrist.css?v=4">
   <title>RoboUI Hands · RoboAgentLab</title>
   <script defer src="media/three.min.js"></script>
-  <script type="module" src="app.js?v=4"></script>
+  <link rel="stylesheet" href="benchmarks/style.css">
+  <script type="module" src="boot.js"></script>
 </head>
 <body>
 <header id="toolbar">
@@ -20,6 +21,9 @@
       <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><img src="../../../assets/logo.png" alt="" width="24" height="24">RoboUI
     </a>
     <div class="pickers">
+      <label><span data-zh="套件">Suite</span>
+        <select id="suite" aria-label="Suite"><option value="lab" data-zh="基础练习">Practice</option></select>
+      </label>
       <label><span data-zh="灵巧手">Hand</span>
         <select id="robot" name="robot">
           <option value="revo">Revo 3 MT</option>

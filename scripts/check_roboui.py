@@ -45,7 +45,7 @@ class Page(HTMLParser):
 def check_hands(hand):
     assert {"task", "robot", "mode", "preview", "copy", "finish", "stage", "curve", "maps"} <= hand.ids
     assert hand.pickers == {"robot": set(HANDS), "task": set(EXERCISES) | {"probes"}, "mode": set(FEEDBACK)}
-    for file in hand.path.parent.glob("*.js"):
+    for file in [*hand.path.parent.glob("*.js"), *(hand.path.parent / "benchmarks").glob("*.js")]:
         script = file.read_text(encoding="utf-8")
         for path in re.findall(r"(?:from |new URL\()['\"]([.][^'\"]+)['\"]", script):
             target = file.parent / urlsplit(path).path
@@ -63,7 +63,18 @@ def check_hands(hand):
         for key, lang in (("url", "en"), ("url_zh", "zh")):
             assert row[key] == f"{HAND_URL}?robot={robot}&task={task}&mode={mode}&lang={lang}"
     assert not expected
-    print(f"Verified {len(rows)} bilingual hand cases and two unscored probe modes")
+    with hand.path.with_name("benchmarks.csv").open(encoding="utf-8", newline="") as f:
+        pairings = list(csv.DictReader(f))
+    assert len({r["url"] for r in pairings}) == len(pairings)
+    assert len({r["url_zh"] for r in pairings}) == len(pairings)
+    tasks = {(r["suite"], r["task"]) for r in pairings}
+    assert {("bench2dex", "79"), ("shadow", "reach"), ("adroit", "door")} <= tasks
+    for suite, task in tasks:
+        for mode in FEEDBACK:
+            wrists = {r["wrist"] for r in pairings if (r["suite"], r["task"], r["feedback"]) == (suite, task, mode)}
+            assert {"jog", "keys", "drag", "pose", "sliders", "path"} <= wrists
+    print(f"Verified {len(rows)} hand cases, two probe modes, {len(tasks)} suite tasks and {len(pairings)} pairings")
+    return pairings
 
 
 def check(site):
@@ -71,7 +82,7 @@ def check(site):
     play = blog / "roboui/play"
     index, article, app = [Page(p / "index.html") for p in (blog, play.parent, play)]
     hand = Page(play.parent / "hand/index.html")
-    check_hands(hand)
+    pairings = check_hands(hand)
     assert index.pickers == article.pickers
     tasks, panels = index.pickers["task"], index.pickers["ui"]
     assert (len(tasks), len(panels)) == (303, 20)
@@ -97,6 +108,11 @@ def check(site):
                 assert url.fragment in page.ids, link
             if path == hand.path and url.query:
                 params = parse_qs(url.query)
+                if "suite" in params:
+                    fields = {"suite": "suite", "task": "task", "mode": "feedback", "wrist": "wrist"}
+                    assert any(all(key not in params or row[col] == params[key][0] for key, col in fields.items())
+                               for row in pairings), link
+                    continue
                 for name in ("robot", "task", "mode"):
                     assert name not in params or params[name][0] in hand.pickers[name], link
                 if params.get("task") == ["probes"]:

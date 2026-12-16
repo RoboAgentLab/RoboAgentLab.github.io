@@ -1,0 +1,88 @@
+/* Keep the suite selector inside the same one-screen desktop workspace. */
+.pickers label,.pickers{min-width:0}
+#task{max-width:min(17vw,244px);text-overflow:ellipsis}
+@media(max-width:1340px){.pickers label span{display:none}.pickers{gap:6px}}
+@media(max-width:1050px){.pickers{gap:5px}.pickers select{padding-inline:3px}}
+@media(max-width:1010px){.pickers{display:flex;flex-wrap:wrap}#task{max-width:220px}}
+@media(max-width:760px){
+  .pickers,.bench .pickers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pickers label span{display:none}#task,.pickers select{width:100%;max-width:100%}
+}
+.bench #live{display:block;background:#111e2b}
+.bench #live #liveSensors.tactileGrid{
+  --pads:5;display:grid;grid-template-columns:repeat(var(--pads),minmax(0,1fr));
+  height:100%;min-height:0;gap:5px;padding:0
+}
+.bench .pad{border:1px solid #34465b;border-radius:9px;color:white;display:flex;
+  min-width:0;flex-direction:column;gap:4px;padding:5px;background:#19283a;font-size:clamp(10px,.79vw,13px)}
+.bench .pad header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.bench .pad b{color:color-mix(in srgb,var(--digit) 53%,white)}
+.bench .pad strong{white-space:nowrap;font-weight:630}
+.bench .pad .squares{display:grid;grid-template-columns:repeat(var(--columns),1fr);min-height:36px;gap:2px;flex:1}
+.bench .pad .squares span{border-radius:3px;background:color-mix(in srgb,#65e1c9 calc(var(--gain)*100%),#324359)}
+.bench .pad .few{min-height:47px}
+.bench .pad .few span{padding-left:4px;display:flex;align-items:center;
+  font:500 10px/1.1 ui-monospace,monospace;white-space:nowrap;color:white;
+  background:linear-gradient(to right,#216b69 calc(var(--gain)*100%),#324359 0)}
+.bench #view .pad .few:has(span:nth-child(4)){grid-template-columns:1fr 1fr;gap:2px;min-height:42px}
+.bench #view .pad .few:has(span:nth-child(4)) span{font-size:9px;white-space:pre-wrap;line-height:1;padding:1px}
+.bench .pad small{font-size:10px;color:#b2c6db}
+.bench .pad output{font-size:10px;overflow:auto;min-height:30px;max-height:5em;color:#ccdced}
+.bench #view .pad output{display:none}
+.bench .pad.drawing{outline:2px solid color-mix(in srgb,var(--digit),white 30%)}
+.bench .pad.loaded{background:#203b49;border-color:#69d6bb}
+.bench #progress{z-index:1;line-height:1.35}
+.bench #progress>div>b{font-size:15px}
+.bench #progress.duet{display:grid;gap:4px;font-size:11px;padding:6px 8px;bottom:8px;left:9px}
+.duet>div{display:flex;align-items:center;gap:3px}
+.duet>div>b{width:12px}
+.duet i{font-style:normal;text-align:center;font-weight:650;background:#e7edf5;border-radius:4px;padding:3px 5px}
+.duet .played{background:#afecd9;color:#104b40}
+.duet .next{background:#2d5bc2;color:white}
+.duet>div+div .next{background:#187764}
+.duet span{width:48px;text-align:right}
+.bench .camera{top:8px;right:8px}
+.bench .camera button{padding:4px 8px}
+.bench footer #source{overflow-wrap:anywhere}
+.bench #durationRow{flex-wrap:wrap;gap:6px}
+.bench #nativeSlider{flex:1;min-width:60px}
+.bench #wristInputs label{min-width:0;flex:1;display:grid;gap:1px;text-align:center;font-size:10px}
+.bench #wristInputs label input{max-width:100%;padding:3px 4px;font-size:11px;appearance:textfield}
+.bench #wrist label input::-webkit-inner-spin-button{display:none}
+.bench #wrist[data-mode=path] #wristInputs{flex-wrap:nowrap}
+.bench #nativePad{height:51px;flex:1 1 min(195px,30%);border-radius:6px;position:relative;touch-action:none;
+  color:#3b558c;display:grid;place-items:center;background-color:#e9f0fb;user-select:none;cursor:crosshair;
+  background-image:linear-gradient(#8ca9cf30 1px,transparent 1px),linear-gradient(90deg,#8ca9cf30 1px,transparent 1px);
+  background-size:10% 25%;font-size:10px}
+.bench #nativePad i{position:absolute;width:12px;height:12px;border-radius:50%;background:#245de2;border:1px solid white;
+  transform:translate(-50%,50%);box-shadow:0 0 2px #0003}
+.bench .axisPairs{display:flex;flex-wrap:wrap;gap:2px 6px;flex:1}
+.bench .axisPairs>div{display:flex;align-items:center;gap:3px;justify-content:space-between;min-width:92px;flex:1}
+.bench .axisPairs small{font-size:10px;white-space:nowrap;font-weight:520}
+.bench #motion .axisPairs button{padding:4px;width:21px;height:25px}
+.bench #grips .on{background:#e0edff;color:var(--focus)}
+.bench #wrist .axisPairs{min-width:0}
+.bench #joints section div>label span{font-size:10px}
+@media(max-width:1250px){
+  .bench .pad{padding-inline:3px}
+  .bench #wrist{gap:4px}
+  .bench #wristInputs{gap:3px}
+  .bench #wristInputs label input{padding-inline:1px}
+  .bench #motion #wristInputs button{padding-inline:6px}
+  .bench #wristUI{width:80px}
+}
+@media(max-width:1010px){
+  .bench #bodyCard:has(#live:not([hidden])) #live{min-height:200px}
+  .bench #stage{min-height:300px}
+  .bench #wrist{flex-wrap:wrap}
+  .bench #wristInputs{min-width:100%;order:3}
+}
+@media(max-width:580px){
+  .bench #live #liveSensors.tactileGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bench #wristInputs label{min-width:46px}.bench #wristInputs,.bench #wrist[data-mode=path] #wristInputs{flex-wrap:wrap}
+  .bench #nativePad{min-width:140px}
+  .bench .camera button{padding-inline:5px}
+  .bench #view #stage{min-height:245px}
+  .bench .pad .few{min-height:38px}
+  .bench #camera{max-width:97%;flex-wrap:wrap}
+}

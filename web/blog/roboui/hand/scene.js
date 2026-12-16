@@ -3,7 +3,7 @@ import { asset, clip, pos } from './math.js'
 const T=window.THREE
 export const colours=['#ce752d','#325dd7','#1e927d','#8b58be','#cb5487']
 const v=(x,y,z)=>new T.Vector3(x,y,z)
-function mesh({p,t,uv},scale,options) {
+export function mesh({p,t,uv},scale,options) {
   const geo=new T.BufferGeometry()
   geo.setAttribute('position',new T.BufferAttribute(Float32Array.from(p,x=>x*scale),3))
   if(uv) geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
@@ -15,7 +15,7 @@ function mesh({p,t,uv},scale,options) {
   return item
 }
 
-function move({matrix:e},state,id) {
+export function move({matrix:e},state,id) {
   const r=state.xmat, o=id*9, p=pos(state,id)
   e.set(r[o],r[o+1],r[o+2],p[0],r[o+3],r[o+4],r[o+5],p[1],
         r[o+6],r[o+7],r[o+8],p[2],0,0,0,1)
@@ -208,7 +208,7 @@ export class Studio {
   }
   render() {
     if(!this.ready||this.gone)return
-    if(this.desk) {
+    if(this.desk&&!this.customCamera) {
       if (this.viewIndex===3) this.target.set(this.sharpa?.28:.49,-.06,this.sharpa?.87:.76)
       else this.target.set(this.config.pin?.45:.464,-.109,.807)
     }
