@@ -1,5 +1,5 @@
 import { asset } from '../math.js'
-import { Editor } from '../editor.js?v=6'
+import { Editor } from '../editor.js?v=9'
 import { Wrist } from '../wrist.js?v=8'
 import { selectView,wireViews } from '../panels.js'
 import { JointWrist } from './joint-wrist.js'

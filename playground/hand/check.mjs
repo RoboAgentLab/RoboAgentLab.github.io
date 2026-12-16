@@ -6,6 +6,24 @@ import init from '../../web/blog/roboui/hand/media/mujoco.js'
 import { Rig } from '../../web/blog/roboui/hand/engine.js'
 import { Sweep, duration, phases } from '../../web/blog/roboui/hand/sweep.js'
 import { promptText } from '../../web/blog/roboui/hand/tasks.js'
+import { sampleStroke } from '../../web/blog/roboui/hand/curve.js'
+
+// Pointer frequency must not change a line drawn through the same targets.
+function stroke(...points) {
+  const values={}, pen={}
+  for(const [x,y] of points)sampleStroke(pen,x,y,(i,v)=>{values[i]=Math.round(v*10000)})
+  return values
+}
+for(const count of [1,2,7,13,80,169]) {
+  const line=Array.from({length:count+1},(_,k)=>[16.5+4*k/count,.1+.8*k/count])
+  const expected={16:1000,17:3000,18:5000,19:7000,20:9000}
+  assert.deepEqual(stroke(...line),expected)
+  assert.deepEqual(stroke(...line.reverse()),expected)
+}
+assert.deepEqual(stroke([2.35,.8],[2.35,.1],[2.35,.2]),{2:2000})
+assert.deepEqual(stroke([.5,0],[1.5,1],[2.5,0],[1.5,.6],[.5,0]),{0:0,1:6000,2:0})
+assert.deepEqual(stroke([3.7,.3],[4.2,.9]),{3:3000,4:9000})
+assert.deepEqual(stroke([0,.1],[NaN,1]),{0:1000})
 
 const base=new URL('../../web/blog/roboui/hand/media/',import.meta.url)
 const unpack=name=>gunzipSync(readFileSync(new URL(name+'.gz',base)))

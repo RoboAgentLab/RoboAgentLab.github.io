@@ -1,5 +1,6 @@
 import { clip } from './math.js'
 import { colours } from './scene.js'
+import { sampleStroke } from './curve.js'
 
 const by=id=>document.getElementById(id)
 const round=v=>Math.round(v*100)/100
@@ -222,13 +223,10 @@ export class Editor {
       this.highlight=by('liveSensors').querySelector('[data-finger="'+finger+'"]')
       this.highlight?.classList.add('drawing')
     }
-    const prev=this.pen.last||[k,z]
-    for(let i=Math.floor(Math.min(k,prev[0]));i<=Math.floor(Math.max(k,prev[0]));i++) {
-      const t=i===Math.floor(k)||k===prev[0]?1:clip((i+.5-prev[0])/(k-prev[0]),0,1)
-      const v=prev[1]+(z-prev[1])*t,[a,b]=this.ranges[i]
+    sampleStroke(this.pen,k,z,(i,v)=>{
+      const [a,b]=this.ranges[i]
       this.pending[i]=clip(Math.round(a+(b-a)*v),a,b)
-    }
-    this.pen.last=[k,z]
+    })
     this.pen.path.push([k,z])
     this.draft(this.pending)
   }

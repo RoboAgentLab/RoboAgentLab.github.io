@@ -12,5 +12,5 @@ picker.onchange=()=>{
   if(picker.value!=='lab')dest.set('suite',picker.value)
   location.search=dest
 }
-if(bench)await import('./benchmarks/app.js?v=8')
-else await import('./app.js?v=8')
+if(bench)await import('./benchmarks/app.js?v=9')
+else await import('./app.js?v=9')

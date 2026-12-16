@@ -2,7 +2,8 @@ import { Wrist } from './wrist.js?v=8'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
 import { Studio } from './scene.js?v=4'
-import { Editor } from './editor.js?v=3'
+import { Editor } from './editor.js?v=9'
+import { GENTLE_LIMIT_N } from './contacts.js?v=9'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
 import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=8'
@@ -126,6 +127,13 @@ function tab(view) {
 function updateSensors() {
   if(!state.touch)return
   forces(state.touch)
+  if(settings.task==='gentle') {
+    sensors[0].rows.forEach(({row},i)=>{
+      const high=state.touch.force[i]>GENTLE_LIMIT_N
+      row.classList.toggle('overLimit',high)
+      $('forces').children[i].classList.toggle('overLimit',high)
+    })
+  }
   if(panel!=='curve') {
     sensors[0].update(state.touch)
     strip(state.touch.force,beforeAction)

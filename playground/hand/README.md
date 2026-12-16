@@ -41,7 +41,7 @@ Use the wrist selector in any tabletop exercise. It preserves finger targets, co
 
 All wrist commands share the same physical trajectory planner. Positions are millimetres from the initial mount. Rx, Ry and Rz are degrees with rotation composed as Rz Ry Rx. The projected dot is the wrist, so finger contact occurs at a hand-dependent offset. Rotation on Revo is provided by the simulated mount. An unreachable Sharpa target is rejected. A path stops at the first rejected target, terminal outcome or cancellation after the current segment. No waypoint teleports the hand or an object. JSON exports retain the selected method and the measured wrist displacement.
 
-The default `view=both` puts fingertip feedback in curve order below the camera. Δ is the change in normal load since the current command began. An uncommitted stroke leaves all readings unchanged. Non-tip contact is reported separately. `view=touch` opens full detail and `view=curve` gives the compact force strip. The vision-only condition never receives tactile arrays.
+The default `view=both` puts fingertip feedback in curve order below the camera. Δ is the change in normal load since the current command began. In the gentle lift, a red exclamation mark flags loads above 6 N. The column under the pointer follows the pen. Crossed columns use the curve at their centres. Releasing the pen submits one action. Readings stay unchanged during the preview and update during execution. Non-tip contact is reported separately. `view=touch` opens full detail and `view=curve` gives the compact force strip. The vision-only condition never receives tactile arrays.
 
 Run `node playground/hand/wrist-check.mjs` to compare current and target palm frames in free space and reproduce contact on a proximal phalanx.
 

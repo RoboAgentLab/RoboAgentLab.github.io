@@ -1,6 +1,7 @@
 import { RAD, add, clip, cross, digits, dot, inv, length, local, mat, pos, scale, sub, unit, world } from './math.js'
 
 export const DESK = 0.735
+export const GENTLE_LIMIT_N = 6
 const OBJECT = 5, RECEIVER = 6, TABLE = 7, ROBOT = 8
 
 function part(b, g, cfg) {
@@ -206,7 +207,7 @@ export class Score {
       good=released && c.nested && Math.hypot(rel[0],rel[1])<.008 && rel[2]>0 &&
         rel[2]<.02 && Math.min(R[8],D[8])>Math.cos(8*RAD)
     } else {
-      good=held && low && (this.task==='lift'||Math.max(...c.force)<=6)
+      good=held && low && (this.task==='lift'||Math.max(...c.force)<=GENTLE_LIMIT_N)
     }
     this.held=good?this.held+5:0
     if(this.held>=this.required) this.outcome='success'

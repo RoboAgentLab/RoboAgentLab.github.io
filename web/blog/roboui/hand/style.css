@@ -572,6 +572,13 @@ dialog:has(.magnified,.taxels) #dismiss{color:#d9e6f7;background:#203242}
 #view #liveSensors header small{display:none}
 #view #liveSensors .loadDelta{display:block;color:#9caec0;font-size:.94em;white-space:nowrap}
 #view #liveSensors .loadDelta.change{color:#e2f5ff}
+#liveSensors .sensor.overLimit,#view #liveSensors .sensor.overLimit{
+  background:#402231;border-color:#ff958b
+}
+#liveSensors .sensor.overLimit header strong,#view #liveSensors .sensor.overLimit header strong{color:#ffb0a5}
+#forces .overLimit b{color:#ae2a1f}
+#forces .overLimit i{background:#d93c30}
+#liveSensors .sensor.overLimit strong::before,#forces .overLimit b::before{content:"! ";font-weight:900}
 #tabs{display:flex;white-space:nowrap}
 @container (min-width:610px){
   #view #liveSensors .sensor header small:not(:empty){display:block;position:absolute;bottom:5px;right:5px;font-size:.92em;line-height:1.15}
