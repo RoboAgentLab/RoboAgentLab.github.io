@@ -141,7 +141,7 @@ def build_cases(source, target, panels):
                 raise ValueError(f"Non-English prompt or title in {entry['id']}")
     if {row["id"] for row in controls} != panels | {"rp-xyz", "rp-drag"}:
         raise ValueError("Interface choices do not match panel files")
-    if (len(tasks), len(controls)) != (123, 20):
+    if (len(tasks), len(controls)) != (173, 20):
         raise ValueError("Update the article, case list and labels for the new catalog")
     for dest in (target.parent.parent / "index.html", target.parent / "index.html"):
         page = dest.read_text(encoding="utf-8")
@@ -244,6 +244,7 @@ def assemble(root: Path, out: Path):
     modules = ["physics.mjs", "scene.js", "adapter.js"]
     world = "\n".join((source / "mujoco" / file).read_text(encoding="utf-8") for file in modules)
     world = swap(world, "import {deskDriver} from './desk.mjs';", (source / "mujoco/desk.mjs").read_text(encoding="utf-8"))
+    world = swap(world, "import {ogDriver} from './og.mjs';", (source / "mujoco/og.mjs").read_text(encoding="utf-8"))
     shell = ('<!doctype html><html lang="en"><head><meta charset="utf-8">' + engine_tag + NOTICE +
              '<title>MuJoCo</title></head><body><script type="module">\n' +
              common + world + '\n</script></body></html>')

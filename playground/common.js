@@ -139,6 +139,11 @@ function skill(i,a){
   const [u,v,w]=objects[a.object];
   const over=[u,v,w+Math.max(.08,amount)];
   switch(a.name){
+    case 'press': {
+      if(!/^button_[0-9]+$/.test(a.object))throw Error('Choose a button.');
+      const above=[u,v,w+.086];
+      return [at([x,y,Math.max(z,above[2])],0),at(above,0),at([u,v,w-.032],0),at(above,0)];
+    }
     case 'approach': return [at([u,v,w+amount])];
     case 'align': return [at([u,v,z])];
     case 'lower': return [at([u,v,w])];

@@ -1,4 +1,4 @@
-import catalog from './catalog.js?v=9';
+import catalog from './catalog.js?v=10';
 import {controls} from './controls.js?v=4';
 
 const $=id=>document.getElementById(id);
@@ -30,7 +30,8 @@ const tasks=catalog.tasks.map(t=>({...t,title:t[lang],goal:t.objective?.[lang]})
 const single=k=>!!tasks.find(t=>t.id===k)?.native;
 const suiteOf=k=>tasks.find(t=>t.id===k)?.family||'rp';
 const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
-  fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue']};
+  fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue'],
+  og:['OGBench','og-cube-single-1']};
 if(!tasks.some(t=>t.id===selected))selected='lift';
 if(single(selected)&&isNative(ui))ui='sky';
 let engine, surface, enginePort, panelPort, lastPacket, status, latest;
@@ -81,8 +82,8 @@ function refreshTasks(){
   $('suite').value=suite;
   for(const t of tasks){
     if((t.family||'rp')!==suite)continue;
-    const label=t.native?t.suite+' · '+t.robot:t.suite==='robo-panda'?'robo-panda':t.suite+tr(' inspired',' 灵感任务');
-    (groups[label]??=[]).push([t.id,t.title]);
+    const label=t.family==='og'?t.suite+' · '+t.native.split('-singletask-')[0]:t.native?t.suite+' · '+t.robot:t.suite==='robo-panda'?'robo-panda':t.suite+tr(' inspired',' 灵感任务');
+    (groups[label]??=[]).push([t.id,t.family==='og'?t.id.slice(3,-2)+' · '+t.name:t.title]);
   }
   list($('task'),groups);refreshPanels();
   $('task').value=selected;
@@ -347,6 +348,7 @@ function review(){
   openDialog(status.title,tr('Ready for scoring?','现在验收本轮？'));
   textBlock(status.goal);
   if(taskOpt(selected).successMode==='once')textBlock(tr('RoboDesk records the first time the goal is reached during this attempt.','RoboDesk 在本轮内首次达到目标时即记录成功。'),'small');
+  else if(taskOpt(selected).successMode==='pre')textBlock(tr('OGBench stops at the first successful pre-action check.','OGBench 每步动作开始前检查目标，首次成功时停止。'),'small');
   else if(single(selected))textBlock(tr('This fixed-layout practice uses the original task’s success condition at submission.','本次固定布局练习按提交时的状态检查原任务成功条件。'),'small');
   else textBlock(tr('Wait until the motion you want to score has settled. The native robo-panda judge checks the simulation when you confirm.',
     '等待动作完成再确认。robo-panda 的原生判定会在你确认时读取当前仿真状态。'),'small');
@@ -415,7 +417,7 @@ function instructions(p){
     };
     const grip=task.hasGrip;
     const yaw=lastPacket?.state?.frame?.viewDefault?.yaw;
-    const dirs=yaw< -90?
+    const dirs=yaw===0?tr('In the initial view, +X points down and +Y points right.','在初始视角中，+X 向下，+Y 向右。'):yaw< -90?
       tr('In the initial view, +X goes up-right and +Y goes up-left.','在初始视角中，+X 朝右上，+Y 朝左上。'):yaw<0?
       tr('In the initial view, +X goes down-right and +Y goes up-right.','在初始视角中，+X 朝右下，+Y 朝右上。'):
       tr('In the initial view, +X goes down and slightly left, +Y right and slightly down.','在初始视角中，+X 向下略偏左，+Y 向右略偏下。');
@@ -427,6 +429,8 @@ function instructions(p){
     specific.yam=tr('In this simulated tab, check Alignment Confirmed and Enable Robot, then select IK control. Drag the colored position handles.','只在仿真标签页勾选 Alignment Confirmed，点 Enable Robot，选择 IK control，拖动彩色平移轴。');
     specific.urai=grip?p[lang].replace(/^(Choose an arm\. |选择[^。]*臂。)/,''):tr('Select Path brush. Trace the path, set Height above surface in mm and click Execute. Use Up or Down for corrections.','选 Path brush 画出路径，设置距表面高度（毫米）并点 Execute，可用 Up 和 Down 修正。');
     if(/^(mw-reach(-wall)?|fetch-reach)$/.test(selected))specific.moss=tr('Select MARKER. ALIGN moves over its XY position. APPROACH moves above it. LOWER moves to its height. Verify each move visually.','选择 MARKER。ALIGN 对齐平面位置，APPROACH 靠近上方，LOWER 移到标记高度。每次移动都要查看画面。');
+    if(selected.startsWith('og-puzzle-'))specific.moss=tr('Choose a button in OBJECT, then PRESS. Buttons are numbered across each row from the top left of the initial view. The arm reaches, presses and retracts using the simulated button position.','在 OBJECT 中选择按钮，再点 PRESS。按钮按初始画面从左上角开始逐行编号。机械臂按仿真坐标靠近、按下并抬起。');
+    if(selected.startsWith('og-scene-'))specific.moss=tr('Select a switch and use PRESS to change its lock. Use PICK for the cube. The manual panel has no horizontal handle slide.','先选择开关并用 PRESS 切换锁定状态，使用 PICK 抓方块。此面板不提供水平滑动把手的操作。');
     if(!grip){
       specific.nebius=tr('Click Focus workspace. Choose Step, then use W/S, A/D and Q/E to adjust X, Y and Z respectively.','点 Focus workspace，选择 Step，用 W/S、A/D、Q/E 分别调节 X、Y、Z。');
       specific.butler=tr('Click a surface point on the image. Choose Move and Selected point to approach it from above.','点击画面中的表面点，用 Move 和 Selected point 移到该点上方。');
@@ -443,6 +447,11 @@ function instructions(p){
     if(task.family==='desk'){
       if(['sky','touch'].includes(p.id))notes.push(tr('J7 turns the wrist. Rx and Ry are unavailable.','J7 可以旋转腕关节，Rx 和 Ry 不可用。'));
       notes.push(tr('The first time you reach the goal counts, even if a button springs back.','本轮首次达到目标时即记为完成，按钮弹回不影响结果。'));
+    }else if(task.family==='og'){
+      if(['sky','touch'].includes(p.id))notes.push(tr('Use Rz for gripper yaw. Rx and Ry are locked.','使用 Rz 旋转夹爪，Rx 和 Ry 不可用。'));
+      if(selected.startsWith('og-scene'))notes.push(tr('The left switch controls the drawer, the right controls the window. Red locks the handle. White unlocks it.','左侧按钮控制抽屉，右侧控制窗户。红色锁定，白色解锁。'));
+      if(selected.startsWith('og-puzzle'))notes.push(tr('Close the gripper to press. Raise it clear of the button before moving sideways.','合拢夹爪后按下，横移前先抬起离开按钮。'));
+      notes.push(tr('The arm stops when OGBench detects success. Submit with Finish.','OGBench 判定成功后机械臂停止，请点击「结束并验收」。'));
     }else notes.push(tr('Single arm, fixed tool orientation.','单臂，末端姿态固定。'));
     return notes.join(' ');
   }

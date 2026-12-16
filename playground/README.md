@@ -35,7 +35,7 @@ On **Lift the tray** and **Lift a block**, the exported `liftCheck` records the 
 
 ### Single-arm scenes
 
-The manifests in `mujoco/packs/index.json` and `mujoco/goals.json` cover Meta-World v3, Gymnasium Robotics Fetch v4, Panda MuJoCo Gym sparse v0 and RoboDesk 1.0.0. The parent verifies each download against SHA-256 and passes the engine, family assets and task data to the sandbox. Projects share the runtime. Each family stores shared models once. The browser receives no scripted policies, solution paths or Python.
+The manifests in `mujoco/packs/index.json` and `mujoco/goals.json` cover Meta-World v3, Gymnasium Robotics Fetch v4, Panda MuJoCo Gym sparse v0, RoboDesk 1.0.0 and OGBench 1.2.2. The parent verifies each download against SHA-256 and passes the engine, family assets and task data to the sandbox. Projects share the runtime. Each family stores shared models once. The browser receives no scripted policies, solution paths or Python.
 
 For a rebuild, use a separate Python 3.11 environment with MuJoCo 3.3.7, metaworld 3.0.0 and gymnasium-robotics 1.4.2. Put checkout `e9881d993234875ee1d55d717176bf7999bdb583` of [Panda MuJoCo Gym](https://github.com/zichunxx/panda_mujoco_gym) on PYTHONPATH. Run from the repository root with Node 22 or newer.
 
@@ -54,6 +54,17 @@ node scripts/check_roboui_dynamics.mjs /tmp/roboui-traces /tmp/roboui-desk
 ~~~
 
 RoboDesk uses the original success mode with action repeat 1. A successful native step stays recorded through submission. The driver solves positional IK on six hinges, applies the wrist and finger commands, and compensates for gravity at each substep. In Skydive and Skydive Touch, J7 turns the wrist. The close-up camera follows the hand. The offline checks separate physically driven trajectories from synthetic states used solely to test both sides of each predicate. No fixtures ship in the browser.
+
+### OGBench
+
+Use [OGBench](https://github.com/seohongpark/ogbench) 1.2.2 and MuJoCo 3.3.7 in a separate Python 3.11 environment. The exporter selects the 50 single-task state registrations in Cube, Puzzle and Scene, all with seed 42. Pixel observations and alternative rewards do not add new goals.
+
+~~~sh
+python scripts/export_roboui_ogbench.py --traces /tmp/roboui-og
+node scripts/check_roboui_ogbench.mjs /tmp/roboui-og
+~~~
+
+The WASM driver commands the UR5e and 2F-85 through joint actuators. Colored cube outlines and target rings are RGB annotations, excluded from depth picking. The first successful pre-action check ends the scene. Browser practice omits the Gym time limit. The regression test replays physical waypoint targets with position feedback within the registered horizons. It compares the button states and termination step, and checks the predicate separately on reference states. These scripted trials do not measure agent performance.
 
 ### Two-arm scenes and controls
 

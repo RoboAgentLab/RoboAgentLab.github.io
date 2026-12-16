@@ -56,7 +56,7 @@ async function flush(){
  const mm=orient(delta.slice(0,3)).map(x=>limit(x,-145,145));
  const msg={type:'jog',mm};
  if(delta.slice(3).some(x=>x!==0)){
-   if(RAL.frame.controls.wristYaw){
+   if(RAL.frame.controls.wristYaw||RAL.frame.controls.yawOnly){
      msg.deg=[0,0,limit(delta[5],-28,28)];
    }else if(!RAL.frame.controls.rotation){RAL.error('This task locks tool orientation.');return}
    else msg.deg=orient(delta.slice(3)).map(x=>limit(x,-28,28));
@@ -68,7 +68,7 @@ async function flush(){
 const push=d=>{chord=chord.map((v,i)=>v+d[i]);queueMicrotask(flush)};
 function nudge(i,sign){
  const input=byId(i<3?'transStep':'rotStep');
- if(i>=3&&!RAL.frame.controls.rotation&&!(i===5&&RAL.frame.controls.wristYaw))return;
+ if(i>=3&&!RAL.frame.controls.rotation&&!(i===5&&(RAL.frame.controls.wristYaw||RAL.frame.controls.yawOnly)))return;
  const degrees=i>=3;
  const step=Number(input.value);
  if(!Number.isFinite(step)||step<=0||step>(degrees?28:100)){RAL.error(degrees?'Set a rotation step above 0° and up to 28°.':'Set a translation step above 0 and up to 100 mm.');return}
@@ -124,7 +124,10 @@ function setup(f,data){
  const arm=RAL.arm;
  text('instruction',data.state.profile.task);text('sceneTitle',data.state.profile.work);
  text('sceneRef',data.state.profile.robot);
- if(f.controls.wristYaw){
+ if(f.controls.yawOnly){
+   $('#rot').querySelectorAll('.pair:not(.axis2) button').forEach(el=>RAL.disable(el));
+   $('#rot .pair.axis2').title='Turn the gripper around the vertical axis';
+ }else if(f.controls.wristYaw){
    $('#rot').querySelectorAll('.pair:not(.axis2) button').forEach(el=>RAL.disable(el));
    $('#rot .pair.axis2 span').textContent='J7';
    $('#rot .pair.axis2').querySelectorAll('button').forEach(el=>

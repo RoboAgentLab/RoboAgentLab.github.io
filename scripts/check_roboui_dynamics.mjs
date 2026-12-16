@@ -3,33 +3,15 @@
  * No state overrides are part of the browser controller. In this offline test
  * a second MjData object is used to compare the predicates at identical states.
  */
-import {tmpdir} from 'node:os';
+import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {pathToFileURL} from 'node:url';
-import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
-import {gunzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
-import {installModel, unpackBytes, distance} from '../playground/mujoco/physics.mjs';
+import {installModel,distance} from '../playground/mujoco/physics.mjs';
+import {mj,pack,manifest} from './roboui_qa/wasm.mjs';
 
-const read = path=>readFileSync(new URL('../playground/'+path,import.meta.url));
-const pinned = unpackBytes(gunzipSync(read('vendor/panda/payload.gz')));
-const dir=mkdtempSync(join(tmpdir(),'roboui-check-'));
-async function load(){
-  try{
-    const path=join(dir,'mujoco.mjs');
-    writeFileSync(path,pinned.get('engine'));
-    const {default:init}=await import(pathToFileURL(path));
-    return await init();
-  }finally{rmSync(dir,{recursive:true,force:true})}
-}
-const mj=await load(),cache=new Map();
-function pack(key){
-  if(!cache.has(key))cache.set(key,unpackBytes(gunzipSync(read('mujoco/packs/'+key+'.pack'))));
-  return cache.get(key);
-}
-const manifest=JSON.parse(read('mujoco/packs/index.json'));
 let total=0, passes=0, exact=0, aligned=0, predicateCases=0;
 for(const {id,family} of manifest.tasks){
+  if(family==='og')continue; // separate feedback and termination checks in check_roboui_ogbench.mjs
   const desk=family==='desk',folder=desk?process.argv[3]:process.argv[2];
   if(!folder||folder==='-')continue;
   const initWorld=()=>installModel(mj,pack(family),pack(id));

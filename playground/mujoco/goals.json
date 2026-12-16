@@ -373,5 +373,255 @@
     "object": "ball",
     "en": "Push the ball off the desk. Leave the other two objects in place.",
     "zh": "把球推下桌面，保持另外两件物体不动。"
+  },
+  "og-cube-single-1": {
+    "object": "object_0",
+    "en": "Move the red cube into its outlined target.",
+    "zh": "把红色方块移到轮廓标出的目标位置。"
+  },
+  "og-cube-single-2": {
+    "object": "object_0",
+    "en": "Move the red cube into its outlined target.",
+    "zh": "把红色方块移到轮廓标出的目标位置。"
+  },
+  "og-cube-single-3": {
+    "object": "object_0",
+    "en": "Move the red cube into its outlined target.",
+    "zh": "把红色方块移到轮廓标出的目标位置。"
+  },
+  "og-cube-single-4": {
+    "object": "object_0",
+    "en": "Move the red cube into its outlined target.",
+    "zh": "把红色方块移到轮廓标出的目标位置。"
+  },
+  "og-cube-single-5": {
+    "object": "object_0",
+    "en": "Move the red cube into its outlined target.",
+    "zh": "把红色方块移到轮廓标出的目标位置。"
+  },
+  "og-cube-double-1": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-double-2": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-double-3": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-double-4": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-double-5": {
+    "object": "object_0",
+    "en": "Stack the cubes at the outlined positions, matching each color.",
+    "zh": "按轮廓位置和颜色堆叠方块。"
+  },
+  "og-cube-triple-1": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-triple-2": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-triple-3": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-triple-4": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-triple-5": {
+    "object": "object_0",
+    "en": "Stack the cubes at the outlined positions, matching each color.",
+    "zh": "按轮廓位置和颜色堆叠方块。"
+  },
+  "og-cube-quadruple-1": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-quadruple-2": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-quadruple-3": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-quadruple-4": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-quadruple-5": {
+    "object": "object_0",
+    "en": "Stack the cubes at the outlined positions, matching each color.",
+    "zh": "按轮廓位置和颜色堆叠方块。"
+  },
+  "og-cube-octuple-1": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-octuple-2": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-octuple-3": {
+    "object": "object_0",
+    "en": "Move each cube to its matching outlined target. Leave all colors in place together.",
+    "zh": "把每个方块放到同色轮廓的位置，所有方块同时到位。"
+  },
+  "og-cube-octuple-4": {
+    "object": "object_0",
+    "en": "Stack the cubes at the outlined positions, matching each color.",
+    "zh": "按轮廓位置和颜色堆叠方块。"
+  },
+  "og-cube-octuple-5": {
+    "object": "object_0",
+    "en": "Stack the cubes at the outlined positions, matching each color.",
+    "zh": "按轮廓位置和颜色堆叠方块。"
+  },
+  "og-puzzle-3x3-1": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-3x3-2": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-3x3-3": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-3x3-4": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-3x3-5": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x4-1": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x4-2": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x4-3": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x4-4": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x4-5": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x5-1": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x5-2": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x5-3": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x5-4": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x5-5": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x6-1": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x6-2": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x6-3": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x6-4": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-puzzle-4x6-5": {
+    "object": "button_1",
+    "en": "Press the buttons until each matches its rim. A press also flips its neighbors above, below, left and right.",
+    "zh": "按键使每个按钮与外圈同色，每按一次会同时翻转上下左右相邻的按钮。"
+  },
+  "og-scene-1": {
+    "object": "object_0",
+    "en": "Open the drawer and window. Leave both unlocked and the cube in place.",
+    "zh": "拉开抽屉和窗户，保持两个按钮解锁和方块原位。"
+  },
+  "og-scene-2": {
+    "object": "object_0",
+    "en": "Unlock, close and relock the drawer and window. Leave the cube in place.",
+    "zh": "解锁并关上抽屉和窗户，再将两者锁住，保持方块原位。"
+  },
+  "og-scene-3": {
+    "object": "object_0",
+    "en": "Open the drawer, close the window and move the cube to its mark. Leave both unlocked.",
+    "zh": "打开抽屉，关闭窗户，把方块放到标记处，保持两个按钮解锁。"
+  },
+  "og-scene-4": {
+    "object": "object_0",
+    "en": "Put the cube inside the closed drawer. Leave the drawer unlocked and the window closed and locked.",
+    "zh": "把方块放进抽屉再关好，保持抽屉解锁，窗户关闭并锁住。"
+  },
+  "og-scene-5": {
+    "object": "object_0",
+    "en": "Put the cube in the drawer, close the drawer and open the window. Lock both.",
+    "zh": "把方块放进抽屉，关上抽屉并打开窗户，最后锁住两者。"
   }
 }

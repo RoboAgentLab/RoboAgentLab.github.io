@@ -6,6 +6,7 @@ let activePanel,sessionId=0,version=0,stats,openingTarget,finished,zh=false;
 const tr=(en,cn)=>zh?cn:en;
 const position=()=>sim.tcp();
 function objectPositions(){
+  if(sim.objects)return sim.objects();
   if(/^(fetch-reach|mw-reach(-wall)?)$/.test(cfg.id)){
     return activePanel==='moss'?{marker:cfg.target}:{};
   }
@@ -43,7 +44,7 @@ function start(){
   sim.reset();finished=false;sessionId++;
   overview={...defaultView};
   stats={moves:0,steps:0,started:performance.now(),inputs:[]};
-  openingTarget=cfg.family==='desk'?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
+  openingTarget=['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
 }
 function description(){
   return {task:cfg.id,title:task.native,suite:task.suite,goal:task.goal,side:activeSide,
@@ -63,7 +64,7 @@ function cameraFor(name){
     const p=new T.Vector3(...position());
     const mw=cfg.family==='mw';
     const a=mw?.08:defaultView.yaw*deg2rad;
-    const dist=mw?.115:.118;
+    const dist=mw?.115:cfg.family==='og'?.147:.118;
     cam.position.copy(p).add(new T.Vector3(dist*Math.cos(a),dist*Math.sin(a),.106));
     cam.up.set(-Math.cos(a),-Math.sin(a),0);cam.lookAt(p.clone().add(new T.Vector3(0,0,-.019)));
   }else{
@@ -102,9 +103,9 @@ function payload(request={}){
   const head=capture('head',pixels,cloud),wrist=capture('arm',cloud||activePanel==='ui',cloud);
   const frame={...head,images:{wrist:wrist.rgb},views:cloud?{wrist,back:capture('back',true,true)}:{},
     view:{...overview},viewDefault:defaultView,table:world.table,arms:{arm:readings()},step:stats.moves,
-    reward:null,ended:finished,success:!!sim.firstHit||sim.evaluate().success,engine:'MuJoCo '+mj.mj_versionString(),
+    reward:null,ended:finished,success:!!sim.firstHit||(cfg.family!=='og'&&sim.evaluate().success),engine:'MuJoCo '+mj.mj_versionString(),
     objects:objectPositions(),message:lastMessage,last:latestPath,
-    controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,rotation:false,joints:false}};
+    controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,yawOnly:!!task.yawOnly,rotation:false,joints:false}};
   const profile={id:task.id,task:task.native,label:task.native,robot:task.robot,work:task.suite,driver:task.family};
   return {side:activeSide,panel:activePanel,goal:task.goal,attached:false,
     applied:request.action,panelState:request.panelState,
@@ -113,9 +114,9 @@ function payload(request={}){
 async function moveTogether(commands){
   if(commands.length!==1||commands[0].i!==0)throw Error('This environment uses a single arm.');
   const cmd=commands[0],from=position();
-  const desk=cfg.family==='desk';
+  const desk=cfg.family==='desk',og=cfg.family==='og';
   const rot=cmd.deg?tuple(cmd.deg,180):[0,0,0];
-  if(rot.some((v,i)=>Math.abs(v)>.0001&&!(desk&&i===2)))throw Error(desk?
+  if(rot.some((v,i)=>Math.abs(v)>.0001&&!((desk||og)&&i===2)))throw Error(og?'Only tool yaw is available.':desk?
     'Only wrist joint 7 can rotate independently.':'This task has a fixed wrist orientation.');
   let goal=cmd.xyz?tuple(cmd.xyz,4):from;
   if(cmd.mm)goal=tuple(cmd.mm,150).map((x,i)=>goal[i]+x/1000);
@@ -125,6 +126,36 @@ async function moveTogether(commands){
   // Integrate Meta-World displacements at the mocap body; Fetch and Franka
   // define their actions relative to the measured end effector each step.
   const aim=mw?delta.map((v,i)=>clamp(d.mocap_pos[i]+v,cfg.low[i],cfg.high[i])):goal;
+  if(og){
+    const completed=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
+    if(sim.firstHit){lastMessage=completed;return}
+    const angle=sim.yaw()+rot[2]*deg2rad;
+    const budget=Math.min(86,Math.ceil(distance(from,goal)/.014+Math.abs(rot[2])/5)+18);
+    let count=0,lastPaint=performance.now();
+    stats.moves++;
+    for(let j=0;j<budget;j++){
+      sim.step(sim.action(goal,angle,openingTarget));
+      stats.steps++;count++;
+      if(sim.firstHit)break;
+      const diff=angle-sim.yaw();
+      if(j>=2&&distance(position(),goal)<.0026&&Math.abs(Math.atan2(Math.sin(diff),Math.cos(diff)))<.012&&
+         (cmd.opening===undefined||j>=8)&&!sim.evaluate().success)break;
+      if(count%8===0||performance.now()-lastPaint>105){
+        world.sync();send({kind:'motion',rgb:capture('head').rgb});
+        await new Promise(resolve=>setTimeout(resolve,16));lastPaint=performance.now();
+      }
+    }
+    // Give the upstream pre-action check its next tick once the target is met.
+    if(!sim.firstHit&&sim.evaluate().success){
+      sim.step(sim.action(goal,angle,openingTarget));stats.steps++;count++;
+    }
+    const reached=position();
+    if(sim.firstHit)lastMessage=completed;
+    else if(distance(goal,reached)>.01)lastMessage=tr('Motion limited by contact or reach.','接触或工作空间限制了移动。');
+    latestPath.push({step:stats.moves,arms:{arm:reached}});
+    stats.inputs.push({xyz:goal,yawDegrees:rot[2],opening:openingTarget,steps:count});
+    return;
+  }
   if(desk){
     // RoboDesk's five-element action addresses Cartesian IK, joint 7 and
     // the finger opening. Servo against the measured pose at each step.
@@ -194,10 +225,13 @@ async function moveTogether(commands){
   stats.inputs.push({xyz:goal,opening:openingTarget,steps:count});
 }
 function verdict(){
-  const v=sim.firstHit||sim.evaluate(),ok=v.success;
+  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',ok=og?!!sim.firstHit:v.success;
   const scale=v.unit==='m'?1000:180/Math.PI,unit=v.unit==='m'?' mm':'°';
-  const criterion=(v.error*scale).toFixed(2)+unit+(v.strict?' < ':' ≤ ')+(v.tolerance*scale).toFixed(2)+unit;
-  const reason=cfg.family==='desk'?(ok?
+  const gap=(v.error*scale).toFixed(2)+unit+(v.strict?' < ':' ≤ ')+(v.tolerance*scale).toFixed(2)+unit;
+  const criterion=og?[cfg.kind!=='puzzle'&&gap,cfg.targetButtons.length&&('button mismatches: '+v.wrong)].filter(Boolean).join(' · '):gap;
+  const reason=og&&v.wrong?
+    tr('Buttons still out of place: ','尚未匹配的按钮数量为 ')+v.wrong:
+    (og||cfg.family==='desk')?(ok?
     tr('Goal reached at step '+v.step+'.','第 '+v.step+' 步达到了目标。'):
     tr('Goal not reached. Largest remaining gap: ','未达到目标，当前最大差距为 ')+(v.error*scale).toFixed(2)+unit):
     ok?tr('Goal reached.','已达到目标。'):!v.extra?
