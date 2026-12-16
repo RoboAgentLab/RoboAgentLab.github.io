@@ -4,7 +4,7 @@
 function drawWorld(T,sim){
   const {m,d,cfg}=sim;
   const family=cfg.family, isFetch=family==='fetch', isMW=family==='mw';
-  const nativeCamera=['lib','suite','zoo'].includes(family),desk=family==='desk',og=family==='og',table=nativeCamera?cfg.table:desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
+  const nativeCamera=['lib','suite','zoo','compo'].includes(family),desk=family==='desk',og=family==='og',table=nativeCamera?cfg.table:desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
   const center=og?[.402,0,.114]:desk?[0,.666,.866]:isFetch?[slide?1.24:1.365,.79,.508]:isMW?[0,.677,.102]:[slide?.792:.63,-.012,.123];
   // Look into cabinets, housings and receptacles from the open side.
   const frontal=/^mw-(shelf|door|drawer|coffee|button|window|handle|peg-insert|pick-place-wall|push-wall|reach-wall|stick|soccer)/.test(cfg.id);
@@ -26,6 +26,12 @@ function drawWorld(T,sim){
     const multi=cfg.id==='hil-arrange';
     center.splice(0,3,...(multi?[.4,0,.083]:[.48,0,.06]));
     Object.assign(home,{yaw:multi?0:29,pitch:multi?-60:-32,distance:multi?1.2:.56});
+  }
+  if(family==='compo'){
+    // Look into the bins from above their front edges. A straight front
+    // view hides the object behind the rim and the interior of the shelf.
+    center.splice(0,3,.067,-.028,.93);
+    Object.assign(home,{yaw:cfg.rule.kind==='Shelf'?-28:-9,pitch:-51,distance:1.063});
   }
   if(family==='zoo'){
     center[0]=-.042;center[1]=cfg.rule.kind==='drawer'?.05:-.032;center[2]=.988;

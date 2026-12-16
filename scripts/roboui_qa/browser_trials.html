@@ -16,10 +16,10 @@
 <script type="module">
 import catalog from './play/catalog.js';
 const family = new URL(location.href).searchParams.get('family') || 'suite';
-const [name, physics] = {suite:['robosuite','3.9.0'],zoo:['zoo','3.3.8'],hil:['hil','3.9.0'],nexus:['nexus','3.17.0']}[family];
+const [name, physics] = {suite:['robosuite','3.9.0'],zoo:['zoo','3.3.8'],compo:['compo','3.3.8'],hil:['hil','3.9.0'],nexus:['nexus','3.17.0']}[family];
 const moves = await (await fetch(name + '_waypoints.json')).json();
 const runs = [], rows = [], cache = new Map();
-const tasks = catalog.tasks.filter(t => t.family === family);
+const tasks = catalog.tasks.filter(t => t.family === family && (family !== 'compo' || Object.hasOwn(moves,t.id)));
 function assert(ok, message) {
   if (!ok) throw Error(message);
 }

@@ -3933,3 +3933,29 @@ https://www.npmjs.com/package/@mujoco/mujoco/v/3.17.0
 https://github.com/google-deepmind/mujoco/tree/800a109a4bdd02cb60404d565db4ae16fb04a53b
 Single-threaded JS bindings and WebAssembly binary, compressed without
 modification. Apache License 2.0, reproduced above.
+
+CompoSuite 1fa36f67f31aeccc9ef75748bfc797960e044a86
+https://github.com/Lifelong-ML/CompoSuite
+Scenes and task rules adapted from CompoSuite. Robot models and Rethink gripper from robosuite 1.4.1. OSC_POSE, sparse reward, seed 0. Browser rendering uses resized textures.
+
+MIT License
+
+Copyright (c) 2022 Lifelong-ML
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

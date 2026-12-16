@@ -5,7 +5,7 @@ let mj,T,sim,world,m,d,cfg,task,renderer,scene,defaultView,overview,fingerIds,vo
 let activePanel,sessionId=0,version=0,stats,openingTarget,finished,zh=false;
 const tr=(en,cn)=>zh?cn:en;
 const position=()=>sim.tcp();
-const usesOSC=()=>['lib','suite','zoo'].includes(cfg.family);
+const usesOSC=()=>['lib','suite','zoo','compo'].includes(cfg.family);
 function objectPositions(){
   if(sim.objects)return sim.objects();
   if(/^(fetch-reach|mw-reach(-wall)?)$/.test(cfg.id)){
@@ -197,6 +197,8 @@ async function moveTogether(commands){
     return;
   }
   if(usesOSC()){
+    const ended=tr('Push ended. The object rose over 10 cm above the bin floor. Reset to retry.','推移任务结束。物体离箱底超过 10 厘米，请重试。');
+    if(sim.out){lastMessage=ended;return}
     const completed=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
     if(sim.firstHit){lastMessage=completed;return}
     const turn=cfg.family==='suite'||rot.some(x=>Math.abs(x)>.0001);
@@ -214,7 +216,7 @@ async function moveTogether(commands){
       const raw=[...a,...b.map((x,i)=>clamp(x/cfg.scale[3+i],-1,1)),Math.abs(level)<.0625?0:-Math.sign(level)];
       prev=p;
       sim.step(raw);stats.steps++;actions.push(raw);
-      if(sim.firstHit)break;
+      if(sim.firstHit||sim.out)break;
       const now=position();
       angle=turn?Math.hypot(...sim.rotationError(target,sim.basis())):0;
       stable=distance(goal,now)<.002&&distance(now,p)<.0007&&angle<.018?stable+1:0;
@@ -222,6 +224,8 @@ async function moveTogether(commands){
     }
     const reached=position();
     if(sim.firstHit)lastMessage=completed;
+    else if(sim.out)lastMessage=ended;
+    else if(sim.horizon)lastMessage=tr('Extended practice · native time limit reached.','已达到原版步数上限，进入延长练习。');
     else if(distance(goal,reached)>.014||angle>.10)lastMessage=tr('Motion limited by contact or reach.','接触或工作空间限制了移动。');
     latestPath.push({step:stats.moves,arms:{arm:reached}});
     stats.inputs.push({xyz:goal,degrees:rot,opening:openingTarget,steps:actions.length,actions});
@@ -331,7 +335,7 @@ async function moveTogether(commands){
   stats.inputs.push({xyz:goal,opening:openingTarget,steps:count});
 }
 function verdict(){
-  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',hil=cfg.family==='hil',bounded=hil||cfg.family==='nexus',ok=(og||bounded)?!!sim.firstHit:v.success;
+  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',hil=cfg.family==='hil',compo=cfg.family==='compo',bounded=hil||cfg.family==='nexus'||compo,ok=(og||bounded)?!!sim.firstHit:v.success;
   const scale=v.unit==='m'?1000:180/Math.PI,unit=v.unit==='m'?' mm':'°';
   const termSummary=v.terms?.map(x=>x.op+'('+[x.argument,x.destination].filter((s,i,all)=>all.indexOf(s)===i).join(', ')+') '+(x.met?'✓':'✗')).join(' · ');
   const gap=termSummary||(v.error*scale).toFixed(2)+unit+(v.strict?' < ':' ≤ ')+(v.tolerance*scale).toFixed(2)+unit;
@@ -348,11 +352,13 @@ function verdict(){
     tr('Goal error','目标误差')+' '+(v.error*scale).toFixed(2)+unit+tr(' · required ',' · 要求 ')+
       (v.strict?'< ':'≤ ')+(v.tolerance*scale).toFixed(2)+unit;
   const extended=bounded&&stats.steps>cfg.maxSteps;
-  const result=hil&&sim.out&&!ok?tr('Cube outside the workspace.','方块超出工作区。'):reason;
+  const result=compo&&sim.out&&!ok?tr('Push ended. The object rose over 10 cm above the bin floor.','推移任务结束。物体离箱底超过 10 厘米。'):
+    hil&&sim.out&&!ok?tr('Cube outside the workspace.','方块超出工作区。'):reason;
   return {score:ok?100:0,reason:extended?tr('Extended practice · ','延长练习 · ')+result:result,moves:stats.moves,seconds:Math.round((performance.now()-stats.started)/1000),
     suite:task.suite,native:cfg.native,seed:cfg.seed,sourceVersion:cfg.sourceVersion,physics:mj.mj_versionString(),
     simulationSeconds:d.time-cfg.time,environmentSteps:stats.steps,judgeVersion:'browser-predicate-v1',
-    ...(cfg.family==='zoo'||hil?{lastReward:sim.lastReward}:{}),
+    ...(cfg.family==='zoo'||compo||hil?{lastReward:sim.lastReward}:{}),
+    ...(compo?{overLift:sim.out}:{}),
     ...(bounded?{nativeTimeLimit:cfg.maxSteps,pastTimeLimit:extended,truncated:sim.horizon,
       withinLimitSuccess:ok&&!extended}:{}),
     check:{...v,criterion,target:cfg.target,mode:task.successMode||'final'},inputs:stats.inputs};

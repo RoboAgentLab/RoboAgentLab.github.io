@@ -1,19 +1,24 @@
 import {hilDriver} from './hil.mjs';
-// Panda Jacobian and operational-space inertia. LIBERO and robosuite use
+// Seven-joint arm Jacobian and operational-space inertia. LIBERO and robosuite use
 // an incremental pose controller. gym-hil supplies a separate setpoint
 // controller with coupled translation and orientation.
 function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
-  const suite=cfg.family==='suite',zoo=cfg.family==='zoo';
+  const suite=cfg.family==='suite',zoo=cfg.family==='zoo',compo=cfg.family==='compo';
   // Cabinet and stove joints may precede the arm. The exporter checks
   // that the arm is a contiguous independent chain in qpos and qvel.
   const offset=cfg.armOffset??0;
   const ee=index(6,cfg.tcp),fingerIds=cfg.fingers.map(s=>index(1,s));
   const jp=new mj.DoubleBuffer(3*m.nv),jr=new mj.DoubleBuffer(3*m.nv);
   const tcp=()=>site(cfg.tcp);
-  const opening=()=>limit((d.qpos[offset+7]-d.qpos[offset+8])/.08,0,1);
+  const opening=()=>{
+    const spread=d.qpos[offset+7]-d.qpos[offset+8];
+    if(!compo)return limit(spread/.08,0,1);
+    const [lo,hi]=cfg.gripRange;
+    return limit((spread*.5+hi)/(hi-lo),0,1);
+  };
   const pos=(p,i)=>[p[3*i],p[3*i+1],p[3*i+2]];
   const objects=()=>suite&&cfg.rule.kind==='door'?{handle:pos(d.site_xpos,cfg.rule.handle)}:Object.fromEntries(Object.entries(cfg.bodies).map(([k,id])=>[k,pos(d.xpos,id)]));
-  const object=()=>suite||zoo?Object.values(objects())[0]:pos(d.xpos,cfg.rules[0].body??cfg.bodies[cfg.rules[0].parent]);
+  const object=()=>suite||zoo||compo?Object.values(objects())[0]:pos(d.xpos,cfg.rules[0].body??cfg.bodies[cfg.rules[0].parent]);
   const basis=()=>Array.from(d.site_xmat.subarray(ee*9,ee*9+9));
   const matrix=(n,k=n)=>Array.from({length:n},()=>new Float64Array(k));
   const matVec=(M,v)=>M.map(row=>dot(row,v));
@@ -89,7 +94,7 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     return absDet<minDet?pseudo(A,n,start,.01):B.map(row=>row.subarray(n));
   }
   const J=matrix(6,7),M=matrix(7),K=matrix(6);
-  let goalRot,grip,firstHit,stoveOn,usedStove,policySteps,lastReward;
+  let overLift,goalRot,grip,firstHit,stoveOn,usedStove,policySteps,lastReward;
   function inertia(){
     mj.mj_jacSite(m,d,jp,jr,ee);
     for(let i=0;i<3;i++){
@@ -120,7 +125,12 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
       ctrl[i]=limit(torque,bounds[2*i],bounds[2*i+1]);
     }
     grip=limit(grip-cfg.speed*sign,-1,1);
-    ctrl[7]=.02*(1+grip);ctrl[8]=-ctrl[7];
+    // Rethink actuates the right finger first. It has asymmetric limits.
+    if(compo){
+      const [lo,hi]=cfg.gripRange;
+      ctrl[7]=.5*(lo+hi)-.5*(hi-lo)*grip;
+    }else ctrl[7]=.02*(1+grip);
+    ctrl[8]=-ctrl[7];
   }
   function contact(a,b){
     const contacts=d.contact;
@@ -200,15 +210,34 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     if([-1,1,7,8].includes(i))terms.push(term('turn off','stove',!stoveOn));
     return terms;
   }
+  function compoTerms(r){
+    const p=pos(d.xpos,r.body),hand=tcp();
+    const term=(op,met,destination=r.label)=>({op,argument:r.label,destination,met});
+    if(r.kind==='Push')return [
+      term('push',Math.hypot(p[0]-r.xy[0],p[1]-r.xy[1])<=.03,'goal'),
+      term('keep low',p[2]<=r.floor+.1)
+    ];
+    const inside=v=>v.every((x,i)=>x>r.lo[i]&&x<r.hi[i]);
+    if(r.kind==='PickPlace')return [
+      term('place',inside(p),'second bin'),
+      term('keep gripper near',1-Math.tanh(10*distance(p,hand))>.35)
+    ];
+    if(r.kind==='Trashcan')return [
+      term('drop',inside(p),'trashcan'),
+      {op:'withdraw',argument:'gripper',destination:'gripper',met:!inside(hand)}
+    ];
+    if(r.kind==='Shelf')return [term('place',inside(p),'shelf')];
+    throw Error('Unsupported CompoSuite task.');
+  }
   function evaluate(){
-    const terms=zoo?zooTerms(cfg.rule):suite?suiteTerms(cfg.rule):cfg.rules.map(r=>({op:r.op,argument:r.argument,destination:r.destination,met:rule(r)}));
+    const terms=compo?compoTerms(cfg.rule):zoo?zooTerms(cfg.rule):suite?suiteTerms(cfg.rule):cfg.rules.map(r=>({op:r.op,argument:r.argument,destination:r.destination,met:rule(r)}));
     return {terms,success:terms.every(x=>x.met)};
   }
   function reset(){
     mj.mj_resetData(m,d);
     for(const [k,v] of Object.entries(cfg.state))if(v.length)d[k].set(v);
     d.time=cfg.time;goalRot=cfg.rotation0.slice();grip=0;firstHit=null;
-    stoveOn=false;usedStove=false;policySteps=0;lastReward=null;
+    overLift=false;stoveOn=false;usedStove=false;policySteps=0;lastReward=null;
     mj.mj_forward(m,d);
   }
   // MuJoCo 3.9 returns a vector owned by MjData. 3.3 returns a copy.
@@ -224,6 +253,7 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     }finally{if(!warningView)list.delete()}
   }
   function step(raw){
+    if(overLift)throw Error('Push ended because the object was lifted too high. Reset this attempt.');
     if(firstHit)throw Error('The task is complete. Reset for another attempt.');
     if(raw.length!==7||!raw.every(Number.isFinite))throw Error('Expected a 7D pose and gripper command.');
     const a=cfg.scale.map((v,i)=>v*limit(raw[i],-1,1));
@@ -243,7 +273,13 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
       }
     }
     policySteps++;
-    const result=evaluate();if(!suite&&result.success)firstHit=result;
+    const result=evaluate();
+    if(compo){
+      // PushSubtask compares the height difference directly in _post_action.
+      overLift=cfg.rule.kind==='Push'&&object()[2]-cfg.rule.floor>.1;
+      lastReward=Number(result.success);
+    }
+    if(!suite&&result.success)firstHit=result;
     return result;
   }
   function advance(raw,a){
@@ -268,7 +304,7 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     inertia,J,K,dot,matVec,inverse,rotationError,checkWarnings,dispose});
   reset();
   return {cfg,m,d,index,reset,step,tcp,basis,rotateBy,rotationError,object,objects,opening,evaluate,
-    fingerIds,get lastReward(){return lastReward},get stoveOn(){return stoveOn},get firstHit(){return firstHit},get gripCommand(){return (1+grip)*.5},
+    fingerIds,get out(){return overLift},get horizon(){return compo&&policySteps>=cfg.maxSteps},get lastReward(){return lastReward},get stoveOn(){return stoveOn},get firstHit(){return firstHit},get gripCommand(){return (1+grip)*.5},
     dispose};
 }
 

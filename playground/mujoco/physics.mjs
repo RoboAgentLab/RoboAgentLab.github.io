@@ -60,7 +60,7 @@ function installModel(mj, common, local){
   const body = name => read3(d.xpos,index(1,name));
   const geom = name => read3(d.geom_xpos,index(5,name));
   const joint = name => d.qpos[m.jnt_qposadr[index(3,name)]];
-  if(['lib','suite','zoo','hil'].includes(cfg.family))return oscDriver({mj,m,d,cfg,index,site,limit,distance});
+  if(['lib','suite','zoo','compo','hil'].includes(cfg.family))return oscDriver({mj,m,d,cfg,index,site,limit,distance});
   if(cfg.family==='nexus')return nexusDriver({mj,m,d,cfg,index,site,limit,distance});
   if(cfg.family==='og')return ogDriver({mj,m,d,cfg,index,site,geom,joint,limit,distance});
   if(cfg.family==='desk')return deskDriver({mj,m,d,cfg,index,body,site,geom,joint,limit,distance});

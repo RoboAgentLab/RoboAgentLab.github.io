@@ -1428,5 +1428,1285 @@
     "en": "Stack the red cube on the blue cube. Release and hold still.",
     "zh": "把红色方块放到蓝色方块上，松开并保持静止。",
     "object": "cube"
+  },
+  "compo-iiwa-box-none-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-iiwa-box-none-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-iiwa-box-none-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-iiwa-box-none-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-iiwa-box-goalwall-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-iiwa-box-goalwall-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-iiwa-box-goalwall-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-iiwa-box-goalwall-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-iiwa-box-objectdoor-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-iiwa-box-objectdoor-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-iiwa-box-objectdoor-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-iiwa-box-objectdoor-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-iiwa-box-objectwall-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-iiwa-box-objectwall-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-iiwa-box-objectwall-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-iiwa-box-objectwall-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-iiwa-dumbbell-none-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-none-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-none-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-none-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-goalwall-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-goalwall-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-goalwall-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-goalwall-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-objectdoor-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-objectdoor-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-objectdoor-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-objectdoor-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-objectwall-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-objectwall-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-objectwall-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-dumbbell-objectwall-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-iiwa-plate-none-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-none-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-none-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-none-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-goalwall-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-goalwall-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-goalwall-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-goalwall-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-objectdoor-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-objectdoor-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-objectdoor-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-objectdoor-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-objectwall-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-objectwall-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-objectwall-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-iiwa-plate-objectwall-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-iiwa-hollowbox-none-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-none-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-none-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-none-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-goalwall-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-goalwall-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-goalwall-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-goalwall-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-objectdoor-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-objectdoor-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-objectdoor-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-objectdoor-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-objectwall-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-objectwall-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-objectwall-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-iiwa-hollowbox-objectwall-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-jaco-box-none-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-jaco-box-none-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-jaco-box-none-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-jaco-box-none-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-jaco-box-goalwall-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-jaco-box-goalwall-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-jaco-box-goalwall-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-jaco-box-goalwall-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-jaco-box-objectdoor-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-jaco-box-objectdoor-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-jaco-box-objectdoor-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-jaco-box-objectdoor-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-jaco-box-objectwall-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-jaco-box-objectwall-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-jaco-box-objectwall-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-jaco-box-objectwall-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-jaco-dumbbell-none-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-none-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-none-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-none-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-goalwall-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-goalwall-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-goalwall-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-goalwall-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-objectdoor-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-objectdoor-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-objectdoor-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-objectdoor-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-objectwall-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-objectwall-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-objectwall-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-dumbbell-objectwall-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-jaco-plate-none-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-none-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-none-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-none-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-goalwall-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-goalwall-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-goalwall-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-goalwall-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-objectdoor-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-objectdoor-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-objectdoor-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-objectdoor-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-objectwall-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-objectwall-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-objectwall-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-jaco-plate-objectwall-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-jaco-hollowbox-none-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-none-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-none-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-none-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-goalwall-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-goalwall-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-goalwall-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-goalwall-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-objectdoor-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-objectdoor-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-objectdoor-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-objectdoor-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-objectwall-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-objectwall-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-objectwall-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-jaco-hollowbox-objectwall-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-box-none-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-kinova3-box-none-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-kinova3-box-none-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-kinova3-box-none-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-kinova3-box-goalwall-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-kinova3-box-goalwall-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-kinova3-box-goalwall-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-kinova3-box-goalwall-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-kinova3-box-objectdoor-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-kinova3-box-objectdoor-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-kinova3-box-objectdoor-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-kinova3-box-objectdoor-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-kinova3-box-objectwall-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-kinova3-box-objectwall-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-kinova3-box-objectwall-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-kinova3-box-objectwall-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-kinova3-dumbbell-none-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-none-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-none-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-none-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-goalwall-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-goalwall-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-goalwall-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-goalwall-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-objectdoor-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-objectdoor-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-objectdoor-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-objectdoor-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-objectwall-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-objectwall-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-objectwall-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-dumbbell-objectwall-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-kinova3-plate-none-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-none-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-none-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-none-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-goalwall-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-goalwall-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-goalwall-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-goalwall-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-objectdoor-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-objectdoor-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-objectdoor-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-objectdoor-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-objectwall-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-objectwall-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-objectwall-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-kinova3-plate-objectwall-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-kinova3-hollowbox-none-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-none-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-none-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-none-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-goalwall-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-goalwall-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-goalwall-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-goalwall-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-objectdoor-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-objectdoor-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-objectdoor-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-objectdoor-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-objectwall-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-objectwall-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-objectwall-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-kinova3-hollowbox-objectwall-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-panda-box-none-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-panda-box-none-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-panda-box-none-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-panda-box-none-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-panda-box-goalwall-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-panda-box-goalwall-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-panda-box-goalwall-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-panda-box-goalwall-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-panda-box-objectdoor-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-panda-box-objectdoor-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-panda-box-objectdoor-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-panda-box-objectdoor-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-panda-box-objectwall-pickplace": {
+    "en": "Move the box into the second bin. Keep the gripper near it.",
+    "zh": "将方块移到第二个箱子里，夹爪保持靠近。",
+    "object": "box"
+  },
+  "compo-panda-box-objectwall-push": {
+    "en": "Push the box to the goal without lifting it.",
+    "zh": "将方块推至目标位置，不能抬起过高。",
+    "object": "box"
+  },
+  "compo-panda-box-objectwall-shelf": {
+    "en": "Place the box inside the shelf.",
+    "zh": "将方块放入置物架。",
+    "object": "box"
+  },
+  "compo-panda-box-objectwall-trashcan": {
+    "en": "Drop the box into the trashcan. Leave the gripper outside.",
+    "zh": "将方块投入垃圾桶，夹爪要留在桶外。",
+    "object": "box"
+  },
+  "compo-panda-dumbbell-none-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-none-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-none-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-none-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-goalwall-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-goalwall-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-goalwall-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-goalwall-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-objectdoor-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-objectdoor-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-objectdoor-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-objectdoor-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-objectwall-pickplace": {
+    "en": "Move the dumbbell into the second bin. Keep the gripper near it.",
+    "zh": "将哑铃移到第二个箱子里，夹爪保持靠近。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-objectwall-push": {
+    "en": "Push the dumbbell to the goal without lifting it.",
+    "zh": "将哑铃推至目标位置，不能抬起过高。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-objectwall-shelf": {
+    "en": "Place the dumbbell inside the shelf.",
+    "zh": "将哑铃放入置物架。",
+    "object": "dumbbell"
+  },
+  "compo-panda-dumbbell-objectwall-trashcan": {
+    "en": "Drop the dumbbell into the trashcan. Leave the gripper outside.",
+    "zh": "将哑铃投入垃圾桶，夹爪要留在桶外。",
+    "object": "dumbbell"
+  },
+  "compo-panda-plate-none-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-panda-plate-none-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-panda-plate-none-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-panda-plate-none-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-panda-plate-goalwall-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-panda-plate-goalwall-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-panda-plate-goalwall-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-panda-plate-goalwall-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-panda-plate-objectdoor-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-panda-plate-objectdoor-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-panda-plate-objectdoor-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-panda-plate-objectdoor-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-panda-plate-objectwall-pickplace": {
+    "en": "Move the plate into the second bin. Keep the gripper near it.",
+    "zh": "将盘子移到第二个箱子里，夹爪保持靠近。",
+    "object": "plate"
+  },
+  "compo-panda-plate-objectwall-push": {
+    "en": "Push the plate to the goal without lifting it.",
+    "zh": "将盘子推至目标位置，不能抬起过高。",
+    "object": "plate"
+  },
+  "compo-panda-plate-objectwall-shelf": {
+    "en": "Place the plate inside the shelf.",
+    "zh": "将盘子放入置物架。",
+    "object": "plate"
+  },
+  "compo-panda-plate-objectwall-trashcan": {
+    "en": "Drop the plate into the trashcan. Leave the gripper outside.",
+    "zh": "将盘子投入垃圾桶，夹爪要留在桶外。",
+    "object": "plate"
+  },
+  "compo-panda-hollowbox-none-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-none-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-none-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-none-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-goalwall-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-goalwall-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-goalwall-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-goalwall-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-objectdoor-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-objectdoor-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-objectdoor-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-objectdoor-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-objectwall-pickplace": {
+    "en": "Move the hollow box into the second bin. Keep the gripper near it.",
+    "zh": "将空心盒移到第二个箱子里，夹爪保持靠近。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-objectwall-push": {
+    "en": "Push the hollow box to the goal without lifting it.",
+    "zh": "将空心盒推至目标位置，不能抬起过高。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-objectwall-shelf": {
+    "en": "Place the hollow box inside the shelf.",
+    "zh": "将空心盒放入置物架。",
+    "object": "hollow box"
+  },
+  "compo-panda-hollowbox-objectwall-trashcan": {
+    "en": "Drop the hollow box into the trashcan. Leave the gripper outside.",
+    "zh": "将空心盒投入垃圾桶，夹爪要留在桶外。",
+    "object": "hollow box"
   }
 }

@@ -108,3 +108,40 @@ On other releases, numerical contact differences can move the first
 successful step. For example in PickAndPlace-v1, releasing at a TCP height
 of 26 mm instead of 20 mm produced a 271 vs 272 step result on WASM vs
 macOS. The static speed limit stays at the upstream value in both.
+
+## CompoSuite
+
+Use [CompoSuite at 1fa36f6](https://github.com/Lifelong-ML/CompoSuite/tree/1fa36f67f31aeccc9ef75748bfc797960e044a86), robosuite 1.4.1, MuJoCo 3.2.3, NumPy and Pillow with Python 3.11.
+The exporter selects the suite's `osc_pose` controller and sparse rewards
+for all four arms. A policy action has three translations, three rotations
+and a signed gripper command. The suite's default joint position controller
+has eight channels, so replays recorded in that mode require a separate
+profile. The checked-in browser runtime for this suite uses MuJoCo 3.3.8.
+
+```sh
+qa=$(mktemp -d)
+export PYTHONPATH="$PWD/scripts:/path/to/CompoSuite:$PYTHONPATH"
+python scripts/export_roboui_compo.py --snapshots "$qa/models" --traces "$qa/traces" --out "$qa/packed"
+python scripts/roboui_qa/compo_checks.py --fixtures "$qa/models" --out "$qa/fixtures.json"
+node scripts/roboui_qa/compo_compare.mjs "$qa/traces" "$qa/fixtures.json" > "$qa/compare.json"
+```
+
+This compares the 256 checked-in scenes with reference motion sequences.
+The separate predicate tests check placement, height, distance and hand
+position at the boundaries used by the upstream code. Never use these
+synthetic states as demonstrations.
+
+Copy `compo_waypoints.json` alongside the loopback test page and open
+[the CompoSuite trials](http://127.0.0.1:18747/browser_trials.html?family=compo)
+to exercise one unobstructed box task for each robot and objective.
+Download the 16 attempts, then replay the seven-channel commands in Python.
+
+```sh
+python scripts/roboui_qa/compo_checks.py --replay ~/Downloads/compo-trials.json --out "$qa/replay.json"
+```
+
+The page freezes on the first upstream success and flags steps beyond
+500 as extended practice. Push stops early if the object rises too far.
+The default Python replay respects the step limit. Use `--practice` only
+to check an extended attempt. Compare first-success times independently,
+since contact can shift by one or more steps across runtime versions.

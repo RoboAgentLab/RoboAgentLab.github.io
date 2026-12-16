@@ -5229,6 +5229,4678 @@
       "successMode": "terminal",
       "maxSteps": 1024,
       "assets": []
+    },
+    {
+      "id": "compo-iiwa-box-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_None_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_None_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_None_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_None_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_GoalWall_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_GoalWall_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_GoalWall_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_GoalWall_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_ObjectDoor_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_ObjectDoor_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_ObjectDoor_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_ObjectDoor_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_ObjectWall_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_ObjectWall_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_ObjectWall_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-box-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Box_ObjectWall_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_None_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_None_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_None_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_None_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_GoalWall_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_GoalWall_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_GoalWall_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_GoalWall_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_ObjectDoor_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_ObjectDoor_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_ObjectDoor_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_ObjectDoor_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_ObjectWall_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_ObjectWall_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_ObjectWall_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-dumbbell-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Dumbbell_ObjectWall_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_None_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_None_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_None_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_None_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_GoalWall_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_GoalWall_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_GoalWall_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_GoalWall_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_ObjectDoor_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_ObjectDoor_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_ObjectDoor_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_ObjectDoor_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_ObjectWall_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_ObjectWall_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_ObjectWall_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-plate-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Plate_ObjectWall_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_None_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_None_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_None_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_None_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_GoalWall_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_GoalWall_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_GoalWall_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_GoalWall_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_ObjectDoor_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_ObjectDoor_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_ObjectDoor_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_ObjectDoor_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_ObjectWall_PickPlace",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_ObjectWall_Push",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_ObjectWall_Shelf",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-iiwa-hollowbox-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "IIWA_Hollowbox_ObjectWall_Trashcan",
+      "robot": "KUKA IIWA",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-2ebc6cef0f38ee84",
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_None_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_None_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_None_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_None_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_GoalWall_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_GoalWall_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_GoalWall_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_GoalWall_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_ObjectDoor_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_ObjectDoor_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_ObjectDoor_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_ObjectDoor_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_ObjectWall_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_ObjectWall_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_ObjectWall_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-box-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Box_ObjectWall_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_None_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_None_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_None_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_None_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_GoalWall_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_GoalWall_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_GoalWall_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_GoalWall_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_ObjectDoor_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_ObjectDoor_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_ObjectDoor_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_ObjectDoor_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_ObjectWall_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_ObjectWall_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_ObjectWall_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-dumbbell-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Dumbbell_ObjectWall_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_None_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_None_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_None_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_None_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_GoalWall_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_GoalWall_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_GoalWall_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_GoalWall_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_ObjectDoor_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_ObjectDoor_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_ObjectDoor_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_ObjectDoor_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_ObjectWall_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_ObjectWall_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_ObjectWall_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-plate-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Plate_ObjectWall_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_None_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_None_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_None_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_None_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_GoalWall_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_GoalWall_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_GoalWall_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_GoalWall_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_ObjectDoor_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_ObjectDoor_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_ObjectDoor_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_ObjectDoor_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_ObjectWall_PickPlace",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_ObjectWall_Push",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_ObjectWall_Shelf",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-jaco-hollowbox-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Jaco_Hollowbox_ObjectWall_Trashcan",
+      "robot": "Kinova Jaco",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-842f23f97e75ee82"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_None_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_None_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_None_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_None_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_GoalWall_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_GoalWall_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_GoalWall_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_GoalWall_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_ObjectDoor_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_ObjectDoor_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_ObjectDoor_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_ObjectDoor_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_ObjectWall_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_ObjectWall_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_ObjectWall_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-box-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Box_ObjectWall_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_None_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_None_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_None_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_None_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_GoalWall_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_GoalWall_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_GoalWall_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_GoalWall_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_ObjectDoor_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_ObjectDoor_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_ObjectDoor_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_ObjectDoor_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_ObjectWall_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_ObjectWall_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_ObjectWall_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-dumbbell-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Dumbbell_ObjectWall_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_None_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_None_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_None_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_None_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_GoalWall_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_GoalWall_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_GoalWall_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_GoalWall_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_ObjectDoor_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_ObjectDoor_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_ObjectDoor_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_ObjectDoor_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_ObjectWall_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_ObjectWall_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_ObjectWall_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-plate-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Plate_ObjectWall_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_None_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_None_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_None_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_None_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_GoalWall_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_GoalWall_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_GoalWall_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_GoalWall_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_ObjectDoor_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_ObjectDoor_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_ObjectDoor_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_ObjectDoor_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_ObjectWall_PickPlace",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_ObjectWall_Push",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_ObjectWall_Shelf",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-kinova3-hollowbox-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Kinova3_Hollowbox_ObjectWall_Trashcan",
+      "robot": "Kinova Gen3",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-c343babc3f3aea37"
+      ]
+    },
+    {
+      "id": "compo-panda-box-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_None_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_None_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_None_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_None_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_GoalWall_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_GoalWall_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_GoalWall_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_GoalWall_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_ObjectDoor_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_ObjectDoor_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_ObjectDoor_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_ObjectDoor_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_ObjectWall_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_ObjectWall_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_ObjectWall_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-box-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Box_ObjectWall_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_None_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_None_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_None_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_None_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_GoalWall_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_GoalWall_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_GoalWall_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_GoalWall_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_ObjectDoor_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_ObjectDoor_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_ObjectDoor_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_ObjectDoor_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_ObjectWall_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_ObjectWall_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_ObjectWall_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-dumbbell-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Dumbbell_ObjectWall_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-7cd364ff78e94c87",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_None_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_None_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_None_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_None_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_GoalWall_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_GoalWall_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_GoalWall_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_GoalWall_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_ObjectDoor_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_ObjectDoor_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_ObjectDoor_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_ObjectDoor_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_ObjectWall_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_ObjectWall_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_ObjectWall_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-plate-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Plate_ObjectWall_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-none-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_None_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-none-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_None_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-none-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_None_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-none-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_None_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-goalwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_GoalWall_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-goalwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_GoalWall_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-goalwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_GoalWall_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-goalwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_GoalWall_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-objectdoor-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_ObjectDoor_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-objectdoor-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_ObjectDoor_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-objectdoor-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_ObjectDoor_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-objectdoor-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_ObjectDoor_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-objectwall-pickplace",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_ObjectWall_PickPlace",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-objectwall-push",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_ObjectWall_Push",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-objectwall-shelf",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_ObjectWall_Shelf",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
+    },
+    {
+      "id": "compo-panda-hollowbox-objectwall-trashcan",
+      "family": "compo",
+      "suite": "CompoSuite",
+      "native": "Panda_Hollowbox_ObjectWall_Trashcan",
+      "robot": "Franka Panda",
+      "source": "Lifelong-ML/CompoSuite",
+      "sourceVersion": "1fa36f6 · robosuite 1.4.1 · OSC_POSE · sparse",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "first-hit",
+      "maxSteps": 500,
+      "assets": [
+        "compo-set-5f5214fb3d9d2e64",
+        "compo-set-6d325e7c799b3eba",
+        "compo-set-ed9745319ffcd54c"
+      ]
     }
   ],
   "files": {
@@ -6603,6 +11275,1062 @@
     "nexus": {
       "bytes": 6495358,
       "sha256": "84499f0639b6ff712a19b5427bd689eff42d28795ab37e96e64a0d0037e6147f"
+    },
+    "compo-iiwa-box-none-pickplace": {
+      "bytes": 6129,
+      "sha256": "d6c5900f933cb300a2b690ea25d56820d4b9ebd4d78f4068a6bd0b87c1e5a158"
+    },
+    "compo-set-2ebc6cef0f38ee84": {
+      "bytes": 5389742,
+      "sha256": "4f3ce686c123124a8bb33cbb5ac9cc7692a3788a372a6c4af85d397a668cc72b"
+    },
+    "compo-iiwa-box-none-push": {
+      "bytes": 6075,
+      "sha256": "9b0dc6888e022b27a8bc6f27028bcc49866e5dff727e90c4ac4e89f68f77df33"
+    },
+    "compo-iiwa-box-none-shelf": {
+      "bytes": 6226,
+      "sha256": "b5dd197b25b0b1791765119fc6963d27e3897aa0bfeb3864c924053352bd54d7"
+    },
+    "compo-iiwa-box-none-trashcan": {
+      "bytes": 6317,
+      "sha256": "33c584d390ebbbb24e58f38104bf7f0c60c3757c645768de46d1eeafbc825ca2"
+    },
+    "compo-set-5f5214fb3d9d2e64": {
+      "bytes": 3441,
+      "sha256": "210dfc716af9413077fedf59cb27aefa2f57643d535e2a61399451f8b89eb000"
+    },
+    "compo-iiwa-box-goalwall-pickplace": {
+      "bytes": 6309,
+      "sha256": "715564be28218add951c9ebb300ecbf7a42753a8449021a5601c5a1521e93385"
+    },
+    "compo-set-6d325e7c799b3eba": {
+      "bytes": 442906,
+      "sha256": "0573590922ee3579a5bc7291ae0b12c8049ba0a4f23238f176efd2d64219d262"
+    },
+    "compo-iiwa-box-goalwall-push": {
+      "bytes": 6258,
+      "sha256": "0afeb90d086c5fbaa801a24afa7f60e3eba41d6b844d25472efd03b2ae77472d"
+    },
+    "compo-iiwa-box-goalwall-shelf": {
+      "bytes": 6412,
+      "sha256": "b69fa2edbec54f9ef70cfa2aecf0a1c545e7352f4b581941f571a1caa12defb1"
+    },
+    "compo-iiwa-box-goalwall-trashcan": {
+      "bytes": 6500,
+      "sha256": "1a9bc04b28d90c72a4b2e0a236954f95803ec3b9d2179b6cd577f9b6a318c62c"
+    },
+    "compo-iiwa-box-objectdoor-pickplace": {
+      "bytes": 6365,
+      "sha256": "b2a2be507edd241a7c6ed76ac499eb20a214bc8a61823f015e19daf56ee17ef9"
+    },
+    "compo-iiwa-box-objectdoor-push": {
+      "bytes": 6313,
+      "sha256": "e6f8b25c446cfbb4e06d28de5ed75a40086704fb688a09d7a81cb210b7d23ef6"
+    },
+    "compo-iiwa-box-objectdoor-shelf": {
+      "bytes": 6466,
+      "sha256": "228cca4d29c532d6af1ec7c701d90f84f75be1706fff5de3415d0c62f1ca0a5c"
+    },
+    "compo-iiwa-box-objectdoor-trashcan": {
+      "bytes": 6555,
+      "sha256": "392aaedefb751d7953dae3b480c37a6281d161a62a3c619ac2431a1304190b8f"
+    },
+    "compo-iiwa-box-objectwall-pickplace": {
+      "bytes": 6331,
+      "sha256": "265bbcf448ff22717521fe162845bd6f7e98982b4ae1d5ad77ab5a6291491fd1"
+    },
+    "compo-iiwa-box-objectwall-push": {
+      "bytes": 6281,
+      "sha256": "bc21750b246f30683d2a53170efe3feaf930cd7812d02c66c708eb7fcc170cc4"
+    },
+    "compo-iiwa-box-objectwall-shelf": {
+      "bytes": 6437,
+      "sha256": "bffd08029e6e6b43ea82f23ab7c33905c2890801c13fe7441d7956a5a7e61fdf"
+    },
+    "compo-iiwa-box-objectwall-trashcan": {
+      "bytes": 6524,
+      "sha256": "8f5dc045c468119a6b969c10ee37114ca751c22e4db7116fd66a9800968d111d"
+    },
+    "compo-iiwa-dumbbell-none-pickplace": {
+      "bytes": 6306,
+      "sha256": "584f89772fb34b37cdc3908f5189f0ad97e76d250ac78328400f6ed104e1bffc"
+    },
+    "compo-set-7cd364ff78e94c87": {
+      "bytes": 142526,
+      "sha256": "85216638191c557048ff408b657b16fd184f0556e832cadb695df0d8dba3179d"
+    },
+    "compo-iiwa-dumbbell-none-push": {
+      "bytes": 6254,
+      "sha256": "6b9084abea096c503ef8ae2f99f4898a1a0924d390eb97c51c557694a5ae7457"
+    },
+    "compo-iiwa-dumbbell-none-shelf": {
+      "bytes": 6409,
+      "sha256": "605339b3c72c12a99af2b07f3cf4ad5416da44685c63fcf1e45a625e9846cabc"
+    },
+    "compo-iiwa-dumbbell-none-trashcan": {
+      "bytes": 6498,
+      "sha256": "7bb307d2c97c3bbd0591d0b119aba9cacf5f268d67c962ab5e4d18b39230258b"
+    },
+    "compo-iiwa-dumbbell-goalwall-pickplace": {
+      "bytes": 6486,
+      "sha256": "f36bed5d3ef3b8521abf0d85a20d4c53d7d22e60e4d50aaab56d44dddf808547"
+    },
+    "compo-iiwa-dumbbell-goalwall-push": {
+      "bytes": 6432,
+      "sha256": "62644611a5752119272a4feb3f905e7d5c9e44e3d9481449d90d2d73a3213b3a"
+    },
+    "compo-iiwa-dumbbell-goalwall-shelf": {
+      "bytes": 6592,
+      "sha256": "41a6b7267c1329277edc2022bd8679a8b6ebf693fb4df367d0639a8399026a71"
+    },
+    "compo-iiwa-dumbbell-goalwall-trashcan": {
+      "bytes": 6680,
+      "sha256": "8123a727e9efa418c1e8abb4711790accf5c4db566eeb1b877f11eb00b45895a"
+    },
+    "compo-iiwa-dumbbell-objectdoor-pickplace": {
+      "bytes": 6549,
+      "sha256": "acd243742c261e9d34292fa410a752c00af50f1e7c09cd4feb4aaf6a2ea0e845"
+    },
+    "compo-iiwa-dumbbell-objectdoor-push": {
+      "bytes": 6495,
+      "sha256": "edf7368c77d948b270d0546ad44afff6a5f9ae8c45e554fbe9eaab1c2a246539"
+    },
+    "compo-iiwa-dumbbell-objectdoor-shelf": {
+      "bytes": 6653,
+      "sha256": "3055d8bc9273315e78633808affd9a0c2211db0abae0264158c203c897adce56"
+    },
+    "compo-iiwa-dumbbell-objectdoor-trashcan": {
+      "bytes": 6741,
+      "sha256": "993d88c1b28d9c777b4dd2f1b7f00bc1f7b7b5b0be4c7090934adc07fea13234"
+    },
+    "compo-iiwa-dumbbell-objectwall-pickplace": {
+      "bytes": 6508,
+      "sha256": "84990170ce7f4049ce1438dfb7151289c30c3d9da5700ed146801a4073eee350"
+    },
+    "compo-iiwa-dumbbell-objectwall-push": {
+      "bytes": 6454,
+      "sha256": "99c9eafa105fb6a6834188fff798e879acaa54c0093fa249ed775ae85ddeb864"
+    },
+    "compo-iiwa-dumbbell-objectwall-shelf": {
+      "bytes": 6613,
+      "sha256": "68577198e52d005dc931464d700bfd7b10b5110304e2d12e1d970789f3600bc0"
+    },
+    "compo-iiwa-dumbbell-objectwall-trashcan": {
+      "bytes": 6702,
+      "sha256": "ef0c620b33f588b6cd899d2b69cafd7040be0d5dd94ed8b6142820583ea9cd92"
+    },
+    "compo-iiwa-plate-none-pickplace": {
+      "bytes": 6216,
+      "sha256": "9672546a9f57c8024c2c25797a83d8648e661e75e9d175d5c74ec854aab7f8a9"
+    },
+    "compo-iiwa-plate-none-push": {
+      "bytes": 6164,
+      "sha256": "c9f4864fe978c83c8f9f082b495af72b74b004cc835822b28b3f187940e07756"
+    },
+    "compo-iiwa-plate-none-shelf": {
+      "bytes": 6318,
+      "sha256": "109dff303cb0ab45314a50c2b65b2e5a0b7904923e6ba7b208aeaab863fb92ba"
+    },
+    "compo-iiwa-plate-none-trashcan": {
+      "bytes": 6404,
+      "sha256": "9a5a245dda0c7aea172b814288509447e6ed39d38a4732123047be379e4cd0dc"
+    },
+    "compo-iiwa-plate-goalwall-pickplace": {
+      "bytes": 6395,
+      "sha256": "4cce54a4c548707ccf4e43dd9d94d168764873b69d08f6910b57d4d044243682"
+    },
+    "compo-iiwa-plate-goalwall-push": {
+      "bytes": 6342,
+      "sha256": "d1ab3f4341275181a53b28b0024207ac57655d93810bf3e5bf8ed9655ccd38f6"
+    },
+    "compo-iiwa-plate-goalwall-shelf": {
+      "bytes": 6500,
+      "sha256": "4eccfd9fc4e1319f7b6a718db515a1a117809883570ca23e117fe655f81bc6e5"
+    },
+    "compo-iiwa-plate-goalwall-trashcan": {
+      "bytes": 6584,
+      "sha256": "7149c3363207218d622e0d8271cb548d19b5b3166b6a99ac642d9d1134f089aa"
+    },
+    "compo-iiwa-plate-objectdoor-pickplace": {
+      "bytes": 6455,
+      "sha256": "b294c9ca049d441bbdcbee66e07a2dbee357527a3602d4a8d1315b29d2b9a8ab"
+    },
+    "compo-iiwa-plate-objectdoor-push": {
+      "bytes": 6401,
+      "sha256": "f5418fd13b1559a2f54ed63174f6407373d83d4eadb5ea80a23ab78ebc2b298f"
+    },
+    "compo-iiwa-plate-objectdoor-shelf": {
+      "bytes": 6561,
+      "sha256": "3296cfa376a7593e5d78ea1251e62a5cecb15af88511a160c17465a9e36d719f"
+    },
+    "compo-iiwa-plate-objectdoor-trashcan": {
+      "bytes": 6648,
+      "sha256": "f8ad16fd3db12bc829bea65a2723cd998cdb6cc8bfd19817cb721e2274b584ad"
+    },
+    "compo-iiwa-plate-objectwall-pickplace": {
+      "bytes": 6417,
+      "sha256": "7e9583651b990a596a5b0352eafb6c40b93a5300681418d2c79037af158c7373"
+    },
+    "compo-iiwa-plate-objectwall-push": {
+      "bytes": 6365,
+      "sha256": "62ca755c9b296dc88955c3e4a714664dd0b5936562c7651e529535b1de061239"
+    },
+    "compo-iiwa-plate-objectwall-shelf": {
+      "bytes": 6522,
+      "sha256": "21fbf1cf0a235d083e822aa883b37d89acba098e087747aa7fbf7db776d3d497"
+    },
+    "compo-iiwa-plate-objectwall-trashcan": {
+      "bytes": 6607,
+      "sha256": "ee3c1ea9402aaae7ea1fdbd40b533dd3a79c6caffefc19cee155a81d12bff23d"
+    },
+    "compo-iiwa-hollowbox-none-pickplace": {
+      "bytes": 6295,
+      "sha256": "a8162b5310a52e2754f7aff4e14bb5f6dc02af8fc84dea16677f4f1056f84864"
+    },
+    "compo-iiwa-hollowbox-none-push": {
+      "bytes": 6239,
+      "sha256": "a90dd45f85bb1adc698495bf1659251bb57666ffc94b4fba5d2b99261e89fd45"
+    },
+    "compo-iiwa-hollowbox-none-shelf": {
+      "bytes": 6397,
+      "sha256": "ee6a1dc5996197fbd1061d0f85aaa165d42ffbd57fe828bc7a8d57ad4f917e48"
+    },
+    "compo-iiwa-hollowbox-none-trashcan": {
+      "bytes": 6484,
+      "sha256": "ef4f94b83fc92d70846f3effc25d3f22461835c77506424c32f855c7a124ad70"
+    },
+    "compo-iiwa-hollowbox-goalwall-pickplace": {
+      "bytes": 6480,
+      "sha256": "6f22ed978a8162b1528cf64c77054f659fa5e6c5971de2dc0b757dca553e3fbc"
+    },
+    "compo-iiwa-hollowbox-goalwall-push": {
+      "bytes": 6426,
+      "sha256": "22d4db6298e3e945d54efaefc664d2a1b8ed8dfe69d3cac89780f3129bff15de"
+    },
+    "compo-iiwa-hollowbox-goalwall-shelf": {
+      "bytes": 6587,
+      "sha256": "3c36917c0a620490567bf345a265c6e9c058672363c5daf64705e2af921da9a2"
+    },
+    "compo-iiwa-hollowbox-goalwall-trashcan": {
+      "bytes": 6677,
+      "sha256": "142290b5f43f65b3beee1bf5f6fe55b85d1d666493e6a10f5c6e09162ffc230e"
+    },
+    "compo-iiwa-hollowbox-objectdoor-pickplace": {
+      "bytes": 6540,
+      "sha256": "8d5f2b5cd49224cbd59445291df80de87a580517b5848ed4bef1f27854df3a21"
+    },
+    "compo-iiwa-hollowbox-objectdoor-push": {
+      "bytes": 6486,
+      "sha256": "4fde648d81a4dffc97b8693b792a7f2183e96fa58759344b9525be99f13e7c3c"
+    },
+    "compo-iiwa-hollowbox-objectdoor-shelf": {
+      "bytes": 6644,
+      "sha256": "f6295d8d1de6d04391ceabe3a03f54765304d873a1086378a5c858d6f3d4a170"
+    },
+    "compo-iiwa-hollowbox-objectdoor-trashcan": {
+      "bytes": 6730,
+      "sha256": "a9e0215a23978286015c471cf59e12c2edd7738cb307af3870cc36f62c41401c"
+    },
+    "compo-iiwa-hollowbox-objectwall-pickplace": {
+      "bytes": 6508,
+      "sha256": "ac88cc69492eb8af12b2d5b9942a2c803d9ba4866193c0a2869e2d254d0ee7ce"
+    },
+    "compo-iiwa-hollowbox-objectwall-push": {
+      "bytes": 6455,
+      "sha256": "b3a0faec1c033481eefb685b110907d77b3b304e102bf7520be2ec5786bac414"
+    },
+    "compo-iiwa-hollowbox-objectwall-shelf": {
+      "bytes": 6608,
+      "sha256": "3e1fbe0b27eea8839b4f46229fbcdc8157c8402b5352403a2dd4b33f9c54be9c"
+    },
+    "compo-iiwa-hollowbox-objectwall-trashcan": {
+      "bytes": 6700,
+      "sha256": "c855c69d341117f5fe8db6da6b4f222dcce3df79a4a35480e3a7f7615c7a6f83"
+    },
+    "compo-jaco-box-none-pickplace": {
+      "bytes": 5900,
+      "sha256": "29ea413c33994403fac50ddbd0dd51e07a25752503598a7559002ca37e024de0"
+    },
+    "compo-set-842f23f97e75ee82": {
+      "bytes": 1407993,
+      "sha256": "24b7d90bf8247c75a754b55f87d7fb545ae9a41df53a77c4c3ce1496e74633a5"
+    },
+    "compo-jaco-box-none-push": {
+      "bytes": 5848,
+      "sha256": "a09f19aeddbbe771334659240f8728ec56c5eb912c22892602eb10be6edb25b1"
+    },
+    "compo-jaco-box-none-shelf": {
+      "bytes": 6001,
+      "sha256": "cf2e9568b3ccfba53af7a4e8e6cc03e4723509bf3dd694010f3e1bcc3499b248"
+    },
+    "compo-jaco-box-none-trashcan": {
+      "bytes": 6089,
+      "sha256": "6a1d498aef5a78adf9e8449f35cc5612889e685ddd88c3ae12b23325322b9f80"
+    },
+    "compo-jaco-box-goalwall-pickplace": {
+      "bytes": 6087,
+      "sha256": "c84ca4ceb59d8a205e3cc5848029e365c1b8373a129e8f5d1cf0c79681e3d967"
+    },
+    "compo-jaco-box-goalwall-push": {
+      "bytes": 6037,
+      "sha256": "e7a3bf854a7e956c807010b3652ea19eb5a18c9b48810052f6ac237375225b85"
+    },
+    "compo-jaco-box-goalwall-shelf": {
+      "bytes": 6190,
+      "sha256": "acd0941ac32447f52ee5be1b53733249ce294bb8e04d9a2e225c872943c88eea"
+    },
+    "compo-jaco-box-goalwall-trashcan": {
+      "bytes": 6283,
+      "sha256": "c9997a53b54d66c601b1d1414fe7185d9e153ae87ed7f371c7cee7a15e4bc0f9"
+    },
+    "compo-jaco-box-objectdoor-pickplace": {
+      "bytes": 6149,
+      "sha256": "f285e186c76f48246437560febf279d9f514d9dabcfc5d53536de8789c322f69"
+    },
+    "compo-jaco-box-objectdoor-push": {
+      "bytes": 6095,
+      "sha256": "51f2f8b23d58508df72cc38845d577f13b720a9e384b33bc97f6bd4072d67493"
+    },
+    "compo-jaco-box-objectdoor-shelf": {
+      "bytes": 6249,
+      "sha256": "681c31c998a4ab8a0e841e280f4efa60edfd9a746d7f81443b9e7c7a82534621"
+    },
+    "compo-jaco-box-objectdoor-trashcan": {
+      "bytes": 6341,
+      "sha256": "f7e241a376ca9aa0034e01a0bb9f11aba279da26f0bd85877257fa622e38e1f9"
+    },
+    "compo-jaco-box-objectwall-pickplace": {
+      "bytes": 6116,
+      "sha256": "a0f0cb79459a406b2aa3f9915b1cdb77caec9447f8edf7f0d8ab67f8ed3788cd"
+    },
+    "compo-jaco-box-objectwall-push": {
+      "bytes": 6063,
+      "sha256": "54435609b6c312f753c4a6fcdb288ffc4b1f0e0258f418ed7102e210d2daf9dd"
+    },
+    "compo-jaco-box-objectwall-shelf": {
+      "bytes": 6218,
+      "sha256": "d653857f027387068393cbda72b076b9ba03ca128f6fe8a6fa59779f42b8c31d"
+    },
+    "compo-jaco-box-objectwall-trashcan": {
+      "bytes": 6309,
+      "sha256": "e61d674fcdbe8583a3080e7d70591ba9097e7c1fbbaba4fcb7ce8090f0e114b9"
+    },
+    "compo-jaco-dumbbell-none-pickplace": {
+      "bytes": 6082,
+      "sha256": "d87ed4b08b00516b900fb1a17bca52eca457f529d02d12caf982dca2c8a1f044"
+    },
+    "compo-jaco-dumbbell-none-push": {
+      "bytes": 6026,
+      "sha256": "eaf34d163cf73141d732024f7925cd5592da928b7407dbd9b6ce03059fa8ad70"
+    },
+    "compo-jaco-dumbbell-none-shelf": {
+      "bytes": 6183,
+      "sha256": "c03bc60a400753f85b8c66f53c86a4bf1919af9cf332935c5fc63e461c1258d4"
+    },
+    "compo-jaco-dumbbell-none-trashcan": {
+      "bytes": 6275,
+      "sha256": "a5f0f5583f0cb582c5ac29899f26485fe23367264a404a3511de5c037859bac6"
+    },
+    "compo-jaco-dumbbell-goalwall-pickplace": {
+      "bytes": 6269,
+      "sha256": "f6fa9ff1fe77e9dfb25bf78e058b214ede957a22a13fc355a9eaf4d52962f7c5"
+    },
+    "compo-jaco-dumbbell-goalwall-push": {
+      "bytes": 6214,
+      "sha256": "f03d5318e7b202a5012c9ee97052821fbb39a5f4892025a2f1a8cece8cfdb1fe"
+    },
+    "compo-jaco-dumbbell-goalwall-shelf": {
+      "bytes": 6369,
+      "sha256": "2a2a3eb7a44b95314a2432bceb4d42da7ecd1526cf76e051c8327d43e5dd07a6"
+    },
+    "compo-jaco-dumbbell-goalwall-trashcan": {
+      "bytes": 6461,
+      "sha256": "732b49e1eaaa2d8d9b91026b4304cdd82cdba0e314bd81e444f12c8f943f2328"
+    },
+    "compo-jaco-dumbbell-objectdoor-pickplace": {
+      "bytes": 6334,
+      "sha256": "2c2da6aaa61f30a37d1272ae09394d6844a3085d76fdb403b637268b20169314"
+    },
+    "compo-jaco-dumbbell-objectdoor-push": {
+      "bytes": 6278,
+      "sha256": "99dcea69d8608abb1114e89b4c0ec9cb8e8752b308272d1d6b4a2eca24c4d2b4"
+    },
+    "compo-jaco-dumbbell-objectdoor-shelf": {
+      "bytes": 6435,
+      "sha256": "1a6b9feee2f20798b71fcab3fe9dd06fa9323e8706fa4e104c194e283510a91a"
+    },
+    "compo-jaco-dumbbell-objectdoor-trashcan": {
+      "bytes": 6527,
+      "sha256": "2f3c3c3fdbe5c048b57e0d20a57d6c6fb9f9155f2ebb9b48cd3a1c7966bff2b5"
+    },
+    "compo-jaco-dumbbell-objectwall-pickplace": {
+      "bytes": 6294,
+      "sha256": "b9db8535f5f5b372a77d83d33e20beae7aad0680be0e203a21a75b9040674f43"
+    },
+    "compo-jaco-dumbbell-objectwall-push": {
+      "bytes": 6238,
+      "sha256": "621cf02e489f878ec6527f4b62aa71917edb41ee1cd715fa541da1d599891112"
+    },
+    "compo-jaco-dumbbell-objectwall-shelf": {
+      "bytes": 6394,
+      "sha256": "7d3308fc491360494c2c048335bb7c48abeefd39d8c558905893c4466da64bc7"
+    },
+    "compo-jaco-dumbbell-objectwall-trashcan": {
+      "bytes": 6489,
+      "sha256": "8fe427779f69d4e69a91f3d92f9f94167ead8268cb3fbaabaf00bb78b7717053"
+    },
+    "compo-jaco-plate-none-pickplace": {
+      "bytes": 5992,
+      "sha256": "2de09319321fa9b1da719630349dbabed47ea28765a1b4f2b73b46ff72b833fe"
+    },
+    "compo-jaco-plate-none-push": {
+      "bytes": 5939,
+      "sha256": "e23032ed0cbdd3c00bb035a6efcbf133aed9f96eb46eb054df548b5a07d88bec"
+    },
+    "compo-jaco-plate-none-shelf": {
+      "bytes": 6094,
+      "sha256": "b8fe155af307140e7b788d0726bf0c90f7db54c2600be6800421c15a29d22f46"
+    },
+    "compo-jaco-plate-none-trashcan": {
+      "bytes": 6182,
+      "sha256": "39ac47883de90bdb826b485e010c0e12ae63d06fc1b6a608f8281b8ff03758df"
+    },
+    "compo-jaco-plate-goalwall-pickplace": {
+      "bytes": 6177,
+      "sha256": "2615e5d3fa431e531d6765c92279a2d477b8fb65674a029ada8aa49641141e9d"
+    },
+    "compo-jaco-plate-goalwall-push": {
+      "bytes": 6124,
+      "sha256": "ff219287c30130d12de1199d4c6c9ca58cb94189e6b4817442e0730800fb28b3"
+    },
+    "compo-jaco-plate-goalwall-shelf": {
+      "bytes": 6280,
+      "sha256": "ef3ccd3761c76076584c4632b95527dda510a47c1c15c3dae3de230690010742"
+    },
+    "compo-jaco-plate-goalwall-trashcan": {
+      "bytes": 6369,
+      "sha256": "fba6a2857f758fde89ea9259fe38ca2d13ebf5ebdb71ad483535bf7ebc4ea87a"
+    },
+    "compo-jaco-plate-objectdoor-pickplace": {
+      "bytes": 6242,
+      "sha256": "d18e97aaa9f2d1181492939fb0a1de02ada198300b9ba4583b5372355ee7f28d"
+    },
+    "compo-jaco-plate-objectdoor-push": {
+      "bytes": 6186,
+      "sha256": "38103dd50c0d0845e9527496b4aab555891c66119b3e00e23f698de3ffdb0c1e"
+    },
+    "compo-jaco-plate-objectdoor-shelf": {
+      "bytes": 6343,
+      "sha256": "2fbe8072c7fbfa1345256eadda83012120ca1a0f1ad4b63a8c678d3f42db896b"
+    },
+    "compo-jaco-plate-objectdoor-trashcan": {
+      "bytes": 6432,
+      "sha256": "2af35574548375bae56809f3d74d0288f2b46b429776e2854c605057631176de"
+    },
+    "compo-jaco-plate-objectwall-pickplace": {
+      "bytes": 6203,
+      "sha256": "bda768b7865d42e87b650aa587c0ecfc15a3e51a47d5cf8f756208f4b551f9a1"
+    },
+    "compo-jaco-plate-objectwall-push": {
+      "bytes": 6150,
+      "sha256": "f087f1997938fc35ebfa868351922b959780d53fe48762b44188b42c9683857f"
+    },
+    "compo-jaco-plate-objectwall-shelf": {
+      "bytes": 6306,
+      "sha256": "fd9ae194df48feb9512359f19d18112ea4d6c40f551fb590f2a2c4b408d1653b"
+    },
+    "compo-jaco-plate-objectwall-trashcan": {
+      "bytes": 6392,
+      "sha256": "9a344cdb5d4a366e6f07c1e636e057ea95c02d4367b1354536679e0fd1091afd"
+    },
+    "compo-jaco-hollowbox-none-pickplace": {
+      "bytes": 6066,
+      "sha256": "7796019871193e0b22bc264769869121544f654e212bc1a7d5af91f3054b700c"
+    },
+    "compo-jaco-hollowbox-none-push": {
+      "bytes": 6012,
+      "sha256": "0ce6a2b2c1048ffa3b9290f821aee618e132222b0d2b306aa1938606a26e3504"
+    },
+    "compo-jaco-hollowbox-none-shelf": {
+      "bytes": 6169,
+      "sha256": "0a9fad1b7926f860df54f0c8a6a230c4a0dd919f5da0459c897dbf4d2d8e5634"
+    },
+    "compo-jaco-hollowbox-none-trashcan": {
+      "bytes": 6258,
+      "sha256": "4e4027860b2521098a0f98e0695f6fac691f65098cb3ae393cebf8ccac68ea43"
+    },
+    "compo-jaco-hollowbox-goalwall-pickplace": {
+      "bytes": 6262,
+      "sha256": "1e88a2c867102ca3778b1adc29fafda3de78077662dd8d2012bca50047fbc225"
+    },
+    "compo-jaco-hollowbox-goalwall-push": {
+      "bytes": 6207,
+      "sha256": "beebde1a40be4462167474157f6f5ff8853a45c75cefa49345d2bafccd6f1c03"
+    },
+    "compo-jaco-hollowbox-goalwall-shelf": {
+      "bytes": 6367,
+      "sha256": "eba383f0f6c20ebf1bc5c632d7575bf5b9dfb12be67f1532348712ab73582c0f"
+    },
+    "compo-jaco-hollowbox-goalwall-trashcan": {
+      "bytes": 6454,
+      "sha256": "4c5e07ed54fdaaa4ca7345bde129ef6987925250601c871d6697b56703282ea9"
+    },
+    "compo-jaco-hollowbox-objectdoor-pickplace": {
+      "bytes": 6320,
+      "sha256": "7c3c66014a4a49c11b9eeb8bdb50b8f404a79f8ed5e755cbc17f8a7b6dcc1882"
+    },
+    "compo-jaco-hollowbox-objectdoor-push": {
+      "bytes": 6267,
+      "sha256": "e6da1cfe2edff14f9db2d3e11e09880c8bbc9f49971d6f4e394d4c375d2d33e1"
+    },
+    "compo-jaco-hollowbox-objectdoor-shelf": {
+      "bytes": 6426,
+      "sha256": "12678a4593a086b13d6597cfe8773db61e60e82534d930c75ccb1bfa5b862579"
+    },
+    "compo-jaco-hollowbox-objectdoor-trashcan": {
+      "bytes": 6509,
+      "sha256": "92477b4d8613283e1eac325212586ec7305c6cf4693d466f8a0a272577ad7f68"
+    },
+    "compo-jaco-hollowbox-objectwall-pickplace": {
+      "bytes": 6290,
+      "sha256": "e6a5238c81a721bbbfa69eed089117c5855fc49300346819277e191d89cc00e3"
+    },
+    "compo-jaco-hollowbox-objectwall-push": {
+      "bytes": 6234,
+      "sha256": "a1ffcbbbccc802b6cea115f7436daf6b96671cf8398900036936495617789cf1"
+    },
+    "compo-jaco-hollowbox-objectwall-shelf": {
+      "bytes": 6394,
+      "sha256": "c01208f4ad0bccd4b84b1411f9f9ced84c6fe70de6e0460fa3afea697da6e58a"
+    },
+    "compo-jaco-hollowbox-objectwall-trashcan": {
+      "bytes": 6482,
+      "sha256": "a1afadadb49dddf44f954db1e9c4900f5e966f4fe357a85e1e2d0608f89ea795"
+    },
+    "compo-kinova3-box-none-pickplace": {
+      "bytes": 5932,
+      "sha256": "4fc4bbffeb87f7f706f24ddcfc2cef55f85b7a56061ef21b7696e67319c43b57"
+    },
+    "compo-set-c343babc3f3aea37": {
+      "bytes": 1674462,
+      "sha256": "fd3a2e1264646330c8f69844ee6e9927e95037905561a563798c8f191c85013d"
+    },
+    "compo-kinova3-box-none-push": {
+      "bytes": 5881,
+      "sha256": "54cffc43316b6a382d6327dac97dc153d88b2cd5ae387c168dc9e821e31c2c34"
+    },
+    "compo-kinova3-box-none-shelf": {
+      "bytes": 6032,
+      "sha256": "34eabdd7ae2b54fd402a428d64a60b60ced3a9c3ff1645207e8188441621c880"
+    },
+    "compo-kinova3-box-none-trashcan": {
+      "bytes": 6115,
+      "sha256": "1ca66fffde401851984f48e08c9295efdadf82f1bcbd1f02fdc5f92aab9beaac"
+    },
+    "compo-kinova3-box-goalwall-pickplace": {
+      "bytes": 6113,
+      "sha256": "abdf44fbf9328c1dcb4d4e52cde47659fe3be189d97cd077c37b6042209d5ee1"
+    },
+    "compo-kinova3-box-goalwall-push": {
+      "bytes": 6061,
+      "sha256": "b7c8a54971dd7babfafa7c6a4b2dc5b7cdf01d22feb588c19524fb2ee7d1db7b"
+    },
+    "compo-kinova3-box-goalwall-shelf": {
+      "bytes": 6216,
+      "sha256": "c3b2049c7db2482a459dec8ad4ed93ef78c74df1a2e701cebbb2c8e880ada976"
+    },
+    "compo-kinova3-box-goalwall-trashcan": {
+      "bytes": 6302,
+      "sha256": "b92772e25a9850e4d94795d42b90a01ea416796ecd982ab32aacc5c201b566e6"
+    },
+    "compo-kinova3-box-objectdoor-pickplace": {
+      "bytes": 6172,
+      "sha256": "4115a5264d9d8801649cfd477bc0a28cc34ebfa80b5d75edf4fe4e73e7b94cfe"
+    },
+    "compo-kinova3-box-objectdoor-push": {
+      "bytes": 6119,
+      "sha256": "8c2ed7c2f96f8e2cd75c986bfb8af085e755c76c1abfad7343dd4d65c6620920"
+    },
+    "compo-kinova3-box-objectdoor-shelf": {
+      "bytes": 6275,
+      "sha256": "78c4f30a082c01faa571bf069c436d4d6df3f32d99dbdbfe3d89f0ee143ea0c1"
+    },
+    "compo-kinova3-box-objectdoor-trashcan": {
+      "bytes": 6359,
+      "sha256": "64156c6d5430c85ebe108f0b6c7d225a6a0278dfd0e049a02e9b974795243803"
+    },
+    "compo-kinova3-box-objectwall-pickplace": {
+      "bytes": 6138,
+      "sha256": "36647e251956ade5b5f5a6d137c832d28c64fca8cab44fc5a5acd8a4c62f2284"
+    },
+    "compo-kinova3-box-objectwall-push": {
+      "bytes": 6086,
+      "sha256": "dae6a07b33671208281efd074abf8678abb9ba97c03f5550ec73a49b2a7b38ed"
+    },
+    "compo-kinova3-box-objectwall-shelf": {
+      "bytes": 6243,
+      "sha256": "e8c997692c32ec7332162efd8ed37da70d01c8645e75980dcf286682e401b1eb"
+    },
+    "compo-kinova3-box-objectwall-trashcan": {
+      "bytes": 6327,
+      "sha256": "c830e12102d82300c026ab07dec9fab2b20732b000a457fd58d2b2feffba7fcb"
+    },
+    "compo-kinova3-dumbbell-none-pickplace": {
+      "bytes": 6113,
+      "sha256": "2462b1a336f2ed741228b59b0102b35c25c532a109fd3ce77b2c9d967bbb9e9b"
+    },
+    "compo-kinova3-dumbbell-none-push": {
+      "bytes": 6061,
+      "sha256": "896960ff30c0cd4ddc31dc15528f1c6dc1252097d84214e548f20fdf071985fb"
+    },
+    "compo-kinova3-dumbbell-none-shelf": {
+      "bytes": 6214,
+      "sha256": "6378d9fd2e63b67f2c67db5e245bb347fae8348156add9613b689991753bc9fd"
+    },
+    "compo-kinova3-dumbbell-none-trashcan": {
+      "bytes": 6300,
+      "sha256": "c7b53204239805570766951d86fba9b48880ac08845824f3b85f7bc40dd9831b"
+    },
+    "compo-kinova3-dumbbell-goalwall-pickplace": {
+      "bytes": 6292,
+      "sha256": "d737312e66db7328d4a1acca792e70c4cf3bf4c28d5c3539f50295cf4b11bcfe"
+    },
+    "compo-kinova3-dumbbell-goalwall-push": {
+      "bytes": 6238,
+      "sha256": "fb87cd03ed0f4a23d900ca17ef492cd426eefac04f33715cb05b7f193fbe0deb"
+    },
+    "compo-kinova3-dumbbell-goalwall-shelf": {
+      "bytes": 6397,
+      "sha256": "a7612f3139a4827b208c9e815e43a8eb9f012fc2669c9fc32da5bbe95e05690e"
+    },
+    "compo-kinova3-dumbbell-goalwall-trashcan": {
+      "bytes": 6479,
+      "sha256": "575c18cb94aa23c2858f8d5a0da9322283e9cfc238514bc6afb0271e5224f05a"
+    },
+    "compo-kinova3-dumbbell-objectdoor-pickplace": {
+      "bytes": 6352,
+      "sha256": "22a7ed5cd771fc0b4c47ba70739e2bc1c586eb6f2cd9080396c832dd2d56373e"
+    },
+    "compo-kinova3-dumbbell-objectdoor-push": {
+      "bytes": 6300,
+      "sha256": "cc329b4f463a229374af2c4afe0f2f94e976193e2c8d9ba7a1dc496236a6df0d"
+    },
+    "compo-kinova3-dumbbell-objectdoor-shelf": {
+      "bytes": 6460,
+      "sha256": "cfc007c7b3cb7145577019eae02a288bd8d6f9e10ecec9f62a3bd6ae801b19d3"
+    },
+    "compo-kinova3-dumbbell-objectdoor-trashcan": {
+      "bytes": 6544,
+      "sha256": "77763d4c6d6ce320e1ff21b5d39ce70226256f85bf07fb123a5c91b03204b4c9"
+    },
+    "compo-kinova3-dumbbell-objectwall-pickplace": {
+      "bytes": 6309,
+      "sha256": "ec7966f662a4d1d0d690b704326efe74a94f449420f77d48830fcc4dba18473f"
+    },
+    "compo-kinova3-dumbbell-objectwall-push": {
+      "bytes": 6261,
+      "sha256": "16c23e793faf162fae3f6b43e6dcc2d85b4063a7d598b895c1d39eb1ad0ac5dc"
+    },
+    "compo-kinova3-dumbbell-objectwall-shelf": {
+      "bytes": 6420,
+      "sha256": "03a6b62f2f5b11f1d4dac779db59e533bfe7a6e88416b19eda340f1c4af9dce5"
+    },
+    "compo-kinova3-dumbbell-objectwall-trashcan": {
+      "bytes": 6504,
+      "sha256": "6394187d4d45abf2d85df8fc3715218d60e7bd174a404cbfde7b326db0f523ea"
+    },
+    "compo-kinova3-plate-none-pickplace": {
+      "bytes": 6027,
+      "sha256": "01ecb490f8cb0739e765f523a7dbab055693d794ed1b9cdf501ec382402cbf9d"
+    },
+    "compo-kinova3-plate-none-push": {
+      "bytes": 5972,
+      "sha256": "a4ed404db14651edf3021e565f6625bbed6ccf8fae41b1d4dceafc5f717e5426"
+    },
+    "compo-kinova3-plate-none-shelf": {
+      "bytes": 6126,
+      "sha256": "6016697c0e3c03cfb5c386bd502fc94910ccf4307311f98ada58ba40e8e766f8"
+    },
+    "compo-kinova3-plate-none-trashcan": {
+      "bytes": 6209,
+      "sha256": "50a0baf6578a0ed348a24eaca596656be01b298d597822401bb12622e8e83405"
+    },
+    "compo-kinova3-plate-goalwall-pickplace": {
+      "bytes": 6204,
+      "sha256": "7b154d6babc3e3a5d9365a28b62d310d37f7863085813e2ff1844ea8bd3bcb78"
+    },
+    "compo-kinova3-plate-goalwall-push": {
+      "bytes": 6152,
+      "sha256": "e12f6dad03217fe4d451d29ccd35b21d1c186fc5785d94bfa9175ab32801c92f"
+    },
+    "compo-kinova3-plate-goalwall-shelf": {
+      "bytes": 6307,
+      "sha256": "0e1d2020efae94ed29bb8fdf80023b53ffbbc6e1e77303c00f4596ae0ecc05d8"
+    },
+    "compo-kinova3-plate-goalwall-trashcan": {
+      "bytes": 6390,
+      "sha256": "5aaffcdc5ca2d2f698fbe074df38e728696095e88af8ecce11114906cf1f1d51"
+    },
+    "compo-kinova3-plate-objectdoor-pickplace": {
+      "bytes": 6260,
+      "sha256": "1c4156ee6afbf442dc11a6c67eb1f8ec107619e619832da7cb93d3b75c7231b1"
+    },
+    "compo-kinova3-plate-objectdoor-push": {
+      "bytes": 6213,
+      "sha256": "3704df8d10669246986760c35b9c02792f4d9b3536c05788b54def1417713770"
+    },
+    "compo-kinova3-plate-objectdoor-shelf": {
+      "bytes": 6366,
+      "sha256": "336c78c11ce680e318a58370fd3cf40754f8e2b24fc19ed966f411b3cb253e56"
+    },
+    "compo-kinova3-plate-objectdoor-trashcan": {
+      "bytes": 6450,
+      "sha256": "a943ccbc07dace9be8c8ef565263b80982ca5e8cd23fc6a71c71f221c6c6217f"
+    },
+    "compo-kinova3-plate-objectwall-pickplace": {
+      "bytes": 6223,
+      "sha256": "6356d40319324c12f2bbd1785902076d1c9063a0efe2f9f535ffe8f7535daf06"
+    },
+    "compo-kinova3-plate-objectwall-push": {
+      "bytes": 6172,
+      "sha256": "6f839b60a97f7dda24e7341c4c1a1cf32dae5a4d08c91b9800731a23b5f9839b"
+    },
+    "compo-kinova3-plate-objectwall-shelf": {
+      "bytes": 6325,
+      "sha256": "02f2367abada27bfd2219205e11c9fc018e2d034070ce361a019cb09b6939870"
+    },
+    "compo-kinova3-plate-objectwall-trashcan": {
+      "bytes": 6412,
+      "sha256": "fc10c45728b3686ebd9fbbc1590594f30b25e7c7315dfaa0ac5e5c17bffcb6a3"
+    },
+    "compo-kinova3-hollowbox-none-pickplace": {
+      "bytes": 6100,
+      "sha256": "9e721bbba0dc1187842bbbac6b496cfcee9157bdcd437ff3f2dfb9db6aed1a2b"
+    },
+    "compo-kinova3-hollowbox-none-push": {
+      "bytes": 6045,
+      "sha256": "c6babf98b8d8b9d9d875ff6cc84cc86331c2556eeea7efffcba880c68066ba52"
+    },
+    "compo-kinova3-hollowbox-none-shelf": {
+      "bytes": 6203,
+      "sha256": "c287d31b54cecd5f3b4b04200e86bf7a8331c0ce1a50040fdd9d05943a14d656"
+    },
+    "compo-kinova3-hollowbox-none-trashcan": {
+      "bytes": 6287,
+      "sha256": "8f85178b32436548b8736bb25553662e4834d111c3844eef0f8e9e40005d1805"
+    },
+    "compo-kinova3-hollowbox-goalwall-pickplace": {
+      "bytes": 6284,
+      "sha256": "973ee449c724b3ed392162ff7d7f393449c9360f3191b1349624ac0ca445378b"
+    },
+    "compo-kinova3-hollowbox-goalwall-push": {
+      "bytes": 6229,
+      "sha256": "cc48419d5fa29600c748852772780185d6bbb9d8361a62c8c010017bafda1296"
+    },
+    "compo-kinova3-hollowbox-goalwall-shelf": {
+      "bytes": 6389,
+      "sha256": "93f7846aa52196e1622876351a1555a9a573f2cd41cc2d40a0a6aa70b283a07d"
+    },
+    "compo-kinova3-hollowbox-goalwall-trashcan": {
+      "bytes": 6471,
+      "sha256": "5d73047572c150898d92baad674330a3381d9babd005713b4dc65658e230a821"
+    },
+    "compo-kinova3-hollowbox-objectdoor-pickplace": {
+      "bytes": 6344,
+      "sha256": "d6ee77bbceaa89443452256bd131be2a95954c7e552dc5a58cc949f214d9560b"
+    },
+    "compo-kinova3-hollowbox-objectdoor-push": {
+      "bytes": 6290,
+      "sha256": "1471047776f591eb760b16e4e4471279fba4d3a840108adba5b000c8b13cb61a"
+    },
+    "compo-kinova3-hollowbox-objectdoor-shelf": {
+      "bytes": 6446,
+      "sha256": "6c587dab8c27e78092594b3162d094c158d99b02695fe23a7150fa5bdc9647ed"
+    },
+    "compo-kinova3-hollowbox-objectdoor-trashcan": {
+      "bytes": 6531,
+      "sha256": "2cdd2a12cfdb3dff37773e3680af2702a466de48b3de1cef42f9295b5eda5dfd"
+    },
+    "compo-kinova3-hollowbox-objectwall-pickplace": {
+      "bytes": 6311,
+      "sha256": "0f0d4babe81577866cd3e03e1b36437580e6b89b618be9fd8eded056857cc498"
+    },
+    "compo-kinova3-hollowbox-objectwall-push": {
+      "bytes": 6259,
+      "sha256": "bb7895770ec53a4ad1a5de2e3ed67c77334e9731a4bc89a9a4ad2126f6248047"
+    },
+    "compo-kinova3-hollowbox-objectwall-shelf": {
+      "bytes": 6415,
+      "sha256": "565b7d1a6bc871bfe3f770dc2b7979c748741b48554071a7a214c073d11ab5ae"
+    },
+    "compo-kinova3-hollowbox-objectwall-trashcan": {
+      "bytes": 6498,
+      "sha256": "59b92e7e85e15599f4f9113418ee55176636c426161b825c1be92b099efda1ed"
+    },
+    "compo-panda-box-none-pickplace": {
+      "bytes": 8894,
+      "sha256": "769344c78e84267340e26adb4d8178fca96766fc0dc1a646aefa0eab01adc251"
+    },
+    "compo-set-ed9745319ffcd54c": {
+      "bytes": 5509781,
+      "sha256": "aa29f8762044333f4e71df11470d238828cadf7a34327b4afff70b903537c1c0"
+    },
+    "compo-panda-box-none-push": {
+      "bytes": 8841,
+      "sha256": "5d381fa95657d342ce0cfb166bc81fe4f97e11580c6e03abea33f48fed765805"
+    },
+    "compo-panda-box-none-shelf": {
+      "bytes": 8995,
+      "sha256": "326f90c5e1ae3c03447ee91531cbaf07beb2793c61ece5f1e58cb4477a115ccb"
+    },
+    "compo-panda-box-none-trashcan": {
+      "bytes": 9082,
+      "sha256": "81cdacebbc72049e99c5a920400fe30c9adb7778f62d4c3f3ae63879b7a54d75"
+    },
+    "compo-panda-box-goalwall-pickplace": {
+      "bytes": 9079,
+      "sha256": "251a3e7dadf46ed710bd138b731aea69ecf936a7ba29b090e76ebf70c432520d"
+    },
+    "compo-panda-box-goalwall-push": {
+      "bytes": 9028,
+      "sha256": "1a972494bb56b5d4c0c58c19246c2e7653ec3d78aca363ecafe1bcf43d7b47ce"
+    },
+    "compo-panda-box-goalwall-shelf": {
+      "bytes": 9184,
+      "sha256": "0d5ca2396fcd0671b1b7f126038a5a82e13d161e907ba5b950b7f2a76d27e700"
+    },
+    "compo-panda-box-goalwall-trashcan": {
+      "bytes": 9272,
+      "sha256": "434a75dad0c4bab68d85791257afe7707ace2c618584a3c6136ea452779636f2"
+    },
+    "compo-panda-box-objectdoor-pickplace": {
+      "bytes": 9140,
+      "sha256": "e0c924c8acef922b971e4dc0047f66b87ddae3dbef05debbe5edb748af6ce0e0"
+    },
+    "compo-panda-box-objectdoor-push": {
+      "bytes": 9089,
+      "sha256": "79013a4cbf1c21128d31e9bf8388c6aff279038e67bd54dd10f792380dfb607a"
+    },
+    "compo-panda-box-objectdoor-shelf": {
+      "bytes": 9241,
+      "sha256": "8d25515fbbb2d74877e55ff64db02edae9b9de1f93220411e6e64f18df13a3b7"
+    },
+    "compo-panda-box-objectdoor-trashcan": {
+      "bytes": 9332,
+      "sha256": "5189a2b4d96986bc970b67d838355a9e7588b06ac1b50e4caef8301f6a2ecfcb"
+    },
+    "compo-panda-box-objectwall-pickplace": {
+      "bytes": 9105,
+      "sha256": "66236c32c35118afe14230d373570425a843d79f6dbf2418703546a3d0a10f6a"
+    },
+    "compo-panda-box-objectwall-push": {
+      "bytes": 9054,
+      "sha256": "b8d69821f76fc03af075e58836533a65af7513e09adce2b0961c625a89b523c8"
+    },
+    "compo-panda-box-objectwall-shelf": {
+      "bytes": 9209,
+      "sha256": "60568159b4669aeefdd1107ce31f62c0f452e7803a2b5343fbd782e53dbefe13"
+    },
+    "compo-panda-box-objectwall-trashcan": {
+      "bytes": 9296,
+      "sha256": "7f67b0b2c18dc6ebe016ebce536572186bfe699db9861eb1d1fca0a90edae4f1"
+    },
+    "compo-panda-dumbbell-none-pickplace": {
+      "bytes": 9072,
+      "sha256": "d83d13bcde908efd3cfe90034f89c7d7742e4a55ca3a0915d8154253024e3ec0"
+    },
+    "compo-panda-dumbbell-none-push": {
+      "bytes": 9018,
+      "sha256": "19305d3052f47cecb9e120904a0a2d5164789a16f0fc7bfb912b4e614a562495"
+    },
+    "compo-panda-dumbbell-none-shelf": {
+      "bytes": 9172,
+      "sha256": "bb834f25848d4f05a34056ad6801a4cad5c9e354ee4f9440a77dc1b6d52a7433"
+    },
+    "compo-panda-dumbbell-none-trashcan": {
+      "bytes": 9262,
+      "sha256": "81fdcfcdafd003a6331e59e11fbf1159cfbd9a6217fc7532dd2ea810d7d47f0e"
+    },
+    "compo-panda-dumbbell-goalwall-pickplace": {
+      "bytes": 9252,
+      "sha256": "4ee67db55bf5a998d25ac433e760d9af6ad372fcfaa0ddae4296cad8f03de5d4"
+    },
+    "compo-panda-dumbbell-goalwall-push": {
+      "bytes": 9202,
+      "sha256": "9d26359581f1281b1cd8c4a80e60a6456b281e9cfea15e511836dbf63f6c2d73"
+    },
+    "compo-panda-dumbbell-goalwall-shelf": {
+      "bytes": 9355,
+      "sha256": "4eada04f8d87110c4edfbe67e8ed579191d677fcb9d8d18d5ec2bbe4fe5c594e"
+    },
+    "compo-panda-dumbbell-goalwall-trashcan": {
+      "bytes": 9444,
+      "sha256": "0731078abbc4242d76a97502292f01a6b5e03a4ac5bf5f79e1a41328cc763369"
+    },
+    "compo-panda-dumbbell-objectdoor-pickplace": {
+      "bytes": 9322,
+      "sha256": "dfd6fb488b4f79d5151ba393af611cf55896e1529b766f0dd68a52e298dfca82"
+    },
+    "compo-panda-dumbbell-objectdoor-push": {
+      "bytes": 9268,
+      "sha256": "e7e1fe7e096ba099c60a6ea08eba2db28c4f80b94013b6af760879f5ae8a67ab"
+    },
+    "compo-panda-dumbbell-objectdoor-shelf": {
+      "bytes": 9423,
+      "sha256": "17e1a69d4c5be783262052f910613d905e954e9b56f76185b51b96f7e74adc74"
+    },
+    "compo-panda-dumbbell-objectdoor-trashcan": {
+      "bytes": 9515,
+      "sha256": "fbaa037cefa1edfc54f43a74767af843a248e5cf6d89996bce518185ba7bd094"
+    },
+    "compo-panda-dumbbell-objectwall-pickplace": {
+      "bytes": 9278,
+      "sha256": "391fca4dd0038cc4bde6246aa5a1f9905e3359ec7cb7043e9754536600474354"
+    },
+    "compo-panda-dumbbell-objectwall-push": {
+      "bytes": 9227,
+      "sha256": "8a8afb9c189cfaf1623fdbbf5dc60e06e652d5a3e8854fecb0af886d3c59750b"
+    },
+    "compo-panda-dumbbell-objectwall-shelf": {
+      "bytes": 9381,
+      "sha256": "5af677ff45b366ee48ed6fd89bda48bc3e86e5313f0ee627fc4cdbe118183b7b"
+    },
+    "compo-panda-dumbbell-objectwall-trashcan": {
+      "bytes": 9469,
+      "sha256": "ffe3468c9c13cf2798ef8a456365e752b21e2661e2a71c6eadddf45386eb0cfa"
+    },
+    "compo-panda-plate-none-pickplace": {
+      "bytes": 8983,
+      "sha256": "a38e4f74009f57df5126933198a16e51557894ee0a8e9f5f1d226951985dd66f"
+    },
+    "compo-panda-plate-none-push": {
+      "bytes": 8933,
+      "sha256": "0ba05afec57315c65f280d90984405662eec1300abf550a25721a8bc1b168e93"
+    },
+    "compo-panda-plate-none-shelf": {
+      "bytes": 9088,
+      "sha256": "f8276402b742de19a4bc675edf1ab69c5f1ad2d404c21ef7e95bacaf5263514c"
+    },
+    "compo-panda-plate-none-trashcan": {
+      "bytes": 9173,
+      "sha256": "66f8bd04f8da2c6b84468e31aa57ec6dd7ab4f26664e4bf317f8d3a7ef309762"
+    },
+    "compo-panda-plate-goalwall-pickplace": {
+      "bytes": 9166,
+      "sha256": "81089cd20382c6e008e2c68225e5fa855d2198b07b8f263c8e24dfd985d73594"
+    },
+    "compo-panda-plate-goalwall-push": {
+      "bytes": 9114,
+      "sha256": "4916deb80783cb0b237f240b8bab18e1f04e2c65a6599f92e3eb532d79383cac"
+    },
+    "compo-panda-plate-goalwall-shelf": {
+      "bytes": 9269,
+      "sha256": "e2a0835a464aac1fd65a8f689cb1b6f573cd6fa7bafc19fb04f332a5376a58f9"
+    },
+    "compo-panda-plate-goalwall-trashcan": {
+      "bytes": 9355,
+      "sha256": "0c9f162cbc1d3608cc27d5f737ea468851e825e658493ca3535dc17cbb23e6b8"
+    },
+    "compo-panda-plate-objectdoor-pickplace": {
+      "bytes": 9234,
+      "sha256": "8535fe8f4693c28e1d6bbad98e3f7ec419655d7673d6c8414665ed44d4a4e0d6"
+    },
+    "compo-panda-plate-objectdoor-push": {
+      "bytes": 9182,
+      "sha256": "679fbe74d48f27d27f0cbef7757920033eb63906c3af0d61c41c0cea17f4211a"
+    },
+    "compo-panda-plate-objectdoor-shelf": {
+      "bytes": 9337,
+      "sha256": "05defef5d1b7224ba98d65035c76d4cb6620e3c1941de280350a4e1e31711c40"
+    },
+    "compo-panda-plate-objectdoor-trashcan": {
+      "bytes": 9423,
+      "sha256": "81f6adcc382f23acaf2190456d7771824cc232a896ac694b26e5c9767a78bdde"
+    },
+    "compo-panda-plate-objectwall-pickplace": {
+      "bytes": 9192,
+      "sha256": "b975f1b3681ec6e46eaa5b51690f17219bf3b94b5b19cce4c6acefd603b7d36f"
+    },
+    "compo-panda-plate-objectwall-push": {
+      "bytes": 9140,
+      "sha256": "baa52ba5b9f020f3391470b2c657af04968b76d925db9d5d16af771218fecfd7"
+    },
+    "compo-panda-plate-objectwall-shelf": {
+      "bytes": 9294,
+      "sha256": "77ad3275465001015bbe4a63d6ded3f2ab958b92dcd5ebf4eb59363fdb56bd2f"
+    },
+    "compo-panda-plate-objectwall-trashcan": {
+      "bytes": 9382,
+      "sha256": "76b3e7d043d602517f74d834c109b085070510b844056bc2d1471a8c6529990b"
+    },
+    "compo-panda-hollowbox-none-pickplace": {
+      "bytes": 9060,
+      "sha256": "12f501910fc1fc0490f78fd00aba0468a1d0a99d8661741a83e5fc28e776d1e1"
+    },
+    "compo-panda-hollowbox-none-push": {
+      "bytes": 9008,
+      "sha256": "17eec1c1c231b96f218d9c100c5a19d2ad261f317a4805e6a97d0e8129785efc"
+    },
+    "compo-panda-hollowbox-none-shelf": {
+      "bytes": 9163,
+      "sha256": "a188ec971f664ebd21f7849afc22d9488f3c9a3911737b1f9c111328011e6c17"
+    },
+    "compo-panda-hollowbox-none-trashcan": {
+      "bytes": 9246,
+      "sha256": "19d2481bbcd1ce30087591261bb8505fdad11e7420faf082ffa54d2513567706"
+    },
+    "compo-panda-hollowbox-goalwall-pickplace": {
+      "bytes": 9252,
+      "sha256": "a052d77e7c2173d8a68321cb93efde7c86f021362498d21fd9f7bc9c53388a23"
+    },
+    "compo-panda-hollowbox-goalwall-push": {
+      "bytes": 9197,
+      "sha256": "bc5a172e1e9c96b2341c5bab4162419864abad809f8caab1fff8a287587a2e49"
+    },
+    "compo-panda-hollowbox-goalwall-shelf": {
+      "bytes": 9354,
+      "sha256": "4aa35da7a8deee0cc4336c09a397fc21f8849c914962cd6691c10f2c3813eed8"
+    },
+    "compo-panda-hollowbox-goalwall-trashcan": {
+      "bytes": 9461,
+      "sha256": "39eacede3ec15fc203bd8f8f1cd4f10e904f95b6c72c11a045da63bb13480595"
+    },
+    "compo-panda-hollowbox-objectdoor-pickplace": {
+      "bytes": 9311,
+      "sha256": "bc64291ea0cef5897d86257853bea7d1712d5bdb2c242c997e8b4e767bf7897c"
+    },
+    "compo-panda-hollowbox-objectdoor-push": {
+      "bytes": 9259,
+      "sha256": "351ec480921a634ab268fa133a8865435a16c9050f33af2202fcaf775db9c4ea"
+    },
+    "compo-panda-hollowbox-objectdoor-shelf": {
+      "bytes": 9417,
+      "sha256": "d8b3ddc7861e95a884413481b7b23d4f21d6c050f77f2f1d18869a33b532ece2"
+    },
+    "compo-panda-hollowbox-objectdoor-trashcan": {
+      "bytes": 9523,
+      "sha256": "d3d35132202f1f714d29bd215e7ee32bf036cdbf8e6928ebc53dd1cdb995678c"
+    },
+    "compo-panda-hollowbox-objectwall-pickplace": {
+      "bytes": 9277,
+      "sha256": "e418a3076e26079bcfeae5aee3a4eba122487f819bd43ecd1286231b1922bd43"
+    },
+    "compo-panda-hollowbox-objectwall-push": {
+      "bytes": 9225,
+      "sha256": "fa8dd2b01bd40c51c00ede33d121639c084a71b149018efa2263dd97ef04bd59"
+    },
+    "compo-panda-hollowbox-objectwall-shelf": {
+      "bytes": 9379,
+      "sha256": "6811c37d5ab4088b08db5b67b7e3a806f84d55fcc3c9c28667a02051d45777a6"
+    },
+    "compo-panda-hollowbox-objectwall-trashcan": {
+      "bytes": 9490,
+      "sha256": "66f7ffbcebfaa927b7e3c384b5a8d7da425f9efa24bc3bc28f36225784898136"
+    },
+    "compo": {
+      "bytes": 4193711,
+      "sha256": "a37f1281c631c75090c80000febb1ca0364c2eedaf84c6e2f48e2ba7d4a88774"
     }
   }
 }

@@ -1,4 +1,4 @@
-import catalog from './catalog.js?v=14';
+import catalog from './catalog.js?v=16';
 import {controls} from './controls.js?v=4';
 
 const $=id=>document.getElementById(id);
@@ -32,7 +32,7 @@ const suiteOf=k=>tasks.find(t=>t.id===k)?.family||'rp';
 const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
   fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue'],
   og:['OGBench','og-cube-single-1'],lib:['LIBERO','lib-spatial-01'],suite:['robosuite','suite-lift'],
-  zoo:['robosuite Task Zoo','zoo-tool'],hil:['gym-hil','hil-pick'],nexus:['SO101-Nexus','nexus-touch']};
+  compo:['CompoSuite','compo-panda-box-none-push'],zoo:['robosuite Task Zoo','zoo-tool'],hil:['gym-hil','hil-pick'],nexus:['SO101-Nexus','nexus-touch']};
 if(!tasks.some(t=>t.id===selected))selected='lift';
 if(single(selected)&&isNative(ui))ui='sky';
 let engine, surface, enginePort, panelPort, lastPacket, status, latest;
@@ -95,6 +95,12 @@ function refreshTasks(){
   $('suite').value=suite;
   for(const t of tasks){
     if((t.family||'rp')!==suite)continue;
+    if(t.family==='compo'){
+      const [robot,item,obstacle,kind]=t.native.split('_');
+      const name=robot+' · '+item+' · '+kind+' · '+(obstacle==='None'?tr('No obstacle','无障碍物'):obstacle);
+      (groups[t.robot+' · '+item]??=[]).push([t.id,name]);
+      continue;
+    }
     if(t.family==='lib'){
       const [_,suiteLabel,number]=t.id.split('-');
       const group='LIBERO-'+suiteLabel.charAt(0).toUpperCase()+suiteLabel.slice(1);
@@ -373,7 +379,7 @@ function review(){
   else if(single(selected))textBlock(tr('This fixed-layout practice uses the original task’s success condition at submission.','本次固定布局练习按提交时的状态检查原任务成功条件。'),'small');
   else textBlock(tr('Wait until the motion you want to score has settled. The native robo-panda judge checks the simulation when you confirm.',
     '等待动作完成再确认。robo-panda 的原生判定会在你确认时读取当前仿真状态。'),'small');
-  const max=['hil','nexus'].includes(taskOpt(selected).family)?taskOpt(selected).maxSteps:0;
+  const max=['hil','nexus','compo'].includes(taskOpt(selected).family)?taskOpt(selected).maxSteps:0;
   if(max)textBlock(status.steps+tr(' control steps · ',' 个控制步 · ')+(status.steps>max?
     tr('extended practice beyond the '+max+'-step limit','已超过原版 '+max+' 步，记为延长练习'):
     tr('native limit of '+max,'原版上限 '+max+' 步')),'small');
@@ -498,6 +504,15 @@ function instructions(p){
         tr('Center the open pads on the cube, lower them around its sides and close before lifting.','将张开的指垫对准方块，下降至两侧，夹紧再抬起。'):
         tr('Move each block to the center of the matching color. Distinguish the two shades of green.','将每块移至同色目标中心。注意区分深浅两种绿色。'));
       notes.push(tr('One move may use several control steps. After 100 steps, this becomes extended practice. Click Finish when the arm stops on success.','一次操作会用多个控制步。超过 100 步为延长练习。成功停止后点击结束。'));
+    }else if(task.family==='compo'){
+      const [,item,obstacle,kind]=task.native.split('_');
+      notes.push(tr('One '+task.robot+' arm with a Rethink gripper.','单臂 '+task.robot+'，使用 Rethink 夹爪。'));
+      if(obstacle!=='None')notes.push(tr('Check clearance around the '+obstacle+'.','注意避开 '+obstacle+'。'));
+      if(kind==='Push')notes.push(tr('Stay low. Push the '+item+' within 3 cm of the goal. Raising its center over 10 cm above the bin floor ends the attempt.','将物体贴地推至目标 3 厘米内，物体中心离箱底超过 10 厘米即结束。'));
+      else if(kind==='PickPlace')notes.push(tr('Keep the gripper close until the object is in the second bin.','将物体送入第二个箱子，夹爪需保持靠近。'));
+      else if(kind==='Trashcan')notes.push(tr('Release above the opening and withdraw the gripper.','在桶口上方松开夹爪并退出。'));
+      else notes.push(tr('Clear the shelf edge and bring the object inside the opening.','越过隔板边缘，将物体送入架内。'));
+      notes.push(tr('The arm stops at the first success. Click Finish. After 500 control steps you are in extended practice.','首次成功后机械臂会停止，点击结束提交。超过 500 个控制步为延长练习。'));
     }else if(task.family==='zoo'){
       if(['sky','touch'].includes(p.id))notes.push(tr('Use Rx, Ry and Rz for small orientation changes.','使用 Rx、Ry、Rz 微调姿态。'));
       if(['zoo-multi-0','zoo-multi-1','zoo-multi-5','zoo-multi-8'].includes(selected))notes.push(tr('The drawer opens during your first action. Start by opening the gripper and look at the new frame.','第一次操作时抽屉会自动打开。先开夹爪，重新观察。'));

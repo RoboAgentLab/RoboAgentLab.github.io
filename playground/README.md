@@ -2,7 +2,7 @@
 
 [Open the simulator](https://roboagentlab.github.io/blog/roboui/play/) · [Read the article](https://roboagentlab.github.io/blog/roboui/) · [Test matrix](https://roboagentlab.github.io/blog/roboui/play/cases.csv)
 
-The visitor's browser runs MuJoCo in WebAssembly. The two-arm [robo-panda](https://github.com/vegetabledogzy/robo-panda) workcell retains its 48 practice tasks, layouts and scoring rules. Single-arm workcells load upstream MuJoCo models, a reset snapshot and the goal predicate for a fixed scene. A trial scores the submitted state. Official benchmark evaluations have their own distributions, horizons and trial counts.
+The visitor's browser runs MuJoCo in WebAssembly. The two-arm [robo-panda](https://github.com/vegetabledogzy/robo-panda) workcell retains its 48 practice tasks, layouts and scoring rules. Single-arm workcells load upstream MuJoCo models, a reset snapshot and the goal predicate for a fixed scene. Each task checks the submitted state or records the first successful action, depending on the practice profile. Official benchmark evaluations have their own distributions, horizons and trial counts.
 
 [**RoboUI Hands**](https://roboagentlab.github.io/blog/roboui/hand/) adds Revo 3 MT, Revo 3 MX and Sharpa W01. Its [task definitions, sensor assumptions and reproduction steps](hand/README.md) cover 30 hand cases and a separate ten-probe demonstration. These have their own [CSV](https://roboagentlab.github.io/blog/roboui/hand/cases.csv) and scoring rules.
 
@@ -85,3 +85,13 @@ The test suite compares arm motion, actuator controls and object state against n
 Keep `tasks.json` aligned with the runtime task picker. The static launcher and CSV use these IDs. Add panel names, source repositories and bilingual instructions to `web/blog/roboui/play/controls.js`. Keep a source revision and file hashes in `sources.json`, and include the corresponding notices in [credits.txt](../web/blog/roboui/credits.txt). Upstream components retain their respective licenses.
 
 For a smoke test, launch Lift a block, submit without input and check for 0/100. Retry with MOSS × Jev and the left arm. Pick CUBE_1, wait for the lift, switch to Skydive Touch to inspect the grasp and submit without releasing. Verify that the judge returns 100/100 and the JSON includes the interfaces in order. This checks the workcell and interface handoff. For a single-interface comparison, keep one UI selected for the whole round and record the agent separately.
+
+
+## CompoSuite
+
+[Try the Panda push task](https://roboagentlab.github.io/blog/roboui/play/?task=compo-panda-box-none-push&ui=sky&lang=en).
+CompoSuite combines four arms, four objects, four obstacle settings and
+four goals. A fixed reset uses seed 0 with the suite's OSC_POSE controller
+and Rethink gripper. The page shares models across tasks and loads only
+the assets for the current combination. See the [comparison and replay
+instructions](../scripts/roboui_qa/README.md#composuite).

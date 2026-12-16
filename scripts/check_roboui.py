@@ -98,16 +98,20 @@ def check(site):
     pairings = check_hands(hand)
     assert index.pickers == article.pickers
     tasks, panels = index.pickers["task"], index.pickers["ui"]
-    assert (len(tasks), len(panels)) == (334, 20)
+    assert (len(tasks), len(panels)) == (590, 20)
     catalog = json.loads((play / "catalog.js").read_text().removeprefix("export default ").strip().removesuffix(";"))
     single = {t["id"] for t in catalog["tasks"] if "native" in t}
-    assert len(single) == 286 and {t["id"] for t in catalog["tasks"]} == tasks
+    assert len(single) == 542 and {t["id"] for t in catalog["tasks"]} == tasks
     libero = [t for t in catalog["tasks"] if t.get("family") == "lib"]
     assert len(libero) == len({t["native"] for t in libero}) == 130
     assert all(t.get("rotation") and t["successMode"] == "terminal" for t in libero)
     suite = [t for t in catalog["tasks"] if t.get("family") == "suite"]
     assert len(suite) == len({t["native"] for t in suite}) == 11
     assert all(t.get("rotation") and t["successMode"] == "final" for t in suite)
+    compo = [t for t in catalog["tasks"] if t.get("family") == "compo"]
+    assert len(compo) == len({t["native"] for t in compo}) == 256
+    assert len({t["robot"] for t in compo}) == 4
+    assert all(t["rotation"] and t["maxSteps"] == 500 and t["seed"] == 0 for t in compo)
     zoo = [t for t in catalog["tasks"] if t.get("family") == "zoo"]
     assert len(zoo) == len({t["native"] for t in zoo}) == 12
     assert all(t.get("rotation") and t["successMode"] == "terminal" for t in zoo)
