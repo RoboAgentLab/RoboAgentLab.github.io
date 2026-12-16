@@ -23,8 +23,8 @@ export function guide(cfg,settings,details,t) {
     details.joints.map((a,i)=>a.replace(/^.*:A_|^A_|^R_right_|_joint$/g,'')+' ['+details.ranges[i].join(', ')+']°').join(' · '),
     xy?wristText(settings,details.bounds):nativeGuide(cfg,wrist,t)
   ]
-  if(piano)elements.push(t('两排音符分别是左右声部，彩色键标出下一音，橙色表示已压下。观察按键行程并释放后再重复。可通过手腕或食指曲线按键。食指预设只调屈曲，不移动手腕。双手联动时以右手显示读数，每个命令给两手相同的相对目标。切换左右手可以分别观察和控制。两边可独立完成，错键不清空进度。',
-    'The two rows show left and right parts. Colored keys indicate the next notes, orange keys are depressed. Check travel and release before repeating. Press with the wrist or index curve. The index preset only bends one joint. Linked mode displays right-hand readings and sends the same relative targets to both sides. Select either side for independent readings and control. Wrong notes do not erase progress.'))
+  if(piano)elements.push(t('两排音符分别是左右声部，彩色键标出下一音，橙色表示已压下。观察按键行程并释放后再重复。可通过手腕或食指曲线按键。食指预设只调屈曲，不移动手腕。双手联动时曲线取右手目标，各指读数分 L 左手和 R 右手，每个命令给两手相同的相对目标。切换左右手可以分别观察和控制。两边可独立完成，错键不清空进度。',
+    'The two rows show left and right parts. Colored keys indicate the next notes, orange keys are depressed. Check travel and release before repeating. Press with the wrist or index curve. The index preset only bends one joint. Linked mode shows right-hand targets and separate L/R loads. It sends the same relative targets to both sides. Select either side for independent readings and control. Wrong notes do not erase progress.'))
   else elements.push(t('原生上限 '+cfg.budget+' 步。当前每次操作执行 '+settings.steps+' 步，可修改步数或保持当前目标。等待期间暂停仿真。'+(cfg.suite==='shadow'?'非拇指的 J1 与 J0 由同一根肌腱驱动。':''),
     'Native budget '+cfg.budget+' steps. Commands currently run '+settings.steps+' step(s). Adjust this or hold the current targets. Simulation pauses between commands.'+(cfg.suite==='shadow'?' Non-thumb J1 and J0 share one tendon.':'')))
   if(mode==='vision')elements.push(t('仅视觉。根据画面和任务读数调整。','Vision only. Adjust using the scene and task indicators.'))

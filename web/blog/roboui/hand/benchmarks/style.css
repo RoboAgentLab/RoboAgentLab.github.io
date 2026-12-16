@@ -86,3 +86,18 @@
   .bench .pad .few{min-height:38px}
   .bench #camera{max-width:97%;flex-wrap:wrap}
 }
+.bench .pad.linked>header>strong,.bench .pad.linked>.squares,.bench .pad.linked>small,
+.bench .pad.linked>output,.bench .pad:not(.linked) .handhalf{display:none}
+.bench .pad .handhalf{display:grid;grid-template-columns:auto 1fr;align-items:center;
+  gap:1px 5px;padding:1px 4px;border-radius:4px;flex:1;
+  background:linear-gradient(to right,#216b69 calc(var(--gain)*100%),#2c4057 0)}
+.bench .handhalf strong{justify-self:end;font-size:11px}
+.bench .handhalf small{grid-column:1/-1;white-space:nowrap;justify-self:end}
+.bench .handhalf .few{grid-column:1/-1}
+.bench #view .pad.linked .handhalf .few{display:none}
+.bench #view .pad.linked{gap:3px}
+@media(min-width:1011px){.bench.dexjoco #digits{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:580px){
+  .bench #bodyCard:has(.pad.linked) #live{min-height:415px}
+  .bench #view .pad.linked{gap:2px}
+}

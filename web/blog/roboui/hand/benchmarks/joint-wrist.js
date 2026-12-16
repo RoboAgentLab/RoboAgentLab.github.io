@@ -7,7 +7,7 @@ export const nativeModes=['sliders','jog','keys','drag','pose','path']
 export function axisSpecs(cfg) {
   return cfg.hands[0].wrist.map(({id,axis,linear})=>({
     axis,unit:linear?'mm':'°',range:cfg.control[id].map((n,i)=>
-      (i?Math.floor:Math.ceil)(n*(linear?1000:180/Math.PI)*100+1e-7)/100)
+      (i?Math.floor:Math.ceil)(n*(linear?1000:180/Math.PI)*100+(i?1e-7:-1e-7))/100)
   }))
 }
 export function nativeGuide(cfg,mode,t) {

@@ -99,7 +99,7 @@ function grip() {
 function rendered(final) {
   studio.update(frame)
   judge(frame)
-  if(sensors)sensors.draw(hand(),baseline?.[side()])
+  if(sensors)sensors.draw(frame.hands,baseline,settings.side)
   if(final) {
     busy=false
     editor.set(hand().target,hand().measured)

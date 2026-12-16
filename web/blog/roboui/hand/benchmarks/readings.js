@@ -21,11 +21,12 @@ const fmt=x=>Math.abs(x)<.005?'0.00':x.toFixed(2)
 export class Readings {
   constructor(cfg,t) {
     this.t=t
-    this.piano=cfg.family==='piano'
+    this.vectors=['piano','dexjoco'].includes(cfg.family)
+    this.dual=cfg.hands.length===2
     const parent=document.getElementById('liveSensors')
     parent.replaceChildren()
     parent.className='tactileGrid'
-    const groups=[1,2,3,4,0]
+    const groups=cfg.hands[0].fingers?.slice()||[1,2,3,4,0]
     if(cfg.sensors?.some(s=>s.name.startsWith('palm')))groups.push(5)
     this.groups=groups.map(i=>{
       const row=node(parent,'article','','pad')
@@ -40,30 +41,60 @@ export class Readings {
         if(!name.startsWith(names[i]))continue
         channels.push({k,name,tick:node(body,'span')})
       }
-      if(this.piano)for(let k=0;k<3;k++)channels.push({k,name:'F'+'xyz'[k],tick:node(body,'span')})
+      if(this.vectors)for(let k=0;k<3;k++)channels.push({k,name:'F'+'xyz'[k],tick:node(body,'span')})
       const single=channels.length<=5
       body.classList.toggle('few',single)
       body.style.setProperty('--columns',single?1:Math.ceil(channels.length/3))
       const delta=node(row,'small')
       const note=node(row,'output')
-      return {i,amount,channels,delta,row,note,single}
+      const pair=this.dual?['L','R'].map(code=>{
+        const part=node(row,'div','','handhalf')
+        node(part,'b',code)
+        const value=node(part,'strong')
+        const diff=node(part,'small')
+        const axes=node(part,'div','','squares few')
+        const xyz=[0,1,2].map(()=>node(axes,'span'))
+        return {value,diff,xyz,part}
+      }):[]
+      return {i,amount,channels,delta,row,note,single,pair}
     })
     parent.style.setProperty('--pads',groups.length)
   }
-  draw({touch},base) {
+  draw(hands,baseline,side) {
+    const linked=this.dual&&side===2
+    const touch=hands[Math.min(side,hands.length-1)].touch
     if(!touch)return
     const t=this.t
-    for(const {i,amount,channels,delta,row,note,single} of this.groups) {
-      const n=touch.loads[i], change=n-(base?.[i]??n)
+    const deltaText=n=>'Δ '+(n>=.005?'+':'')+fmt(n)+' N'
+    for(const {i,amount,channels,delta,row,note,single,pair} of this.groups) {
+      row.classList.toggle('linked',linked)
+      if(linked) {
+        row.classList.toggle('loaded',hands.some(h=>h.touch.loads[i]>.005))
+        for(const [j,{value,diff,xyz,part}] of pair.entries()) {
+          const {loads,vectors}=hands[j].touch
+          value.textContent=fmt(loads[i])+' N'
+          diff.textContent=deltaText(loads[i]-(baseline?.[j]?.[i]??loads[i]))
+          part.style.setProperty('--gain',norm(loads[i]))
+          const components=vectors[i].map((v,k)=>{
+            const label='F'+'xyz'[k]+' '+fmt(v)
+            xyz[k].textContent=label
+            xyz[k].style.setProperty('--gain',norm(Math.abs(v)))
+            return label
+          })
+          part.title=components.join(' · ')+' N'
+        }
+        continue
+      }
+      const n=touch.loads[i], change=n-(baseline?.[side]?.[i]??n)
       amount.textContent=fmt(n)+' N'
-      delta.textContent='Δ '+(change>=.005?'+':'')+fmt(change)+' N'
+      delta.textContent=deltaText(change)
       row.classList.toggle('loaded',n>.005)
       const labels=[]
       for(const {tick,name,k} of channels) {
-        const v=this.piano?touch.vectors[i][k]:touch.values[k]
+        const v=this.vectors?touch.vectors[i][k]:touch.values[k]
         tick.style.setProperty('--gain',norm(Math.abs(v)))
         tick.title=name+'  '+fmt(v)+' N'
-        tick.textContent=single?(this.piano?name:name.slice(2,5))+' '+fmt(v):''
+        tick.textContent=single?(this.vectors?name:name.slice(2,5))+' '+fmt(v):''
         if(Math.abs(v)>.005)labels.push(tick.title)
       }
       note.textContent=labels.join(' · ')||t('无接触','No contact')

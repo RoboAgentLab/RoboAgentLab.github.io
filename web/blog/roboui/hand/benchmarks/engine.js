@@ -120,7 +120,7 @@ class GymHand {
     this.hand=cfg.hands[0]
     this.ranges=this.hand.order.map(i=>rangeDegrees(cfg.control[i]))
     this.axes=this.hand.wrist.map(({id,linear})=>cfg.control[id].map((v,j)=>
-      (j?Math.floor:Math.ceil)(v*(linear?1000:1/RAD)*100+1e-7)/100))
+      (j?Math.floor:Math.ceil)(v*(linear?1000:1/RAD)*100+(j?1e-7:-1e-7))/100))
     this.groups=cfg.sensors.map(({name})=>['th','ff','mf','rf','lf','pa'].indexOf(name.slice(0,2)))
   }
   read(){return (this.cfg.suite==='adroit'?adroit:shadow)(this.cfg,this.d)}
