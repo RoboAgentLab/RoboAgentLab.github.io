@@ -5109,6 +5109,36 @@
         "zoo-set-5ce5cd48243141e1",
         "zoo-set-648bc3b60ace2c1e"
       ]
+    },
+    {
+      "id": "hil-pick",
+      "family": "hil",
+      "native": "gym_hil/PandaPickCube-v0",
+      "suite": "gym-hil",
+      "robot": "Franka Panda · Robotiq 2F-85",
+      "source": "huggingface/gym-hil",
+      "sourceVersion": "0.1.14",
+      "hasGrip": true,
+      "seed": 42,
+      "runtime": "runtime-390",
+      "successMode": "terminal",
+      "maxSteps": 100,
+      "assets": []
+    },
+    {
+      "id": "hil-arrange",
+      "family": "hil",
+      "native": "gym_hil/PandaArrangeBoxes-v0",
+      "suite": "gym-hil",
+      "robot": "Franka Panda · Robotiq 2F-85",
+      "source": "huggingface/gym-hil",
+      "sourceVersion": "0.1.14",
+      "hasGrip": true,
+      "seed": 42,
+      "runtime": "runtime-390",
+      "successMode": "terminal",
+      "maxSteps": 100,
+      "assets": []
     }
   ],
   "files": {
@@ -6443,6 +6473,18 @@
     "zoo": {
       "bytes": 7837057,
       "sha256": "8933e46ffbd9ecff3ed0cdf8e5190eaf890746130872a1204e09e6cee21a4fab"
+    },
+    "hil-pick": {
+      "bytes": 7541,
+      "sha256": "c6455cf63c5a2423b6cbe5d8602c9ab27a9b3646f3b349fe4df4c52e74b8a997"
+    },
+    "hil-arrange": {
+      "bytes": 7947,
+      "sha256": "04b6a3eade50bee3cae438c0b9d1ba513297ca1c694216fc5bf42d6c88200409"
+    },
+    "hil": {
+      "bytes": 5638652,
+      "sha256": "41803c4ce406f308bd9b58aa5496bb59a45ddee6b08345adbf0c52aa99ae0c45"
     }
   }
 }

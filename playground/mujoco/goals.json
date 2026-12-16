@@ -1388,5 +1388,15 @@
     "en": "Put the bread in the pot. Move the pot to the red serving area. Close the drawer. Leave the stove off.",
     "zh": "把面包放进锅里。把锅移到红色上菜区。关好抽屉。关火。",
     "object": "bread"
+  },
+  "hil-pick": {
+    "en": "Raise the cube by more than 10 cm.",
+    "zh": "将方块抬高超过 10 厘米。",
+    "object": "block"
+  },
+  "hil-arrange": {
+    "en": "Match each of the five blocks to its colored target.",
+    "zh": "把五个方块分别移到同色目标上。",
+    "object": "block1"
   }
 }

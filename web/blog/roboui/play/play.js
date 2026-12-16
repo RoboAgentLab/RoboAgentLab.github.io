@@ -32,7 +32,7 @@ const suiteOf=k=>tasks.find(t=>t.id===k)?.family||'rp';
 const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
   fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue'],
   og:['OGBench','og-cube-single-1'],lib:['LIBERO','lib-spatial-01'],suite:['robosuite','suite-lift'],
-  zoo:['robosuite Task Zoo','zoo-tool']};
+  zoo:['robosuite Task Zoo','zoo-tool'],hil:['gym-hil','hil-pick']};
 if(!tasks.some(t=>t.id===selected))selected='lift';
 if(single(selected)&&isNative(ui))ui='sky';
 let engine, surface, enginePort, panelPort, lastPacket, status, latest;
@@ -356,10 +356,14 @@ function review(){
   textBlock(status.goal);
   if(taskOpt(selected).successMode==='once')textBlock(tr('RoboDesk records the first time the goal is reached during this attempt.','RoboDesk 在本轮内首次达到目标时即记录成功。'),'small');
   else if(taskOpt(selected).successMode==='pre')textBlock(tr('OGBench stops at the first successful pre-action check.','OGBench 每步动作开始前检查目标，首次成功时停止。'),'small');
-  else if(taskOpt(selected).successMode==='terminal')textBlock(tr('LIBERO ends when all goal conditions hold in the same step.','LIBERO 在所有目标条件同时成立时结束。'),'small');
+  else if(taskOpt(selected).successMode==='terminal')textBlock(tr('The task ends when all goal conditions hold in the same step.','所有目标条件同时成立时结束。'),'small');
   else if(single(selected))textBlock(tr('This fixed-layout practice uses the original task’s success condition at submission.','本次固定布局练习按提交时的状态检查原任务成功条件。'),'small');
   else textBlock(tr('Wait until the motion you want to score has settled. The native robo-panda judge checks the simulation when you confirm.',
     '等待动作完成再确认。robo-panda 的原生判定会在你确认时读取当前仿真状态。'),'small');
+  const max=taskOpt(selected).family==='hil'?taskOpt(selected).maxSteps:0;
+  if(max)textBlock(status.steps+tr(' control steps · ',' 个控制步 · ')+(status.steps>max?
+    tr('extended practice beyond the '+max+'-step limit','已超过原版 '+max+' 步，记为延长练习'):
+    tr('native limit of '+max,'原版上限 '+max+' 步')),'small');
   button(tr('Continue','继续操作'),closeDialog);
   button(tr('Score attempt','确认验收'),()=>{
     if(holding){return}
@@ -465,6 +469,12 @@ function instructions(p){
       if(selected.startsWith('suite-pick-place'))notes.push(tr('The objects in the second bin show the target compartments. After sorting, pull the gripper away.','按第二个箱子中的样品位置分拣。放好后移开夹爪。'));
       if(selected.startsWith('suite-nut-'))notes.push(tr('Grasp a nut by its tab, lower it over the matching peg and withdraw.','夹住螺母的把手，对准对应销钉放下，再移开夹爪。'));
       notes.push(tr('Click Finish while the goal is still satisfied.','保持任务目标成立时点击结束提交。'));
+    }else if(task.family==='hil'){
+      notes.push(tr('Use XYZ and the Robotiq gripper. The wrist orientation is fixed.','使用 XYZ 和 Robotiq 夹爪，腕部姿态固定。'));
+      notes.push(selected==='hil-pick'?
+        tr('Center the open pads on the cube, lower them around its sides and close before lifting.','将张开的指垫对准方块，下降至两侧，夹紧再抬起。'):
+        tr('Move each block to the center of the matching color. Distinguish the two shades of green.','将每块移至同色目标中心。注意区分深浅两种绿色。'));
+      notes.push(tr('One move may use several control steps. After 100 steps, this becomes extended practice. Click Finish when the arm stops on success.','一次操作会用多个控制步。超过 100 步为延长练习。成功停止后点击结束。'));
     }else if(task.family==='zoo'){
       if(['sky','touch'].includes(p.id))notes.push(tr('Use Rx, Ry and Rz for small orientation changes.','使用 Rx、Ry、Rz 微调姿态。'));
       if(['zoo-multi-0','zoo-multi-1','zoo-multi-5','zoo-multi-8'].includes(selected))notes.push(tr('The drawer opens during your first action. Start by opening the gripper and look at the new frame.','第一次操作时抽屉会自动打开。先开夹爪，重新观察。'));
@@ -542,7 +552,7 @@ function options(){
       const row=document.createElement('div');row.className='run';
       const link=document.createElement('a');link.href=caseURL(r.task,r.start,r.arm==='right'?'right':'left',r.lang||lang);link.target='_blank';link.rel='noopener';
       link.textContent=(taskOpt(r.task)?.title||r.task)+' · '+findPanel(r.start).name+(r.panels?.length>1?' +'+(r.panels.length-1):'');
-      const score=document.createElement('b');score.textContent=r.score+'/100';
+      const score=document.createElement('b');score.textContent=r.score+'/100'+(r.pastTimeLimit?tr(' · practice',' · 延长练习'):'');
       const time=document.createElement('time');time.textContent=new Date(r.date).toLocaleDateString();
       row.append(link,time,score);runs.append(row);
     }

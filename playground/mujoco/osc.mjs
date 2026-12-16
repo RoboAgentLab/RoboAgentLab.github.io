@@ -1,6 +1,7 @@
-// Operational-space pose controller for the Panda in LIBERO, robosuite and Task Zoo.
-// Index arrays are checked by the exporter. No IK teleport, mocap target,
-// state injection or success shortcut is used during a policy step.
+import {hilDriver} from './hil.mjs';
+// Panda Jacobian and operational-space inertia. LIBERO and robosuite use
+// an incremental pose controller. gym-hil supplies a separate setpoint
+// controller with coupled translation and orientation.
 function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
   const suite=cfg.family==='suite',zoo=cfg.family==='zoo';
   // Cabinet and stove joints may precede the arm. The exporter checks
@@ -39,7 +40,7 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
   }
   // Invert the small symmetric matrices with pivoting. At rank loss use
   // a spectral pseudoinverse, ignoring only singular values below rcond.
-  function pseudo(A,n,start){
+  function pseudo(A,n,start,rcond=1e-15){
     const B=matrix(n),U=matrix(n);
     for(let i=0;i<n;i++){
       U[i][i]=1;
@@ -63,10 +64,11 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
       }
       if(!changed)break;
     }
-    const cutoff=Math.max(...B.map((row,i)=>Math.abs(row[i])))*1e-15;
+    const cutoff=Math.max(...B.map((row,i)=>Math.abs(row[i])))*rcond;
     return U.map(u=>U.map(v=>u.reduce((s,x,i)=>s+(Math.abs(B[i][i])>cutoff?x*v[i]/B[i][i]:0),0)));
   }
-  function inverse(A,n=A.length,start=0){
+  function inverse(A,n=A.length,start=0,minDet=0){
+    let absDet=1;
     const B=matrix(n,2*n);
     let magnitude=0;
     for(let i=0;i<n;i++){
@@ -76,32 +78,37 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     for(let i=0;i<n;i++){
       let k=i;
       for(let j=i+1;j<n;j++)if(Math.abs(B[j][i])>Math.abs(B[k][i]))k=j;
-      if(Math.abs(B[k][i])<=magnitude*1e-12)return pseudo(A,n,start);
+      if(Math.abs(B[k][i])<=magnitude*1e-12)return pseudo(A,n,start,minDet ? .01 : 1e-15);
       if(k!==i)[B[k],B[i]]=[B[i],B[k]];
-      const den=B[i][i];
+      const den=B[i][i];absDet*=Math.abs(den);
       for(let j=i;j<2*n;j++)B[i][j]/=den;
       for(let r=0;r<n;r++)if(r!==i){
         const z=B[r][i];for(let j=i;j<2*n;j++)B[r][j]-=z*B[i][j];
       }
     }
-    return B.map(row=>row.subarray(n));
+    return absDet<minDet?pseudo(A,n,start,.01):B.map(row=>row.subarray(n));
   }
   const J=matrix(6,7),M=matrix(7),K=matrix(6);
   let goalRot,grip,firstHit,stoveOn,usedStove,policySteps,lastReward;
-  function control(goal,sign){
+  function inertia(){
     mj.mj_jacSite(m,d,jp,jr,ee);
     for(let i=0;i<3;i++){
       const j=i*m.nv+offset;
       J[i].set(jp.GetView().subarray(j,j+7));
       J[i+3].set(jr.GetView().subarray(j,j+7));
     }
-    const qM=d.qM,adr=m.dof_Madr,parent=m.dof_parentid,q=d.qpos.subarray(offset),v=d.qvel.subarray(offset);
+    const qM=d.qM,adr=m.dof_Madr,parent=m.dof_parentid;
     for(let i=0;i<7;i++){
       let k=adr[offset+i];
       for(let j=offset+i;j>=offset;j=parent[j])M[i][j-offset]=M[j-offset][i]=qM[k++];
     }
     const Minv=inverse(M),Y=J.map(r=>matVec(Minv,r));
     for(let i=0;i<6;i++)for(let j=0;j<=i;j++)K[i][j]=K[j][i]=dot(J[i],Y[j]);
+    return Y;
+  }
+  function control(goal,sign){
+    inertia();
+    const q=d.qpos.subarray(offset),v=d.qvel.subarray(offset);
     const err=tcp().map((x,i)=>goal[i]-x).concat(rotationError(goalRot,basis()));
     const F=err.map((e,i)=>cfg.kp[i]*e-cfg.kd[i]*dot(J[i],v));
     const wrench=matVec(inverse(K,3),F.slice(0,3)).concat(matVec(inverse(K,3,3),F.slice(3)));
@@ -256,10 +263,13 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     // Native bddl_base_domain evaluates before the next mj_forward.
     checkWarnings();
   }
+  const dispose=()=>{jp.delete();jr.delete();d.delete();m.delete()};
+  if(cfg.family==='hil')return hilDriver({mj,m,d,cfg,index,tcp,fingerIds,basis,objects,limit,distance,
+    inertia,J,K,dot,matVec,inverse,rotationError,checkWarnings,dispose});
   reset();
   return {cfg,m,d,index,reset,step,tcp,basis,rotateBy,rotationError,object,objects,opening,evaluate,
     fingerIds,get lastReward(){return lastReward},get stoveOn(){return stoveOn},get firstHit(){return firstHit},get gripCommand(){return (1+grip)*.5},
-    dispose(){jp.delete();jr.delete();d.delete();m.delete()}};
+    dispose};
 }
 
 export {oscDriver};

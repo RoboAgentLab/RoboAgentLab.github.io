@@ -98,10 +98,10 @@ def check(site):
     pairings = check_hands(hand)
     assert index.pickers == article.pickers
     tasks, panels = index.pickers["task"], index.pickers["ui"]
-    assert (len(tasks), len(panels)) == (326, 20)
+    assert (len(tasks), len(panels)) == (328, 20)
     catalog = json.loads((play / "catalog.js").read_text().removeprefix("export default ").strip().removesuffix(";"))
     single = {t["id"] for t in catalog["tasks"] if "native" in t}
-    assert len(single) == 278 and {t["id"] for t in catalog["tasks"]} == tasks
+    assert len(single) == 280 and {t["id"] for t in catalog["tasks"]} == tasks
     libero = [t for t in catalog["tasks"] if t.get("family") == "lib"]
     assert len(libero) == len({t["native"] for t in libero}) == 130
     assert all(t.get("rotation") and t["successMode"] == "terminal" for t in libero)
@@ -111,6 +111,10 @@ def check(site):
     zoo = [t for t in catalog["tasks"] if t.get("family") == "zoo"]
     assert len(zoo) == len({t["native"] for t in zoo}) == 12
     assert all(t.get("rotation") and t["successMode"] == "terminal" for t in zoo)
+    hil = [t for t in catalog["tasks"] if t.get("family") == "hil"]
+    assert {t["id"] for t in hil} == {"hil-pick", "hil-arrange"}
+    assert all(t["maxSteps"] == 100 and not t.get("rotation") for t in hil)
+    assert all(t["runtime"] == "runtime-390" for t in hil + suite)
     for key in catalog["hashes"]:
         assert (play / "worlds" / (key + ".pack")).is_file()
     for page in (index, article, app, hand):

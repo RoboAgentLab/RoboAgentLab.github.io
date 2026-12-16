@@ -18,6 +18,11 @@ function drawWorld(T,sim){
     home.distance=(loc[2]-table-.09)/Math.max(.2,z[2]);
     for(let i=0;i<3;i++)center[i]=loc[i]-home.distance*z[i];
   }
+  if(family==='hil'){
+    const multi=cfg.id==='hil-arrange';
+    center.splice(0,3,...(multi?[.4,0,.083]:[.48,0,.06]));
+    Object.assign(home,{yaw:multi?0:29,pitch:multi?-60:-32,distance:multi?1.2:.56});
+  }
   if(family==='zoo'){
     center[0]=-.042;center[1]=cfg.rule.kind==='drawer'?.05:-.032;center[2]=.988;
     Object.assign(home,{yaw:14,pitch:-50,distance:.963});

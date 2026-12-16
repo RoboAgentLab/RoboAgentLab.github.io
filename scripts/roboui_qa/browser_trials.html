@@ -16,7 +16,7 @@
 <script type="module">
 import catalog from './play/catalog.js';
 const family = new URL(location.href).searchParams.get('family') || 'suite';
-const [name, physics] = {suite:['robosuite','3.9.0'],zoo:['zoo','3.3.8']}[family];
+const [name, physics] = {suite:['robosuite','3.9.0'],zoo:['zoo','3.3.8'],hil:['hil','3.9.0']}[family];
 const moves = await (await fetch(name + '_waypoints.json')).json();
 const runs = [], rows = [], cache = new Map();
 const tasks = catalog.tasks.filter(t => t.family === family);
@@ -62,9 +62,11 @@ async function test(task, frame) {
     };
     const n = await act({type:'jog',mm:[0,24,0]});
     const mm = 1000 * dist(n.xyz,orig);
-    const rot = await act({type:'jog',deg:[0,0,10]});
+    const rot = task.rotation ? await act({type:'jog',deg:[0,0,10]}) : null;
     const grip = await act({type:'grip',opening:0});
-    assert(mm > 12 && grip.opening < .36 && dist(rot.basis[0],n.basis[0]) > .05, 'Control failed');
+    assert(mm > 12 && grip.opening < .36, 'Control failed');
+    if (rot) assert(dist(rot.basis[0],n.basis[0]) > .05, 'Rotation failed');
+    else assert(!state.frame.controls.rotation, 'Unexpected rotation');
     assert(state.frame.rgb.startsWith('data:image') && state.frame.images.wrist.length > 640, 'Missing RGB');
     const reset = async () => (await call('reset',{panel})).data.state;
     state = await reset();

@@ -63,8 +63,8 @@ function description(){
 function cameraFor(name){
   const close=name==='arm',w=close?384:720,h=close?256:480;
   const cam=new T.PerspectiveCamera(close?68:41,w/h,.002,6);
-  if(close&&usesOSC()){
-    const k=sim.index(7,'robot0_eye_in_hand');
+  if(close&&(usesOSC()||cfg.family==='hil')){
+    const k=cfg.family==='hil'?cfg.wrist:sim.index(7,'robot0_eye_in_hand');
     const R=d.cam_xmat,base=9*k,axis=i=>new T.Vector3(R[base+i],R[base+i+3],R[base+i+6]);
     cam.position.set(...read3(d.cam_xpos,k));cam.up.copy(axis(1));
     cam.fov=m.cam_fovy[k];cam.updateProjectionMatrix();
@@ -146,6 +146,33 @@ async function moveTogether(commands){
   let goal=cmd.xyz?tuple(cmd.xyz,4):from;
   if(cmd.mm)goal=tuple(cmd.mm,150).map((x,i)=>goal[i]+x/1000);
   if(cmd.opening!==undefined&&cfg.hasGrip)openingTarget=clipped(cmd.opening,0,1);
+  if(cfg.family==='hil'){
+    const completed=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
+    const outside=tr('Cube outside the workspace. Reset to try again.','方块超出工作区，请重置。');
+    if(sim.firstHit||sim.out){lastMessage=sim.firstHit?completed:outside;return}
+    const actions=[],penalties=[];
+    // A gripper-only command holds the previous mocap target. Cartesian
+    // moves use the same normalized increments as the native EE wrapper.
+    const target=goal.map((x,i)=>cmd.xyz||cmd.mm?clamp(x,cfg.low[i],cfg.high[i]):d.mocap_pos[i]);
+    const delta=target.map((x,i)=>x-d.mocap_pos[i]);
+    const ticks=Math.ceil(Math.max(...delta.map((x,i)=>Math.abs(x)/cfg.scale[i])));
+    stats.moves++;
+    for(let i=0;i<ticks+6;i++){
+      const a=target.map((x,j)=>Math.fround(clamp((x-d.mocap_pos[j])/cfg.scale[j]/Math.max(1,ticks-i),-1,1)));
+      a.push(Math.fround(clamp(1+sim.gripCommand-openingTarget,0,2)));
+      sim.step(a);stats.steps++;actions.push(a);penalties.push(sim.penalty);
+      if(sim.firstHit||sim.out)break;
+      if(i>=ticks+2&&distance(position(),target)<.0016&&(cmd.opening===undefined||i>=4))break;
+    }
+    const reached=position();
+    if(sim.firstHit)lastMessage=completed;
+    else if(sim.out)lastMessage=outside;
+    else if(distance(goal,reached)>.014)lastMessage=tr('Motion limited by contact or reach.','接触或工作空间限制了移动。');
+    else if(sim.horizon)lastMessage=tr('Extended practice · native time limit reached.','已达到原版步数上限，进入延长练习。');
+    latestPath.push({step:stats.moves,arms:{arm:reached}});
+    stats.inputs.push({xyz:goal,opening:openingTarget,steps:actions.length,actions,penalties});
+    return;
+  }
   if(usesOSC()){
     const completed=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
     if(sim.firstHit){lastMessage=completed;return}
@@ -281,7 +308,7 @@ async function moveTogether(commands){
   stats.inputs.push({xyz:goal,opening:openingTarget,steps:count});
 }
 function verdict(){
-  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',ok=og?!!sim.firstHit:v.success;
+  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',hil=cfg.family==='hil',ok=(og||hil)?!!sim.firstHit:v.success;
   const scale=v.unit==='m'?1000:180/Math.PI,unit=v.unit==='m'?' mm':'°';
   const termSummary=v.terms?.map(x=>x.op+'('+[x.argument,x.destination].filter((s,i,all)=>all.indexOf(s)===i).join(', ')+') '+(x.met?'✓':'✗')).join(' · ');
   const gap=termSummary||(v.error*scale).toFixed(2)+unit+(v.strict?' < ':' ≤ ')+(v.tolerance*scale).toFixed(2)+unit;
@@ -297,10 +324,14 @@ function verdict(){
     tr('The required contact or alignment was not maintained.','未满足接触或对齐条件。'):
     tr('Goal error','目标误差')+' '+(v.error*scale).toFixed(2)+unit+tr(' · required ',' · 要求 ')+
       (v.strict?'< ':'≤ ')+(v.tolerance*scale).toFixed(2)+unit;
-  return {score:ok?100:0,reason,moves:stats.moves,seconds:Math.round((performance.now()-stats.started)/1000),
+  const extended=hil&&stats.steps>cfg.maxSteps;
+  const result=hil&&sim.out&&!ok?tr('Cube outside the workspace.','方块超出工作区。'):reason;
+  return {score:ok?100:0,reason:extended?tr('Extended practice · ','延长练习 · ')+result:result,moves:stats.moves,seconds:Math.round((performance.now()-stats.started)/1000),
     suite:task.suite,native:cfg.native,seed:cfg.seed,sourceVersion:cfg.sourceVersion,physics:mj.mj_versionString(),
     simulationSeconds:d.time-cfg.time,environmentSteps:stats.steps,judgeVersion:'browser-predicate-v1',
-    ...(cfg.family==='zoo'?{lastReward:sim.lastReward}:{}),
+    ...(cfg.family==='zoo'||hil?{lastReward:sim.lastReward}:{}),
+    ...(hil?{nativeTimeLimit:cfg.maxSteps,pastTimeLimit:extended,truncated:sim.horizon,
+      withinLimitSuccess:ok&&!extended}:{}),
     check:{...v,criterion,target:cfg.target,mode:task.successMode||'final'},inputs:stats.inputs};
 }
 async function handle(req){

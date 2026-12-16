@@ -156,7 +156,7 @@ def build_worlds(source, target):
     runtime = gzip.compress(struct.pack("<I", len(header)) + header + raw[4+n:4+n+length], mtime=0)
     (out / "runtime.pack").write_bytes(runtime)
     hashes["runtime"] = hashlib.sha256(runtime).hexdigest()
-    # robosuite 1.5.2 scenes were validated on 3.9. Only fetch that runtime
+    # robosuite 1.5.2 and gym-hil scenes use 3.9. Only fetch that runtime
     # for those profiles. Keep the original 3.3.8 engine for other suites.
     vendor = source / "vendor/mujoco-3.9.0"
     binaries = {}
@@ -310,6 +310,7 @@ def assemble(root: Path, out: Path):
     world = swap(world, "import {deskDriver} from './desk.mjs';", (source / "mujoco/desk.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {ogDriver} from './og.mjs';", (source / "mujoco/og.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {oscDriver} from './osc.mjs';", (source / "mujoco/osc.mjs").read_text(encoding="utf-8"))
+    world = swap(world, "import {hilDriver} from './hil.mjs';", (source / "mujoco/hil.mjs").read_text(encoding="utf-8"))
     shell = ('<!doctype html><html lang="en"><head><meta charset="utf-8">' + engine_tag + NOTICE +
              '<title>MuJoCo</title></head><body><script type="module">\n' +
              common + world + '\n</script></body></html>')

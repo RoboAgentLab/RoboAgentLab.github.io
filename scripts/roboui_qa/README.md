@@ -59,3 +59,23 @@ Each trial replays the entire sequence of native actions. A contact can begin at
 A switch can finish a kitchen task on a step whose reward is still zero. The upstream environment computes the reward before updating the switch. It computes task success afterwards. The browser scores the success predicate and records the last raw reward in the export.
 
 The tool task scores contact and proximity of the cube and pot. Its demonstration picks up the cube directly. No tool-use claim is implied.
+
+## gym-hil 0.1.14
+
+Use gym-hil 0.1.14 with MuJoCo 3.8.1, NumPy and Pillow. Play uses the pinned MuJoCo 3.9.0 WASM engine. The two four-channel wrappers use XYZ increments and a Robotiq gripper command. The Base variants use the same scenes and do not add tasks.
+
+```sh
+qa=$(mktemp -d)
+export PYTHONPATH="$PWD/scripts:$PYTHONPATH"
+python scripts/export_roboui_hil.py --snapshots "$qa/models" --traces "$qa/traces" --out "$qa/packed"
+python scripts/roboui_qa/hil_checks.py --fixtures "$qa/traces"
+node scripts/check_roboui_hil.mjs "$qa/traces"
+```
+
+Copy `hil_waypoints.json` alongside the test page in the loopback setup above. Open [the gym-hil check](http://127.0.0.1:18747/browser_trials.html?family=hil), download the commands and run the following check. The same check accepts a single exported Play attempt with at least one move.
+
+```sh
+python scripts/roboui_qa/hil_checks.py --replay ~/Downloads/hil-trials.json
+```
+
+The replay uses the registered wrapper through its 100th control step. Any remaining actions continue on the same state below TimeLimit for practice. The export keeps `pastTimeLimit` and `withinLimitSuccess` separate. The five-box example exceeds the original budget. This check uses the upstream sparse reward and verifies the gripper penalty separately.
