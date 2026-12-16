@@ -1,0 +1,9 @@
+/* Native controls sit directly beneath the shared task bar. */
+header, #panelSwitch { display: none !important }
+html body main { height: 100dvh !important }
+#field .state {padding: 9px 14px; border-radius: 999px}
+body .guide { font-size: 12px; text-align: center }
+@media (max-width:740px) {
+  #field .state {display:none}
+  .guide {display:none!important}
+}

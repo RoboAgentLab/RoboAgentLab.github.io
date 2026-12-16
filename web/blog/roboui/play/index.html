@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#132725">
+  <meta name="description" content="Control two simulated Panda arms in your browser. Try 20 robot interfaces on the same 48 manipulation tasks and copy a task-specific prompt for Skydive.">
+  <meta property="og:image" content="https://roboagentlab.github.io/blog/roboui/sort.png">
+  <link rel="icon" href="../../../assets/logo.png">
+  <link rel="stylesheet" href="play.css">
+  <title>RoboUI Playground · RoboAgentLab</title>
+  <script type="module" src="play.js"></script>
+</head>
+<body>
+<header id="toolbar">
+  <div class="primary-row">
+    <a href="../" class="brand" id="back" title="Back to the article" aria-label="Back to the article">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      <img src="../../../assets/logo.png" width="25" height="25" alt=""><strong>RoboUI</strong>
+    </a>
+    <div class="pickers">
+      <label><span data-zh="任务">Task</span><select id="task" aria-label="Task" disabled><option>Loading…</option></select></label>
+      <label><span>RoboUI</span><select id="panel" aria-label="RoboUI" disabled></select></label>
+      <label id="hand" hidden><span data-zh="操作臂">Arm</span><select id="side" aria-label="Arm" disabled>
+        <option value="left" data-zh="左臂">Left</option><option value="right" data-zh="右臂">Right</option>
+      </select></label>
+    </div>
+    <div class="tools">
+      <div class="copy-group">
+        <button id="copy" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h9"/></svg><span data-zh="复制 Prompt">Copy prompt</span></button>
+        <button id="inspect" aria-label="Preview Skydive prompt" title="Preview Skydive prompt" disabled><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <button class="minor" id="reset" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg><span data-zh="重置">Reset</span></button>
+      <button id="finish" disabled data-zh="结束并验收">Finish</button>
+      <button id="more" aria-label="Results and options" title="Results and options"><svg viewBox="0 0 24 24" class="dots"><circle cx="5" cy="12" r="1.05"/><circle cx="12" cy="12" r="1.05"/><circle cx="19" cy="12" r="1.05"/></svg></button>
+    </div>
+  </div>
+  <div class="context">
+    <span id="phase" data-zh="加载中">Loading</span>
+    <button id="goal" disabled data-zh="正在初始化 MuJoCo…">Starting MuJoCo…</button>
+    <span id="moves"></span>
+    <button class="minor" id="guide" disabled data-zh="操作说明">Controls</button>
+    <button class="minor" id="language">中文</button>
+  </div>
+</header>
+<main id="stage" aria-label="Robot simulation">
+  <div id="workspace"></div>
+  <div id="loader" role="status"><div class="loading-icon"></div><strong data-zh="正在准备双臂工作台">Preparing the workcell</strong><small data-zh="首次载入约 11 MB，仿真在本页运行。">First load is about 11 MB. Physics runs in this tab.</small>
+    <div id="recovery" hidden><button id="retry" data-zh="重试">Retry</button> <button id="restore" data-zh="切回原生 XYZ">Use Panda XYZ</button></div>
+  </div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</main>
+<dialog id="dialog" aria-labelledby="dtitle">
+  <div class="inside">
+    <div class="eyebrow"><span id="eyebrow"></span><button id="dismiss" aria-label="Close">×</button></div>
+    <h1 id="dtitle"></h1>
+    <div id="body"></div>
+    <div id="buttons"></div>
+  </div>
+</dialog>
+<noscript>This simulation needs JavaScript, WebAssembly and WebGL.</noscript>
+</body>
+</html>

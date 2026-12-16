@@ -1,0 +1,3374 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #192333;
+  --mid: #435065;
+  --muted: #748196;
+  --line: #e0e6ee;
+  --accent: #2565ee;
+  --tint: #edf4ff;
+  --gap: clamp(14px, 2vh, 22px);
+  --edge: clamp(16px, 2vw, 36px);
+  --bar: clamp(62px, 8.1vh, 76px);
+  --pad: clamp(16px, 1.52vw, 25px);
+  --control: clamp(28px, 3.6vh, 36px);
+  --numeric: 'SFMono-Regular', 'Menlo', Consolas, monospace;
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  background: #f3f6fa;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h2,
+h3,
+p,
+button,
+input,
+dialog {
+  margin: 0;
+  padding: 0;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+input {
+  color: inherit;
+  font: inherit;
+  outline-offset: 3px;
+}
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+button,
+h2,
+h3,
+.row,
+.brand,
+.model,
+.segmented,
+.cam-tag,
+nav,
+.topbar,
+.scene-header,
+.toolbar,
+.inset-tag {
+  display: flex;
+  align-items: center;
+}
+button {
+  justify-content: center;
+  gap: 7px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  background: none;
+  white-space: nowrap;
+  border-radius: 8px;
+  touch-action: manipulation;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #438aff;
+}
+button:disabled {
+  pointer-events: none;
+  opacity: 0.46;
+}
+button:active:not(:disabled) {
+  filter: brightness(0.96);
+}
+svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  display: block;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.topbar {
+  height: var(--bar);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 var(--edge);
+}
+.brand {
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  gap: 8px;
+  padding: 8px 0;
+}
+.brand:hover {
+  color: var(--accent);
+}
+.brand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.brand-star {
+  margin-left: -3px;
+}
+nav {
+  margin-left: auto;
+  gap: 12px;
+}
+nav button {
+  padding: 0 15px;
+  height: 37px;
+}
+nav .flat {
+  padding: 0 9px;
+}
+.base,
+.flat {
+  color: #334157;
+}
+.base {
+  background: white;
+  border-color: #d8dfe8;
+  box-shadow: 0 1px 2px #0b20350a;
+}
+.flat:hover,
+.base:hover,
+.pair button:hover,
+.nudge:hover {
+  color: var(--accent);
+  background: #f0f6ff;
+  border-color: #bbd3ff;
+}
+.flat:hover {
+  border-color: transparent;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(362px, 30.4vw, 490px);
+  gap: var(--gap);
+  height: calc(100dvh - var(--bar));
+  min-height: 648px;
+  padding: var(--gap) var(--edge);
+}
+.visual-column,
+.control-column {
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  gap: var(--gap);
+}
+.visual-column {
+  grid-template-rows: 1fr clamp(216px, 29.6vh, 335px);
+}
+.control-column {
+  --compact: clamp(55px, 7.4vh, 78px);
+  grid-template-rows: 1.36fr 1fr;
+}
+.panel {
+  min-height: 0;
+  min-width: 0;
+  background: var(--paper);
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow:
+    0 2px 5px #1a355105,
+    0 1px 2px #1a355104;
+}
+.scene {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+.viewport {
+  border-radius: 0 0 14px 14px;
+}
+.scene-header {
+  height: clamp(52px, 6.6vh, 66px);
+  padding: 0 var(--pad);
+  flex-shrink: 0;
+  gap: 14px;
+}
+.scene-header h2 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #364256;
+  gap: 14px;
+}
+.scene-header h2:before {
+  content: '';
+  width: 1px;
+  height: 15px;
+  background: var(--line);
+}
+.model {
+  margin-left: auto;
+  color: #65748b;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.viewport {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  overflow: hidden;
+  background: #d1dce7;
+  min-height: 0;
+  --inset: clamp(13px, 1.32vw, 22px);
+}
+.viewport:fullscreen,
+.viewport.fullview {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: 100vw;
+  height: 100dvh;
+}
+#mainView,
+.fault {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.orbit-control {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.orbit-control:active {
+  cursor: grabbing;
+}
+.cam-tag,
+.toolbar {
+  position: absolute;
+  user-select: none;
+}
+.cam-tag {
+  background: #142134ae;
+  color: white;
+  backdrop-filter: blur(10px);
+}
+.cam-tag {
+  left: var(--inset);
+  top: var(--inset);
+  height: 32px;
+  padding: 0 11px;
+  gap: 8px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.cam-tag b {
+  font-weight: 500;
+}
+.cam-tag svg {
+  width: 16px;
+  height: 16px;
+}
+.toolbar {
+  bottom: var(--inset);
+  right: var(--inset);
+  gap: 1px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #ffffffed;
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 2px 8px #15263718,
+    0 1px 2px #00000010;
+}
+.toolbar button {
+  width: 33px;
+  height: 31px;
+  color: #394961;
+  border-radius: 7px;
+}
+.toolbar button:hover,
+.toolbar button[aria-pressed='true'] {
+  background: #e6efff;
+  color: var(--accent);
+}
+.toolbar em {
+  width: 1px;
+  height: 16px;
+  background: #d4dce6;
+  margin: 0 3px;
+}
+.fault {
+  background: #e7ecf3;
+  color: var(--mid);
+  padding: 10%;
+  text-align: center;
+  z-index: 3;
+}
+.pose,
+.joints,
+.cartesian {
+  padding: 0 var(--pad);
+}
+.row {
+  justify-content: space-between;
+}
+.head {
+  flex-shrink: 0;
+  height: clamp(51px, 6.9vh, 76px);
+}
+h2 {
+  display: flex;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+  gap: 9px;
+}
+h2 svg {
+  color: var(--accent);
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.9;
+}
+h3 {
+  font-size: 14px;
+  color: #414e62;
+  font-weight: 550;
+  gap: 7px;
+}
+.pose {
+  display: flex;
+  flex-direction: column;
+}
+.pose .head {
+  justify-content: flex-start;
+  height: 21%;
+}
+.aux {
+  margin-left: 13px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 450;
+}
+#copyPose,
+#copyCode {
+  margin-left: auto;
+  color: #5c6d83;
+  font-size: 13px;
+  gap: 6px;
+  border-radius: 6px;
+  height: 28px;
+  padding: 0 4px;
+}
+#copyPose:hover,
+#copyCode:hover {
+  color: var(--accent);
+}
+#copyPose svg,
+#copyCode svg {
+  width: 15px;
+  height: 15px;
+}
+.readings {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0 0 clamp(8px, 1.2vh, 14px);
+  align-items: center;
+}
+.reading {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(8px, 1.05vw, 19px);
+  line-height: 1.24;
+}
+.reading:nth-child(3n + 1) {
+  border: 0;
+  padding-left: 0;
+}
+.axis0 {
+  --axis: #e35450;
+}
+.axis1 {
+  --axis: #099d76;
+}
+.axis2 {
+  --axis: #276bee;
+}
+.reading label,
+.pair span {
+  font-family: var(--numeric);
+  font-weight: 600;
+  color: var(--axis);
+}
+.reading label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 3px;
+  line-height: 1.2;
+}
+.reading strong {
+  font: 550 clamp(15px, 1.23vw, 21px) / 1.2 var(--numeric);
+  letter-spacing: -0.045em;
+  color: #202d42;
+}
+.reading small,
+#width small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #7d899b;
+  margin-left: 5px;
+}
+.joints,
+.cartesian {
+  display: flex;
+  flex-direction: column;
+}
+.joints .head,
+.cartesian .head {
+  border-bottom: 1px solid #e9edf2;
+}
+/* Size the step controls against their own panel in either layout. */
+.joints,
+.cartesian {
+  container-type: inline-size;
+}
+.motion > .row,
+.joints .head {
+  gap: 10px;
+}
+.step {
+  --step-height: clamp(29px, 3.8dvh, 36px);
+  flex: 1;
+  max-width: 600px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto repeat(6, minmax(0, 1fr)) clamp(80px, 22cqi, 98px);
+  gap: clamp(4px, 1.35cqi, 8px);
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.step > span {
+  font-size: 12px;
+  font-weight: 400;
+  color: #65748b;
+}
+.step button,
+.step-field {
+  height: var(--step-height);
+  border-radius: 7px;
+  border: 1px solid #dce3ed;
+  background: #f8fafd;
+  color: #35465f;
+}
+.step button:hover,
+.step-field:hover {
+  border-color: #9dbbf6;
+  color: var(--accent);
+}
+.step button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  font-weight: 600;
+}
+.step-field {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: white;
+  padding: 0 6px;
+  cursor: text;
+}
+.step-field input {
+  background: none;
+  border: 0;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  text-align: right;
+}
+.step-field svg {
+  width: 13px;
+  height: 13px;
+  color: #7587a0;
+}
+.step-field:focus-within svg,
+.step-field.custom svg {
+  display: none;
+}
+.step-field span {
+  font-size: 12px;
+  color: #687992;
+}
+.step-field.custom,
+.step-field:focus-within {
+  color: #174ec3;
+  border-color: var(--accent);
+  background: var(--tint);
+}
+.step-field:focus-within {
+  box-shadow: 0 0 0 2px #2565ee22;
+}
+@container (max-width: 490px) {
+  #buttons .joints:not(.closed) .head {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 0;
+    gap: 6px;
+  }
+  .joints .step {
+    flex: none;
+  }
+}
+@container (max-width: 355px) {
+  .motion > .row {
+    gap: 6px;
+  }
+  .step {
+    gap: 3px;
+    font-size: 12px;
+    grid-template-columns: auto repeat(6, minmax(0, 1fr)) 66px;
+  }
+  .step-field svg {
+    display: none;
+  }
+  .step-field {
+    padding: 0 5px 0 2px;
+    gap: 1px;
+  }
+}
+@container (max-width: 306px) {
+  .motion .step > span {
+    display: none;
+  }
+  .motion .step {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) 66px;
+  }
+}
+#joints {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  flex: 1;
+  gap: 0;
+  padding: clamp(5px, 1vh, 14px) 0 clamp(9px, 1.6vh, 20px);
+}
+.joint {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 26px 1fr 70px var(--control) var(--control);
+  gap: 9px;
+}
+.joint > label {
+  font: 600 14px var(--numeric);
+  color: #344157;
+}
+input[type='range'] {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  width: 100%;
+  min-width: 0;
+  height: 22px;
+  border: 0;
+  background: transparent;
+  --fill: linear-gradient(to right, #4b87fb 0 var(--value), #e3e9f1 var(--value) 100%);
+  touch-action: none;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  background: var(--fill);
+  height: 5px;
+  border-radius: 5px;
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #3172f4;
+  height: 14px;
+  width: 14px;
+  margin-top: -4.5px;
+  box-shadow: 0 1px 4px #1961ea24;
+  transition: box-shadow 0.1s;
+}
+input[type='range']:hover::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px #2565ee19;
+}
+input[type='range']::-moz-range-track {
+  background: var(--fill);
+  height: 5px;
+  border-radius: 5px;
+}
+input[type='range']::-moz-range-thumb {
+  background: white;
+  border: 2px solid #3172f4;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+}
+.angle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: -3px;
+  margin-right: 3px;
+  font: 500 14px var(--numeric);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  height: 29px;
+  color: #2b374b;
+}
+.angle input {
+  border: 0;
+  width: 100%;
+  min-width: 0;
+  text-align: right;
+  background: none;
+  outline: none;
+}
+.angle:focus-within {
+  background: #f5f8ff;
+  border-color: var(--accent);
+}
+.nudge {
+  border-radius: 7px;
+  width: var(--control);
+  height: var(--control);
+  background: #f8fafc;
+  border: 1px solid #dfe5ee;
+  color: #31415a;
+}
+.nudge svg,
+.pair svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+.segmented {
+  padding: 3px;
+  background: #f0f3f8;
+  border-radius: 8px;
+  gap: 2px;
+}
+.segmented button {
+  font-size: 12px;
+  height: 25px;
+  padding: 0 11px;
+  color: #6a788d;
+  border-radius: 6px;
+}
+.segmented button[aria-pressed='true'] {
+  color: var(--accent);
+  background: white;
+  box-shadow: 0 1px 3px #11273d1a;
+  font-weight: 600;
+}
+.motion {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(5px, 1.1vh, 16px);
+}
+#trans {
+  margin-top: 4px;
+}
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 0.85vw, 16px);
+}
+.pair {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr 1fr;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  overflow: hidden;
+  height: clamp(33px, 4.5vh, 49px);
+  background: #fafbfd;
+}
+.pair span {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  user-select: none;
+}
+.pair button {
+  height: 100%;
+  color: #334158;
+  border-radius: 0;
+  background: white;
+  border: 0;
+}
+.pair button:first-child {
+  border-right: 1px solid #e9edf2;
+}
+.pair button:last-child {
+  border-left: 1px solid #e9edf2;
+}
+.grip {
+  margin-top: 0;
+  border-top: 1px solid #e7ebf1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(6px, 1.3vh, 17px);
+  height: 34%;
+  padding-bottom: 3px;
+}
+#width {
+  margin-left: auto;
+  color: #293750;
+  font: 500 14px var(--numeric);
+}
+#width small {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.grip h3 svg {
+  color: var(--accent);
+  width: 19px;
+  height: 19px;
+}
+.grip-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.grip-controls .nudge {
+  flex: none;
+}
+.grip-controls .base {
+  font-size: 13px;
+  padding: 0 12px;
+  height: var(--control);
+  border-radius: 7px;
+}
+#toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #172439e8;
+  color: white;
+  padding: 10px 18px;
+  box-shadow: 0 3px 14px #0e192722;
+  border-radius: 9px;
+  z-index: 50;
+  pointer-events: none;
+}
+dialog {
+  border: 0;
+  border-radius: 16px;
+  width: min(540px, 92vw);
+  margin: auto;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 14px 70px #09172c32;
+  max-height: 90dvh;
+}
+dialog::backdrop {
+  background: #16253e50;
+  backdrop-filter: blur(3px);
+}
+dialog .head {
+  height: 62px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 22px;
+}
+#dismiss {
+  width: 30px;
+  height: 30px;
+  margin-right: -5px;
+}
+.docs-body {
+  padding: 19px 22px 22px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mid);
+}
+.docs-body p {
+  margin: 13px 0;
+}
+pre,
+code {
+  font: 12px/1.72 var(--numeric);
+}
+code {
+  color: #195ae4;
+}
+pre {
+  margin: 0;
+  border-radius: 10px;
+  background: #142239;
+  color: #e1edff;
+  padding: 15px 16px;
+  overflow: auto;
+}
+.note {
+  background: #f2f5f9;
+  padding: 10px 13px;
+  color: #63718a;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+/* Both camera planes are independent grid cells with stable bounds. */
+.lower-deck {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(325px, 1fr);
+  gap: var(--gap);
+}
+.wrist-panel {
+  position: relative;
+  isolation: isolate;
+  background: #c9d4de;
+  --inset: 14px;
+}
+#wristView {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.swap-cam {
+  position: absolute;
+  right: var(--inset);
+  top: var(--inset);
+  width: 32px;
+  height: 32px;
+  background: #142134ae;
+  color: white;
+  backdrop-filter: blur(10px);
+}
+.swap-cam:hover {
+  background: var(--accent);
+}
+.scene-header {
+  position: relative;
+  z-index: 3;
+}
+.scene-choice {
+  padding: 0 10px;
+  height: 33px;
+  color: #1959d8;
+  gap: 7px;
+  background: #edf4ff;
+  border-color: #d9e7ff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.scene-choice svg:last-child {
+  width: 15px;
+  height: 15px;
+  margin-left: 3px;
+}
+.scene-choice:hover,
+.scene-choice[aria-expanded='true'] {
+  border-color: #84adf3;
+}
+.scene-list {
+  position: absolute;
+  left: var(--pad);
+  top: calc(100% - 5px);
+  width: min(300px, 90%);
+  padding: 6px;
+  background: white;
+  border: 1px solid #dae3ef;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px #0e253e26;
+  z-index: 5;
+}
+.scene-list button {
+  width: 100%;
+  font-size: 14px;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 0;
+}
+.scene-list small {
+  color: var(--muted);
+  margin-left: auto;
+  font-size: 12px;
+}
+.scene-list button svg {
+  visibility: hidden;
+}
+.scene-list button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--accent);
+}
+.scene-list button[aria-pressed='true'] svg {
+  visibility: visible;
+}
+.scene-list button:hover {
+  background: #f1f5fc;
+}
+.model {
+  font: 500 12px var(--numeric);
+  color: #6e7e95;
+}
+.eye {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  margin-left: -4px;
+}
+.eye svg {
+  width: 18px;
+  height: 18px;
+  color: #758498;
+  stroke-width: 1.75;
+}
+.eye:hover {
+  background: var(--tint);
+}
+.eye:hover svg {
+  color: var(--accent);
+}
+.closed-hint {
+  display: none;
+  color: #8793a5;
+  font-size: 12px;
+}
+.closed .closed-hint {
+  display: block;
+}
+.closed h2,
+.closed h2 > svg {
+  color: #7c899a;
+}
+.closed .head {
+  border: 0;
+  height: 100%;
+}
+.closed #joints,
+.closed .step,
+.closed .motion,
+.closed .segmented {
+  display: none;
+}
+.control-column.joint-hidden {
+  grid-template-rows: var(--compact) 1fr;
+}
+.control-column.ee-hidden {
+  grid-template-rows: 1fr var(--compact);
+}
+.control-column.ee-hidden.joint-hidden {
+  grid-template-rows: repeat(2, var(--compact));
+  align-content: start;
+}
+.control-column:not(.joint-hidden).ee-hidden .joint {
+  --control: clamp(32px, 4.8vh, 48px);
+}
+[data-motion] {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+button[data-motion].held {
+  color: white;
+  border-color: var(--accent);
+  background: #0d44ca;
+  box-shadow: inset 0 0 0 2px #75a1ff;
+}
+.cartesian {
+  padding-bottom: clamp(8px, 1.3vh, 16px);
+}
+.joint-hidden .cartesian:not(.closed) {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
+  gap: 16px;
+  padding-bottom: var(--pad);
+}
+.joint-hidden .motion {
+  justify-content: flex-start;
+  margin-top: 0 !important;
+  gap: 12px;
+}
+.joint-hidden .keypad {
+  flex: 1;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.joint-hidden .pair {
+  height: auto;
+  grid-template-columns: 1fr 0.8fr 1fr;
+}
+.joint-hidden .pair svg {
+  width: 21px;
+  height: 21px;
+}
+.joint-hidden .pair span {
+  font-size: 16px;
+}
+@media (min-width: 1700px) {
+  .joint {
+    gap: 13px;
+  }
+  h2 {
+    font-size: 17px;
+  }
+  main {
+    max-width: 2100px;
+    margin: auto;
+  }
+}
+@media (max-height: 750px) {
+  :root {
+    --gap: 12px;
+    --bar: 58px;
+    --control: 28px;
+  }
+  .head {
+    height: 47px;
+  }
+  .motion {
+    gap: 6px;
+  }
+  .grip {
+    gap: 5px;
+  }
+  .pair {
+    height: 34px;
+  }
+  #joints {
+    padding: 5px 0 8px;
+  }
+  .scene-header {
+    height: 48px;
+  }
+  .pose .head {
+    height: 21%;
+  }
+  .reading strong {
+    font-size: 15px;
+  }
+  .reading label {
+    margin-bottom: 1px;
+    font-size: 12px;
+  }
+  .reading small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 1180px) {
+  .scene-header {
+    gap: 11px;
+  }
+  .reading {
+    padding-left: 9px;
+  }
+  .reading small {
+    margin-left: 3px;
+  }
+  .joint {
+    gap: 7px;
+  }
+  .grip-controls {
+    gap: 7px;
+  }
+  .motion .keypad {
+    gap: 8px;
+  }
+  .model {
+    font-size: 11px;
+  }
+  .grip-controls .base {
+    padding: 0 8px;
+  }
+  .segmented button {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 1100px) {
+  .model {
+    display: none;
+  }
+  .pose {
+    padding: 0 12px;
+  }
+  .lower-deck {
+    grid-template-columns: minmax(0, 1fr) minmax(277px, 1.1fr);
+  }
+  .reading {
+    padding-left: 5px;
+  }
+  .reading small {
+    font-size: 10px;
+  }
+  .reading strong {
+    font-size: 14px;
+  }
+  .pose .aux {
+    font-size: 11px;
+    margin-left: 6px;
+  }
+  .pose h2 {
+    gap: 5px;
+    font-size: 14px;
+  }
+  .grip-controls .base {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  .wrist-panel {
+    --inset: 9px;
+  }
+  .wrist-panel .cam-tag {
+    font-size: 11px;
+    height: 26px;
+    gap: 5px;
+    padding: 0 7px;
+  }
+  .swap-cam {
+    width: 26px;
+    height: 26px;
+  }
+  .swap-cam svg {
+    width: 16px;
+  }
+}
+@media (max-width: 1020px) {
+  main {
+    grid-template-columns: minmax(0, 1fr) 339px;
+  }
+  .scene-header h2 {
+    font-size: 13px;
+    gap: 10px;
+  }
+  nav {
+    gap: 6px;
+  }
+  .segmented button {
+    padding: 0 7px;
+  }
+  nav button {
+    padding: 0 11px;
+  }
+  h2 {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .lower-deck {
+    grid-template-columns: minmax(0, 1fr) minmax(246px, 1.05fr);
+  }
+  .pose .aux {
+    display: none;
+  }
+  .grip-controls {
+    gap: 5px;
+  }
+  .grip-controls .nudge {
+    width: 26px;
+    height: 28px;
+  }
+  .reading strong {
+    font-size: 13px;
+  }
+  .reading small {
+    margin-left: 2px;
+    font-size: 9px;
+  }
+  .visual-column {
+    grid-template-rows: 1fr min(230px, 28vh);
+  }
+}
+@media (max-width: 860px) {
+  :root {
+    --edge: 14px;
+    --gap: 14px;
+    --control: 33px;
+    --bar: 61px;
+  }
+  main {
+    height: auto;
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .visual-column {
+    grid-template-rows: auto 238px;
+  }
+  .viewport {
+    flex: auto;
+    height: 52vw;
+    max-height: 65vh;
+  }
+  .scene-header {
+    height: 50px;
+  }
+  .control-column:not(.joint-hidden):not(.ee-hidden) {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 350px;
+  }
+  .control-column.joint-hidden {
+    grid-template-rows: 54px 370px;
+  }
+  .control-column.ee-hidden {
+    grid-template-rows: 370px 54px;
+  }
+  .joint {
+    gap: 5px;
+    grid-template-columns: 23px 1fr 65px 30px 30px;
+  }
+  .nudge {
+    width: 30px;
+    height: 30px;
+  }
+  .head {
+    height: 55px;
+  }
+  .pair {
+    height: 38px;
+  }
+  .reading strong {
+    font-size: 15px;
+  }
+  .pose .aux {
+    display: block;
+  }
+  .reading {
+    padding-left: 9px;
+  }
+  .joint-hidden .cartesian:not(.closed) {
+    gap: 8px;
+  }
+  .joint-hidden .motion,
+  .joint-hidden .keypad {
+    gap: 6px;
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --edge: 11px;
+    --gap: 11px;
+    --pad: 14px;
+    --bar: 58px;
+  }
+  .topbar {
+    justify-content: space-between;
+  }
+  .brand {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .brand-star {
+    display: none;
+  }
+  .control-column:not(.joint-hidden):not(.ee-hidden) {
+    grid-template-columns: 1fr;
+    grid-template-rows: 368px 258px;
+  }
+  .joint {
+    gap: 8px;
+    grid-template-columns: 23px 1fr 69px 33px 33px;
+  }
+  .nudge {
+    width: 33px;
+    height: 33px;
+  }
+  .viewport {
+    --inset: 10px;
+    height: 59vw;
+  }
+  .cam-tag {
+    font-size: 11px;
+    height: 25px;
+    gap: 5px;
+    padding: 0 7px;
+  }
+  .cam-tag svg {
+    width: 14px;
+  }
+  .toolbar {
+    padding: 2px;
+    gap: 0;
+  }
+  .toolbar button {
+    width: 27px;
+    height: 26px;
+  }
+  .toolbar svg {
+    width: 15px;
+    height: 15px;
+  }
+  .scene-header {
+    gap: 8px;
+    height: auto;
+    padding: 9px;
+  }
+  .scene-header h2 {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .scene-choice {
+    font-size: 12px;
+    gap: 5px;
+    padding: 0 7px;
+    height: 29px;
+  }
+  .scene-choice svg {
+    width: 15px;
+    height: 15px;
+  }
+  .scene-header h2:before {
+    display: none;
+  }
+  nav .flat,
+  nav .base {
+    font-size: 0;
+    gap: 0;
+    width: 34px;
+    padding: 0;
+  }
+  nav button {
+    height: 33px;
+  }
+  h2 {
+    font-size: 15px;
+    gap: 6px;
+  }
+  h2 svg {
+    width: 18px;
+    height: 18px;
+  }
+  .aux {
+    font-size: 11px;
+    margin-left: 9px;
+  }
+  #toast {
+    max-width: 96%;
+    width: max-content;
+  }
+  .docs-body {
+    padding: 15px;
+  }
+  .reading label {
+    font-size: 12px;
+  }
+}
+@media (max-width: 590px) {
+  .visual-column {
+    grid-template-rows: auto auto;
+  }
+  .lower-deck {
+    grid-template-columns: 1fr;
+    grid-template-rows: 54vw 214px;
+  }
+  .pose {
+    padding: 0 var(--pad);
+  }
+  .reading label {
+    margin-bottom: 0;
+  }
+  .reading small {
+    font-size: 11px;
+  }
+  .grip {
+    gap: 6px;
+  }
+  .grip-controls {
+    gap: 9px;
+  }
+  .grip-controls .base {
+    padding: 0 11px;
+  }
+  .grip-controls .nudge {
+    width: 31px;
+    height: 31px;
+  }
+  .segmented button {
+    padding: 0 6px;
+  }
+}
+
+/* One input surface at a time. Camera panels never contain motion controls. */
+.mode-switch {
+  margin-left: auto;
+  padding: 4px;
+  gap: 3px;
+}
+.mode-switch button {
+  font-size: 13px;
+  height: 30px;
+  gap: 6px;
+  padding: 0 13px;
+}
+.mode-switch svg {
+  width: 16px;
+  height: 16px;
+}
+.topbar nav {
+  margin-left: clamp(12px, 2vw, 32px);
+}
+body:not(.axis-mode) #gizmo,
+.axis-mode :is(.pose, .control-column, #api, #grid, #recenter, .toolbar em) {
+  display: none;
+}
+.axis-mode main {
+  grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) clamp(242px, 35vh, 410px);
+  min-height: 600px;
+}
+.axis-mode :is(.visual-column, .lower-deck, .scene) {
+  display: contents;
+}
+.axis-mode .scene-header {
+  grid-column: 1/-1;
+  height: 35px;
+  padding: 0 1px;
+}
+.axis-mode .scene-list {
+  left: 0;
+  top: calc(100% + 5px);
+}
+.axis-mode .scene-choice {
+  height: 34px;
+  padding: 0 11px;
+  background: white;
+  border-color: #d3e0f8;
+}
+.axis-mode .scene-choice:hover {
+  background: #e9f1ff;
+}
+.axis-mode .scene-header h2 {
+  font-size: 15px;
+}
+.axis-mode .scene-header h2:before {
+  background: #ccd7e6;
+}
+.axis-mode .viewport {
+  height: auto;
+  max-height: none;
+  border-radius: 15px;
+}
+.axis-mode .wrist-panel {
+  --inset: clamp(13px, 1.32vw, 22px);
+  border: 0;
+}
+.axis-mode .toolbar {
+  background: #142134ae;
+  color: white;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 0;
+}
+.axis-mode .toolbar button {
+  color: inherit;
+  height: 32px;
+  width: 32px;
+}
+.axis-mode .toolbar button:hover {
+  background: var(--accent);
+}
+#gizmo {
+  display: grid;
+  grid-column: 1/-1;
+  min-height: 0;
+  gap: var(--gap);
+  grid-template-columns: 1fr 1fr minmax(278px, 0.72fr);
+}
+#gizmo .head {
+  height: clamp(46px, 6.4vh, 63px);
+  margin: 0 var(--pad);
+  border-bottom: 1px solid #e9edf2;
+}
+.axis-pad {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-bottom: 8px;
+}
+.gesture {
+  font-size: 13px;
+  color: var(--muted);
+}
+.pad {
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: block;
+  stroke: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  overflow: hidden;
+}
+.pad [data-handle] {
+  pointer-events: none;
+}
+.pad [data-grip],
+.pad .negative,
+.pad .axis-text {
+  pointer-events: all;
+  cursor: grab;
+}
+.pad .hit {
+  pointer-events: stroke;
+  stroke: transparent;
+  stroke-width: 20;
+  cursor: grab;
+}
+.pad .axis-text {
+  font: 650 15px var(--numeric);
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: currentColor;
+}
+.pad .label {
+  font:
+    600 14px/1 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: currentColor;
+}
+.pad .stroke {
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.pad .axis-line {
+  stroke-width: 4;
+}
+.pad .back {
+  stroke-dasharray: 5 6;
+  opacity: 0.53;
+}
+.pad .faint {
+  opacity: 0.27;
+}
+.pad .hot .stroke {
+  stroke-width: 4.5;
+}
+.pad .hot .axis-line {
+  stroke-width: 5.5;
+}
+.pad.manipulating,
+.pad.manipulating * {
+  cursor: grabbing !important;
+}
+.pad-config {
+  display: flex;
+  flex-direction: column;
+}
+.pad-options,
+.pad-claw {
+  margin: 0 var(--pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  flex: 1;
+}
+.pad-options {
+  padding: 4px 0;
+  flex: 1.08;
+}
+.pad-options .segmented button {
+  min-width: 70px;
+  height: clamp(26px, 3.2vh, 34px);
+  font-size: 13px;
+}
+.pad-claw {
+  border-top: 1px solid #e9edf2;
+  padding: 2px 0 6px;
+}
+.pad-claw h3 svg {
+  color: var(--accent);
+  width: 19px;
+  height: 19px;
+}
+.pad-claw .row {
+  gap: 12px;
+}
+.pad-claw button {
+  flex: 1;
+  height: clamp(36px, 4.9vh, 53px);
+  font-weight: 550;
+  background: #f2f6ff;
+  border-color: #d1e0fc;
+  color: #2058cd;
+}
+.pad-claw button:hover {
+  background: #e4edff;
+  border-color: #8db7ff;
+}
+.pad-claw button:active {
+  background: #d5e4ff;
+}
+.pad-claw svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 1190px) {
+  .mode-switch button {
+    padding: 0 9px;
+  }
+  .topbar nav {
+    margin-left: 11px;
+    gap: 7px;
+  }
+  nav button {
+    padding: 0 11px;
+  }
+  .axis-mode .model {
+    display: block;
+  }
+}
+@media (max-width: 1030px) {
+  .pad-options .segmented button {
+    min-width: 60px;
+  }
+  #gizmo {
+    grid-template-columns: 1fr 1fr minmax(223px, 0.75fr);
+  }
+  .axis-mode .wrist-panel .cam-tag {
+    font-size: 13px;
+    height: 32px;
+    gap: 8px;
+    padding: 0 11px;
+  }
+  .axis-mode .swap-cam {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-width: 900px) {
+  .mode-switch button {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .axis-mode main {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto clamp(225px, calc(65dvh - 242px), 49vw) auto;
+  }
+  #gizmo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: clamp(218px, 31vh, 300px) auto;
+  }
+  .pad-config {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 112px;
+    padding: 6px 0;
+  }
+  #gizmo .pad-config .head {
+    display: none;
+  }
+  .pad-claw {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding: 0 0 0 var(--pad);
+    margin-left: 0;
+  }
+  .pad-options .segmented button {
+    min-width: 75px;
+  }
+  .axis-mode .scene-header h2 {
+    font-size: 13px;
+  }
+}
+@media (max-width: 700px) {
+  .mode-switch {
+    padding: 3px;
+    gap: 1px;
+  }
+  .mode-switch button {
+    padding: 0 7px;
+    height: 27px;
+  }
+  .mode-switch svg,
+  .axis-mode .model {
+    display: none;
+  }
+  .axis-mode .scene-header {
+    height: auto;
+  }
+  .axis-mode main {
+    grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
+    grid-template-rows: auto clamp(202px, 39vw, 300px) auto;
+  }
+  .axis-mode .cam-tag,
+  .axis-mode .wrist-panel .cam-tag {
+    font-size: 11px;
+    height: 25px;
+    padding: 0 7px;
+    gap: 4px;
+  }
+  .axis-mode .wrist-panel {
+    --inset: 10px;
+  }
+  .axis-mode .swap-cam,
+  .axis-mode .toolbar button {
+    width: 26px;
+    height: 26px;
+  }
+  .axis-mode .scene-choice {
+    height: 30px;
+    padding: 0 6px;
+  }
+  .gesture {
+    display: none;
+  }
+  .pad-options .segmented button {
+    min-width: 50px;
+  }
+  .pad-claw button {
+    padding: 0 4px;
+  }
+}
+@media (max-width: 555px) {
+  .topbar {
+    padding: 0 10px;
+  }
+  .topbar nav {
+    margin-left: 6px;
+    gap: 4px;
+  }
+  .brand span {
+    display: none;
+  }
+  .brand {
+    min-width: 32px;
+    min-height: 42px;
+  }
+  .axis-mode main {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto clamp(165px, 25dvh, 55vw) clamp(138px, 20dvh, 47vw) auto;
+    gap: 9px;
+    padding: 10px;
+  }
+  .axis-mode .scene-header h2 {
+    font-size: 12px;
+  }
+  .axis-mode .viewport,
+  .axis-mode .wrist-panel {
+    border-radius: 12px;
+  }
+  #gizmo {
+    grid-template-rows: clamp(171px, 23dvh, 232px) auto;
+    gap: 9px;
+  }
+  .axis-pad {
+    padding-bottom: 4px;
+  }
+  #gizmo .head {
+    height: 37px;
+    margin: 0 9px;
+  }
+  #gizmo .head h2 {
+    font-size: 13px;
+  }
+  .pad-config {
+    grid-template-columns: 1.08fr 1fr;
+    padding: 3px 0;
+    min-height: 100px;
+  }
+  .pad-config h3 {
+    font-size: 12px;
+  }
+  .pad-options {
+    margin: 0 8px;
+    padding: 0;
+  }
+  .pad-options .segmented {
+    padding: 2px;
+    gap: 1px;
+  }
+  .pad-options .segmented button {
+    min-width: 46px;
+    padding: 0 4px;
+    font-size: 11px;
+  }
+  .pad-claw {
+    padding-left: 10px;
+    margin-right: 10px;
+  }
+  .pad-claw .row {
+    gap: 6px;
+  }
+  .pad-claw button {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .pad-claw button svg {
+    display: none;
+  }
+}
+/* One entry in the regular toolbar. Keep the two mode selectors reachable on small screens. */
+#focusMode {
+  color: #2259c8;
+  background: #f3f7ff;
+  border-color: #d7e4ff;
+}
+#focusMode:hover {
+  background: #e5eeff;
+  border-color: #a8c5ff;
+}
+@media (max-width: 810px) {
+  .topbar nav .base,
+  .topbar nav .flat {
+    font-size: 0;
+    gap: 0;
+    width: 34px;
+    padding: 0;
+  }
+}
+@media (max-width: 370px) {
+  .topbar .mode-switch button {
+    font-size: 11px;
+    padding: 0 5px;
+  }
+  .topbar nav .base,
+  .topbar nav .flat {
+    width: 30px;
+  }
+}
+
+/* Use the open space in the simulator toolbar so the prompt never covers a camera. */
+#focusTip {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  padding: 6px 7px 6px 14px;
+  gap: 12px;
+  line-height: 1.4;
+  border-radius: 12px;
+  border: 1px solid #c9dbff;
+  background: white;
+  box-shadow: 0 4px 15px #24519719;
+}
+#focusTip > svg {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+#focusTip p {
+  color: #526685;
+  font-size: 13px;
+  margin-top: 2px;
+}
+#focusTip kbd {
+  font: 12px var(--numeric);
+  padding: 0 4px;
+  background: #f6f8fc;
+  border: 1px solid #c5d1e4;
+  border-radius: 4px;
+}
+#tryFocus {
+  font-weight: 600;
+  color: #1857d8;
+  background: var(--tint);
+  min-height: 34px;
+  padding: 0 11px;
+}
+#tryFocus:hover {
+  background: #deebff;
+}
+#dismissFocusTip {
+  color: #647895;
+  width: 30px;
+  height: 32px;
+  margin-left: -6px;
+}
+#dismissFocusTip:hover {
+  background: #f0f4fa;
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #focusTip {
+    animation: show-tip 200ms ease-out;
+  }
+  @keyframes show-tip {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+}
+@media (max-width: 1260px) {
+  #focusTip {
+    padding-inline: 10px 5px;
+    gap: 9px;
+    font-size: 13px;
+  }
+  #focusTip p {
+    font-size: 12px;
+  }
+  #focusTip > svg {
+    display: none;
+  }
+}
+@media (max-width: 1150px) {
+  .topbar:has(#focusTip:not([hidden])) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: var(--bar) auto;
+    height: auto;
+  }
+  #focusTip {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin: 0 auto 8px;
+  }
+}
+@media (max-width: 480px) {
+  #focusTip {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 10px;
+    gap: 8px;
+  }
+  #dismissFocusTip {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: start;
+  }
+  #tryFocus {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Each camera owns a clean rectangle. No controls float on its image. */
+.focus-mode {
+  --gap: clamp(8px, 1.35dvh, 16px);
+  --deck: clamp(220px, 34dvh, 375px);
+  --pad: clamp(14px, 1.4vw, 25px);
+}
+.focus-mode
+  :is(.topbar, .scene-header, .cam-tag, .toolbar, .swap-cam, .eye, .closed, .pose .head, .readings),
+.focus-mode #gizmo .head {
+  display: none;
+}
+.focus-mode main {
+  height: 100dvh;
+  min-height: 530px;
+  max-width: none;
+  padding: var(--gap);
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) var(--deck);
+}
+.focus-mode :is(.visual-column, .scene, .lower-deck) {
+  display: contents;
+}
+.focus-mode :is(.viewport, .wrist-panel) {
+  height: auto;
+  max-height: none;
+  border: 0;
+  border-radius: 12px;
+}
+.focus-mode .panel {
+  box-shadow: none;
+}
+.focus-mode .axis-pad {
+  grid-template-rows: 1fr;
+  padding: 8px;
+}
+.focus-mode .pad-options .segmented button {
+  height: clamp(32px, 4dvh, 42px);
+}
+.focus-mode .pad-claw {
+  flex: 1;
+  padding: 0 0 6px;
+}
+.focus-mode #exitFocus {
+  flex: none;
+  margin-left: auto;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  color: #63748a;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.focus-mode #exitFocus svg {
+  display: block;
+  color: inherit;
+  width: 18px;
+  height: 18px;
+}
+.focus-mode #exitFocus:hover,
+.focus-mode #exitFocus:focus-visible {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+/* Button controls share one row below the video, with no slots for hidden panels. */
+.focus-mode:not(.axis-mode) {
+  --deck: clamp(302px, 40dvh, 450px);
+  --control-head: clamp(44px, 5.6dvh, 60px);
+}
+.focus-mode:has(#buttons.joint-hidden):not(.axis-mode) {
+  --deck: clamp(254px, 33dvh, 368px);
+}
+.focus-mode:has(#buttons.joint-hidden.ee-hidden):not(.axis-mode) {
+  --deck: 124px;
+}
+.focus-mode #buttons {
+  grid-column: 1/-1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(286px, 0.76fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+}
+.focus-mode #buttons:is(.joint-hidden, .ee-hidden) {
+  grid-template-columns: minmax(0, 1.6fr) minmax(310px, 1fr);
+}
+.focus-mode #buttons.joint-hidden.ee-hidden {
+  grid-template-columns: 1fr;
+}
+.focus-mode #buttons.joint-hidden.ee-hidden .pose {
+  width: min(100%, 650px);
+  justify-self: center;
+}
+.focus-mode #buttons :is(.joints, .cartesian):not(.closed) {
+  display: flex;
+  gap: 0;
+}
+.focus-mode #buttons .head {
+  height: var(--control-head);
+}
+.focus-mode #buttons .motion {
+  justify-content: center;
+  gap: clamp(6px, 1dvh, 12px);
+}
+.focus-mode #buttons .keypad {
+  flex: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto;
+}
+.focus-mode #buttons .pair {
+  height: clamp(41px, 6.8dvh, 75px);
+}
+.focus-mode .grip {
+  height: 100%;
+  border: 0;
+  gap: clamp(9px, 2.1dvh, 24px);
+}
+.focus-mode #width {
+  margin-left: 12px;
+}
+.focus-mode #buttons .grip-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.focus-mode .grip-controls .base {
+  grid-row: 2;
+  height: clamp(36px, 5dvh, 50px);
+  width: calc(50% - 5px);
+  grid-column: 1/-1;
+}
+.focus-mode #openGrip {
+  justify-self: end;
+}
+.focus-mode #buttons.joint-hidden.ee-hidden .grip-controls {
+  display: flex;
+}
+.focus-mode #buttons.joint-hidden.ee-hidden .base {
+  width: 80px;
+}
+.focus-mode #buttons :is(.grip-controls, #joints) .nudge {
+  height: var(--control);
+  width: var(--control);
+}
+.focus-mode #buttons .joint {
+  --control: clamp(28px, 3.7dvh, 42px);
+  grid-template-columns: 23px minmax(0, 1fr) 64px var(--control) var(--control);
+}
+
+@media (min-width: 901px) {
+  .focus-mode #buttons:not(.joint-hidden.ee-hidden) .grip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--control-head) 1fr;
+    gap: 0;
+    padding-bottom: var(--pad);
+  }
+  .focus-mode #buttons:not(.joint-hidden.ee-hidden) .grip > .row {
+    border-bottom: 1px solid #e9edf2;
+  }
+  .focus-mode .grip-controls {
+    grid-template-rows: 1fr auto;
+  }
+  .focus-mode #buttons:not(.joint-hidden.ee-hidden) .grip-controls {
+    --control: clamp(36px, 5.3dvh, 54px);
+  }
+  .focus-mode .grip-controls .base {
+    height: clamp(44px, 6.8dvh, 75px);
+    font-size: 15px;
+  }
+}
+@media (max-width: 1040px) {
+  .focus-mode #buttons {
+    grid-template-columns: 1fr 1fr minmax(255px, 0.8fr);
+  }
+  .focus-mode #buttons .joint {
+    gap: 5px;
+  }
+}
+@media (max-width: 900px) {
+  .focus-mode {
+    --deck: clamp(310px, 43dvh, 440px);
+  }
+  .focus-mode #gizmo {
+    grid-template-rows: minmax(0, 1fr) 108px;
+  }
+  .focus-mode .pad-claw {
+    padding: 0 0 0 12px;
+  }
+  .focus-mode .pad-options .segmented button {
+    height: 29px;
+  }
+  .focus-mode:not(.axis-mode) main {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-rows: minmax(220px, 1fr) auto;
+  }
+  .focus-mode #buttons .joint {
+    --control: 30px;
+  }
+}
+@media (min-width: 671px) and (max-width: 900px) {
+  .focus-mode #buttons:not(.joint-hidden):not(.ee-hidden) {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 326px 105px;
+  }
+  .focus-mode #buttons:not(.joint-hidden):not(.ee-hidden) .pose {
+    grid-column: 1 / -1;
+  }
+  .focus-mode #buttons:not(.joint-hidden):not(.ee-hidden) .grip {
+    gap: 5px;
+  }
+  .focus-mode #buttons:not(.joint-hidden):not(.ee-hidden) .grip-controls {
+    display: flex;
+    gap: 6px;
+  }
+  .focus-mode #buttons:not(.joint-hidden):not(.ee-hidden) .grip-controls .base {
+    width: auto;
+  }
+  .focus-mode #buttons:is(.joint-hidden, .ee-hidden) {
+    height: var(--deck);
+    grid-template-columns: minmax(305px, 1.5fr) minmax(264px, 1fr);
+  }
+  .focus-mode #buttons.joint-hidden.ee-hidden {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 670px) {
+  .focus-mode {
+    --gap: 7px;
+    --pad: 12px;
+  }
+  .focus-mode #buttons:not(.joint-hidden.ee-hidden) {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    height: auto;
+  }
+  .focus-mode #buttons .joints {
+    height: 320px;
+  }
+  .focus-mode #buttons .cartesian {
+    height: 225px;
+  }
+  .focus-mode #buttons .pose {
+    height: 100px;
+  }
+  .focus-mode #buttons .grip {
+    gap: 6px;
+  }
+  .focus-mode #buttons .grip-controls {
+    display: flex;
+    gap: 6px;
+  }
+  .focus-mode #buttons .grip-controls .base {
+    width: auto;
+  }
+  .focus-mode #buttons .pair {
+    height: 38px;
+  }
+  .focus-mode #buttons .motion {
+    gap: 6px;
+  }
+}
+@media (max-width: 555px) {
+  .focus-mode {
+    --deck: clamp(252px, 37dvh, 350px);
+  }
+  .focus-mode main,
+  .focus-mode:not(.axis-mode) main {
+    grid-template-columns: 1fr;
+  }
+  .focus-mode.axis-mode main {
+    grid-template-rows: minmax(142px, 1.1fr) minmax(130px, 1fr) var(--deck);
+  }
+  .focus-mode:not(.axis-mode) main {
+    grid-template-rows: minmax(164px, 1fr) minmax(142px, 0.87fr) auto;
+  }
+  .focus-mode #gizmo {
+    grid-template-rows: minmax(0, 1fr) 100px;
+    gap: var(--gap);
+  }
+  .focus-mode .axis-pad {
+    padding: 3px;
+  }
+  .focus-mode .pad-claw {
+    padding-left: 7px;
+    margin-right: 7px;
+  }
+  .focus-mode .pad-options .segmented button {
+    min-width: 39px;
+    height: 27px;
+  }
+  .focus-mode .pad-options .row {
+    gap: 4px;
+  }
+}
+
+/* On a narrow phone, a single camera row keeps the gripper within reach
+   when all thirteen control axes are visible at once. */
+@media (max-width: 555px) {
+  .focus-mode:not(.axis-mode):has(#buttons:not(.joint-hidden, .ee-hidden)) main {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-rows: minmax(145px, 1fr) auto;
+  }
+  .focus-mode #buttons:not(.joint-hidden, .ee-hidden) .joints {
+    height: clamp(286px, 36dvh, 330px);
+  }
+  .focus-mode #buttons:not(.joint-hidden, .ee-hidden) .joint {
+    --control: clamp(26px, 3.25dvh, 30px);
+  }
+  .focus-mode #buttons:not(.joint-hidden, .ee-hidden) #joints {
+    padding: 4px 0 6px;
+  }
+  .focus-mode #buttons:not(.joint-hidden, .ee-hidden) .cartesian .head {
+    height: 40px;
+  }
+  .focus-mode #buttons:not(.joint-hidden, .ee-hidden) .cartesian {
+    height: 212px;
+  }
+  .focus-mode #buttons .pose {
+    height: 94px;
+  }
+}
+/* Keep both camera surfaces unobscured. In button mode the strip shares
+   the scene card. The two wide layouts give it a separate grid column. */
+body:not(.axis-mode, .focus-mode) .scene:has(#tactile:not([hidden])) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(138px, 12vw, 208px);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.scene-header {
+  grid-column: 1/-1;
+}
+body:not(.axis-mode, .focus-mode) .scene:has(#tactile:not([hidden])) .viewport {
+  border-bottom-right-radius: 0;
+}
+body:not(.axis-mode, .focus-mode) #tactile {
+  border: 0;
+  border-radius: 0 0 14px 0;
+  box-shadow: none;
+}
+body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr) clamp(138px, 14vw, 240px);
+}
+@media (min-width: 761px) {
+  .axis-mode #tactile {
+    grid-area: 2 / 3;
+  }
+  .focus-mode #tactile {
+    grid-area: 1 / 3;
+  }
+}
+.axis-mode #toggleTouch[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--tint);
+}
+#tactile {
+  display: grid;
+  grid-template-rows: auto repeat(2, minmax(0, 1fr)) auto;
+  background: #101d30;
+  color: #f4f8ff;
+  font-size: 13px;
+  gap: clamp(6px, 1vh, 12px);
+  padding: clamp(8px, min(1.1vw, 1.3vh), 16px);
+}
+.touch-header, .touch-pad div, #touchScale {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#touchSource {
+  color-scheme: dark;
+  color: #c7deff;
+  font: inherit;
+  font-size: 12px;
+  background: #233959;
+  border: 1px solid #395072;
+  padding: 3px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.touch-pad {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 4px;
+  min-width: 0;
+  color: #c8d6ea;
+  font-size: 12px;
+}
+.touch-pad output {
+  color: #87e6eb;
+  font: 12px var(--numeric);
+}
+.touch-pad canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  background: #0b1525;
+  border: 1px solid #2e435f;
+  border-radius: 8px;
+}
+#touchScale, #touchStatus {
+  color: #b0c3db;
+  text-align: center;
+  font-size: 11px;
+}
+#touchScale span {
+  height: 5px;
+  flex: 1;
+  margin: 0 8px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #162b46, #2565ee, #23d9da, #ffe567, #ff6747);
+}
+@media (max-width: 760px) {
+  body:is(.axis-mode, .focus-mode) main:has(#tactile:not([hidden])) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    height: auto;
+  }
+  body.axis-mode:not(.focus-mode) main:has(#tactile:not([hidden])) {
+    grid-template-rows: auto 230px 142px auto;
+  }
+  body.focus-mode main:has(#tactile:not([hidden])) {
+    grid-template-rows: 230px 142px auto;
+  }
+  body:not(.axis-mode, .focus-mode) .scene:has(#tactile:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 142px;
+  }
+  body:not(.axis-mode, .focus-mode) .scene:has(#tactile:not([hidden])) .viewport {
+    border-radius: 0;
+  }
+  body:not(.axis-mode, .focus-mode) #tactile {
+    border-radius: 0 0 14px 14px;
+  }
+  body #tactile {
+    grid-area: 3 / 1 / auto / -1;
+    grid-template-rows: 1fr auto;
+    grid-template-columns: 85px repeat(2, minmax(0, 1fr));
+    padding: 8px;
+    gap: 6px;
+  }
+  body.focus-mode #tactile {
+    grid-row: 2;
+  }
+  .touch-header {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .touch-pad {
+    grid-row: 1 / 3;
+  }
+  #touchScale, #touchStatus {
+    grid-area: 2 / 1;
+  }
+}
+</style></head><body tabindex='-1'>
+      <header class="topbar">
+        <a
+          class="brand"
+          href="https://github.com/619lyz/skydive-in-robotics?tab=readme-ov-file"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Please star · 在新标签页打开 GitHub 仓库"
+          title="喜欢这个项目？欢迎在 GitHub 上点个 Star"
+        >
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTAuMjI2IDE3LjI4NGMtMi45NjUtLjM2LTUuMDU0LTIuNDkzLTUuMDU0LTUuMjU2IDAtMS4xMjMuNDA0LTIuMzM2IDEuMDc4LTMuMTQ0LS4yOTItLjc0MS0uMjQ3LTIuMzE0LjA5LTIuOTY1Ljg5OC0uMTEyIDIuMTExLjM2IDIuODMgMS4wMS44NTMtLjI2OSAxLjc1Mi0uNDA0IDIuODUzLS40MDQgMS4xIDAgMS45OTkuMTM1IDIuODA3LjM4Mi42OTYtLjYyOSAxLjkzMi0xLjEgMi44My0uOTg4LjMxNS42MDYuMzYgMi4xNzkuMDY3IDIuOTQyLjcyLjg1NCAxLjEwMSAyIDEuMTAxIDMuMTY3IDAgMi43NjMtMi4wODkgNC44NTItNS4wOTggNS4yMzQuNzYzLjQ5NCAxLjI4IDEuNTcyIDEuMjggMi44MDd2Mi4zMzZjMCAuNjc0LjU2MSAxLjA1NiAxLjIzNS43ODYgNC4wNjYtMS41NSA3LjI1NS01LjYxNSA3LjI1NS0xMC42NDZDMjMuNSA2LjE4OCAxOC4zMzQgMSAxMS45NzggMSA1LjYyIDEgLjUgNi4xODguNSAxMi41NDVjMCA0Ljk4NiAzLjE2NyA5LjEyIDcuNDM1IDEwLjY2OS42MDYuMjI1IDEuMTktLjE4IDEuMTktLjc4NlYyMC42M2EyLjkgMi45IDAgMCAxLTEuMDc4LjIyNGMtMS40ODMgMC0yLjM1OS0uODA4LTIuOTg3LTIuMzEzLS4yNDctLjYwNy0uNTE3LS45NjYtMS4wMzQtMS4wMzMtLjI3LS4wMjMtLjM1OS0uMTM1LS4zNTktLjI3IDAtLjI3LjQ1LS40NzEuODk4LS40NzEuNjUyIDAgMS4yMTMuNDA0IDEuNzk3IDEuMjM1LjQ1LjY1MS45MjEuOTQzIDEuNDgzLjk0My41NjEgMCAuOTItLjIwMiAxLjQzNy0uNzE5LjM4Mi0uMzgxLjY3NC0uNzE4Ljk0NC0uOTQzIi8+PC9zdmc+" width="24" height="24" alt="GitHub" />
+          <span>Please star</span>
+          <img class="brand-star" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8cGF0aCBmaWxsPSIjZmZiZjI2IiBzdHJva2U9IiNlODlhMGEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41IiBkPSJtMTYgMiA0LjQgOSA5LjggMS40LTcuMSA3IDEuNyA5LjhMMTYgMjQuNWwtOC44IDQuNyAxLjctOS44LTcuMS03IDkuOC0xLjRaIi8+Cjwvc3ZnPgo=" width="17" height="17" alt="" />
+        </a>
+        <aside id="focusTip" aria-labelledby="focusTipTitle" hidden>
+          <i data-icon="focus"></i>
+          <div>
+            <strong id="focusTipTitle">用 Skydive 测试时，推荐开启简约模式</strong>
+            <p>保留相机、触觉和操控台，按 <kbd>Esc</kbd> 返回。</p>
+          </div>
+          <button id="tryFocus" type="button">进入简约模式</button>
+          <button id="dismissFocusTip" type="button" aria-label="关闭简约模式提示">
+            <i data-icon="x"></i>
+          </button>
+        </aside>
+        <div class="segmented mode-switch" role="group" aria-label="操控方式">
+          <button id="axisMode" aria-pressed="false" aria-controls="gizmo">
+            <i data-icon="axes"></i>拖拽控制
+          </button>
+          <button
+            id="buttonMode"
+            aria-pressed="true"
+            aria-controls="buttons"
+            title="关节角、末端增量、位姿读数与程序接口"
+          >
+            <i data-icon="joint"></i>按钮控制
+          </button>
+        </div>
+        <nav>
+          <button
+            id="focusMode"
+            class="base"
+            aria-label="简约模式"
+            title="保留相机、触觉和当前操控台，按 Esc 退出"
+          >
+            <i data-icon="expand"></i>简约模式
+          </button>
+          <button
+            id="api"
+            aria-label="程序接口"
+            class="flat"
+            title="查看 JavaScript 和 Python 调用方式"
+          >
+            <i data-icon="code"></i>程序接口
+          </button>
+          <button id="reset" aria-label="重置场景" class="base">
+            <i data-icon="reset"></i>重置场景
+          </button>
+        </nav>
+      </header>
+      <main>
+        <div class="visual-column">
+          <section class="panel scene">
+            <div class="scene-header">
+              <button
+                id="sceneChoice"
+                class="scene-choice"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="sceneList"
+                aria-label="选择任务场景"
+              >
+                <i data-icon="cube"></i><span id="sceneTitle">桌面取碗</span
+                ><i data-icon="down"></i>
+              </button>
+              <div
+                id="sceneList"
+                class="scene-list"
+                hidden
+                role="group"
+                aria-label="选择任务场景"
+              ></div>
+              <h2 id="instruction"></h2>
+              <span class="model" id="sceneRef"></span>
+            </div>
+            <div id="viewport" class="viewport">
+              <canvas id="mainView" aria-label="机械臂主视角"></canvas>
+              <span class="cam-tag"><i data-icon="camera"></i><b id="mainLabel">主视角</b></span>
+              <div class="toolbar">
+                <button
+                  id="grid"
+                  aria-label="显示桌面网格"
+                  title="显示桌面网格"
+                  aria-pressed="false"
+                >
+                  <i data-icon="grid"></i>
+                </button>
+                <button id="recenter" aria-label="恢复默认视角" title="恢复默认视角">
+                  <i data-icon="focus"></i>
+                </button>
+                <button id="toggleTouch" title="显示或隐藏指尖触觉" aria-label="显示指尖触觉"
+                        aria-pressed="true" aria-controls="tactile">
+                  <i data-icon="touch"></i>
+                </button>
+                <em></em>
+                <button id="fullscreen" aria-label="全屏查看" title="全屏查看">
+                  <i data-icon="expand"></i>
+                </button>
+              </div>
+              <div class="fault" id="fault" role="alert" hidden></div>
+            </div>
+            <section id="tactile" class="panel" aria-label="指尖触觉">
+              <div class="touch-header">
+                <strong>指尖触觉</strong>
+                <select id="touchSource" aria-label="触觉图像来源" title="使用本机 bridge/server.py 可接入外部流">
+                  <option value="sim">仿真</option>
+                  <option value="external" disabled>外部流</option>
+                </select>
+              </div>
+              <div class="touch-pad">
+                <div>左指 <output id="leftForce"></output></div>
+                <canvas id="touchLeft" width="128" height="128" aria-label="左指触觉图像"></canvas>
+              </div>
+              <div class="touch-pad">
+                <div>右指 <output id="rightForce"></output></div>
+                <canvas id="touchRight" width="128" height="128" aria-label="右指触觉图像"></canvas>
+              </div>
+              <div id="touchScale" title="仿真法向力热图，暖色表示局部载荷较大。上方为指尖。">
+                弱<span></span>强
+              </div>
+              <div id="touchStatus" role="status" hidden></div>
+            </section>
+          </section>
+          <div class="lower-deck">
+            <section class="panel wrist-panel" aria-label="第二相机">
+              <canvas id="wristView" aria-label="腕部相机画面"></canvas>
+              <span class="cam-tag"><i data-icon="camera"></i><b id="wristLabel">腕部相机</b></span>
+              <button
+                id="swap"
+                class="swap-cam"
+                title="交换两个独立视角"
+                aria-label="交换主视角与腕部相机"
+              >
+                <i data-icon="swap"></i>
+              </button>
+            </section>
+            <section class="panel pose">
+              <div class="row head">
+                <h2><i data-icon="target"></i>末端位姿</h2>
+                <span class="aux">TCP · 基座坐标系</span>
+                <button id="copyPose" class="flat" title="复制当前末端位姿">
+                  <i data-icon="copy"></i>复制
+                </button>
+              </div>
+              <div class="readings" id="readings"></div>
+              <div class="grip">
+                <div class="row">
+                  <h3><i data-icon="grip"></i>夹爪开度</h3>
+                  <output id="width"></output>
+                </div>
+                <div class="grip-controls">
+                  <button id="closeGrip" class="base" title="闭合夹爪">闭合</button>
+                  <button
+                    id="lessGrip"
+                    class="nudge"
+                    aria-label="夹爪开度减少 1 毫米"
+                    title="开度减小 1 mm"
+                  >
+                    <i data-icon="minus"></i>
+                  </button>
+                  <input
+                    id="gripper"
+                    type="range"
+                    min="0"
+                    max="80"
+                    step="1"
+                    value="80"
+                    aria-label="夹爪开度（毫米）"
+                  />
+                  <button
+                    id="moreGrip"
+                    class="nudge"
+                    aria-label="夹爪开度增加 1 毫米"
+                    title="开度增大 1 mm"
+                  >
+                    <i data-icon="plus"></i>
+                  </button>
+                  <button id="openGrip" class="base" title="完全打开夹爪">张开</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div id="buttons" class="control-column joint-hidden">
+          <section class="panel joints closed">
+            <div class="row head">
+              <h2>
+                <i data-icon="joint"></i>关节角控制<button
+                  class="eye"
+                  id="jointEye"
+                  aria-expanded="false"
+                  aria-controls="joints"
+                  aria-label="显示关节角控制"
+                >
+                  <i data-icon="eyeOff"></i>
+                </button>
+              </h2>
+              <span class="closed-hint">已隐藏</span>
+              <div class="step" role="group" aria-label="关节角步长">
+                <span>步长</span>
+                <label class="step-field">
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    spellcheck="false"
+                    id="jointStep"
+                    value="1"
+                    aria-label="自定义关节角步长（°）"
+                  />
+                  <span>°</span>
+                </label>
+              </div>
+            </div>
+            <div id="joints"></div>
+          </section>
+          <section class="panel cartesian">
+            <div class="row head">
+              <h2>
+                <i data-icon="axis"></i>末端增量控制<button
+                  class="eye"
+                  id="eeEye"
+                  aria-expanded="true"
+                  aria-controls="trans rot"
+                  aria-label="隐藏末端增量控制"
+                >
+                  <i data-icon="eye"></i>
+                </button>
+              </h2>
+              <span class="closed-hint">已隐藏</span>
+              <div class="segmented" role="group" aria-label="末端增量坐标系">
+                <button id="world" aria-pressed="true" title="沿基座坐标轴移动">基座系</button>
+                <button id="tool" aria-pressed="false" title="沿夹爪局部坐标轴移动">工具系</button>
+              </div>
+            </div>
+            <div class="motion" id="trans">
+              <div class="row">
+                <h3>平移</h3>
+                <div class="step" role="group" aria-label="平移步长">
+                  <span>步长</span>
+                  <label class="step-field">
+                    <input
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      spellcheck="false"
+                      id="transStep"
+                      value="5"
+                      aria-label="自定义平移步长（mm）"
+                    />
+                    <span>mm</span>
+                  </label>
+                </div>
+              </div>
+              <div class="keypad"></div>
+            </div>
+            <div class="motion" id="rot">
+              <div class="row">
+                <h3>旋转</h3>
+                <div class="step" role="group" aria-label="旋转步长">
+                  <span>步长</span>
+                  <label class="step-field">
+                    <input
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      spellcheck="false"
+                      id="rotStep"
+                      value="1"
+                      aria-label="自定义旋转步长（°）"
+                    />
+                    <span>°</span>
+                  </label>
+                </div>
+              </div>
+              <div class="keypad"></div>
+            </div>
+          </section>
+        </div>
+        <div id="gizmo" aria-label="独立拖拽控制区" role="group">
+          <section class="panel axis-pad" aria-labelledby="moveTitle">
+            <div class="row head">
+              <h2 id="moveTitle"><i data-icon="axis"></i>末端平移</h2>
+              <span class="gesture">沿箭头拖动</span>
+            </div>
+            <svg
+              id="movePad"
+              class="pad"
+              xmlns="http://www.w3.org/2000/svg"
+              role="group"
+              aria-label="沿 X、Y、Z 轴拖动"
+            ></svg>
+          </section>
+          <section class="panel axis-pad" aria-labelledby="turnTitle">
+            <div class="row head">
+              <h2 id="turnTitle"><i data-icon="orbit"></i>末端旋转</h2>
+              <span class="gesture">沿圆环拖动</span>
+            </div>
+            <svg
+              id="turnPad"
+              class="pad"
+              xmlns="http://www.w3.org/2000/svg"
+              role="group"
+              aria-label="沿 Roll、Pitch、Yaw 圆环拖动"
+            ></svg>
+          </section>
+          <section class="panel pad-config">
+            <div class="row head">
+              <h2><i data-icon="joint"></i>操控设置</h2>
+            </div>
+            <div class="pad-options">
+              <div class="row">
+                <h3>坐标系</h3>
+                <div class="segmented" role="group" aria-label="拖拽坐标系">
+                  <button id="padWorld" aria-pressed="true">基座系</button
+                  ><button id="padTool" aria-pressed="false">工具系</button>
+                </div>
+              </div>
+              <div class="row">
+                <h3>灵敏度</h3>
+                <div class="segmented" role="group" aria-label="拖拽灵敏度">
+                  <button id="normal" aria-pressed="true">标准</button
+                  ><button
+                    id="fine"
+                    aria-pressed="false"
+                    title="灵敏度降到标准的 20%，也可按住 Shift 开始拖动"
+                  >
+                    精细
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="pad-claw">
+              <h3><i data-icon="grip"></i>夹爪控制</h3>
+              <div class="row">
+                <button id="padClose" class="base"><i data-icon="inward"></i>闭合</button>
+                <button id="padOpen" class="base"><i data-icon="outward"></i>张开</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+      <button id="exitFocus" aria-label="退出简约模式" title="退出简约模式 (Esc)" hidden>
+        <i data-icon="shrink"></i>
+      </button>
+      <div id="toast" role="status" hidden></div>
+      <dialog id="docs">
+        <div class="row head">
+          <h2><i data-icon="code"></i>程序接口</h2>
+          <button class="flat" id="dismiss" aria-label="关闭"><i data-icon="x"></i></button>
+        </div>
+        <div class="docs-body">
+          <div class="row">
+            <div class="segmented tabs">
+              <button id="jsTab" aria-pressed="true">JavaScript</button
+              ><button id="pyTab" aria-pressed="false">Python</button>
+            </div>
+            <button class="flat" id="copyCode"><i data-icon="copy"></i>复制示例</button>
+          </div>
+          <p id="codeHint"></p>
+          <pre id="code"></pre>
+          <p>
+            <strong>增量约定</strong>　前三项为沿 X、Y、Z
+            轴的位移（mm），后三项为旋转向量（°）。<code>world</code> 使用基座系，<code>tool</code>
+            使用当前工具系。
+          </p>
+          <p>
+            <strong>读取状态</strong>　<code>getState()</code> 返回关节角、TCP
+            位姿、夹爪开度、当前场景指令、面板显隐和更新序号。<code>capture('main')</code> 和
+            <code>capture('wrist')</code> 返回 PNG 数据地址。<code>observe()</code>
+            可同步获取机器人状态及两张 640 × 400 图像。<code>observeTactile()</code>
+            还会返回左右指触觉图像。通过本机 Python 服务打开本页可选择「外部流」。
+          </p>
+          <p>
+            <strong>多轴指令</strong>　<code>step()</code> 可同时提交关节、末端与夹爪增量。<code
+              >listScenes()</code
+            >
+            列出任务，<code>selectScene(id)</code> 切换任务，<code
+              >setControls({joint:false, ee:true})</code
+            >
+            只展示末端控制。
+          </p>
+          <div class="note">
+            MuJoCo
+            模拟双指接触、摩擦与重力。相机和机器人状态是控制反馈。物体与目标坐标、抓取判定和任务结果不对外提供。当前页面只控制仿真模型。
+          </div>
+        </div>
+      </dialog>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- inline adapters/bridge.html --><script>(()=>{const paths = {
+    axes: '<path d="M12 3v18M3 12h18M9 6l3-3 3 3M18 9l3 3-3 3M9 18l3 3 3-3M6 9l-3 3 3 3"/>',
+    orbit:
+      '<ellipse cx="12" cy="12" rx="5" ry="10" transform="rotate(42 12 12)"/><ellipse cx="12" cy="12" rx="5" ry="10" transform="rotate(-42 12 12)"/><circle cx="12" cy="12" r="1.2"/>',
+    inward: '<path d="M2 12h7M6 8l4 4-4 4m16-4h-7m3-4-4 4 4 4"/>',
+    outward: '<path d="M10 12H3m4-4-4 4 4 4m7-4h7m-4-4 4 4-4 4"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff:
+      '<path d="m3 3 18 18M10 5.2A10 10 0 0 1 12 5c6.4 0 10 7 10 7a18 18 0 0 1-3 4m-3 2.2a10 10 0 0 1-4 .8C5.6 19 2 12 2 12a18 18 0 0 1 5-5.7m3 3.7a3 3 0 0 0 4 4"/>',
+    edit: '<path d="m15 5 4 4m-16 12 5-1L20 8a2.83 2.83 0 0 0-4-4L4 16Z"/>',
+    check: '<path d="m5 12 4 4L19 6"/>',
+    code: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
+    reset: '<path d="M3 11a9 9 0 1 1 2.83 7.02M3 4v7h7"/>',
+    cube: '<path d="m3 7 9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/>',
+    robot:
+      '<path d="M3 21h12m-11 0v-3h10v3m-8-3L4 9m6 9L8 9m0-4 7-2m-6 6 7-2m2 0v5m-3 4v-2l3-2 3 2v2"/><circle cx="6" cy="7" r="3"/><circle cx="17" cy="5" r="2.5"/>',
+    camera:
+      '<rect x="2" y="5.5" width="14" height="13" rx="2.2"/><path d="m16 10 5-3a.55.55 0 0 1 1 .5v9a.55.55 0 0 1-1 .5l-5-3"/>',
+    swap: '<path d="M3 8h18l-4-4M21 16H3l4 4"/>',
+    grid: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/>',
+    focus:
+      '<path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4M3 15v4a2 2 0 0 0 2 2h4"/><circle cx="12" cy="12" r="4"/>',
+    expand: '<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
+    shrink: '<path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/>',
+    target:
+      '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5v4m0 13v4m-10.5-10.5h4m13 0h4"/>',
+    copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4.5 16A1.5 1.5 0 0 1 3 14.5v-10A1.5 1.5 0 0 1 4.5 3h10A1.5 1.5 0 0 1 16 4.5"/>',
+    joint:
+      '<path d="M3 6h3m4 0h11M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/>',
+    axis: '<path d="M12 3v11l-9 5m9-5 9 5M9 6l3-3 3 3M3 15v4l4 .6m14-4.6v4l-4 .6"/>',
+    touch: '<path d="M3 12a9 9 0 0 1 18 0m-15 5c1-2 1-3 1-5a5 5 0 0 1 10 0c0 4 1 5 2 6m-7-6c0 4-1 7-2 8m5-1 1 2"/>',
+    grip: '<path d="M8 3h8v4H8zm4 4v3M5 13v-3h14v3m-16 0h4v8H5l-2-3zm18 0h-4v8h2l2-3z"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    x: '<path d="m6 6 12 12M6 18 18 6"/>',
+    plus: '<path d="M5 12h14M12 5v14"/>',
+    minus: '<path d="M5 12h14"/>',
+  };
+  const $ = (sel) => document.querySelector(sel);
+  const icon = (name) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + paths[name] + '</svg>';
+  document.querySelectorAll('[data-icon]').forEach((el) => (el.outerHTML = icon(el.dataset.icon)));})();</script><script><!-- inline vendor/skydive/three.min.js --></script><script>/* Fixed, relative controls. Their layout and sensitivity are independent
+   of both cameras, the robot pose, and the task objects. */
+(function () {
+  'use strict';
+  const $ = (s) => document.querySelector(s),
+    P = (x = 0, y = 0) => new THREE.Vector2(x, y);
+  const pi = Math.PI,
+    rad = pi / 180,
+    axis = ['X', 'Y', 'Z'],
+    turn = ['Roll', 'Pitch', 'Yaw'];
+  const colors = ['#e83d46', '#07986b', '#2269ef'];
+  // Isometric projection of the right-handed X, Y, Z triad.
+  const c = 1 / Math.sqrt(2),
+    s = 1 / Math.sqrt(6);
+  const basis = [P(c, s), P(c, -s), P(0, -2 * s)];
+  const f = (x) => x.toFixed(2),
+    pt = (p) => f(p.x) + ' ' + f(p.y);
+  const line = (p, q) => 'M' + pt(p) + ' L' + pt(q);
+  const pos = (p) => 'x="' + f(p.x) + '" y="' + f(p.y) + '"';
+  const circle = (p) => 'cx="' + f(p.x) + '" cy="' + f(p.y) + '"';
+  const marker = (p, d, size) => {
+    const n = P(-d.y, d.x).multiplyScalar(0.47 * size);
+    const start = p.clone().addScaledVector(d, -0.55 * size);
+    const tip = p.clone().addScaledVector(d, 0.55 * size);
+    return (
+      '<path fill="currentColor" stroke="white" stroke-width="1.2" d="' +
+      line(tip, start.clone().add(n)) +
+      ' L' +
+      pt(start.sub(n)) +
+      ' Z"/>'
+    );
+  };
+  const group = (h) =>
+    '<g data-handle="' + h.key + '" aria-label="' + h.name + '" style="color:' + colors[h.i] + '">';
+  const hub = (p, id) =>
+    '<circle id="' +
+    id +
+    '" ' +
+    circle(p) +
+    ' r="7" fill="#253856" stroke="white" stroke-width="2"/>' +
+    '<circle ' +
+    circle(p) +
+    ' r="2.4" fill="white"/>';
+  const grab = (p, neg = false) =>
+    '<circle ' +
+    (neg ? 'class="negative"' : 'data-grip') +
+    ' ' +
+    circle(p) +
+    ' r="12" fill="transparent"/>';
+
+  function arrows(w, h, o) {
+    const compact = w < 245,
+      r = Math.min((h - 12) * 0.5 - 22, (w - 28) * 0.5 - 17, 144);
+    const handles = axis.map((key, i) => {
+      const dir = basis[i].clone().normalize();
+      // Longer horizontal strokes on a wide pad increase the target area.
+      const length = i === 2 ? r : Math.min(r * 1.48, (w * 0.5 - 36) / dir.x);
+      const point = o.clone().addScaledVector(dir, length);
+      const back = o.clone().addScaledVector(dir, -length);
+      return { i, key, dir, point, back, name: key + ' 轴平移' };
+    });
+    const text = handles
+      .map((a) => {
+        const { dir, point, back } = a;
+        const label = (sign) => {
+          const p = (sign > 0 ? point : back)
+            .clone()
+            .addScaledVector(dir, (a.i === 2 ? 17 : 21) * sign);
+          return (
+            '<text class="axis-text" style="font-size:' +
+            (compact ? 12 : 15) +
+            'px" ' +
+            pos(p) +
+            '>' +
+            (sign > 0 ? '+' : '−') +
+            a.key +
+            '</text>'
+          );
+        };
+        return (
+          group(a) +
+          '<path class="stroke axis-line" d="' +
+          line(o, point) +
+          '"/>' +
+          '<path class="stroke back" d="' +
+          line(o, back) +
+          '"/>' +
+          marker(point, dir, compact ? 13 : 17) +
+          marker(back, dir.clone().negate(), compact ? 12 : 15) +
+          '<path class="hit" d="' +
+          line(point, back) +
+          '"/>' +
+          grab(point) +
+          grab(back, true) +
+          label(1) +
+          label(-1) +
+          '</g>'
+        );
+      })
+      .join('');
+    return { handles, markup: text + hub(o, 'gizmoCenter') };
+  }
+
+  function rings(w, h, o) {
+    const compact = w < 255;
+    const r = Math.min((h - 23) * 0.5, (w - (compact ? 7 : 148)) * 0.5, 144);
+    const handles = axis.map((name, i) => {
+      const u = basis[(i + 1) % 3],
+        v = basis[(i + 2) % 3];
+      const at = (t) =>
+        o
+          .clone()
+          .addScaledVector(u, r * Math.cos(t))
+          .addScaledVector(v, r * Math.sin(t));
+      const angle = (p) => {
+        const a = p.clone().sub(o);
+        if (a.length() < r * 0.2) return null;
+        // Invert the two projected basis vectors of this ring. The determinant
+        // sign is essential for distinguishing the three positive directions.
+        const det = u.cross(v);
+        return Math.atan2(u.cross(a) / det, a.cross(v) / det);
+      };
+      const theta = [225, 315, 45][i] * rad;
+      const point = at(theta),
+        dir = at(theta + 0.01)
+          .sub(at(theta - 0.01))
+          .normalize();
+      const view = [1, -1, 1];
+      const phase = Math.atan2(-view[(i + 1) % 3], view[(i + 2) % 3]);
+      const arc = (start, n) =>
+        'M' + Array.from({ length: n + 1 }, (_, j) => pt(at(start + (j * pi) / 48))).join(' L');
+      return {
+        i,
+        key: 'R' + name.toLowerCase(),
+        name: turn[i] + ' · 绕 ' + name + ' 轴',
+        point,
+        angle,
+        dir,
+        at,
+        theta,
+        arc,
+        phase,
+        ring: true,
+      };
+    });
+    const text = handles
+      .map((a) => {
+        const { point, dir, arc, phase } = a;
+        const side = a.i === 2 ? 1 : -1;
+        const x = o.x + (r + 46) * side;
+        const label = compact
+          ? ''
+          : '<path stroke="currentColor" opacity=".62" stroke-width="1.6" d="' +
+            line(point.clone().add(P(side * 12, 0)), P(x - side * 25, point.y)) +
+            '"/>' +
+            '<text class="label" x="' +
+            f(x) +
+            '" y="' +
+            f(point.y) +
+            '">' +
+            turn[a.i] +
+            '</text>';
+        return (
+          group(a) +
+          '<path class="stroke back" d="' +
+          arc(phase + pi, 48) +
+          '"/>' +
+          '<path class="stroke" d="' +
+          arc(phase, 48) +
+          '"/>' +
+          '<path class="hit" data-arc d="' +
+          arc(phase, 96) +
+          '"/>' +
+          marker(point, dir, compact ? 13 : 16) +
+          grab(point) +
+          label +
+          '</g>'
+        );
+      })
+      .join('');
+    return { handles, markup: text + hub(o, 'ringCenter') };
+  }
+
+  window.makeGizmo = function ({ api, getFrame, stopKeys }) {
+    let drag = null,
+      fine = false;
+    const pads = [$('#movePad'), $('#turnPad')],
+      layouts = new Map();
+    function draw(svg) {
+      const { width: w, height: h } = svg.getBoundingClientRect();
+      if (w < 70 || h < 85) return;
+      const o = P(w / 2, h / 2);
+      const data = (svg === pads[0] ? arrows : rings)(w, h, o);
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      svg.innerHTML = data.markup;
+      layouts.set(svg, { o, ...data });
+    }
+    function highlight(svg, h) {
+      for (const el of svg.querySelectorAll('[data-handle]')) {
+        const match = el.dataset.handle === h?.key;
+        el.classList.toggle('hot', match);
+        el.classList.toggle('faint', !!h && !match);
+      }
+    }
+    const local = (svg, e) => {
+      const b = svg.getBoundingClientRect();
+      return P(e.clientX - b.left, e.clientY - b.top);
+    };
+    function pick(svg, e) {
+      const g = layouts.get(svg);
+      const key = e.target.closest('[data-handle]')?.dataset.handle;
+      if (!g || !key) return null;
+      const p = local(svg, e);
+      if (p.distanceTo(g.o) < 8) return null;
+      let best = Infinity,
+        choice;
+      for (const a of g.handles) {
+        const dist = Math.min(a.point.distanceTo(p), a.back ? a.back.distanceTo(p) : Infinity);
+        if (dist < best) {
+          best = dist;
+          choice = a;
+        }
+      }
+      if (best <= 12) return choice;
+      // The wide touch paths overlap. Select the visible line nearest the finger.
+      best = Infinity;
+      for (const a of g.handles) {
+        const t = a.ring ? a.angle(p) : null;
+        const dist = a.ring
+          ? t === null
+            ? Infinity
+            : p.distanceTo(a.at(t))
+          : Math.abs(p.clone().sub(g.o).cross(a.dir));
+        if (dist < best) {
+          best = dist;
+          choice = a;
+        }
+      }
+      return choice;
+    }
+    function stop() {
+      if (!drag) return;
+      const { id, svg } = drag;
+      drag = null;
+      if (svg.hasPointerCapture(id)) svg.releasePointerCapture(id);
+      svg.classList.remove('manipulating');
+      highlight(svg, null);
+    }
+    function begin(e) {
+      if (e.button !== 0 || drag) return;
+      const svg = e.currentTarget,
+        h = pick(svg, e);
+      if (!h) return;
+      e.preventDefault();
+      stopKeys();
+      const p = local(svg, e);
+      drag = {
+        svg,
+        id: e.pointerId,
+        h,
+        p,
+        t: h.ring ? h.angle(p) : null,
+        frame: getFrame(),
+        scale: fine || e.shiftKey ? 0.2 : 1,
+      };
+      svg.setPointerCapture(e.pointerId);
+      svg.classList.add('manipulating');
+      highlight(svg, h);
+    }
+    // Fixed subdivisions depend only on the gesture. On rejection stop
+    // immediately, without probing the environment to infer a contact point.
+    function send(d, amount) {
+      const delta = [0, 0, 0, 0, 0, 0],
+        index = d.h.i + (d.h.ring ? 3 : 0);
+      const max = d.h.ring ? 2 : 5;
+      const length = Math.min(Math.abs(amount), d.h.ring ? 180 : 1250);
+      if (length < 1e-5) return;
+      const count = Math.ceil(length / max);
+      delta[index] = (Math.sign(amount) * length) / count;
+      for (let i = 0; i < count && drag === d; i++) {
+        try {
+          api.moveEE(delta, d.frame);
+        } catch (err) {
+          if (!(err instanceof RangeError)) throw err;
+          return;
+        }
+      }
+    }
+    function move(e) {
+      if (!drag) {
+        highlight(e.currentTarget, pick(e.currentTarget, e));
+        return;
+      }
+      const d = drag;
+      if (e.pointerId !== d.id) return;
+      const p = local(d.svg, e);
+      if (d.h.ring) {
+        const t = d.h.angle(p),
+          last = d.t;
+        d.t = t;
+        if (t === null || last === null) return;
+        const da = Math.atan2(Math.sin(t - last), Math.cos(t - last));
+        if (Math.abs(da) < pi * 0.75) send(d, (da / rad) * d.scale);
+      } else {
+        const along = p.clone().sub(d.p).dot(d.h.dir);
+        d.p = p;
+        send(d, along * 2 * d.scale); // Standard sensitivity is 2 mm per CSS pixel.
+      }
+    }
+    function release(e) {
+      if (e.pointerId !== drag?.id) return;
+      if (e.type === 'pointerup') move(e);
+      stop();
+    }
+    const observer = new ResizeObserver((changes) => {
+      for (const { target } of changes) {
+        if (target === drag?.svg) stop();
+        draw(target);
+      }
+    });
+    for (const svg of pads) {
+      observer.observe(svg);
+      svg.addEventListener('pointerdown', begin);
+      svg.addEventListener('pointermove', move);
+      svg.addEventListener('pointerleave', () => {
+        if (svg !== drag?.svg) highlight(svg, null);
+      });
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+        svg.addEventListener(type, release);
+      svg.addEventListener('contextmenu', (e) => e.preventDefault());
+    }
+    for (const name of ['normal', 'fine'])
+      $('#' + name).onclick = () => {
+        stop();
+        fine = name === 'fine';
+        $('#normal').setAttribute('aria-pressed', !fine);
+        $('#fine').setAttribute('aria-pressed', fine);
+      };
+    for (const type of ['blur', 'pagehide', 'resize']) window.addEventListener(type, stop);
+    for (const type of ['fullscreenchange', 'visibilitychange'])
+      document.addEventListener(type, stop);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') stop();
+    });
+    return { stop };
+  };
+})();
+</script><script>// The two pad images share a source, sequence number and timestamp.
+(() => {
+  'use strict';
+  const size = 128;
+  const colors = [
+    [22, 43, 70], [37, 101, 238], [35, 217, 218], [255, 229, 103], [255, 103, 71],
+  ];
+  const palette = Array.from({ length: 256 }, (_, i) => {
+    const p = i * 4 / 255, j = Math.min(3, Math.floor(p));
+    return colors[j].map((v, k) => Math.round(v + (colors[j + 1][k] - v) * (p - j)));
+  });
+
+  function pad(canvas, output) {
+    const ctx = canvas.getContext('2d');
+    const field = new Float32Array(size * size);
+    const pixels = ctx.createImageData(size, size);
+    let empty = false;
+    function clear() {
+      empty = false;
+      output.textContent = '';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    function draw(image) {
+      if (canvas.width !== image.naturalWidth || canvas.height !== image.naturalHeight) {
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.drawImage(image, 0, 0);
+    }
+    function render(samples) {
+      if (empty && !samples.length) return;
+      empty = !samples.length;
+      if (canvas.width !== size || canvas.height !== size) canvas.width = canvas.height = size;
+      field.fill(0);
+      let total = 0;
+      // Approximate each point load with a Gaussian spot, sigma ~1.1 mm.
+      for (const { u, v, force } of samples) {
+        total += force;
+        const cx = u * (size - 1), cy = v * (size - 1);
+        for (let y = Math.max(0, Math.floor(cy - 32)); y <= Math.min(size - 1, cy + 32); y++) {
+          for (let x = Math.max(0, Math.floor(cx - 32)); x <= Math.min(size - 1, cx + 32); x++) {
+            field[y * size + x] += force * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / 128);
+          }
+        }
+      }
+      for (let i = 0; i < field.length; i++) {
+        const rgb = palette[Math.round(255 * Math.sqrt(Math.min(field[i] / 7, 1)))];
+        pixels.data.set(rgb, 4 * i);
+        pixels.data[4 * i + 3] = 255;
+      }
+      ctx.putImageData(pixels, 0, 0);
+      output.textContent = total.toFixed(2) + ' N';
+    }
+    return { render, clear, draw, png: () => canvas.toDataURL() };
+  }
+
+  window.createTactile = function (readContacts) {
+    const $ = (id) => document.getElementById(id);
+    const source = $('touchSource'), status = $('touchStatus'), panel = $('tactile');
+    const left = pad($('touchLeft'), $('leftForce'));
+    const right = pad($('touchRight'), $('rightForce'));
+    let last = -Infinity, sequence = 0, timestampMs, external, controller, expiry;
+
+    function update(force = false) {
+      const now = performance.now();
+      if (source.value !== 'sim' || (!force && (panel.hidden || now - last < 1000 / 30))) return;
+      const samples = readContacts();
+      left.render(samples.left);
+      right.render(samples.right);
+      last = now;
+      timestampMs = Date.now();
+      sequence++;
+    }
+    function clear(message) {
+      clearTimeout(expiry);
+      external = null;
+      left.clear();
+      right.clear();
+      status.textContent = message;
+    }
+    async function decode(url) {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      if (image.naturalWidth * image.naturalHeight > 4096 * 4096) throw new Error('触觉图像过大');
+      return image;
+    }
+    // One request and one decode pair at a time. Slow consumers skip to the
+    // newest complete pair instead of replaying a backlog.
+    async function stream(signal) {
+      let after = 0;
+      while (!signal.aborted) {
+        try {
+          const response = await fetch('/tactile?after=' + after, {
+            signal, mode: 'same-origin', cache: 'no-store',
+          });
+          if (response.status === 204) continue;
+          if (!response.ok) throw new Error();
+          const frame = await response.json();
+          after = frame.sequence;
+          const pair = await Promise.all([decode(frame.left), decode(frame.right)]);
+          if (signal.aborted) break;
+          const ttl = 2000 - (Date.now() - frame.timestampMs);
+          if (ttl <= 0) continue;
+          left.draw(pair[0]);
+          right.draw(pair[1]);
+          external = frame;
+          status.textContent = '接收中 · #' + after;
+          clearTimeout(expiry);
+          expiry = setTimeout(() => clear('已断流 · 等待重连'), ttl);
+        } catch {
+          if (signal.aborted) break;
+          clear('数据异常 · 重试中');
+          await new Promise((resolve) => setTimeout(resolve, 750));
+        }
+      }
+    }
+    function switchSource() {
+      controller?.abort();
+      clear('等待左右指图像');
+      const sim = source.value === 'sim';
+      $('touchScale').hidden = !sim;
+      status.hidden = sim;
+      if (sim) update(true);
+      else {
+        controller = new AbortController();
+        stream(controller.signal);
+      }
+    }
+    source.onchange = switchSource;
+    $('toggleTouch').onclick = (e) => {
+      panel.hidden = !panel.hidden;
+      e.currentTarget.setAttribute('aria-pressed', !panel.hidden);
+      if (!panel.hidden) update(true);
+    };
+    window.addEventListener('pagehide', () => controller?.abort());
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) switchSource();
+    });
+
+    function snapshot() {
+      if (source.value === 'external') {
+        if (!external || Date.now() - external.timestampMs >= 2000)
+          throw new Error('外部触觉流没有有效帧');
+        return { ...external };
+      }
+      update(true);
+      return { source: 'sim', sequence, timestampMs, left: left.png(), right: right.png() };
+    }
+    return { update, snapshot };
+  };
+})();
+</script><!-- inline adapters/skydive.html --></body></html>

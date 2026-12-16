@@ -1,0 +1,2156 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>robo-panda · 双臂操控实验室</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#162535;--soft:#637587;--line:#dbe2e8;--mint:#63f2c7;--teal:#007858;--right:#87b9ff;--base:#101a24;--paper:#f7f9fb}
+body{margin:0;color:var(--ink);background:var(--base);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;-webkit-user-select:none;user-select:none}
+button,select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:white;border-radius:10px;font:inherit;color:inherit;padding:10px 14px;cursor:pointer;font-weight:550}
+button:hover,select:hover{filter:brightness(.95)}button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:3px solid #00aa86}
+h1,h2,h3,p{margin:0}h1{font-size:26px;margin:4px 0 7px;letter-spacing:-.6px}h2{font-size:20px}h3{font-size:15px}p{font-size:13px;color:var(--soft);line-height:1.75}svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.row,.pair,nav,.brand,.label,button,.seg,footer{display:flex;align-items:center;gap:8px}.row{justify-content:space-between}.pair>*{flex:1}button{justify-content:center}
+header{height:68px;color:#eaf2f6;border-bottom:1px solid #ffffff15;padding:0 24px;gap:24px;justify-content:space-between}
+.brand{gap:11px;white-space:nowrap;font:700 20px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.7px}.brand svg{width:36px;height:36px;color:var(--mint)}
+nav{gap:5px}header button,.glass{color:#bbcad5;background:none;border-color:transparent;font-size:14px;padding:10px 14px;white-space:nowrap}
+nav button b,.mono,.eyetag,.num{font:600 11px ui-monospace,"SFMono-Regular",Menlo,monospace;letter-spacing:.8px}
+nav button b{opacity:.7}header button:hover,.glass:hover{background:#ffffff10}nav button.active{color:var(--mint);background:#63f2c714;border-color:#63f2c735}
+nav button:disabled{opacity:.38}nav button.active:disabled{opacity:1}
+#history,#finish,.glass{border-color:#a0bdd13b}#finish{color:white;background:#213542}
+main{height:calc(100dvh - 68px);min-height:580px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,25vw,388px);isolation:isolate}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#field{position:relative;min-width:0;overflow:hidden;touch-action:none;cursor:grab}
+#field:active,.eye:active,.track:active{cursor:grabbing}
+#views,.state,.guide,#rise,#taskNote{position:absolute;background:#0d1a26e8;color:#e8eff5;border:1px solid #c6dcff27;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 18px #06162912}
+#views{top:20px;right:20px;display:flex;gap:2px;padding:4px;border-radius:12px;cursor:default}
+#views button{background:transparent;border:none;padding:7px 12px;color:#b9cbd8;font-size:13px;border-radius:8px}
+#views .active{background:#405361;color:white}
+.state{border-radius:10px;padding:11px 14px;left:20px;top:20px;font-size:13px;line-height:19px;pointer-events:none}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px #63f2c718;margin:0 4px 2px 1px}
+.guide{left:50%;transform:translateX(-50%);bottom:23px;max-width:93%;width:max-content;display:flex;align-items:center;gap:10px;line-height:1.5;font-size:13px;border-radius:12px;padding:12px 17px;pointer-events:none}.guide svg{color:var(--mint)}
+aside{position:relative;min-height:0;padding:clamp(20px,2vw,30px);background:var(--paper);display:flex;flex-direction:column;overflow:auto}
+.mono{color:var(--teal);letter-spacing:1.6px}.num{color:#778b99}
+hr{border:none;border-top:1px solid var(--line);width:100%;margin:22px 0}
+.block{margin-top:18px}#summary{font-size:14px;color:#384e61}
+#sequence{padding:14px 0 0}#order{position:relative;flex:1;background:white;border:1px solid var(--line);border-radius:10px;height:44px;display:flex;align-items:center;padding:0 14px;justify-content:space-between}
+#order select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#swatches,.colorSeq{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
+#swatches i,.colorSeq i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:5px;vertical-align:0}
+#swatches span,.colorSeq span{white-space:nowrap}#swatches em,.colorSeq em{color:#a2b1c0;font-style:normal}
+.seg{background:#e3e9ef;border-radius:11px;padding:4px;gap:2px;margin:11px 0}
+.seg button{background:none;flex:1;padding:9px 4px;border:0;border-radius:8px;color:#536778;font-size:13px}
+.seg .active{background:white;color:var(--teal);font-weight:650;box-shadow:0 1px 4px #13263519}
+#message{color:#bb4b11;font-size:13px;line-height:1.5;margin-top:10px}
+.tools button{font-size:13px;white-space:nowrap;padding:11px 7px}
+.primary{width:100%;font-size:15px;color:white;background:#007e60;border:0;padding:15px;gap:10px}
+#start{margin-top:17px}#start svg{margin-left:4px}
+.bottom{margin-top:auto;padding-top:8px}
+.notice{font-size:12px;line-height:1.55;text-align:center;color:#687b8b;margin-top:11px}
+#panel{background:transparent;overflow:hidden;gap:13px;padding:21px 22px}
+#panel>*:not(.eyes){position:relative;z-index:2;flex-shrink:0}
+.eyes{display:flex;gap:9px;position:relative;flex:none;isolation:isolate}
+.eye{width:50%;min-width:0;height:clamp(108px,17vh,165px);border-radius:11px;position:relative;cursor:grab;touch-action:none;overflow:hidden;border:2px solid #b2bfcb}
+.eyes:before{position:absolute;content:"";inset:0;box-shadow:0 0 0 150vmax var(--paper);border-radius:10px;z-index:-1}
+.eyes:after{position:absolute;content:"";width:9px;left:calc(50% - 4.5px);background:var(--paper);top:0;bottom:0}
+.eye.active{border-color:#00b58a}.eye#eye1.active{border-color:#3476e9}
+.eyetag{position:absolute;left:5px;top:5px;background:#14212cde;border-radius:5px;color:white;padding:4px 6px;font-size:11px}
+.eye.active .eyetag{background:#00856a}#eye1.active .eyetag{background:#316ed4}
+.eye:before,.eye:after{position:absolute;content:"";width:12px;height:1px;background:white;box-shadow:0 0 2px #142735;left:50%;top:50%;transform:translate(-50%,-50%)}
+.eye:after{transform:translate(-50%,-50%) rotate(90deg)}
+#panel .seg{margin:0}#panel hr{margin:0}#arms .active:last-child{color:#2764c0}
+#fine,#zero{font-size:12px;padding:6px 10px;border-radius:8px}
+#fine.active{background:#d1f8ec;border-color:#68d2b4;color:#00775d}
+.small{font-size:12px;color:#647788}#grip{margin-top:2px}
+.track{height:36px;cursor:ew-resize;touch-action:none;display:flex;align-items:center;padding:0 15px}
+.rail{height:6px;background:#d2dce5;position:relative;width:100%;border-radius:10px}
+.handle{width:32px;height:25px;position:absolute;background:#173345;color:white;border-radius:7px;box-shadow:0 1px 4px #1733452e;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font:16px Arial}
+.fill{position:absolute;background:#08a17a;border-radius:7px;height:100%;width:0}
+#rotations{display:grid;grid-template-columns:36px 1fr;align-items:center;color:#526678;font-size:13px}
+#rotations .rail:before{content:"";position:absolute;left:50%;width:2px;top:-3px;bottom:-3px;background:#93a7b4}
+#rotations .handle{width:24px;height:20px;font-size:13px}
+#rise{top:49%;right:17px;transform:translateY(-50%);border-radius:16px;display:flex;flex-direction:column;align-items:center;width:58px;gap:23px;font-size:12px;padding:16px 0;cursor:ns-resize;touch-action:none}
+#vert{width:6px;height:clamp(190px,32vh,348px);background:#547082;position:relative;border-radius:12px}#vfill{bottom:0;width:100%;background:var(--mint)}
+#vknob{top:auto;transform:translate(-50%,50%);height:31px;width:39px;background:var(--mint);color:#0d3542}
+#infoBox{padding:13px 15px;background:#eaf0f4;border-radius:12px}#infoBox p{line-height:1.6;color:#445b6d;margin-top:5px}#infoBox .colorSeq{margin-top:6px}
+#helpText{line-height:1.6;font-size:12px}
+dialog{border:none;color:var(--ink);padding:26px;border-radius:19px;background:var(--paper);max-width:min(480px,96vw);box-shadow:0 14px 65px #0003}
+dialog::backdrop{background:#06182f99;backdrop-filter:blur(4px)}dialog p{font-size:14px;margin:12px 0 20px;white-space:pre-line}dialog .primary{width:auto;padding:11px 16px;font-size:14px}
+#records{width:700px;max-width:94vw}#log{max-height:48vh;overflow:auto;margin:14px auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}td,th{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#e8eef2}#totals{display:flex;gap:8px;margin-top:16px}#totals div{flex:1;background:#e7eef4;padding:12px;border-radius:9px;font-size:12px}#totals b{display:block;font-size:17px}
+#loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#101a24;color:white;z-index:9;gap:18px}
+#info{color:#a9c1d4;max-width:80vw}.spin{height:26px;width:26px;border:3px solid #334657;border-top-color:var(--mint);border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-height:800px){header{height:58px}main{height:calc(100dvh - 58px)}aside{padding:18px 21px}hr{margin:16px 0}#panel{gap:8px;padding:15px 20px}.track{height:32px}#panel .seg button{padding:6px}#infoBox{padding:9px 12px}.eye{height:clamp(90px,16vh,122px)}.notice{margin-top:8px}.block{margin-top:12px}}
+@media(max-width:1050px){header{padding:0 14px;gap:6px}nav{gap:0}header button{font-size:13px;padding:9px}.brand{font-size:17px;gap:6px}nav button b{display:none}.guide{font-size:12px}main{grid-template-columns:minmax(0,1fr) 305px}#panel,aside{padding-left:16px;padding-right:16px}.state{left:12px}#views{right:12px}}
+@media(max-height:705px){#panel{gap:6px;padding-top:10px}.eye{height:94px}#panel .track{height:29px}#panel .seg{padding:2px}#helpText{font-size:11px}#infoBox p{font-size:12px}#infoBox{padding:8px 11px}hr{margin:10px 0}#panel h3{font-size:14px}}
+@media(max-width:780px){.brand span{display:none}header button{font-size:12px;padding:8px 6px}header svg{display:none}#mode{display:none}.state{display:none}main{grid-template-columns:minmax(300px,1fr) 278px}.guide{font-size:11px;bottom:10px}#views button{padding:7px}#panel{gap:6px}#rise{width:41px;right:7px}}
+#manual{width:490px}#manual h3{margin:15px 0 3px}#manual p{font-size:13px;margin:0}
+#manual .small{margin-top:18px;border-top:1px solid #d4dee7;padding-top:12px;line-height:1.75}
+@media(max-width:1100px){#instructions span{display:none}#instructions svg{display:block}}
+@media(max-height:665px){#panel{gap:4px}#helpText{line-height:1.35}#panel .track{height:27px}#infoBox .colorSeq{margin-top:3px}}
+.simtag{font:600 11px ui-monospace,monospace;color:var(--mint);letter-spacing:.03em;display:block;margin-top:2px}
+@media(max-width:900px){.brand svg{display:none}header{gap:4px}header button{padding:8px 6px}}
+#meter{display:flex;gap:20px;align-items:center;color:#c6d6df;font-size:15px}#watch{color:var(--mint);font:600 17px ui-monospace,monospace}#taskPicker{width:min(35vw,320px);padding:9px 12px;background:#223340;color:#e3eef3;border-color:#445769;appearance:auto}
+#report{width:min(940px,96vw);max-width:96vw;max-height:90vh}#report .scroll{overflow:auto;max-height:46vh;margin-bottom:20px}#report td:last-child{white-space:normal;min-width:145px}#report tr:first-child{font-weight:700;background:#e1eaf1}#report a{color:#126552}#totals{flex-wrap:wrap}#totals div{min-width:115px}
+body.blind #infoBox{order:-2;margin-bottom:3px;background:#e1f1ec}body.blind #infoBox b{font-size:13px;color:#147155}body.blind #infoBox p{font-size:14px;font-weight:600;color:#142d35}
+body.blind #panel{gap:clamp(5px,1.1vh,11px)}body.blind .eye{height:clamp(90px,15vh,150px)}
+body.blind .guide,body.blind #helpText,body.blind #instructions,body.blind #history,body.blind #nav{display:none!important}
+@media(max-width:780px){#meter{font-size:12px;gap:8px}#watch{font-size:13px}#taskPicker{width:27vw}}
+#roundTools{display:flex;gap:4px;align-items:center}
+#roundTools button{border:1px solid #40515f}
+#finish{background:var(--mint);color:#102d29}
+#hold{width:min(430px,93vw)}#hold .row{gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#hold .warn{color:#99312a;border-color:#e8c3bf}
+#hold small{display:block;color:#526475;margin-bottom:12px}
+@media(max-width:970px){.blind .brand{display:none}#roundTools button{padding-inline:8px}.blind .row{gap:4px}}
+@media(max-width:610px){.blind header{height:98px;flex-direction:column;justify-content:center;gap:8px}.blind main{height:calc(100dvh - 98px)}}
+html[lang=en] header{gap:9px;padding:0 16px}
+html[lang=en] header button{font-size:13px;padding:9px 10px}
+html[lang=en] #taskPicker{width:min(29vw,280px)}
+html[lang=en] #panel h3{font-size:14px}
+html[lang=en] #levels button{font-size:12px;padding-inline:4px}
+html[lang=en] #rise b{font-size:11px}
+html[lang=en] #zero,html[lang=en] #fine{font-size:12px;padding:7px 9px}
+html[lang=en] #helpText{font-size:12px}
+html[lang=en] #infoBox p{line-height:1.45;font-size:13px}
+html[lang=en] #report{width:min(1120px,96vw)}
+@media(max-width:1000px){html[lang=en] header .brand{display:none}html[lang=en] header button{padding:8px 6px}}
+@media(max-width:740px){html[lang=en] .blind header{height:98px;flex-direction:column;justify-content:center;gap:8px}html[lang=en] .blind main{height:calc(100dvh - 98px)}}
+/* Practice can change panels in place. Blind runs use the panel picked in the lobby. */
+.state:has(#panelSwitch:not([hidden])){display:flex;align-items:center;padding:5px 5px 5px 14px;gap:7px;flex-wrap:wrap}
+#panelSwitch{display:flex;gap:2px;margin-left:5px;padding-left:7px;border-left:1px solid #496072;pointer-events:auto}
+#panelSwitch button{background:none;color:#c5d4de;font-size:13px;border:0;border-radius:7px;padding:6px 12px;white-space:nowrap}
+#panelSwitch button[aria-pressed=true]{background:#d1f9eb;color:#115747}
+#panelSwitch button:hover:not([aria-pressed=true]){background:#ffffff16}
+body.xyz .state{white-space:nowrap}
+@media(max-width:1020px){.state:has(#panelSwitch:not([hidden])) #mode,.state:has(#panelSwitch:not([hidden])) .dot{display:none}
+.state:has(#panelSwitch:not([hidden])){left:12px;padding:4px}#panelSwitch{margin:0;border:0;padding:0}}
+@media(max-width:740px){.state:has(#panelSwitch:not([hidden])){top:72px}#panelSwitch button{padding-inline:9px}}
+.xyz #field{cursor:default}.xyz .eye{cursor:pointer}
+.xyz #panel{overflow-y:auto;gap:clamp(6px,.95vh,11px);padding-block:clamp(10px,1.7vh,20px)}
+.xyz #panel hr,.xyz #helpText{display:none}
+.xyz #panel .eye{height:clamp(83px,14vh,152px)}
+.xyz #panel .seg button{padding-block:6px}
+.xyz #grip{border-top:1px solid var(--line);padding-top:9px}
+#jawKeys,#stepKeys{display:flex;gap:5px}
+#jawKeys button,#stepKeys button{padding:5px 10px;font-size:12px;border-radius:8px;line-height:17px;white-space:nowrap}
+#stepKeys{gap:3px}
+#stepKeys button{min-width:clamp(35px,2.95vw,44px);padding-inline:5px;font-variant-numeric:tabular-nums}
+#stepKeys button[aria-pressed=true]{color:white;background:#147a67;border-color:#147a67}
+#jog{border-top:1px solid var(--line);padding-top:10px}
+#jog .row{font-size:13px;color:#455e6b}
+#jogKeys{display:grid;grid-template-columns:repeat(3,1fr) 1.18fr;grid-template-rows:repeat(3,clamp(34px,4.45vh,46px));gap:5px;margin-top:8px;align-items:stretch}
+#jogKeys button{font:650 14px/1 ui-monospace,Menlo,monospace;padding:0;gap:5px;touch-action:manipulation;color:#234758;border:1px solid #cfdce4;box-shadow:0 2px 2px #12335109}
+#jogKeys button:not(:disabled):active,#jawKeys button:not(:disabled):active{background:#c7f3e7;border-color:#29ad92}
+#jogKeys svg{width:16px;height:16px;stroke-width:2.2}
+#jogKeys .up{transform:rotate(-90deg)}#jogKeys .left{transform:rotate(180deg)}#jogKeys .down{transform:rotate(90deg)}
+#jogKeys button:disabled{opacity:.43;background:#e5ecef;box-shadow:none}
+#xMinus{grid-area:1/2}#yMinus{grid-area:2/1}#yPlus{grid-area:2/3}#xPlus{grid-area:3/2}
+#plane{grid-area:2/2;display:grid;place-content:center;color:#657e8d;font:600 13px ui-monospace,monospace;letter-spacing:1px}
+#zKeys{grid-area:1/4/4/5;display:grid;gap:5px;margin-left:6px;border-left:1px solid #dae4ea;padding-left:10px}
+#zKeys button{background:#e3f4ef;border-color:#bcded5;color:#146958}
+#jogKeys button:focus-visible{outline-offset:1px}
+@media(max-height:850px){
+ .xyz #panel{gap:6px;padding-block:10px}.xyz #panel .eye{height:clamp(82px,13.5vh,112px)}
+ .xyz #panel .track{height:31px}.xyz #infoBox{padding:8px 12px}.xyz #infoBox p{font-size:13px;margin-top:3px}
+ .xyz #panel #jog,.xyz #grip{padding-top:6px}.xyz #jogKeys{margin-top:6px}
+}
+@media(max-height:740px){
+ .xyz #panel{gap:5px;padding-block:7px}.xyz #panel .track{height:28px}
+ .xyz #panel .eye{height:clamp(76px,12vh,93px)}
+ .xyz #jogKeys{grid-template-rows:repeat(3,31px);gap:4px}
+ .xyz #panel .seg{padding:2px}.xyz #panel .seg button{padding-block:4px}
+ .xyz #infoBox{padding:6px 10px}.xyz #infoBox p{line-height:1.35;font-size:12px}
+ .xyz #fine,.xyz #zero,.xyz #jawKeys button,.xyz #stepKeys button{padding-block:4px}
+ .xyz #panel #jog,.xyz #grip{padding-top:4px}
+}
+@media(max-height:670px){
+ .xyz #panel .track{height:25px}.xyz #panel .eye{height:70px}.xyz #panel{gap:4px}
+ .xyz #jogKeys{grid-template-rows:repeat(3,28px)}.xyz #panel .seg button{padding-block:3px}
+}
+</style></head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" stroke-width="2.6"><path d="M4 29h21M8 25l-2-9L18 5a4 4 0 0 1 6 1l5 8-6 4-5-5-5 6 2 6z"/><path d="m28 18 3 4-2 5m-5-7 1 5-4 2"/><circle cx="20" cy="9" r="1.4" fill="currentColor" stroke="none"/></svg><span>robo-panda<small class="simtag">MuJoCo · 仿真</small></span></div>
+<nav id="nav" aria-label="任务"><select id="taskPicker" aria-label="选择练习任务"></select></nav>
+<div hidden id="meter"><span id="progress"></span><b id="watch"></b></div>
+<div class="row"><button data-language id="uiLang">English</button><button id="instructions" title="操作说明" aria-label="操作说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.7 2.7 0 1 1 4.4 2.1Q12 12.2 12 13.3M12 16.5h.01"/></svg><span>操作说明</span></button><button id="history"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 15v-4m6 4V4m6 11V8"/></svg>试验记录</button>
+<div hidden id="roundTools"><button id="pause">暂停</button><button id="resetRound">复位本题</button><button id="leave">退出</button></div>
+<button id="finish"  hidden>结束并验收</button></div>
+</header>
+<main>
+<canvas id="gl"></canvas>
+<div id="field">
+<div class="state"><i class="dot"></i> <span id="mode">布置场景</span>
+<div id="panelSwitch" role="group" aria-label="移动方式" hidden><button id="dragPanel" aria-pressed="true">拖动</button><button id="xyzPanel" aria-pressed="false">XYZ 点动</button></div></div>
+<div id="views"><button class="active">全景</button><button>俯视</button><button>侧视</button></div>
+<div id="rise" hidden><b>上升</b><div id="vert"><div class="fill" id="vfill"></div><div class="handle" id="vknob">↕</div></div><b>下降</b></div>
+<div class="guide"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M5 10h14m-7-8v8"/><path stroke-width="3" d="M9 6v1"/></svg><span id="hint">左键拖动物件布置场景，切到俯视更容易对齐</span></div>
+</div>
+<aside id="edit">
+<div class="row"><span class="mono" id="over"></span><span class="num" id="num"></span></div>
+<h1 id="title"></h1><p id="summary"></p>
+<div id="sequence"><div class="row"><span class="small">从下到上</span><div id="order"><div id="swatches"></div><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><select id="orderSelect" aria-label="从下到上的颜色顺序"></select></div></div></div>
+<hr>
+<h3>盲测难度</h3>
+<div class="seg" id="levels"><button>标准</button><button>物理扰动</button><button>未知手感</button></div>
+<p id="desc"></p>
+<hr>
+<h3>场景布置</h3><p style="margin-top:7px" id="explain"></p>
+<div class="pair tools block"><button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 5h2c6 0 7 14 13 14h3m-3-3 3 3-3 3M3 19h2c2 0 3-2 4-4m6-7c1-2 2-3 4-3h2m-3-3 3 3-3 3"/></svg>随机布置</button><button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>默认布局</button></div>
+<div id="message" role="alert"></div>
+<div class="bottom"><button class="primary" id="start">开始盲测<svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+<div class="notice">开始后锁定布局。可交给只看画面的 Agent 操作。</div></div>
+</aside>
+<aside id="panel" hidden>
+<div class="row"><h3>指尖俯视</h3><button id="fine">微调 × 0.2</button></div>
+<div class="eyes"><div class="eye active" id="eye0"><b class="eyetag">L</b></div><div class="eye" id="eye1"><b class="eyetag">R</b></div></div>
+<div class="seg" id="arms"><button>左臂</button><button>右臂</button></div>
+<section id="jog" aria-label="末端点动" hidden>
+<div class="row"><b>步长 · mm</b><div id="stepKeys" role="group" aria-label="移动步长（毫米）"><button id="mm1">1</button><button id="mm5">5</button><button id="mm10">10</button><button id="mm50">50</button></div></div>
+<div id="jogKeys" role="group" aria-label="工作台坐标轴">
+<button id="xMinus" aria-label="X−"><svg class="up" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>X−</button>
+<button id="yMinus" aria-label="Y−"><svg class="left" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>Y−</button>
+<span id="plane" aria-hidden="true">XY</span>
+<button id="yPlus" aria-label="Y+">Y+<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+<button id="xPlus" aria-label="X+"><svg class="down" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>X+</button>
+<div id="zKeys"><button id="zPlus" aria-label="Z+"><svg class="up" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>Z+</button>
+<button id="zMinus" aria-label="Z−"><svg class="down" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>Z−</button></div>
+</div></section>
+<div id="grip"><div class="row"><b>夹爪开合</b><span class="small" id="jawHint">张开　→　夹紧</span><div id="jawKeys" hidden><button id="jawOpen">张开</button><button id="jawClose">夹紧</button></div></div>
+<div class="track" id="pinch"><div class="rail" id="horiz"><div id="hfill" class="fill"></div><div class="handle" id="hknob">↔</div></div></div></div>
+<hr>
+<div class="row"><h3>腕部姿态</h3><button id="zero">摆正手腕</button></div>
+<div id="rotations"></div>
+<div id="infoBox"><b id="brief"></b><div class="colorSeq" id="target"></div><p id="rule"></p></div>
+<p id="helpText">拖动指尖小窗也可平移。完成后双爪张开，抬高并回到各自圆环上方。</p>
+</aside>
+</main>
+<dialog id="hold" aria-labelledby="holdTitle">
+<h2 id="holdTitle"></h2><p id="holdText"></p><small id="storageWarning" hidden>浏览器未能保存现场，请继续本次测评或提前交卷。</small>
+<div class="row"><button id="abort" class="warn">提前交卷</button><button id="applyHold"></button><button id="resume" autofocus class="primary">继续操作</button></div>
+</dialog>
+<dialog id="report"><div class="row"><h2 id="score"></h2><span class="mono">robo-panda · BLIND 02</span></div>
+<p id="overview"></p><div class="scroll"><table id="scores"></table></div>
+<p>本站轻量版 · 满分计为通过。仅在此页保留结果，刷新前请导出。</p>
+<div class="row" style="flex-wrap:wrap"><a href="bench.html">返回盲测大厅</a><div class="row"><button id="csv">导出 CSV</button><button id="json">导出 JSON</button><button id="again" class="primary">重新抽题</button></div></div></dialog>
+<dialog id="manual"><div class="row"><h2>如何操作双臂</h2><button id="gotIt">知道了</button></div>
+<h3>布置工作台</h3><p>选一关，按住鼠标左键拖动物件，或点「随机布置」。俯视便于调整前后距离，侧视便于观察抓取高度。开始后只能移动机械臂。</p>
+<h3>平移和升降</h3><p>选左臂或右臂，在主画面空白处按住左键拖动。也可以在对应的指尖小窗上拖动，让十字对准物体。用竖条控制高度，等机械臂跟上后再做下一步。</p>
+<h3>XYZ 点动</h3><p>练习时可在画面左上角切换。选好毫米步长，点击一次移动一步。以俯视图为准，X+ 向下，Y+ 向右，Z+ 抬升。切换视角不改变方向。开合和转腕仍可拖动，微调只影响转腕。</p>
+<h3>夹取和放置</h3><p>向右拖开合条夹紧，向左拖到底松开。打开微调后，平移、升降和转腕的幅度缩小到五分之一。抓杯子时夹住顶部方柄，按按钮时先合拢夹爪。</p>
+<h3>归位和验收</h3><p>双爪完全张开，抬到竖条上方三分之一，左爪回到绿色圆环上方，右爪回到蓝色圆环上方。待物件停稳，由布置者点「结束并验收」。</p>
+<div class="small">本地 MuJoCo 双臂仿真，不连接实体设备。任务受 RoboDojo 启发，使用独立计分规则。盲测中隐藏评分和物体坐标。可在试验记录中导出已验收各轮的数据。</div>
+</dialog>
+<dialog id="judge"><h2 id="heading"></h2><p id="detail"></p><div class="row"><button id="back">继续操作</button><button class="primary" id="accept">确认结束</button></div></dialog>
+<dialog id="records"><div class="row"><h2>试验记录</h2><button id="dismiss">关闭</button></div>
+<div id="totals"></div><div id="log"></div><p id="about"></p><div class="row"><span class="small">robo-panda · 本地规则评分</span><button id="export">导出 CSV</button></div></dialog>
+<div id="loading"><div class="spin"></div><h2>robo-panda</h2><p id="info">正在读取仿真引擎… / Loading MuJoCo…</p></div>
+<script id="pack" type="application/octet-stream">__PANDA_PACK__</script>
+<script type="module">
+const $=id=>document.getElementById(id);let mj,m,d,T;
+// UI language is a presentation choice. The simulation does not depend on it.
+const runQuery=typeof location==='undefined'?'':location.search||(location.hash||'').slice(1);
+const locale=(()=>{
+ const explicit=new URLSearchParams(runQuery).get('lang');
+ if(['en','zh'].includes(explicit))return explicit;
+ try{const saved=localStorage.getItem('robo-panda-lang');if(['en','zh'].includes(saved))return saved}catch{}
+ return typeof document!=='undefined'&&document.documentElement&&typeof navigator!=='undefined'&&!/^zh/i.test(navigator.language||'zh')?'en':'zh';
+})();
+const en=locale==='en';
+const bi=(zh,english)=>en?english:zh;
+function applyLocale(dictionary){
+ if(typeof document==='undefined'||!document.documentElement)return;
+ document.documentElement.lang=en?'en':'zh-CN';
+ if(en){
+  const translate=text=>Object.hasOwn(dictionary,text.trim())?text.replace(text.trim(),()=>dictionary[text.trim()]):text;
+  const nodes=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
+  while(nodes.nextNode()){
+   const n=nodes.currentNode;
+   if(!['SCRIPT','STYLE','TEMPLATE'].includes(n.parentElement?.tagName)&&n.length<5000){
+    const translated=translate(n.data);
+    if(translated!==n.data)n.data=translated;
+   }
+  }
+  for(const e of document.querySelectorAll('[title],[aria-label],[placeholder],meta[name=description]')){
+   for(const name of ['title','aria-label','placeholder','content'])if(e.hasAttribute(name))e.setAttribute(name,translate(e.getAttribute(name)));
+  }
+ }
+ for(const a of document.querySelectorAll('a[href]')){
+  if(!/^(bench|tasks|platform)\.html/.test(a.getAttribute('href')))continue;
+  const url=new URL(a.href);url.searchParams.set('lang',locale);a.href=url;
+ }
+ for(const key of document.querySelectorAll('[data-language]')){
+  key.textContent=bi('English','中文');key.lang=bi('en','zh');
+  key.onclick=()=>{
+   const next=bi('en','zh');
+   try{localStorage.setItem('robo-panda-lang',next)}catch{}
+   const url=new URL(location.href);
+   if(url.hash.includes('=')&&!url.search){
+    const p=new URLSearchParams(url.hash.slice(1));p.set('lang',next);
+    url.hash=p.toString();location.replace(url);location.reload();
+   }else{url.searchParams.set('lang',next);location.replace(url)}
+  };
+ }
+}
+
+applyLocale({
+ "移动方式": "Movement",
+ "拖动": "Drag",
+ "XYZ 点动": "XYZ jog",
+ "末端点动": "Jog the gripper",
+ "步长 · mm": "Step · mm",
+ "移动步长（毫米）": "Step size in millimeters",
+ "工作台坐标轴": "Table axes",
+ "张开": "Open",
+ "夹紧": "Close",
+ "练习时可在画面左上角切换。选好毫米步长，点击一次移动一步。以俯视图为准，X+ 向下，Y+ 向右，Z+ 抬升。切换视角不改变方向。开合和转腕仍可拖动，微调只影响转腕。": "Switch panels at the top left in practice. Choose a step in mm. Each click moves the target one step. In Top view, X+ points down and Y+ points right. Z+ lifts the hand. Changing the camera keeps the same axes. Drag to adjust grip and wrist. Fine mode affects only the wrist.",
+ "robo-panda · 双臂操控实验室": "robo-panda · Dual-arm simulator",
+ "MuJoCo · 仿真": "MuJoCo · Simulation",
+ "任务": "Tasks",
+ "选择练习任务": "Choose a practice task",
+ "操作说明": "Controls",
+ "试验记录": "History",
+ "暂停": "Pause",
+ "复位本题": "Reset task",
+ "退出": "Exit",
+ "结束并验收": "Finish & review",
+ "布置场景": "Setup",
+ "全景": "Orbit",
+ "俯视": "Top",
+ "侧视": "Side",
+ "上升": "Up",
+ "下降": "Down",
+ "左键拖动物件布置场景，切到俯视更容易对齐": "Drag objects to place them. Use the top view to align.",
+ "从下到上": "Base to top",
+ "从下到上的颜色顺序": "Colors from bottom to top",
+ "盲测难度": "Difficulty",
+ "标准": "Standard",
+ "物理扰动": "Physics",
+ "未知手感": "Unknown gains",
+ "场景布置": "Scene layout",
+ "随机布置": "Shuffle",
+ "默认布局": "Default",
+ "开始盲测": "Start blind test",
+ "开始后锁定布局。可交给只看画面的 Agent 操作。": "Starting locks the layout. A vision-only agent can take over.",
+ "指尖俯视": "Wrist views",
+ "微调 × 0.2": "Fine × 0.2",
+ "左臂": "Left arm",
+ "右臂": "Right arm",
+ "夹爪开合": "Gripper",
+ "张开　→　夹紧": "Open → Close",
+ "腕部姿态": "Wrist orientation",
+ "摆正手腕": "Level wrist",
+ "拖动指尖小窗也可平移。完成后双爪张开，抬高并回到各自圆环上方。": "Drag a wrist view to move. Finish with both hands open and raised above their rings.",
+ "浏览器未能保存现场，请继续本次测评或提前交卷。": "Could not save progress. Continue or end the run early.",
+ "提前交卷": "End early",
+ "继续操作": "Continue",
+ "本站轻量版 · 满分计为通过。仅在此页保留结果，刷新前请导出。": "Only full marks pass. Export before refreshing this page.",
+ "返回盲测大厅": "Back to lobby",
+ "导出 CSV": "Export CSV",
+ "导出 JSON": "Export JSON",
+ "重新抽题": "New run",
+ "如何操作双臂": "Arm controls",
+ "知道了": "Got it",
+ "布置工作台": "Set up a scene",
+ "选一关，按住鼠标左键拖动物件，或点「随机布置」。俯视便于调整前后距离，侧视便于观察抓取高度。开始后只能移动机械臂。": "Choose a task. Drag objects with the left mouse button or select Shuffle. Use the top view to align and the side view to judge height. Once you start, only the arms move.",
+ "平移和升降": "Move and lift",
+ "选左臂或右臂，在主画面空白处按住左键拖动。也可以在对应的指尖小窗上拖动，让十字对准物体。用竖条控制高度，等机械臂跟上后再做下一步。": "Select an arm. Left-drag in the main view or drag a wrist view to align its crosshair. Use the vertical slider for height. Wait for the arm to follow.",
+ "夹取和放置": "Pick and place",
+ "向右拖开合条夹紧，向左拖到底松开。打开微调后，平移、升降和转腕的幅度缩小到五分之一。抓杯子时夹住顶部方柄，按按钮时先合拢夹爪。": "Drag right to grip and left to release. Fine mode reduces translation, lift and rotation speed to one fifth. Grip cups by the top handle. Close the gripper before pressing a button.",
+ "归位和验收": "Return and review",
+ "双爪完全张开，抬到竖条上方三分之一，左爪回到绿色圆环上方，右爪回到蓝色圆环上方。待物件停稳，由布置者点「结束并验收」。": "For the four classic practice tasks, open both grippers, raise them to the upper third of the slider and return left to the green ring and right to the blue ring. Let objects settle, then select Finish & review.",
+ "本地 MuJoCo 双臂仿真，不连接实体设备。任务受 RoboDojo 启发，使用独立计分规则。盲测中隐藏评分和物体坐标。可在试验记录中导出已验收各轮的数据。": "Local MuJoCo simulation only. The blind view hides coordinates and scores. Export reviewed practice runs from History.",
+ "确认结束": "Finish",
+ "关闭": "Close",
+ "robo-panda · 本地规则评分": "robo-panda · Local scoring",
+ "正在读取仿真引擎… / Loading MuJoCo…": "Loading offline physics…"
+});
+
+// Shared by the offline simulator and the lightweight benchmark launcher.
+// Stable array indices 0..3 preserve the previous browser's saved scores.
+const suites=['RoboDojo','LIBERO','robosuite','robo-panda'];
+const catalog=[];
+function addTask(suite,id,title,group,rule,type,extra={}){
+ catalog.push({suite,id,title,group,rule,type,...extra});
+}
+addTask(0,'stack','三色堆叠','层间对齐','底块留在原位，把另外两块按指定顺序叠上去。','classic');
+addTask(0,'swap','交换方块','动作时序','借空垫交换红蓝两块。每次提起超过 3 厘米，放稳后按放黄钮一次，共三次。','classic');
+addTask(0,'cover','遮挡记忆','空间记忆','从左到右盖住色块，按红、绿、蓝揭杯。杯口向下放远，保持色块原位。','classic');
+addTask(0,'tubes','试管入架','精密插入','抓彩色管帽，三支试管分别插到底，松手后保持直立。','classic');
+addTask(0,'push-t','推 T 对位','平面推移','合拢夹爪，只能沿桌面推动紫色 T，让位置和方向匹配青色轮廓。','pushT');
+addTask(0,'sweep','清扫积木','平面推移','合拢夹爪，把三块小积木沿桌面推入青色区域，不能夹起搬运。','sweep');
+addTask(0,'align','积木排队','空间排列','把红、绿、蓝三块积木放到同色标记上，排成一行。','align');
+addTask(0,'sort','双色分类','视觉分类','把两块红积木和两块蓝积木分别放入同色托盘。','sort');
+addTask(0,'pack','装箱收纳','多步搬运','将黄色圆柱和蓝色方块都夹起，放入同一个灰色箱子里。','pack');
+addTask(0,'press','按序确认','动作时序','合拢空爪，依次按下黄、蓝、黄。每次都要完全松开，按错或多按失败。','press');
+const pantry=[
+ ['soup','浓汤罐','橙色白带','#ff8b35','can'],['cheese','奶酪盒','浅黄蓝带','#ffdf76','box'],
+ ['dressing','沙拉酱','绿色白盖','#5bcc63','bottle'],['bbq','烧烤酱','深棕黄盖','#904132','bottle'],
+ ['ketchup','番茄酱','红色白盖','#e74544','bottle'],['tomato','番茄罐','红色黄带','#f05045','can'],
+ ['butter','黄油盒','金黄红带','#f7af24','box'],['milk','牛奶盒','蓝色白带','#2e95ef','carton'],
+ ['pudding','布丁杯','紫色白带','#ac71ee','can'],['juice','橙汁盒','橙色绿带','#ff8734','carton']
+];
+for(const [i,[id,name,feature]] of pantry.entries()){
+ addTask(1,'obj-'+id,name+'入篮','Object','将'+feature+'的'+name+'夹入浅灰篮中，其他两件留在原位。','object',{pick:i});
+}
+for(const [id,title,where] of [
+ ['center','桌心取碗','桌面中央'],['beside','盘边取碗','最靠近白盘'],['between','中间取碗','白盘和棕色小盅之间'],['cookie','饼干盒旁取碗','最靠近橙色饼干盒']
+])addTask(1,'space-'+id,title,'Spatial','将'+where+'的黑碗放在白盘上，另一个黑碗留在原位。','spatial',{relation:id});
+addTask(1,'bowl-plate','黑碗上盘','Goal','夹起黑碗，稳稳放到白盘中心，松开后保持碗口向上。','plate');
+addTask(1,'bowl-stove','黑碗上灶','Goal','把黑碗放在深色灶台的橙色圆环中央，保持碗口向上。','stove');
+addTask(1,'plate-push','推盘到灶前','Goal','合拢夹爪，沿桌面推白盘到灶台前的青色圆环，不能夹起。','pushPlate');
+addTask(1,'cheese-bowl','奶酪入碗','Goal','夹起浅黄蓝带奶酪盒，放进深色碗内，直立放稳。','cheese');
+for(const [id,a,b] of [['soup-tomato',0,5],['cheese-butter',1,6],['soup-cheese',0,1]]){
+ addTask(1,'pair-'+id,pantry[a][1]+'与'+pantry[b][1],'Long','把'+pantry[a][2]+pantry[a][1]+'和'+pantry[b][2]+pantry[b][1]+'都夹入篮中，紫色布丁杯留在原位。','pair',{pair:[a,b]});
+}
+addTask(1,'cups','双杯配盘','Long','将白杯放到左侧白盘，黄杯放到右侧白盘。两杯都要直立。','cups');
+addTask(2,'lift','单块提起','Lift','夹起红块，抬升至少 8 厘米并平稳保持半秒。提交时保持夹紧。','lift',{holding:true});
+addTask(2,'stack-two','双块堆叠','Stack','将红块叠到绿色底块正中，松手后保持稳定。绿块留在原位。','stackTwo');
+addTask(2,'dual-lift','双臂端盘','Two Arm Lift','双臂同时夹持托盘两端，平稳抬起 6 厘米并保持半秒。','dual',{holding:true});
+addTask(2,'bins','双格分拣','Pick Place','蓝色牛奶盒放进左侧蓝格，红色番茄罐放进右侧红格。','bins');
+// robo-panda extensions. The names describe local objectives, not upstream IDs.
+addTask(3,'gate','窄门推送','路径约束','沿桌面将橙块从两根立柱之间推到绿框内。不能提起或绕过门。','gate');
+addTask(3,'detour','绕障推送','路径规划','沿桌面绕过灰色隔板，把橙块推至绿框内。不能提起。','detour');
+addTask(3,'turn','横竖转位','旋转对齐','夹起橙色长条，将它转向放在绿框正中，长边与框平行。','turn');
+addTask(3,'bridge','双墩架桥','支撑平衡','将金色横梁架在两个独立桥墩上。松手后两端均须由桥墩承托。','bridge');
+addTask(3,'unlock','按键后上台','条件顺序','先完整按放黄钮一次，再将蓝块夹到青色高台中央。提前移动或多按无效。','unlock');
+addTask(3,'relay','两站接力','中途释放','把蓝块夹到黄台并松开放稳，再重新夹起，放在青台中央。','relay');
+// Everyday task variants share existing mechanics, scoring and layout randomization.
+addTask(3,'breakfast','早餐备餐','选择取物','把蓝色牛奶盒和橙色果汁盒放进灰篮，紫色布丁杯留在原位。','pair',{pair:[7,9],variant:true});
+addTask(3,'condiments','调料归位','双格收纳','把绿色沙拉酱放进绿格，红色番茄酱放进红格。两瓶都要站稳。','bins',{variant:true});
+addTask(3,'place-setting','摆好餐具','左右配对','把黑碗摆在左侧白盘上，把黄杯摆在右侧白盘上。两件都要正放。','cups',{variant:true});
+addTask(3,'tea-clear','收拾茶杯','双件收纳','将白杯和黄杯都放进灰色托盘，松手后两只杯子都要直立。','pack',{variant:true});
+addTask(3,'shape-sort','按形状分拣','形状识别','将两个圆柱放进黄色托盘，两个方块放进绿色托盘。','sort',{variant:true});
+addTask(3,'shelf','罐头陈列','对位摆放','把橙色浓汤罐、红色番茄罐和紫色布丁杯分别摆在同色方框中央。','align',{variant:true});
+const taskIds=catalog.map(c=>c.id);
+const protocol='panda-blind-2';
+function parseRun(query){
+ const p=new URLSearchParams(query);
+ // Legacy task links explicitly open the training view. Blind mode ignores
+ // any task, seed, start, layout or difficulty supplied in the URL.
+ if(!p.has('blind')&&(p.get('practice')==='1'||taskIds.includes(p.get('task'))))return null;
+ const count=Number(p.get('n')),pool=Number(p.get('pool')),limit=Number(p.get('limit'));
+ return {protocol,count:[1,3,4,6,12,36,42,48].includes(count)?count:3,
+  pool:p.has('pool')&&[0,1,2,3].includes(pool)?pool:-1,
+  limit:[60,120,300].includes(limit)?limit:0,operator:p.get('by')==='agent'?'agent':'human',results:[]};
+}
+// Draw only when a new scene is needed. Never send a task list or seed to a participant.
+function drawTrial(batch){
+ const available=catalog.map((c,k)=>k).filter(k=>batch.pool<0||catalog[k].suite===batch.pool);
+ const cycle=batch.results.length%available.length;
+ const recent=cycle?batch.results.slice(-cycle):[];
+ const unused=available.filter(k=>!recent.some(r=>r.id===taskIds[k]));
+ let options=unused;
+ if(batch.pool<0&&batch.results.length<suites.length){
+  const groups=suites.map((_,i)=>i).filter(i=>!batch.results.some(r=>r.suite===suites[i]));
+  const group=groups[Math.floor(random()*groups.length)];
+  options=unused.filter(k=>catalog[k].suite===group);
+ }
+ const k=options[Math.floor(random()*options.length)];
+ return makeTrial(k,3,true);
+}
+// The participant receives only a statement of the outcome and any mandatory sequence.
+function objective(t){
+ const c=catalog[t.k];
+ if(en){
+  if(c.type==='press')return 'Press and release each button in order. '+t.sequence.map(i=>i?'Blue':'Yellow').join(' → ')+'.';
+  if(c.id==='tubes')return 'Place all three tubes in separate holes, fully seated and standing upright without support.';
+  return c.rule;
+ }
+ if(c.type==='press')return '按顺序完成三次按下与释放，顺序为 '+t.sequence.map(i=>i?'蓝':'黄').join(' → ')+'。';
+ if(c.type==='pushT')return '沿桌面移动紫色 T，使位置和朝向与青色 T 一致，不能提起。';
+ if(c.type==='sweep')return '三块积木全部进入青色区域，不能提起。';
+ if(c.type==='pushPlate')return '白盘移到灶前青色圆环内，不能提起。';
+ if(c.id==='tubes')return '三支试管分占三个孔，均直立到底并独立站稳。';
+ return c.rule;
+}
+function summary(rows){
+ const total=key=>rows.reduce((v,row)=>v+row[key],0);
+ const pass=rows.filter(r=>r.score===100).length;
+ return {count:rows.length,pass,rate:rows.length?Math.round(1000*pass/rows.length)/10:0,
+  avg:rows.length?Math.round(10*total('score')/rows.length)/10:0,
+  moves:total('moves'),seconds:Math.round(10*total('seconds'))/10};
+}
+
+// Keep the canonical task IDs, layouts, sampling and success checks unchanged.
+if(en){
+ const englishTasks={
+  breakfast:['Pack breakfast','Selective picking','Put the blue milk carton and orange juice carton in the gray basket. Leave the purple pudding cup in place.'],
+  condiments:['Sort the sauces','Two bins','Place the green dressing bottle in the green bin and the red ketchup bottle in the red bin. Leave both upright.'],
+  'place-setting':['Set the table','Left and right','Place the black bowl on the left plate and the yellow cup on the right plate. Keep both upright.'],
+  'tea-clear':['Clear the cups','Tray packing','Place both the white cup and the yellow cup upright in the gray tray and release them.'],
+  'shape-sort':['Sort by shape','Shape recognition','Put the two cylinders in the yellow tray and both cubes in the green tray.'],
+  shelf:['Stock the shelf','Alignment','Center the orange soup can, red tomato can and purple pudding cup in the matching colored squares.'],
+  stack:['Three-color stack','Layer alignment','Keep the base block in place. Stack the other two on it in the requested color order.'],
+  swap:['Swap blocks','Sequencing','Swap the red and blue blocks via the spare pad. Lift over 3 cm per move. Press and release the yellow button once after each stable placement, three times in total.'],
+  cover:['Hidden colors','Spatial memory','Cover the blocks from left to right. Uncover red, green, then blue. Leave the blocks in place and set the cups upside down away from them.'],
+  tubes:['Load the rack','Insertion','Grip the colored caps. Insert the three tubes fully into separate holes. They must stand upright after release.'],
+  'push-t':['Align the T','Pushing','Slide the purple T along the table until it matches the teal outline in position and orientation. Do not lift it.'],
+  sweep:['Sweep blocks','Pushing','Push all three blocks across the table into the teal zone without lifting them.'],
+  align:['Line up blocks','Arrangement','Place the red, green and blue blocks on the matching marks in a row.'],
+  sort:['Sort by color','Sorting','Put both red blocks in the red tray and both blue blocks in the blue tray.'],
+  pack:['Pack a box','Pick and place','Pick up the yellow cylinder and blue block and put both in the gray box.'],
+  press:['Button sequence','Sequencing','Press and release the buttons in order.'],
+  'space-center':['Center bowl','Spatial','Put the black bowl at the center of the table on the white plate. Leave the other bowl in place.'],
+  'space-beside':['Nearest to plate','Spatial','Put the black bowl nearest the white plate on it. Leave the other bowl in place.'],
+  'space-between':['Bowl in between','Spatial','Put the black bowl between the white plate and the brown ramekin on the plate. Leave the other bowl in place.'],
+  'space-cookie':['By the cookie box','Spatial','Put the black bowl nearest the orange cookie box on the white plate. Leave the other bowl in place.'],
+  'bowl-plate':['Bowl on plate','Goal','Pick up the black bowl, center it on the white plate and release it upright.'],
+  'bowl-stove':['Bowl on stove','Goal','Set the black bowl upright in the orange ring on the dark stove.'],
+  'plate-push':['Slide the plate','Goal','Slide the white plate to the teal ring in front of the stove without lifting it.'],
+  'cheese-bowl':['Cheese in bowl','Goal','Pick up the pale yellow cheese box with the blue band and place it upright in the dark bowl.'],
+  cups:['Pair cups and plates','Long','Place the white cup upright on the left plate and the yellow cup upright on the right plate.'],
+  lift:['Lift a block','Lift','Grip the red block, raise it at least 8 cm and hold it steady for half a second. Keep holding it as you submit.'],
+  'stack-two':['Two-block stack','Stack','Stack the red block on the center of the green one. Release and let it settle. Keep the green block in place.'],
+  'dual-lift':['Lift the tray','Two Arm Lift','Grip the two handles with both arms. Lift the tray 6 cm and hold it level and steady for half a second.'],
+  bins:['Sort into bins','Pick Place','Put the blue milk carton into the left blue bin and the red tomato can into the right red bin.'],
+  gate:['Through the gate','Path constraints','Push the orange block between the two posts into the green outline. Do not lift it or go around the gate.'],
+  detour:['Around the barrier','Path planning','Push the orange block around the divider into the green outline. Do not lift it.'],
+  turn:['Quarter turn','Rotation','Pick up the orange bar and rotate it to fit the center of the green outline with the long edges parallel.'],
+  bridge:['Build a bridge','Balance','Rest the gold beam across both piers. Both ends must stay supported after release.'],
+  unlock:['Button then platform','Sequencing','Press and release the yellow button once before picking up the blue block and placing it at the center of the teal platform.'],
+  relay:['Two-stop transfer','Regrasp','Pick up the blue block and set it on the yellow platform. Let go and let it settle. Pick it up again and place it at the center of the teal platform.']
+ };
+ const grocery=[
+  ['Soup can','orange soup can with a white band'],['Cheese box','pale yellow cheese box with a blue band'],
+  ['Salad dressing','green dressing bottle with a white cap'],['BBQ sauce','dark brown BBQ sauce bottle with a yellow cap'],
+  ['Ketchup','red ketchup bottle with a white cap'],['Tomato can','red tomato can with a yellow band'],
+  ['Butter','gold butter box with a red band'],['Milk','blue milk carton with a white band'],
+  ['Pudding','purple pudding cup with a white band'],['Orange juice','orange juice carton with a green band']
+ ];
+ for(const c of catalog){
+  if(c.type==='object'){
+   const [name,feature]=grocery[c.pick];c.title=name+' into basket';c.rule='Pick up the '+feature+' and put it in the gray basket. Leave the other two items in place.';
+  }else if(c.type==='pair'&&!c.variant){
+   const [a,b]=c.pair.map(k=>grocery[k]);c.title=a[0]+' + '+b[0];
+   c.rule='Put the '+a[1]+' and the '+b[1]+' in the basket. Leave the purple pudding cup in place.';
+  }else [c.title,c.group,c.rule]=englishTasks[c.id];
+ }
+}
+
+const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),random=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296,rand=(a,b)=>a+(b-a)*random();
+const shuffled=a=>{a=a.slice();for(let i=a.length-1;i;i--){let j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const colors=['#f14943','#27bd88','#398afa'],labels=[bi('红',"Red"),bi('绿',"Green"),bi('蓝',"Blue")],sign=i=>i===0?-1:1;
+const tasks=catalog.map(c=>[c.title,suites[c.suite]+' / '+c.group,c.rule,c.type==='classic'?bi('拖动物件并留出抓取空间。',"Drag the objects apart to leave room for grasping."):bi('保留任务的空间关系，使用随机布置切换场景。',"Shuffle to vary the layout while preserving spatial relations.")]);
+let mode='boot',trial,drag=null,side=0,view=0,fine=false,clock=0,stats,arms,items,modelSource='',modelText='',tick=0;
+const low=.022,high=.255,dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),same=(a,b)=>a.every((v,i)=>v===b[i]);
+const home=i=>[.066,sign(i)*.306,.206,0,0,0];
+function makeTrial(k,level,shuffle=false){
+ const varied=level>=2;
+ const t={k,level,order:shuffle?shuffled([0,1,2]):[0,1,2],gain:level===3?[rand(.73,1.28),rand(.73,1.28),rand(.8,1.2)]:[1,1,1],
+ yaw:varied?rand(-.24,.24):-.105,angle:varied?rand(.85,1.1):.948,zoom:varied?rand(.96,1.04):1,
+ density:varied?rand(.84,1.24):1,mu:varied?rand(1.32,1.96):1.72,unit:varied?rand(.94,1.055):1};
+ if(k>=4){liteLayout(t,shuffle);return t}
+ const positions=[
+ [[.188,-.161],[.056,.026],[.198,.168]],
+ [[.102,-.174],[.102,.174],[.042,0],[.233,0]],
+ [[.040,-.178],[.040,0],[.040,.178],[.218,-.178],[.218,0],[.218,.178]],
+ [[.201,-.172],[.201,0],[.201,.172],[.028,0]]
+ ];
+ t.p=positions[k].map(p=>[...p]);
+ if(shuffle){
+  for(let n=0;n<140;n++){
+   if(k===0||k===1)t.p=positions[k].map(()=>[rand(-.002,.248),rand(-.251,.251)]);
+   if(k===2)t.p=[...shuffled(positions[k].slice(0,3)),...positions[k].slice(3)].map(([x,y])=>[x+rand(-.036,.036),y+rand(-.053,.053)]);
+   if(k===3)t.p=[...shuffled([-.18,0,.18]).map(y=>[rand(.16,.249),y+rand(-.048,.048)]),[rand(-.008,.053),rand(-.125,.125)]];
+   if(!issue(t))break;
+   if(n===139)t.p=shuffled(positions[k].slice(0,3)).concat(positions[k].slice(3))
+  }
+ }
+ return t
+}
+function issue(t){
+ if(t.k>=4)return "";
+ const p=t.p;
+ for(let i=0;i<p.length;i++)for(let j=0;j<i;j++){
+  const dx=Math.abs(p[i][0]-p[j][0]),dy=Math.abs(p[i][1]-p[j][1]);
+  if(t.k===2&&i<3&&dy<.108)return bi('请拉开色块的左右距离，给杯子留出空间。',"Leave more space between the blocks for the cups.");
+  const [a,b]=t.k===3&&i===3?[.086,.181]:t.k===2?[.116,.134]:t.k===1?[.108,.118]:[.079,.102];
+  if(dx<a&&dy<b)return bi('物件太近，请稍微分开后再开始。',"Move the objects further apart before starting.")
+ }
+ return ''
+}
+const str=a=>a.map(x=>Number(x.toFixed(7))).join(' ');
+// Each dynamic prop is a free rigid body. Visual-only trim has no collision.
+function specs(t){
+ const result=[],u=t.unit;
+ function body(kind,p,z,color,dynamic=true){
+  const b={kind,p,z,color,dynamic,g:[]};result.push(b);return b
+ }
+ function shape(b,type,size,pos,mass,color,style='solid',collide=true){
+  b.g.push({type,size,pos,mass:mass*t.density,color,style,collide})
+ }
+ const box=(b,s,p,m,c,style,col)=>shape(b,'box',s,p,m,c,style,col);
+ const cyl=(b,r,h,z,m,c,style,col)=>shape(b,'cylinder',[r,h],[0,0,z],m,c,style,col);
+ if(t.k>=4){liteSpecs(t,body,box,cyl);return result}
+ if(t.k<=2){
+  const h=(t.k===2?.017:.025)*u;
+  for(let i=0;i<(t.k===1?2:3);i++){
+   const c=colors[t.k===1?i*2:i],b=body('block',i,h,c);
+   box(b,[h,h,h],[0,0,0],t.k===2?.033:.055,c,'block');
+   for(let j=0;j<2;j++)box(b,j?[h*.44,.0014,.00018]:[.0014,h*.44,.00018],[0,0,h+.0001],0,'#fffaf1','ink',false)
+  }
+ }
+ if(t.k===1){
+  const b=body('button',3,.036,'#ffbc22',false);
+  cyl(b,.036,.009,0,.057,'#ffbb19','cap');cyl(b,.025,.0003,.0091,0,'#ffdd61','ink',false)
+ }
+ if(t.k===2){
+  for(let i=3;i<6;i++){
+   const b=body('cup',i,0,'#e2e5eb'),a=.046,r=.004,h=.026;
+   for(let s of [-1,1]){
+    box(b,[r,a,h],[s*(a-r),0,h],.013,'#c7d5e9','shell');
+    box(b,[a-2*r,r,h],[0,s*(a-r),h],.013,'#c7d5e9','shell')
+   }
+   box(b,[a,a,.004],[0,0,.056],.026,'#edf2fa','shell');
+   box(b,[.018,.018,.021],[0,0,.081],.014,'#617393','block');
+   box(b,[.011,.0015,.00018],[0,0,.1021],0,'#f5f9ff','ink',false)
+  }
+ }
+ if(t.k===3){
+  for(let i=0;i<3;i++){
+   const c=['#ff8152','#16bdb2','#9072ea'][i],b=body('tube',i,0,c);
+   cyl(b,.014*u,.041,.041,.031,'#a6c8d9','tube');
+   cyl(b,.0165,.003,.083,.003,'#394a69','band');
+   box(b,[.018,.018,.018],[0,0,.104],.011,c,'block');
+   cyl(b,.009,.0003,.1221,0,'#fff5dd','ink',false)
+  }
+  const rack=body('rack',3,0,'#688398',false);
+  for(const s of [-1,1])box(rack,[.008,.135,.032],[s*.030,0,.032],1,'#577598','shell');
+  for(let i=0;i<4;i++)box(rack,[.022,.023,.032],[0,(i-1.5)*.09,.032],1,'#839cb5','shell');
+ }
+ return result
+}
+function sceneXML(t,props,bake=false){
+ let xml='';
+ for(const [i,o] of props.entries()){
+  const slide=o.kind==='button';
+  // The web app places props in setProps(). Native MJCF also needs the initial XY.
+  const xy=bake ? str(t.p[o.p]) : '0 0';
+  if(slide)xml+='<body name="base'+(t.k<4?'':i)+'" mocap="true" pos="'+xy+' .036">';
+  xml+='<body name="p'+i+'" '+(!o.dynamic&&!slide?'mocap="true" ':'')+'pos="'+(slide?'0 0':xy)+' '+(slide?0:o.z+.00015)+'">';
+  if(o.dynamic)xml+='<freejoint/>';
+  if(slide)xml+='<joint type="slide" axis="0 0 -1" range="0 .016" stiffness="520" damping="7" solreflimit=".005 1"/>';
+  for(const g of o.g){
+   const rgb=g.color.slice(1).match(/../g).map(v=>parseInt(v,16)/255);
+   const rotation=g.angle?' quat="'+str([Math.cos(g.angle/2),0,0,Math.sin(g.angle/2)])+'"':'';
+   const paint=g.style==='collision'?' group="3" rgba="0 0 0 0"':bake?' rgba="'+str(rgb)+' 1"':'';
+   xml+='<geom'+paint+rotation+' type="'+g.type+'" size="'+str(g.size)+'" pos="'+str(g.pos)+'" mass="'+g.mass+'" '+(g.collide?'condim="4" friction="1 .004 .0001" solref=".005 1"':'contype="0" conaffinity="0"')+'/>'
+  }
+  xml+='</body>'+(slide?'</body>':'')
+ }
+ return modelSource.replace('_SCENE_',xml).replaceAll('1.7 .005 .0001',t.mu+' .005 .0001')
+}
+
+// One row per rigid body, followed by the fixed fixtures. XY coordinates are in metres.
+function liteLayout(t,mix){
+ const c=catalog[t.k],type=c.type;
+ const front=[.204,-.172],middle=[.204,0],right=[.204,.172];
+ const slots=[front,middle,right],far=[.016,0],left=[.015,-.15],blue=[.015,.15];
+ let p;
+ switch(type){
+ case 'gate':p=[[.026,0],[.224,0],[.125,-.08],[.125,.08]];break;
+ case 'detour':p=[[.054,-.173],[.054,.173],[.067,0]];break;
+ case 'turn':p=[[.12,-.16],[.12,.16]];break;
+ case 'bridge':p=[[.125,-.154],[.064,.149],[.186,.149]];break;
+ case 'unlock':p=[[.194,-.169],[.044,.139],[.206,.085]];break;
+ case 'relay':p=[[.17,-.192],[.037,0],[.19,.186]];break;
+ case 'object':case 'pair':p=[...slots,far];break;
+ case 'plate':case 'stove':case 'cheese':p=[[.19,-.123],[.03,.103]];break;
+ case 'cups':case 'bins':p=[[.21,.131],[.21,-.131],left,blue];break;
+ case 'spatial':{
+  const sets={
+   center:[[.12,0],[.21,-.204],[.04,.17]],
+   beside:[[.18,-.116],[.212,.197],[.02,-.107]],
+   between:[[.078,0],[.214,-.123],[.078,-.183],[.078,.183]],
+   cookie:[[.187,-.133],[.203,.185],[.02,.096],[.035,-.135]]
+  };
+  p=sets[c.relation];break;
+ }
+ case 'align':p=[middle,right,front,[.02,-.172],[.02,0],[.02,.172]];break;
+ case 'sort':p=[[.209,-.225],[.21,.075],[.21,-.075],[.21,.225],left,blue];break;
+ case 'pack':p=[[.21,-.109],[.21,.109],far];break;
+ case 'press':p=[[.126,-.124],[.126,.124]];break;
+ case 'pushT':p=[[.035,-.03],[.211,-.03]];break;
+ case 'sweep':p=[[.025,-.11],[.025,0],[.025,.11],[.204,0]];break;
+ case 'pushPlate':p=[[.24,.025],[.104,.025],[-.018,.025]];break;
+ case 'lift':p=[[.141,-.094]];break;
+ case 'dual':p=[[.137,0]];break;
+ case 'stackTwo':p=[[.19,-.13],[.043,.092]];break;
+ default:throw Error('Unknown task');
+ }
+ t.p=p.map(q=>q.slice());
+ if(type==='press')t.sequence=mix?shuffled([0,1,+(random()<.5)]):[0,1,0];
+ if(type==='object')t.others=(mix?shuffled(pantry.map((_,i)=>i).filter(i=>i!==c.pick)):[(c.pick+4)%10,(c.pick+7)%10]).slice(0,2);
+ if(!mix)return;
+ // Keep relational instructions true and leave clearance around both grippers.
+ const shift=rand(-.029,.029),mirror=random()<.5?-1:1;
+ if(c.suite===3&&!c.variant){
+  const dx=rand(-.013,.013),dy=type==='gate'?rand(-.124,.124):shift;
+  for(const q of t.p){q[0]+=dx;q[1]=q[1]*mirror+dy}
+  if(type==='turn'||type==='relay'||type==='unlock')t.p[0][0]=rand(.081,.2);
+  return;
+ }
+ if(['plate','stove','cheese','stackTwo','lift','press'].includes(type)){
+  const slots=shuffled([rand(-.24,-.084),rand(.084,.24)]);
+  t.p.forEach((q,i)=>{q[0]=rand(.022,.222);q[1]=slots[i]});
+  return;
+ }
+ if(type==='dual'){t.p[0]=[rand(.045,.22),rand(-.073,.073)];return}
+ if(['object','pair','align','sort','pack','cups','bins'].includes(type)){
+   if(random()<.5)t.p.forEach(q=>q[0]=.233-q[0]);
+   if(['cups','bins'].includes(type)&&random()<.5)[t.p[0],t.p[1]]=[t.p[1],t.p[0]];
+ }
+ if(type==='pushT'&&random()<.5)t.p.reverse();
+ if(type==='pushT'||type==='pushPlate')t.p.forEach(q=>q[1]=rand(-.11,.11));
+ if(['object','pair','align','sort','pack'].includes(type)){
+  const n=type==='sort'?4:type==='pack'?2:3;
+  t.p.splice(0,n,...shuffled(t.p.slice(0,n)));
+ }
+ for(const q of t.p){
+  q[0]+=rand(-.009,.009);
+  q[1]=(['cups','bins'].includes(type)?1:mirror)*q[1]+shift+rand(-.008,.008);
+ }
+ if(['pushT','pushPlate','sweep'].includes(type)){
+  if(type==='sweep') t.p.slice(0,3).forEach((q,i)=>q[1]=t.p[3][1]+(i-1)*.11);
+  else for(const q of t.p)q[1]=t.p[0][1];
+ }
+}
+function liteSpecs(t,body,box,cyl){
+ const def=catalog[t.k],type=def.type,W='#f5f3e6',D='#344553',M='#6aeed3';
+ const bodies=[];
+ const add=(kind,z,c,dyn=true)=>{const b=body(kind,idx++,z,c,dyn);bodies.push(b);return b};
+ let idx=0;
+ function cube(color,h=.024){
+  const a=add('cube',h,color);
+  box(a,[h,h,h],[0,0,0],.049,color,'block');
+  box(a,[h*.49,.002,.0002],[0,0,h],0,W,'ink',false);
+ }
+ function food(i){
+  const [, , ,color,shape]=pantry[i],stripe=[W,'#4086ee',W,'#ffcc46',W,'#ffcc46','#f3443c',W,W,'#37b96c'][i];
+  const H=({box:.048,bottle:.081,carton:.075,can:.059})[shape],b=add('food',0,color);
+  if(shape==='box'||shape==='carton'){
+   box(b,[.025,.021,H/2],[0,0,H/2],.048,color,'block');
+   box(b,[.0254,.0214,.005],[0,0,H*.53],0,stripe,'ink',false);
+   box(b,[.023,.004,.0003],[0,0,H],0,stripe,'ink',false);
+  }else if(shape==='bottle'){
+   cyl(b,.021,.031,.031,.039,color,'solid');cyl(b,.012,.0095,.0715,.009,stripe,'cap');
+   cyl(b,.0214,.003,.028,0,stripe,'ink',false);
+  }else{
+   cyl(b,.022,H/2,H/2,.044,color,'solid');cyl(b,.0224,.005,H*.5,0,stripe,'ink',false);
+   cyl(b,.018,.0004,H,0,stripe,'ink',false);
+  }
+ }
+ function rim(b,r,z,h,c,mass=0,n=16){
+  for(let j=0;j<n;j++){
+   const a=j*2*Math.PI/n;
+   box(b,[.003,r*Math.tan(Math.PI/n)+.0005,h],[Math.cos(a)*r,Math.sin(a)*r,z],mass/n,c,'solid',mass>0);
+   b.g.at(-1).angle=a;
+  }
+ }
+ function bowl(color='#29313f',cup=false){
+  const b=add('bowl',0,color),r=cup?.022:.026,h=cup?.059:.044;
+  cyl(b,r+.002,.004,.004,.026,color,'solid');
+  rim(b,r,(h+.008)/2,(h-.008)/2,color,.027);
+  rim(b,r,h,.0015,cup?'#47778a':'#b8d4e0');
+ }
+ function basket(color='#b4c5d3',wide=.122){
+  const b=add('box',0,color,false);
+  box(b,[.069,wide,.003],[0,0,.003],1,color,'shell');
+  for(const s of [-1,1]){
+   box(b,[.004,wide,.009],[s*.065,0,.015],1,color,'shell');
+   box(b,[.061,.004,.009],[0,s*(wide-.004),.015],1,color,'shell');
+  }
+ }
+ function plate(){
+  const b=add('plate',0,W,false);cyl(b,.066,.004,.004,1,W,'solid');
+  rim(b,.06,.009,.001,'#86bdd7');
+ }
+ function burner(){
+  const b=add('stove',0,D,false);
+  box(b,[.056,.075,.017],[0,0,.017],1,D,'shell');
+  cyl(b,.047,.001,.035,1,'#1c2d36','solid');
+  rim(b,.04,.0365,.0006,'#ff9966');
+ }
+ const target=()=>add('mark',0,M,false);
+ function mark(b,w,h,x=0,y=0,color=M){
+  box(b,[w,h,.0002],[x,y,.0003],0,color,'ink',false);
+ }
+ function zone(w,h,color=M){
+  const b=target();
+  for(const a of [-1,1]){mark(b,w,.0018,0,a*h,color);mark(b,.0018,h,a*w,0,color)}
+ }
+ // Only the props differ from these tasks' existing templates.
+ switch(def.variant&&type!=='pair'?def.id:type){
+ case 'condiments':
+  food(2);food(4);basket(colors[1],.075);basket(colors[0],.075);break;
+ case 'place-setting':
+  bowl();bowl('#ffc92f',true);plate();plate();break;
+ case 'tea-clear':
+  bowl(W,true);bowl('#ffc92f',true);basket();break;
+ case 'shape-sort':
+  for(let i=0;i<2;i++)cyl(add('can',0,W),.019,.019,.019,.047,W,'solid');
+  cube(W,.019);cube(W,.019);basket('#ffcb3b',.103);basket(colors[1],.103);break;
+ case 'shelf':
+  for(const i of [0,5,8])food(i);
+  for(const i of [0,5,8])zone(.037,.037,pantry[i][3]);break;
+ case 'gate':case 'detour':{
+  cube('#ff952e',.021);zone(.04,.04);
+  const post=(w,h)=>box(add('obstacle',0,D,false),[w,h,.029],[0,0,.029],.5,'#93a8b9','shell');
+  if(type==='gate'){post(.016,.019);post(.016,.019)}else post(.077,.016);
+  break;
+ }
+ case 'turn':case 'bridge':{
+  const beam=type==='bridge',length=beam?.093:.068;
+  const b=add('beam',.02,'#ffaf30');
+  box(b,[length,.018,.02],[0,0,0],.068,b.color,'block');
+  for(const s of [-1,1])box(b,[.003,.017,.0003],[s*(length-.012),0,.02],0,W,'ink',false);
+  if(beam)for(let i=0;i<2;i++){
+   box(add('pier',0,D,false),[.020,.045,.031],[0,0,.031],.28,'#88b6c7','shell');
+  }else zone(.028,.078);
+  break;
+ }
+ case 'relay':case 'unlock':{
+  cube(colors[2]);
+  const block=(c,h)=>{const b=add('stage',0,c,false);
+   box(b,[.052,.053,h/2],[0,0,h/2],.3,c,'shell');
+   box(b,[.014,.002,.0003],[0,0,h+.0001],0,W,'ink',false)};
+  if(type==='unlock'){
+   block('#29c9ae',.073);
+   const b=add('button',.036,'#ffcb3b',false);
+   cyl(b,.038,.01,0,.057,b.color,'solid');cyl(b,.022,.0005,.0101,0,W,'ink',false);
+  }else{block('#ffd150',.022);block('#29c9ae',.045)}
+  break;
+ }
+ case 'object':food(def.pick);t.others.forEach(food);basket();break;
+ case 'pair':def.pair.forEach(food);food(8);basket();break;
+ case 'spatial':bowl();bowl();plate();
+  if(def.relation==='cookie')box(add('cookie',0,'#e8873a',false),[.044,.054,.031],[0,0,.031],1,'#e8873a','shell');
+  if(def.relation==='between')cyl(add('ramekin',0,'#a0694f',false),.039,.024,.024,1,'#a0694f','solid');
+  break;
+ case 'plate':bowl();plate();break;
+ case 'stove':bowl();burner();break;
+ case 'cheese':{
+  food(1);const b=add('dish',0,D,false);cyl(b,.069,.004,.004,1,D,'solid');rim(b,.066,.016,.008,D,1);break;
+ }
+ case 'cups':bowl(W,true);bowl('#ffc92f',true);plate();plate();break;
+ case 'bins':food(7);food(5);basket(colors[2],.075);basket(colors[0],.075);break;
+ case 'pushPlate':{
+  const b=add('disc',0,W);cyl(b,.048,.013,.013,.065,W,'solid');rim(b,.042,.026,.001,'#88a8bc');
+  rim(target(),.058,.0005,.0003,M);burner();break;
+ }
+ case 'press':for(const c of ['#ffc451',colors[2]]){
+  const b=add('button',.036,c,false);
+  cyl(b,.038,.01,0,.057,c,'solid');cyl(b,.025,.0005,.0102,0,W,'ink',false);
+ }break;
+ case 'align':colors.forEach(c=>cube(c));colors.forEach(c=>zone(.037,.037,c));break;
+ case 'sort':for(const i of [0,0,2,2])cube(colors[i],.019);
+  basket(colors[0],.103);basket(colors[2],.103);break;
+ case 'pack':cyl(add('can',0,'#ffcf35'),.021,.028,.028,.048,'#ffcf35','solid');cube(colors[2],.021);basket();break;
+ case 'sweep':colors.forEach(c=>cube(c,.017));zone(.048,.154);break;
+ case 'pushT':{
+  const b=add('tee',.017,'#be8aff');
+  box(b,[.016,.078,.017],[-.031,0,0],.058,b.color,'block');
+  box(b,[.04,.017,.017],[.025,0,0],.05,b.color,'block');
+  const a=target();mark(a,.018,.08,-.031);mark(a,.041,.019,.025);
+  break;
+ }
+ case 'lift':cube(colors[0]);break;
+ case 'stackTwo':cube(colors[0]);cube(colors[1]);break;
+ case 'dual':{
+  const b=add('tray',0,D);box(b,[.061,.103,.006],[0,0,.006],.061,'#79a5b4','shell');
+  for(let j=0;j<2;j++){
+   const s=sign(j);
+   box(b,[.021,.031,.005],[0,.118*s,.01],.012,D,'shell');
+   box(b,[.017,.016,.026],[0,.145*s,.035],.019,j?colors[2]:colors[1],'block');
+  }break;
+ }
+ }
+ // Use flat feet for small cylinders. Smooth cylinder-to-cylinder contact can
+ // oscillate between opposing normals even when the object has come to rest.
+ for(const b of bodies){
+  if(['button','disc'].includes(b.kind))continue;
+  for(const g of [...b.g]){
+   if(!g.collide||g.type!=='cylinder')continue;
+   const [r,h]=g.size,z=g.pos[2];
+   if((b.dynamic||b.kind==='dish'||b.kind==='plate')&&z-h>.0001)continue;
+   if(b.kind==='stove'&&z<.033)continue;
+   const flat=['bowl','dish','plate','stove'].includes(b.kind);
+   g.collide=false;
+   const v=r*(b.dynamic ? .687 : .71);
+   box(b,[v,v,h],[0,0,z],0,g.color,'collision',true);
+   if(!flat)cyl(b,r,h-.001,z+.001,0,g.color,'collision',true);
+  }
+ }
+
+}
+
+// The referee sees contacts and object state. No part of this feedback drives the hands.
+function observeLite(hits,x){
+ const t=catalog[trial.k].type,a=stats.props[0];
+ if(t==='bridge'){
+  const both=supportedBy(a,1)&&supportedBy(a,2);
+  stats.bridgeStill=both&&a.still&&!a.rest.includes(-1)?(stats.bridgeStill||0)+1:0;
+  return;
+ }
+ if(t==='gate'||t==='detour'){
+  if(a.z>.012)stats.bad=bi('必须沿桌面移动。',"Keep the object on the table.");
+  // Interpolate the actual crossing, not a visit to a strip near the barrier.
+  const gate=t==='gate',axis=gate?0:1,across=1-axis;
+  const center=trial.p[2],from=stats.previousBlock||trial.p[0],to=a.pos;
+  const u=from[axis]-center[axis],v=to[axis]-center[axis];
+  if((u<0&&v>=0)||(u>0&&v<=0)){
+   const x=from[across]+(to[across]-from[across])*u/(u-v);
+   if(gate){
+    if(x>Math.min(center[1],trial.p[3][1])&&x<Math.max(center[1],trial.p[3][1]))stats.crossed=true;
+    else stats.bad=bi('没有从门内穿过。',"The block missed the gate.");
+   }else if(Math.abs(x-center[0])>items[2].g[0].size[0])stats.crossed=true;
+  }
+  stats.previousBlock=to.slice(0,2);
+ }
+ if(t==='unlock'){
+  const travel=x[items[2].q];
+  if(!stats.presses&&(dist(a.pos,trial.p[0])>.014||a.z>.012))stats.bad=bi('按钮释放前物件已移动。',"The object moved before the button was released.");
+  if(!stats.down&&travel>.011){
+   if(stats.presses)stats.bad||=bi('重复按下了黄钮。',"The yellow button was pressed more than once.");
+   stats.down=true;stats.confirmed=false
+  }
+  if(stats.down&&hits[2])stats.confirmed=true;
+  if(stats.down&&travel<.0035){
+    stats.down=false;stats.presses++;
+    if(!stats.confirmed||stats.presses>1)stats.bad=bi('按键次数或接触不符。',"Invalid press count or contact.");
+  }
+ }
+ if(t==='relay'){
+  if(!stats.stage&&a.still>=15&&pickedUp(a)&&supportedBy(a,1)&&dist(a.pos,trial.p[1])<.025&&Math.abs(a.z-.022)<.004)stats.stage=1;
+  if(stats.stage===1&&a.held&&!a.rest.length&&a.z>.023)stats.stage=2;
+ }
+ if(t==='press'){
+  for(let i=0;i<2;i++){
+   const h=stats.props[i],down=x[items[i].q];
+   if(down>.011&&!h.down){h.down=true;h.valid=!!hits[i]}
+   if(h.down&&hits[i])h.valid=true;
+   if(down<.0035&&h.down){
+    h.down=false;
+    if(!h.valid||i!==trial.sequence[stats.presses]||stats.props[1-i].down)stats.bad=bi('按键顺序或次数有误。',"Incorrect button order or count.");
+    stats.presses++;
+   }
+  }
+  return;
+ }
+ if(t==='lift'||t==='dual'){
+  const ok=t==='dual'?hits[0]===15&&stats.handleMask===15&&a.upright>.988&&a.z>=.060:a.held&&a.z>=.080;
+  const j=items[0].v,v=d.qvel;
+  stats.hold=ok&&!a.rest.length&&Math.hypot(v[j],v[j+1],v[j+2])<.018&&Math.hypot(v[j+3],v[j+4],v[j+5])<.20?(stats.hold||0)+1:0;
+ }
+ for(const [i,b] of items.entries()){
+  if(!b.dynamic)continue;
+  const s=stats.props[i];
+  if((t==='pushT'||t==='pushPlate'||t==='sweep')&&s.z>.012)stats.bad=bi('物件被抬离了桌面。',"The object left the table.");
+  if(((t==='spatial'&&i===1)||(t==='object'&&i>0)||(t==='pair'&&i===2)||(t==='stackTwo'&&i===1))&&
+   (dist(s.pos,trial.p[i])>.023||s.z>.015||s.upright<.94))stats.bad=bi('需要留在原位的物件发生了移动。',"An object that should stay in place moved.");
+ }
+}
+// Older saved attempts only recorded the 3 cm lift flag.
+function pickedUp(a){return a.picked??a.up}
+function judgeBridge(a){
+ const fail=(zh,english,score=0)=>({score,reason:bi(zh,english)});
+ if(a.robot||a.held)return fail('机械臂仍在接触横梁。','The arm is still touching the beam.');
+ if(a.rest.includes(-1))return fail('横梁仍接触桌面。','The beam is touching the table.');
+ const count=Number(!!supportedBy(a,1))+Number(!!supportedBy(a,2));
+ if(count===0)return fail('两个桥墩均未承重。','Neither pier is supporting the beam.');
+ if(count===1)return fail('仅一个桥墩承重。','Only one pier is supporting the beam.');
+ if(!a.still||!(stats.bridgeStill>=23&&stats.stable>=23)){
+  return fail('两墩已承重，但松手后尚未持续稳定。','Both piers bear weight, but the released beam has not stayed stable.',75);
+ }
+ return {score:100,reason:''};
+}
+function judgeLite(){
+ const c=catalog[trial.k],t=c.type,p=trial.p,s=stats.props;
+ if(stats.bad)return {score:0,reason:stats.bad};
+ if(t==='press'){
+  const n=trial.sequence.length;
+  const pass=stats.presses===n&&!s.some(h=>h.down||h.robot);
+  return {score:pass?100:Math.min(75,Math.floor(75*stats.presses/n)),reason:pass?'':bi('按键序列未完成。',"Button sequence incomplete.")};
+ }
+ if(c.holding){
+  const pass=stats.hold>=25&&s[0].rest.length===0;
+  return {score:pass?100:0,reason:pass?'':bi('提交时未保持稳定夹持或高度不足。',"The grip was unstable or the object was too low at submission.")};
+ }
+ if(!s[0].pos)return {score:0,reason:bi('尚未初始化。',"Not initialized.")};
+ if(t==='bridge')return judgeBridge(s[0]);
+ // An outcome-only goal must not require a particular lift trajectory.
+ const ready=(i,z=0)=>(items[i].kind==='cube'||s[i].upright>.975)&&Math.abs(s[i].z-z)<.004&&s[i].still>=12;
+ const at=(i,j,z=.008,r=.033)=>ready(i,z)&&supportedBy(s[i],z>0?j:-1)&&dist(s[i].pos,p[j])<r;
+ const inside=(i,j)=>{
+  const bin=items[j],floor=bin.g[0];
+  // Use the actual inside faces. A wall, another prop or the rim alone
+  // cannot satisfy the floor height and upward support tests.
+  const xWall=bin.g[1],yWall=bin.g[2];
+  const inBounds=(wall,axis)=>Math.abs(s[i].pos[axis]-p[j][axis])<Math.abs(wall.pos[axis])-wall.size[axis];
+  return ready(i,floor.pos[2]+floor.size[2])&&supportedBy(s[i],j)&&inBounds(xWall,0)&&inBounds(yWall,1);
+ };
+ // Zone lines are visual only. Compare the rotated box footprint to the marked edges.
+ const inZone=(i,j)=>{
+  if(!ready(i)||!supportedBy(s[i],-1))return false;
+  const dims=items[i].g[0].size,R=d.xmat,base=9*items[i].id;
+  return [0,1].every(axis=>{
+   const extent=dims.reduce((sum,r,k)=>sum+Math.abs(R[base+3*axis+k])*r,0);
+   const side=items[j].g[axis===0?1:0];
+   return Math.abs(s[i].pos[axis]-p[j][axis])+extent<=Math.abs(side.pos[axis])+side.size[axis];
+  });
+ };
+ const onPlate=(i,j)=>at(i,j,.008,items[j].g[0].size[0]);
+ let goals=[];
+ switch(t){
+ case 'gate':case 'detour':goals=[!!stats.crossed&&inZone(0,1)];break;
+ case 'turn':{
+  const j=items[0].q,q=d.qpos;
+  const axisX=1-2*(q[j+5]**2+q[j+6]**2);
+  goals=[pickedUp(s[0])&&at(0,1,0,.013)&&Math.abs(axisX)<.14];break;
+ }
+ case 'unlock':goals=[stats.presses===1&&!stats.down&&!s[2].robot,stats.presses===1&&pickedUp(s[0])&&at(0,1,.073,.024)];break;
+ case 'relay':goals=[stats.stage>=1,stats.stage===2&&at(0,2,.045,.024)];break;
+ case 'object':goals=[pickedUp(s[0])&&inside(0,3)];break;
+ case 'pair':goals=[inside(0,3),inside(1,3)];break;
+ case 'spatial':goals=[onPlate(0,2)];break;
+ case 'plate':goals=[pickedUp(s[0])&&at(0,1)];break;
+ case 'cheese':goals=[pickedUp(s[0])&&at(0,1,.008,items[1].g[0].size[0])];break;
+ case 'stove':goals=[at(0,1,.036,.022)];break;
+ case 'cups':goals=[onPlate(0,2),onPlate(1,3)];break;
+ case 'bins':goals=[inside(0,2),inside(1,3)];break;
+ case 'pack':goals=[0,1].map(i=>(c.variant||pickedUp(s[i]))&&inside(i,2));break;
+ case 'align':goals=[0,1,2].map(i=>c.id==='shelf'?at(i,i+3,0,.017):inZone(i,i+3));break;
+ case 'sort':goals=[0,1,2,3].map(i=>inside(i,4+(i>>1)));break;
+ case 'stackTwo':goals=[ready(0,.048)&&supportedBy(s[0],1)&&supportedBy(s[1],-1)&&dist(s[0].pos,s[1].pos)<.016&&ready(1)];break;
+ case 'sweep':goals=[0,1,2].map(i=>inZone(i,3));break;
+ case 'pushPlate':goals=[at(0,1,0,.017)];break;
+ case 'pushT':goals=[at(0,1,0,.018)&&Math.abs(d.qpos[items[0].q+6])<.092];break;
+ }
+ const n=goals.filter(Boolean).length;
+ let score=goals.length?Math.floor(100*n/goals.length):0;
+ let reason=score===100?'':bi('就位 ',"In place ")+n+' / '+goals.length+bi('，检查目标、位置、朝向和稳定性。',". Check the target, position, orientation and stability.");
+ if(score<100){
+  const props=s.filter((_,i)=>items[i].dynamic);
+  const gripRequired=['object','plate','cheese','turn','unlock'].includes(t)||c.id==='pack';
+  if((t==='gate'||t==='detour')&&!stats.crossed)reason=t==='gate'?bi('未穿过窄门。','The block did not cross the gate.'):bi('未绕过隔板。','The block did not pass the barrier.');
+  else if(t==='unlock'&&!stats.presses)reason=bi('尚未完整按放黄钮。','The yellow button was not pressed and released.');
+  else if(t==='relay'&&stats.stage<2)reason=stats.stage?bi('未检测到第二次夹起。','The second pickup was not detected.'):bi('未在第一站松开放稳。','The block did not settle at the first stop.');
+  else if(props.some(a=>a.robot))reason=bi('机械臂仍在接触物件。','The arm is still touching an object.');
+  else if(gripRequired&&(c.id==='pack'?props.some(a=>!pickedUp(a)):!pickedUp(s[0])))reason=bi('未检测到对目标物的有效夹起。','A required pickup was not detected.');
+  else if(props.some(a=>a.still<12))reason=bi('物件仍在移动或缺少支撑。','An object is moving or unsupported.');
+  else if(['object','bins','sort','pack','pair'].includes(t))reason=bi('在指定容器内放稳的物件数 ','Objects settled inside the correct container ')+n+' / '+goals.length;
+ }
+ if(score===100&&stats.stable<23){score=75;reason=bi('松手后物件尚未停稳。',"Objects have not settled after release.")}
+ return {score,reason};
+}
+
+const bodyId=name=>mj.mj_name2id(m,1,name);
+let fingerIds,partIds,parked;
+function compile(t){
+ items=specs(t);
+ const xml=sceneXML(t,items);
+ if(xml!==modelText){
+  const fs=mj.FS;fs.writeFile('/working/model.xml',xml);
+  const next=mj.MjModel.loadFromXML('/working/model.xml');
+  if(!next||next.nmesh!==67||next.nu!==8)throw Error(bi('双臂模型加载失败',"Could not load the two-arm model."));
+  if(d)d.delete();if(m)m.delete();m=next;d=new mj.MjData(m);modelText=xml;
+  parked=null
+ }
+ fingerIds=['Lleft_finger','Lright_finger','Rleft_finger','Rright_finger'].map(bodyId);partIds=[];
+ for(let i=0;i<items.length;i++){
+  let b=items[i],id=bodyId('p'+i),j=m.body_jntadr[id];
+  b.id=id;partIds[id]=i;
+  if(!b.dynamic)b.slot=3*m.body_mocapid[b.kind==='button'?m.body_parentid[id]:id];
+  if(j>=0){b.q=m.jnt_qposadr[j];b.v=m.jnt_dofadr[j]}
+ }
+}
+function setProps(){
+ for(let b of items){
+  let p=trial.p[b.p];
+  if(b.dynamic){d.qpos.set([...p,b.z+.00014,1,0,0,0],b.q);d.qvel.fill(0,b.v,b.v+6)}
+  else d.mocap_pos.set([...p,b.z],b.slot)
+ }
+ mj.mj_forward(m,d)
+}
+function prepare(t){
+ trial=t;compile(t);
+ mj.mj_resetData(m,d);
+ arms=[0,1].map(i=>({now:[.191104787488,sign(i)*.243,.03747977135,0,0,0],goal:home(i),grip:0}));
+ if(!parked){
+  for(const b of items){
+   if(b.dynamic)d.qpos.set([.6+b.p*.13,-.55,b.z+.00014,1,0,0,0],b.q);
+   else d.mocap_pos.set([.73+.23*b.p,.43,b.z],b.slot)
+  }
+  mj.mj_forward(m,d);
+  for(let i=0;i<790;i++)stepMotion();
+  parked=d.qpos.slice(0,24)
+ }else{
+  d.qpos.set(parked);arms.forEach((a,i)=>{a.now=home(i);mocap(i,a)})
+ }
+ setProps();
+ for(let i=0;i<95;i++)stepMotion();
+ tick=0;stats=initialStats()
+}
+// Change the wrist attitude around the tool center, in Z-Y-X order.
+function mocap(i,a){
+ const p=a.now,cz=Math.cos(p[3]/2),sz=Math.sin(p[3]/2),cy=Math.cos(p[4]/2),sy=Math.sin(p[4]/2),cx=Math.cos(p[5]/2),sx=Math.sin(p[5]/2);
+ const w=cz*cy*cx+sz*sy*sx,x=cz*cy*sx-sz*sy*cx,y=cz*sy*cx+sz*cy*sx,z=sz*cy*cx-cz*sy*sx;
+ const q=d.mocap_quat,l=i*4;q[l]=w;q[l+1]=x;q[l+2]=y;q[l+3]=z;
+ const u=d.mocap_pos,r=i*3;
+ u[r]=p[0]+.206*(x*z+w*y);u[r+1]=p[1]+.206*(y*z-w*x);u[r+2]=p[2]+.103*(1-2*(x*x+y*y));
+ d.ctrl[i*4]=a.grip
+}
+function stepMotion(){
+ for(let i=0;i<2;i++){
+  const a=arms[i],p=a.now,g=a.goal;
+  const dist=Math.hypot(g[0]-p[0],g[1]-p[1],g[2]-p[2]);
+  const f=Math.min(.042,.00051/(dist||1e-9));
+  for(let j=0;j<3;j++)p[j]+=(g[j]-p[j])*f;
+  for(let j=3;j<6;j++)p[j]+=clamp((g[j]-p[j])*.04,-.0024,.0024);
+  mocap(i,a)
+ }
+ mj.mj_step(m,d)
+}
+function advance(){
+ stepMotion();tick++;
+ if(tick%10===0)observe()
+}
+
+// The referee only observes physics. No pose, target or contact is sent back to either controller.
+const judgeVersion='2.2.1';
+function initialStats(){
+ return {moves:0,begin:performance.now(),lifts:0,regrips:0,losses:0,recovered:0,down:false,presses:0,first:-1,stage:0,bad:'',stable:0,bridgeStill:0,
+  left:trial.p.slice(0,3).map((_,i)=>i).sort((a,b)=>trial.p[a][1]-trial.p[b][1]),under:[-1,-1,-1],
+  props:items.map(()=>({held:false,free:0,still:0,up:false,picked:false,transfer:false,raised:false,grabs:0}))}
+}
+function contacts(){
+ const touched=items.map(()=>0);
+ // Keep detecting contact even while the gripper is commanded open.
+ stats.handleMask=0;
+ for(const s of stats.props){s.rest=[];s.support=[];s.robot=false}
+ const c=d.contact,ids=m.geom_bodyid,forces=d.efc_force;
+ for(let j=0;j<d.ncon;j++){
+  let hit=c.get(j),g1=hit.geom1,g2=hit.geom2,a=ids[g1],b=ids[g2];
+  // The model uses elliptic cones. The first constraint is normal force,
+  // and frame[0..2] points from geom1 to geom2. Reject unloaded/side contacts.
+  const row=hit.efc_address,normalZ=hit.frame[2];
+  hit.delete();
+  if(!(row>=0))continue;
+  const loaded=forces[row]>1e-6;
+  function note(other,item,geom,up){
+   const k=partIds[item];if(k==null)return;
+   const prop=stats.props[k],idx=partIds[other];
+   if(other===0||idx!=null){
+    const id=other===0?-1:idx;
+    prop.rest.push(id);
+    if(loaded&&up>.5&&!prop.support.includes(id))prop.support.push(id);
+   }else prop.robot=true;
+   if(items[k].kind==='tray'){
+    const f=fingerIds.indexOf(other),offset=geom-m.body_geomadr[item];
+    if(f>=0&&offset===(f<2?2:4))stats.handleMask|=1<<f;
+   }
+  }
+  note(a,b,g2,normalZ);note(b,a,g1,-normalZ);
+  let f=fingerIds.indexOf(a),g=fingerIds.indexOf(b);
+  if(f>=0&&partIds[b]!=null)touched[partIds[b]]|=1<<f;
+  if(g>=0&&partIds[a]!=null)touched[partIds[a]]|=1<<g
+ }
+ c.delete();return touched
+}
+function supportedBy(prop,other){
+ return prop.support?.includes(other)&&prop.rest.includes(other)
+}
+function observe(){
+ const st=stats,p=trial.p,v=d.qvel,x=d.qpos,hits=contacts();
+ if(!Array.from(x).every(Number.isFinite)||!Array.from(v).every(Number.isFinite)||
+    (st.sampleTime!=null && d.time<=st.sampleTime))st.bad=bi('物理状态异常或仿真时钟重置。',"Invalid physics state or reset simulation clock.");
+ st.sampleTime=d.time;
+ let settled=true;
+ for(let [i,b] of items.entries()){
+  if(!b.dynamic)continue;
+  const s=st.props[i],q=b.q,j=b.v;
+  s.pos=[x[q],x[q+1],x[q+2]];s.z=x[q+2]-b.z;s.upright=1-2*(x[q+4]**2+x[q+5]**2);
+  if(s.pos[2]<-.05)st.bad=bi('有物件落下工作台。',"An object fell off the table.");
+  const pinched=(hits[i]&3)===3||(hits[i]&12)===12;
+  if(pinched)s.hand=(hits[i]&3)===3?0:1;
+  if(!pinched&&s.held&&s.raised&&s.z>.03&&arms[s.hand].grip>.72&&!s.lost){
+   s.lost=true;st.losses++;s.waiting=true
+  }
+  if(!pinched&&s.waiting&&s.free>5)s.waiting=false;
+  if(pinched&&s.lost){
+   if(s.waiting)st.losses--;else if(s.z>.03)st.recovered++;
+   if(s.waiting||s.z>.03)s.lost=s.waiting=false
+  }
+  if(pinched&&!s.held&&s.free>=3){if(s.grabs&&s.up)st.regrips++;s.grabs++}
+  s.held=pinched;s.free=hits[i]?0:s.free+1;
+  // Keep evidence of a pickup separate from the 3 cm transfer required by swap.
+  if(pinched&&s.z>.001&&!s.rest.length)s.picked=true;
+  if(pinched&&s.z>.030){
+   if(!s.raised)st.lifts++;
+   s.raised=s.up=s.transfer=true
+  }
+  if(s.free>5)s.raised=false;
+  const quiet=Math.hypot(v[j],v[j+1],v[j+2])<.011&&Math.hypot(v[j+3],v[j+4],v[j+5])<.17;
+  s.still=quiet&&!s.robot&&!hits[i]&&s.support.length?s.still+1:0;
+  if(!s.still)settled=false
+ }
+ st.stable=settled?st.stable+1:0;
+ if(trial.k===0){
+  const i=trial.order[0],a=st.props[i];
+  if(a.z>.012||dist(a.pos,p[i])>.022)st.bad=bi('底块曾离开原位。',"The base block moved.");
+ }
+ if(trial.k>=4){observeLite(hits,x);return}
+ if(trial.k===1){
+  const travel=x[items[2].q];
+  if(!st.down&&travel>.011){
+   if(st.presses>=3)st.bad||=bi('多按了确认钮。',"Extra confirmation press.");
+   st.down=true;st.confirmed=hits[2]!==0;st.snapshot=st.props.slice(0,2).map(s=>s.still>=5&&Math.abs(s.z)<.004&&s.upright>.98?p.slice(0,3).findIndex(point=>dist(s.pos,point)<.022):-1)
+  }
+  if(st.down&&hits[2])st.confirmed=true;
+  if(st.down&&travel<.0035){
+   st.down=false;st.presses++;
+   let snap=st.snapshot;
+   if(st.stage===0)st.first=snap.indexOf(2);
+   const f=st.first,other=1-f,who=st.stage===1?other:f;
+   const orders=[[2,other],[2,f],[other,f]];
+   if(st.presses>3)st.bad||=bi('多按了确认钮。',"Extra confirmation press.");
+   else if(!st.confirmed||f<0||!same([snap[f],snap[other]],orders[st.stage])||!st.props[who].transfer)st.bad||=bi('第 ',"At press ")+st.presses+bi(' 次按键时，搬运顺序、提起高度或落点不符合要求。'," the sequence, lift or placement was incorrect.");
+   else st.stage++;
+   for(const s of st.props)s.transfer=false
+  }
+ }
+ if(trial.k===2){
+  let props=st.props;
+  for(let i=0;i<3;i++){
+   const b=props[i],u=st.under[i];
+   if(dist(b.pos,p[i])>.022||b.z>.012)st.bad||=bi('色块被移出了原位。',"A colored block moved.");
+   if(u<0&&st.stage<3){
+    const j=props.findIndex((c,k)=>k>=3&&c.up&&c.upright>.987&&Math.abs(c.z)<.003&&c.still>=7&&dist(c.pos,b.pos)<.021);
+    if(j>=0){
+     if(i!==st.left[st.stage])st.bad||=bi('盖杯时没有按从左到右的顺序。',"The cups were placed out of order.");
+     st.under[i]=j;st.stage++
+    }
+   }else if(u>=3){
+    const c=props[u];
+    if(c.z>.042||dist(c.pos,b.pos)>.052){
+     if(st.stage<3||i!==st.stage-3||!c.held)st.bad||=bi('提前揭杯，或揭杯顺序不是红、绿、蓝。',"A cup was lifted too early or out of red, green, blue order.");
+     st.under[i]=-2;st.stage++
+    }
+   }
+  }
+ }
+}
+function atHome(i){
+ const r=3*i,x=d.site_xpos;
+ return Math.hypot(x[r]-home(i)[0],x[r+1]-home(i)[1])<.052&&x[r+2]>.16&&d.qpos[i*12+7]>.036&&arms[i].grip<.075
+}
+function verdict(blind=false){
+ if(!Array.from(d.qpos).every(Number.isFinite)||!Array.from(d.qvel).every(Number.isFinite))return {score:0,reason:bi('数值异常，本次无效。',"Invalid numerical state. Attempt void.")};
+ if(stats.bad)return {score:0,reason:stats.bad};
+ if(trial.k>=4)return judgeLite();
+ const s=stats,props=s.props,p=trial.p,k=trial.k;
+ let reason=s.bad,score=0;
+ if(!props[0].pos)return {score,reason:bi('场景尚未停稳。',"Scene has not settled.")};
+ if(k===0){
+  const [a,b,c]=trial.order.map(i=>props[i]),h=items[0].z;
+  function layer(t,u){return t.up&&supportedBy(t,props.indexOf(u))&&t.still>10&&t.upright>.98&&dist(t.pos,u.pos)<.016&&Math.abs(t.z-u.z-2*h)<.004}
+  if(supportedBy(a,-1)&&a.upright>.98&&dist(a.pos,p[trial.order[0]])<.022&&Math.abs(a.z)<.004&&layer(b,a))score=layer(c,b)?100:20;
+  if(score<100)reason=bi('按色序在底块原位堆叠，对齐每一层，松开后等它站稳。',"Stack in color order over the original base. Align the layers, release and wait for stability.")
+ }else if(k===1){
+  const placed=props.slice(0,2).every((a,i)=>dist(a.pos,p[1-i])<.022&&Math.abs(a.z)<.004&&a.upright>.98);
+  if(!reason&&s.stage===3&&!s.down&&s.presses===3&&placed)score=100;
+  else reason||=bi('有效确认 ',"Valid confirmations ")+s.stage+bi(' / 3。每次搬运后要完整按下再松开，最后让两块互换。'," / 3. Press and release after each transfer and finish with the blocks swapped.")
+ }else if(k===2){
+  if(!reason)score=[0,0,0,5,15,30,100][s.stage]||0;
+  if(score===100&&!props.slice(3).every(c=>Math.abs(c.z)<.004&&c.upright>.98&&props.slice(0,3).every(b=>dist(b.pos,c.pos)>.075)))score=30;
+  if(score<100)reason||=bi('需先从左到右盖好，再按红、绿、蓝揭杯，杯口朝下放回空处。',"Cover left to right, uncover red, green, blue and set the cups upside down away from the blocks.")
+ }else{
+  const used=new Set();
+  for(let c of props.slice(0,3)){
+   const slot=[-1,0,1].find(j=>dist(c.pos,[p[3][0],p[3][1]+j*.09])<.0115);
+   if(slot!==undefined&&supportedBy(c,-1)&&c.upright>.995&&Math.abs(c.z)<.004&&c.still>12&&c.up)used.add(slot)
+  }
+  score=[0,20,40,100][used.size];if(score<100)reason=bi('已插稳 ',"Seated tubes ")+used.size+bi(' / 3 支。试管需要直立到底，松开后能独立站稳。'," / 3. Release each tube upright and fully seated.")
+ }
+ if(score===100){
+  if(s.stable<23)reason=bi('物件尚未停稳，或指尖仍在接触物件。',"Objects are moving or still touching the hand.");
+  else if(!blind&&(!atHome(0)||!atHome(1)))reason=bi('任务物件已就位。两只夹爪还需完全张开，抬高并回到各自圆环上方。',"Objects are in place. Open both hands and raise them above their home rings.");
+  if(reason)score=[20,0,30,40][k]
+ }
+ return {score,reason}
+}
+
+let renderer,scene,cam,eyeCam,parts=[],widgets=[],area,eyes,scale=1,yaw,angle,objects,table,armParts,marks=[];
+const canvas=$('gl'),field=$('field'),vec=(...a)=>new T.Vector3(...a);
+function construct(){
+ renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+ renderer.outputEncoding=T.sRGBEncoding;
+ renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.62;
+ renderer.autoClear=false;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ scene=new T.Scene();scene.background=new T.Color(0x304044);cam=new T.OrthographicCamera(-1,1,1,-1,.01,16);cam.up.set(0,0,1);eyeCam=cam.clone();renderer.shadowMap.autoUpdate=false;
+ const room=new T.Scene();room.background=new T.Color(.23,.24,.25);
+ for(const [x,y,z,w,h,v] of [[1,-3,3,3,2,3],[-3,1,2,.9,4,4],[3,2,1,2,4,1.5],[0,0,4,3,3,2]]){
+  let panel=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(v,v,v),side:T.DoubleSide}));panel.position.set(x,y,z);panel.lookAt(0,0,0);room.add(panel)
+ }
+ const env=new T.PMREMGenerator(renderer);scene.environment=env.fromScene(room,.04).texture;env.dispose();
+ let light=new T.DirectionalLight(0xfff7ea,1.55);light.position.set(.9,-.6,2.6);light.castShadow=true;light.shadow.mapSize.set(2048,2048);Object.assign(light.shadow.camera,{left:-1,right:1,bottom:-1,top:1,near:.1,far:5});light.shadow.camera.updateProjectionMatrix();light.shadow.normalBias=.0006;light.shadow.bias=-.0001;scene.add(light);
+ const rim=new T.DirectionalLight(0xb9e1ff,1.03);rim.position.set(-1,2,2);scene.add(rim);
+ function put(geo,mat,x,y,z){
+  let o=new T.Mesh(geo,mat);o.position.set(x,y,z);o.receiveShadow=true;scene.add(o);return o
+ }
+ bench();
+ let geos=new Map(),mats=new Map();
+ const faces=m.mesh_face,vertices=m.mesh_vert,indexN=m.mesh_facenormal,normals=m.mesh_normal;
+ for(let i=0;i<m.ngeom;i++){
+  if(m.geom_group[i]===2){
+   const k=m.geom_dataid[i],a=m.geom_matid[i];
+   if(!geos.has(k)){
+    const v=m.mesh_vertadr[k],f=m.mesh_faceadr[k]*3,n=m.mesh_facenum[k]*3,b=m.mesh_normaladr[k];
+    const pos=new Float32Array(n*3),nor=new Float32Array(n*3);
+    for(let j=0;j<n;j++){
+     let u=3*(v+faces[f+j]),o=3*(b+indexN[f+j]);
+     for(let t=0;t<3;t++){pos[j*3+t]=vertices[u+t];nor[j*3+t]=normals[o+t]}
+    }
+    let geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('normal',new T.BufferAttribute(nor,3));geos.set(k,geo)
+   }
+   if(!mats.has(a)){
+    const rgb=a<0?[.95,.95,.95]:Array.from(m.mat_rgba.slice(a*4,a*4+3)),dark=Math.max(...rgb)<.5,color=new T.Color().setRGB(...rgb).convertSRGBToLinear();
+    mats.set(a,new T.MeshPhysicalMaterial({color,roughness:dark?.49:.30,metalness:dark?.24:.06,clearcoat:dark?.06:.27,clearcoatRoughness:.26,envMapIntensity:.68,side:T.DoubleSide}))
+   }
+   const obj=put(geos.get(k),mats.get(a),0,0,0);obj.castShadow=true;obj.matrixAutoUpdate=false;parts.push([i,obj])
+  }
+ }
+ armParts=parts.length;
+ if(armParts<100)throw Error('机械臂网格不完整');
+}
+function mesh(parent,geo,color,p,kind=''){
+ const mat=kind==='ink'?new T.MeshBasicMaterial({color,toneMapped:false}):new T.MeshStandardMaterial({color,roughness:kind==='metal'?.34:.57,metalness:kind==='metal'?.53:.055,envMapIntensity:kind==='floor'?.14:.39});
+ if(kind==='block'||kind==='cap')mat.color.multiplyScalar(.58);
+ const o=new T.Mesh(geo,mat);o.position.set(...p);o.castShadow=kind!=='ink';o.receiveShadow=true;parent.add(o);return o
+}
+function plate(group,x,y,z,w,h,b,c,f){return mesh(group,new T.BoxGeometry(w,h,b),c,[x,y,z],f)}
+function disk(group,x,y,z,r,b,c,f){
+ let g=new T.CylinderGeometry(r,r,b,48);g.rotateX(Math.PI/2);return mesh(group,g,c,[x,y,z],f)
+}
+function ring(group,x,y,z,r,b,c){return mesh(group,new T.RingGeometry(r-b,r,72),c,[x,y,z],'ink')}
+function bench(){
+ table=new T.Group();scene.add(table);objects=new T.Group();scene.add(objects);
+ plate(table,0,0,-.16,10,10,.03,'#172330','floor');plate(table,-.05,0,-.052,1.15,1.47,.103,'#182535','metal');
+ const pl=document.createElement('canvas');pl.width=2464;pl.height=1920;
+ const g=pl.getContext('2d');g.scale(1600,1600);g.translate(.77,.6);
+ g.fillStyle='#334453';g.fillRect(-1,-1,2,2);
+ function outline(x,y,w,h,r,stroke,l,fill){
+  g.beginPath();g.roundRect(x-w/2,y-h/2,w,h,r);if(fill){g.fillStyle=fill;g.fill()}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=l;g.stroke()}
+ }
+ outline(0,0,1.42,1.1,.035,'#4f6170',.002,'#283743');
+ outline(0,.055,.839,.63,.043,'#516777',.002,'#304354');
+ outline(0,.055,.826,.617,.038,'#192c3b',.002,'#374c5c');
+ for(let i=-8;i<=8;i++)for(let j=-5;j<=6;j++){
+  let x=i*.05,y=.05*j+.05;g.beginPath();g.arc(x,y,i%2||j%2?.00085:.00125,0,7);g.fillStyle='#627b8b';g.fill()
+ }
+ for(let s of [-1,1])for(let i=-36;i<=36;i++){
+  g.fillStyle=i%5?'#566d7d':'#97a7b5';g.fillRect(i*.01,.346*s+.053,.00095,s*(i%5?.006:.012));
+ }
+ g.fillStyle='#859aa6';g.font='bold 28px monospace';g.textAlign='center';g.scale(.000625,.000625);
+ g.fillText('r o b o   –   p a n d a',0,682);
+ const tex=new T.CanvasTexture(pl);tex.encoding=T.sRGBEncoding;tex.anisotropy=4;
+ // The top of the image faces the robot pedestals.
+ const surface=new T.Mesh(new T.PlaneGeometry(1.54,1.2),new T.MeshStandardMaterial({map:tex,roughness:.81,metalness:.12,envMapIntensity:.27}));
+ surface.position.set(-.05,0,-.00022);surface.rotation.z=Math.PI/2;surface.receiveShadow=true;table.add(surface);
+ for(let s of [-1,1]){
+  const y=s*.243;
+  disk(table,-.315,y,.0003,.115,.001,'#202d39','metal');ring(table,-.315,y,.001,.114,.002,'#677f91');
+  for(let a of [0,1,2,3,4,5])disk(table,-.315+.101*Math.sin(a*Math.PI/3),y+.101*Math.cos(a*Math.PI/3),.0014,.006,.002,'#8596a1','metal');
+  for(let t of [-1,1])disk(table,.345*t-.05,s*.48,.0005,.008,.001,'#889ba9','metal');
+  if(batch)continue;
+  const color=s<0?'#5ee6c4':'#87b9ff',v=home(s<0?0:1);
+  ring(table,v[0],v[1],.0006,.052,.0018,color);
+  for(let a of [-1,1])for(let b of [0,1])plate(table,v[0]+(b?.052:0)*a,v[1]+(!b?.052:0)*a,.00062,b?.013:.002,b?.002:.013,.0003,color,'ink')
+ }
+}
+function bevel(sz){
+ const [x,y,z]=sz,s=new T.Shape(),r=Math.min(.0023,x*.12,y*.12,z*.14);
+ s.moveTo(-x+r,-y+r);s.lineTo(x-r,-y+r);s.lineTo(x-r,y-r);s.lineTo(-x+r,y-r);s.closePath();
+ const g=new T.ExtrudeGeometry(s,{depth:2*(z-r),bevelEnabled:true,bevelThickness:r,bevelSize:r,bevelSegments:3});g.translate(0,0,-z+r);return g
+}
+function rebuild(){
+ objects.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});
+ objects.clear();parts.length=armParts;widgets=[];marks=[];
+ for(let b of items){
+  let j=m.body_geomadr[b.id];
+  for(let g of b.g){
+   if(g.style==='collision'){j++;continue}
+   let geo;
+   if(g.type==='box')geo=g.style==='block'||g.style==='shell'?bevel(g.size):new T.BoxGeometry(...g.size.map(v=>2*v));
+   else{geo=new T.CylinderGeometry(g.size[0],g.size[0],2*g.size[1],48);geo.rotateX(Math.PI/2)}
+   let o=mesh(objects,geo,g.color,[0,0,0],g.style);
+   o.matrixAutoUpdate=false;parts.push([j++,o]);o.userData.item=b.p;widgets.push(o)
+  }
+ }
+ if(trial.k===1){
+  for(let i=0;i<4;i++){
+   const room=new T.Group();objects.add(room);marks.push([i,room]);
+   if(i===3){
+    disk(room,0,0,.009,.048,.018,'#172331','metal');ring(room,0,0,.0183,.046,.003,'#ffb93f')
+   }else{
+    plate(room,0,0,.00015,.101,.101,.0005,i===2?'#326760':'#657b8f');
+    for(let s of [-1,1])for(let t of [-1,1])for(let a of [0,1])plate(room,s*(a?.047:.037),t*(a?.037:.047),.0005,a?.003:.022,a?.022:.003,.0003,i===2?'#77ffce':'#c2d9ed','ink')
+   }
+   for(let o of room.children){o.userData.item=i;widgets.push(o)}
+  }
+ }
+ if(trial.k===3){
+  const group=new T.Group();objects.add(group);marks.push([3,group]);
+  for(let j of [-1,0,1])for(let s of [-1,1])for(let a of [0,1])plate(group,a?s*.023:0,j*.09+(!a?s*.023:0),.0641,a?.002:.048,a?.048:.002,.00028,'#9af3ec','ink')
+ }
+}
+function resizeScene(){
+ const r=canvas.getBoundingClientRect();
+ if(canvas.clientWidth&&canvas.clientHeight)renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+ const rect=el=>{const q=el.getBoundingClientRect();return [Math.round(q.left-r.left),Math.round(r.bottom-q.bottom),Math.round(q.width),Math.round(q.height)]};
+ area=rect(field);eyes=[rect($('eye0')),rect($('eye1'))];
+ const width=area[2],height=area[3];
+ yaw=view===1?0:trial.yaw;
+ angle=view===1?Math.PI/2-.0001:view===2?.33:trial.angle;
+ const center=view===0?[-.099,0,.215]:view===1?[.088,0,0]:[.105,0,.125];
+ scale=Math.max(1,Math.min((width-55)/(view===0?1.24:.855),(height-85)/(view===0?1.125:view===1?.58:.47))*(view===0?trial.zoom:1));
+ const f=vec(Math.cos(yaw),Math.sin(yaw),Math.tan(angle)).normalize();
+ cam.position.copy(vec(...center).addScaledVector(f,3));cam.lookAt(...center);
+ cam.left=(-width*.5+22)/scale;cam.right=(width*.5+22)/scale;cam.top=(height*.5-1)/scale;cam.bottom=(-height*.5-1)/scale;
+ cam.updateProjectionMatrix();cam.updateMatrixWorld()
+}
+function render(){
+ const x=d.geom_xpos,r=d.geom_xmat;
+ for(const [i,o] of parts){
+  let j=3*i,k=i*9;
+  o.matrix.set(r[k],r[k+1],r[k+2],x[j],r[k+3],r[k+4],r[k+5],x[j+1],r[k+6],r[k+7],r[k+8],x[j+2],0,0,0,1);
+  o.matrixWorldNeedsUpdate=true
+ }
+ for(const [i,o] of marks)o.position.set(...trial.p[i],0);
+ renderer.setScissorTest(true);renderer.shadowMap.needsUpdate=true;
+ function draw(r,c){renderer.setViewport(...r);renderer.setScissor(...r);renderer.clear();renderer.render(scene,c)}
+ draw(area,cam);
+ if(mode==='live'||mode==='paused'||mode==='done'){
+  const tcp=d.site_xpos;
+  for(let i=0;i<2;i++){
+   const r=eyes[i];if(!r[3])continue;
+   const j=i*3,x=tcp[j],y=tcp[j+1],z=tcp[j+2],span=.108;
+   eyeCam.left=-span;eyeCam.right=span;eyeCam.top=span*r[3]/r[2];eyeCam.bottom=-eyeCam.top;
+   eyeCam.near=.001;eyeCam.far=.75;eyeCam.up.set(-Math.cos(yaw),-Math.sin(yaw),0);
+   eyeCam.position.set(x,y,z+.037);eyeCam.lookAt(x,y,z-.1);eyeCam.updateProjectionMatrix();
+   draw(r,eyeCam)
+  }
+ }
+ renderer.setScissorTest(false)
+}
+function pick(e){
+ const rc=field.getBoundingClientRect(),mouse=new T.Vector2(2*(e.clientX-rc.left)/rc.width-1,1-2*(e.clientY-rc.top)/rc.height);
+ const ray=new T.Raycaster();ray.setFromCamera(mouse,cam);
+ const hit=ray.intersectObjects(widgets,false)[0];
+ if(hit)return hit.object.userData.item;
+ let closest=-1,radius=24;
+ trial.p.forEach((p,i)=>{
+  const w=vec(...p,.022).project(cam),d=Math.hypot((w.x-mouse.x)*rc.width/2,(w.y-mouse.y)*rc.height/2);
+  if(d<radius){radius=d;closest=i}
+ });return closest
+}
+
+// Checkpoints are local to this browser. Neither the report nor the URL carries the trial state.
+const batch=parseRun(runQuery);
+// A downloaded single-file copy can still return to the public lobby.
+function lobbyURL(){
+ const single=location.protocol==='file:'&&!location.pathname.endsWith('/sim.html');
+ return (single?'https://vegetabledogzy.github.io/robo-panda/':'')+'bench.html?lang='+locale;
+}
+const prefix='pd:blind:2:',tabKey=prefix+'current';
+const fields=['qpos','qvel','act','ctrl','mocap_pos','mocap_quat','qacc_warmstart'];
+let alarm=null,stageClock=0,slot='',savedAt=0;
+const counters=()=>({seconds:0,resets:0,pauses:0,restores:0,moves:0,lifts:0,losses:0,sim:0});
+let round=counters();
+const sameScreen=()=>batch&&mode==='live';
+const elapsedTime=()=>round.seconds+(sameScreen()?(performance.now()-stageClock)/1000:0);
+function timeText(time){
+ const s=Math.max(0,Math.ceil(time));
+ return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+}
+function checkpoint(){
+ if(!batch||!['paused','live'].includes(mode))return false;
+ try{
+  const state=Object.fromEntries(fields.map(k=>[k,Array.from(d[k]||[])]));
+  const data={batch,trial,state,stats,arms,time:d.time,tick,side,view,fine,jogStep,
+    round:{...round,seconds:elapsedTime()},updated:Date.now()};
+  localStorage.setItem(prefix+slot,JSON.stringify(data));
+  savedAt=performance.now();return true;
+ }catch{return false}
+}
+function startSession(params){
+ let key=params.get('resume'),snap=null;
+ try{
+  if(!key&&performance.getEntriesByType('navigation')[0]?.type==='reload')key=sessionStorage.getItem(tabKey);
+  if(/^[0-9a-f]{32}$/.test(key||''))snap=JSON.parse(localStorage.getItem(prefix+key));
+ }catch{}
+ if(snap&&snap.batch.protocol===protocol&&snap.batch.results.length<snap.batch.count){
+  slot=key;Object.assign(batch,snap.batch);
+  // The run, not the resume URL, owns the panel. Old saves used drag.
+  panelMode=snap.batch.panel==='xyz'?'xyz':'drag';
+  if(jogSteps.includes(snap.jogStep))jogStep=snap.jogStep;
+  // Preserve coverage for in-progress runs saved under the previous name.
+  for(const r of batch.results){
+   if(r.suite==='Panda Dojo')r.suite=suites[3];
+   r.judgeVersion??='legacy';
+  }
+  prepare(snap.trial);
+  for(const k of fields){
+   const v=snap.state[k];
+   if(!Array.isArray(v)||!v.every(Number.isFinite)||v.length!==(d[k]?.length||0))throw Error(bi('存档与当前仿真版本不兼容',"This checkpoint is incompatible with the current simulator."));
+   if(v.length)d[k].set(v);
+  }
+  d.time=snap.time;mj.mj_forward(m,d);
+  ({stats,arms,tick,side,view,fine,round}=snap);
+  round.restores++;
+ }else{
+  if(params.has('resume')){
+   $('info').textContent=bi('这份本地进度已结束或无法读取。',"This checkpoint is unavailable or the run has ended.");
+   const a=document.createElement('a');a.href=lobbyURL();a.textContent=bi('回到测评大厅',"Back to lobby");a.style.color='#63f2c7';
+   $('loading').appendChild(a);return;
+  }
+  slot=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+  prepare(drawTrial(batch));
+ }
+ batch.panel=panelMode;
+ try{sessionStorage.setItem(tabKey,slot)}catch{}
+ construct();rebuild();run(true,true);
+}
+function startClock(){
+ const seq=batch.results.length+1;
+ $('progress').textContent=bi('盲测　',"Blind  ")+seq+' / '+batch.count;
+ $('finish').textContent=seq===batch.count?bi('提交并查看结果',"Submit & view results"):bi('提交本题',"Submit task");
+ $('roundTools').hidden=false;
+ const update=()=>{
+  if(!sameScreen())return;
+  const elapsed=elapsedTime();
+  $('watch').textContent=batch.limit?timeText(batch.limit-elapsed):timeText(Math.floor(elapsed));
+  if(batch.limit&&elapsed>=batch.limit)finishBlind(true);
+  else if(performance.now()-savedAt>4000){savedAt=performance.now();checkpoint()}
+ };
+ stageClock=performance.now();
+ clearInterval(alarm);alarm=setInterval(update,200);update();checkpoint();
+}
+function hold(kind){
+ if(!sameScreen())return;
+ if(batch.limit&&elapsedTime()>=batch.limit){finishBlind(true);return}
+ round.seconds=elapsedTime();round.pauses++;
+ mode='paused';runId++;clearInterval(alarm);drag=null;
+ $('mode').textContent=bi('已暂停',"Paused");
+ const reset=kind==='reset',exit=kind==='exit';
+ $('holdTitle').textContent=reset?bi('复位本题？',"Reset this task?"):exit?bi('退出盲测？',"Exit blind test?"):bi('已暂停',"Paused");
+ $('holdText').textContent=reset?bi('同一场景重新开始，保留用时和动作数。复位后本题首试记 0 分，重试成绩单独显示。',"Restart the same layout. Time and moves carry over. The first attempt scores zero. The retry score is separate."):
+  exit?bi('保存后可从本机大厅继续。提前交卷会结束本组，当前题记 0 分，未完成的整组单独标记。',"Save to resume in this browser. Ending early closes the run and gives this task zero points. The report is marked incomplete."):bi('仿真和计时已暂停。继续后从当前姿态恢复，暂停次数会写入报告。',"Simulation and timer paused. Resume from the same pose. Pauses are recorded in the report.");
+ const saved=checkpoint()&&location.protocol!=='file:';
+ $('storageWarning').hidden=saved;
+ $('abort').hidden=!exit;
+ $('applyHold').hidden=!reset&&!exit||exit&&!saved;
+ $('applyHold').textContent=reset?bi('确认复位',"Reset task"):bi('保存并退出',"Save & exit");
+ $('applyHold').onclick=()=>{
+  if(exit){if(checkpoint())location.href=lobbyURL();else $('storageWarning').hidden=false;return}
+  if(!reset||mode!=='paused')return;
+  $('hold').close();
+  accumulate();round.resets++;
+  parked=null;prepare(trial);rebuild();run(true);
+ };
+ $('hold').showModal();
+}
+function accumulate(){
+ for(const k of ['moves','lifts','losses'])round[k]+=stats[k];
+ round.sim+=tick;
+}
+$('resume').onclick=()=>{if(mode==='paused'){$('hold').close();run(true,true)}};
+$('hold').oncancel=e=>{e.preventDefault();$('resume').onclick()};
+$('pause').onclick=()=>hold('pause');
+$('resetRound').onclick=()=>hold('reset');
+$('leave').onclick=()=>hold('exit');
+$('abort').onclick=()=>{if(mode==='paused'){$('hold').close();finishBlind(false,true)}};
+document.addEventListener?.('visibilitychange',()=>{if(document.hidden&&sameScreen())hold('pause')});
+window.addEventListener('pagehide',()=>{if(sameScreen())hold('pause');else checkpoint()});
+async function nextBlind(){
+ mode='loading';drag=null;side=0;fine=false;view=0;round=counters();
+ $('loading').hidden=false;$('info').textContent=bi('抽取新场景…',"Drawing a new scene…");
+ await new Promise(resolve=>setTimeout(resolve,22));
+ try{
+  prepare(drawTrial(batch));rebuild();run(true);
+  if(mode==='live')$('loading').hidden=true;
+ }catch(e){failed(e)}
+}
+function finishBlind(expired=false,aborted=false){
+ if(!aborted&&(!sameScreen()||(!expired&&drag)))return;
+ const elapsed=elapsedTime();
+ expired=expired||!!(batch.limit&&elapsed>=batch.limit);
+ mode='done';drag=null;runId++;clearInterval(alarm);
+ const result=verdict(true),c=catalog[trial.k],time=expired?batch.limit:elapsed;
+ accumulate();
+ const row={n:batch.results.length+1,judgeVersion,suite:suites[c.suite],id:c.id,name:c.title,
+  goal:objective(trial)+(trial.k===0?bi(' 底至顶 '," Base to top ")+trial.order.map(i=>labels[i]).join(' → '):''),
+  score:aborted||round.resets?0:result.score,retryScore:round.resets&&!aborted?result.score:null,
+  seconds:Math.round(time*10)/10,simSeconds:round.sim/500,moves:round.moves,lifts:round.lifts,losses:round.losses,
+  pauses:round.pauses,resets:round.resets,restores:round.restores,
+  end:aborted?bi('提前交卷',"Ended early"):expired?bi('到时',"Time limit"):bi('手动',"Manual"),result:aborted?bi('未完成',"Incomplete"):(round.resets?bi('复位后首试记 0 分，重试 · ',"First score 0 after reset. Retry · "):'')+(result.reason||bi('通过',"Passed"))};
+ batch.results.push(row);
+ if(!aborted&&batch.results.length<batch.count)nextBlind();
+ else{
+  batch.complete=!aborted;
+  batch.language=locale;batch.version=judgeVersion;batch.engine='MuJoCo '+mj.mj_versionString();
+  try{localStorage.removeItem(prefix+slot);sessionStorage.removeItem(tabKey)}catch{}
+  report();
+ }
+}
+function report(){
+ $('mode').textContent=bi('已交卷',"Submitted");$('finish').hidden=$('roundTools').hidden=true;
+ const rows=batch.results,s=summary(rows);
+ batch.uninterrupted=batch.complete&&rows.every(r=>!(r.resets||r.pauses||r.restores));
+ const bySuite=Object.fromEntries(suites.filter(name=>rows.some(r=>r.suite===name))
+  .map(name=>[name,summary(rows.filter(r=>r.suite===name))]));
+ $('report').querySelector?.('a')?.setAttribute('href',lobbyURL());
+ $('score').textContent=s.pass+' / '+s.count+bi(' 通过'," passed");
+ $('overview').textContent=(batch.complete?(batch.uninterrupted?bi('连续完成',"Uninterrupted"):bi('含中断或重试',"Interrupted or retried")):bi('提前交卷 · 共 ',"Ended early · ")+batch.count+bi(' 题'," tasks planned"))+
+   bi('　首试通过率 '," · First-attempt pass rate ")+s.rate+bi('%　均分 ',"% · Mean ")+s.avg+bi('　用时 '," · Time ")+s.seconds+bi(' 秒　动作 '," s · Moves ")+s.moves+bi(' 次',"");
+ if(batch.panel==='xyz')$('overview').textContent+=bi('　·　XYZ 点动',' · XYZ jog');
+ const table=$('scores');table.replaceChildren();
+ for(const cells of [[bi('题目',"Task"),bi('任务集',"Suite"),bi('首试',"First"),bi('重试',"Retry"),bi('秒',"Sec"),bi('动作',"Moves"),bi('暂停',"Pauses"),bi('复位',"Resets"),bi('读档',"Resumes"),bi('结束',"End"),bi('判定',"Verdict")],
+  ...rows.map(r=>[r.n+'　'+r.name,r.suite,r.score,r.retryScore??'—',r.seconds,r.moves,r.pauses,r.resets,r.restores,r.end,r.result])]){
+  const tr=table.insertRow();
+  for(const v of cells){const td=tr.insertCell();td.textContent=v}
+ }
+ const download=format=>{
+  const keys=Object.keys(rows[0]);
+  const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+  const meta=['protocol','version','engine','language','operator','limit','pool','count','complete','uninterrupted','panel'];
+  const csv=[[...meta,...keys],...rows.map(r=>[...meta.map(k=>batch[k]),...keys.map(k=>r[k])])]
+    .map(r=>r.map(quote).join(',')).join('\r\n');
+  const payload=format==='csv'?'\uFEFF'+csv:JSON.stringify({...batch,summary:s,bySuite},null,2);
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([payload],{type:format==='csv'?'text/csv;charset=utf-8':'application/json'}));
+  link.download='robo-panda-'+Date.now()+'.'+format;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+ };
+ $('csv').onclick=()=>download('csv');$('json').onclick=()=>download('json');
+ $('again').onclick=()=>{const url=new URL(location.href);
+  url.search='';url.hash=new URLSearchParams({lang:locale,blind:1,n:batch.count,by:batch.operator,pool:batch.pool,limit:batch.limit});
+  if(batch.panel==='xyz')url.hash+='&panel=xyz';
+  if(location.search)location.replace(url);else{location.hash=url.hash;location.reload()}};
+ $('report').oncancel=e=>e.preventDefault();
+ $('report').showModal();
+}
+
+$('instructions').onclick=()=>$('manual').showModal();
+$('gotIt').onclick=()=>$('manual').close();
+const levels=[bi('标准',"Standard"),bi('物理扰动',"Physics"),bi('未知手感',"Unknown gains")],descs=[bi('固定镜头、质量、摩擦和拖动灵敏度。适合先熟悉双臂操作。',"Fixed camera, mass, friction and drag sensitivity. Use this mode to learn the controls."),bi('随机改变镜头、质量和指尖摩擦。积木或试管尺寸也会变化。',"Camera, mass and finger friction vary. Some blocks and tubes also change size."),bi('加入物理扰动，并随机改变平移与升降灵敏度。先短拖试探手感。',"Drag sensitivity varies as well. Try a short movement first.")];
+const angles=[Math.PI*.5,Math.PI/5,Math.PI/5];
+const buttons=(id,action)=>Array.from($(id).children).forEach((el,i)=>el.onclick=()=>action(i));
+const chosen=(id,n)=>Array.from($(id).children).forEach((el,i)=>el.classList.toggle('active',n===i));
+const shades=o=>o.map(i=>'<span><i style="background:'+colors[i]+'"></i>'+labels[i]+'</span>').join('<em>→</em>');
+if(!batch)$('taskPicker').innerHTML=suites.map((name,j)=>'<optgroup label="'+name+(j===3?'':' Lite')+'">'+catalog.map((c,i)=>c.suite===j?'<option value="'+i+'">'+c.title+' · '+c.group+'</option>':'').join('')+'</optgroup>').join('');
+$('orderSelect').innerHTML=['012','021','102','120','201','210'].map(v=>'<option value="'+v+'">'+[...v].map(j=>labels[j]).join(' → ')+'</option>').join('');
+$('rotations').innerHTML=[bi('偏航',"Yaw"),bi('俯仰',"Pitch"),bi('滚转',"Roll")].map((s,i)=>'<span>'+s+'</span><div class="track" id="angle'+i+'"><div class="rail"><div class="handle" id="knob'+i+'">↔</div></div></div>').join('');
+function message(){
+ const error=issue(trial);
+ $('message').textContent=error;$('start').disabled=!!error
+}
+function changeView(i){
+ view=i;chosen('views',i);resizeScene();render()
+}
+// The two panels command the same bounded, rate-limited MuJoCo target.
+// Only the drag panel maps screen pixels through the randomized pointer gains.
+const jogSteps=[1,5,10,50];
+const workspaceBounds=[[-.041,.302],[-.361,.361],[low,high]];
+const jogKeys=[
+ ['xMinus',0,-1],['xPlus',0,1],['yMinus',1,-1],['yPlus',1,1],['zMinus',2,-1],['zPlus',2,1]
+];
+let panelMode=new URLSearchParams(runQuery).get('panel')==='xyz'?'xyz':'drag',jogStep=10;
+function countMove(){
+ if(!batch)stats.panel=!stats.panel||stats.panel===panelMode?panelMode:'mixed';
+ stats.moves++;
+}
+function updateJog(){
+ const arm=arms[side];
+ for(const [id,axis,direction] of jogKeys){
+  const edge=workspaceBounds[axis][direction>0?1:0];
+  $(id).disabled=direction*(edge-arm.goal[axis])<=1e-9;
+ }
+ $('jawOpen').disabled=arm.grip===0;
+ $('jawClose').disabled=arm.grip===1;
+}
+function chooseStep(mm){
+ jogStep=mm;
+ for(const n of jogSteps)$('mm'+n).ariaPressed=String(n===mm);
+}
+function jogging(){return mode==='live'&&panelMode==='xyz'&&!drag}
+for(const n of jogSteps)$('mm'+n).onclick=()=>{if(jogging())chooseStep(n)};
+for(const [id,axis,direction] of jogKeys)$(id).onclick=()=>{
+ if(!jogging()||$(id).disabled)return;
+ const g=arms[side].goal;
+ g[axis]=clamp(g[axis]+direction*jogStep/1000,...workspaceBounds[axis]);
+ countMove();bars();
+};
+for(const [id,grip] of [['jawOpen',0],['jawClose',1]])$(id).onclick=()=>{
+ if(!jogging()||arms[side].grip===grip)return;
+ arms[side].grip=grip;countMove();bars();
+};
+function syncPanel(){
+ const xyz=panelMode==='xyz',live=mode==='live';
+ if(mode==='setup')$('desc').textContent=xyz&&trial.level===3?
+  bi('镜头和物理条件随机变化。XYZ 按键始终按所选毫米步长移动目标。','Camera and physics vary. XYZ buttons always step the target in millimeters.'):descs[trial.level-1];
+ $('panelSwitch').hidden=!!batch;
+ $('dragPanel').ariaPressed=String(!xyz);
+ $('xyzPanel').ariaPressed=String(xyz);
+ document.body.classList.toggle('xyz',xyz&&live);
+ $('rise').hidden=!live||xyz;
+ $('jog').hidden=$('jawKeys').hidden=!xyz;
+ $('jawHint').hidden=xyz;
+ $('fine').textContent=xyz?bi('手腕微调 × 0.2','Fine wrist × 0.2'):bi('微调 × 0.2','Fine × 0.2');
+ if(xyz)chooseStep(jogStep);
+}
+$('panelSwitch').onpointerdown=e=>e.stopPropagation();
+for(const name of ['drag','xyz'])$(name+'Panel').onclick=()=>{
+ if(batch||drag||panelMode===name||!['setup','live'].includes(mode))return;
+ panelMode=name;$('panel').scrollTop=0;syncPanel();
+ if(mode==='live'){selectArm(side);resizeScene();render()}
+};
+$('panel').onscroll=()=>{if(['live','paused','done'].includes(mode)){resizeScene();render()}};
+function config(){
+ mode='setup';$('uiLang').hidden=false;drag=null;side=0;fine=false;
+ for(const n of ['edit','history'])$(n).hidden=false;
+ for(const n of ['panel','rise','finish'])$(n).hidden=true;
+ $('mode').textContent=bi('布置场景',"Setup");$('hint').textContent=trial.k<4?bi('左键拖动物件布置场景，切到俯视更容易对齐',"Drag objects to place them. Use the top view to align."):bi('随机布置可更换场景，点击开始后控制机械臂',"Shuffle the layout, then start to control the arms.");
+ const t=trial,[title,en,rule,help]=tasks[t.k];
+ $('taskPicker').value=String(t.k);chosen('levels',t.level-1);
+ for(const b of $('nav').children)b.disabled=false;
+ $('title').textContent=title;$('over').textContent=en.toUpperCase();$('num').textContent=String(t.k+1).padStart(2,'0')+' / '+tasks.length;
+ $('summary').textContent=objective(t);$('explain').textContent=help;
+ $('sequence').hidden=t.k!==0;$('swatches').innerHTML=shades(t.order);$('orderSelect').value=t.order.join('');
+ syncPanel();message();rebuild();changeView(view);$('loading').hidden=true
+}
+async function layout(t,resetView=false){
+ if(!['setup','done'].includes(mode))return;
+ drag=null;mode='loading';if(resetView)view=0;
+ $('loading').hidden=false;$('info').textContent=bi('布置工作台…',"Setting up the table…");
+ try{await new Promise(r=>setTimeout(r,25));prepare(t);config()}catch(e){failed(e)}
+}
+$('taskPicker').onchange=e=>{const k=Number(e.target.value);if(!batch&&mode==='setup'&&trial.k!==k)layout(makeTrial(k,trial.level),true)};
+buttons('levels',i=>{
+ if(trial.level===i+1)return;
+ const t={...trial,...makeTrial(trial.k,i+1),p:trial.p.map(p=>p.slice()),order:trial.order.slice()};
+ if(trial.sequence)t.sequence=trial.sequence.slice();if(trial.others)t.others=trial.others.slice();layout(t)
+});
+$('shuffle').onclick=()=>layout(makeTrial(trial.k,trial.level,true));
+$('reset').onclick=()=>layout(makeTrial(trial.k,trial.level));
+$('orderSelect').onchange=e=>{trial.order=[...e.target.value].map(Number);$('swatches').innerHTML=shades(trial.order)};
+buttons('views',changeView);
+$('views').onpointerdown=e=>e.stopPropagation();
+function bars(){
+ const a=arms[side],g=a.goal;
+ if(panelMode==='xyz')updateJog();
+ const h=(g[2]-low)/(high-low)*100+'%',q=a.grip*100+'%';
+ $('vknob').style.bottom=h;$('vfill').style.height=h;$('hknob').style.left=q;$('hfill').style.width=q;
+ for(let j=0;j<3;j++)$('knob'+j).style.left=50+g[j+3]/angles[j]*50+'%'
+}
+function selectArm(i){
+ side=i;chosen('arms',side);
+ for(let j of [0,1])$('eye'+j).classList.toggle('active',side===j);
+ $('mode').textContent=(batch?bi('盲测中  /  ',"Blind  /  "):bi('练习中  /  ',"Practice  /  "))+(i===0?bi('左臂',"Left arm"):bi('右臂',"Right arm"));
+ $('hint').textContent=(side?bi('右臂',"Right arm"):bi('左臂',"Left arm"))+bi('　·　拖动画面平移　·　竖条升降　·　横条开合'," · Drag to move · Vertical for height · Horizontal for grip");
+ if(panelMode==='xyz'){
+  if(batch)$('mode').textContent+=bi('　·　XYZ 点动',' · XYZ jog');
+  $('hint').textContent=bi('俯视图中 X+ 向下，Y+ 向右　·　Z+ 抬升','Top view · X+ down · Y+ right · Z+ up');
+  if(!batch&&trial.k<4)$('hint').textContent+=bi('　·　验收前张开双爪，抬回圆环上方',' · Finish with open hands above the rings');
+ }
+ $('fine').classList.toggle('active',fine);bars()
+}
+buttons('arms',selectArm);
+$('fine').onclick=()=>{fine=!fine;selectArm(side)};
+$('zero').onclick=()=>{if(mode==='live'){arms[side].goal.splice(3,3,0,0,0);countMove();bars()}};
+function pointerDown(e,type){
+ if(drag||e.button!==0||!e.isPrimary||!['setup','live'].includes(mode))return;
+ const el=e.currentTarget;
+ let info={id:e.pointerId,x:e.clientX,y:e.clientY,type,changed:false};
+ if(mode==='setup'){
+  if(type!=='xy'||trial.k>=4)return;
+  const i=pick(e);if(i<0)return;
+  Object.assign(info,{type:'layout',i,start:trial.p[i].slice()})
+ }else{
+  if(type==='wrist')selectArm(+el.id.slice(-1));
+  if(panelMode==='xyz'&&['xy','wrist','z'].includes(type))return;
+  const r=el.getBoundingClientRect();
+  const span=Math.max(1,type==='z'?$('vert').getBoundingClientRect().height:type==='wrist'?r.width:type==='xy'?1:el.firstElementChild.getBoundingClientRect().width);
+  Object.assign(info,{i:side,start:arms[side].goal.slice(),close:arms[side].grip,amp:fine?.2:1,span})
+ }
+ drag=info;e.preventDefault();el.setPointerCapture(e.pointerId)
+}
+function pointerMove(e){
+ if(!drag||drag.id!==e.pointerId)return;
+ const {start:g,i,span,amp,type}=drag,dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.changed&&Math.hypot(dx,dy)<1.3)return;
+ if(!drag.changed&&mode==='live')countMove();
+ drag.changed=true;
+ const c=Math.cos(yaw),s=Math.sin(yaw),k=Math.sin(angle);
+ if(mode==='setup'){
+  const rack=trial.k===3&&i===3,limit=rack?.152:.255;
+  trial.p[i]=[clamp(g[0]+(-s*dx+c*dy/k)/scale,-.01,.253),clamp(g[1]+(c*dx+s*dy/k)/scale,-limit,limit)];
+  setProps();message();render();return
+ }
+ if(mode!=='live')return;
+ const a=arms[i];
+ if(type==='xy'||type==='wrist'){
+  const u=dx*trial.gain[0]*amp*(type==='xy'?1/scale:.216/span);
+  const v=dy*trial.gain[1]*amp*(type==='xy'?1/(scale*k):.216/span);
+  a.goal[0]=clamp(g[0]-s*u+c*v,...workspaceBounds[0]);
+  a.goal[1]=clamp(g[1]+c*u+s*v,...workspaceBounds[1])
+ }else if(type==='z')a.goal[2]=clamp(g[2]-dy*(high-low)*amp*trial.gain[2]/span,...workspaceBounds[2]);
+ else if(type==='jaw')a.grip=clamp(drag.close+dx/span,0,1);
+ else {
+  const j=+type,range=angles[j];
+  a.goal[3+j]=clamp(g[3+j]+dx/span*range*2*amp,-range,range)
+ }
+ bars()
+}
+function drop(e){if(drag&&drag.id===e.pointerId)drag=null}
+for(const [el,k] of [[field,'xy'],[$('eye0'),'wrist'],[$('eye1'),'wrist'],[$('rise'),'z'],[$('pinch'),'jaw'],...angles.map((_,i)=>[$('angle'+i),''+i])]){
+ el.onpointerdown=e=>{e.stopPropagation();pointerDown(e,k)};
+ el.onpointermove=e=>{e.stopPropagation();pointerMove(e)};
+ el.onlostpointercapture=el.onpointercancel=drop;el.onpointerup=e=>{e.stopPropagation();pointerMove(e);drop(e)}
+}
+let runId=0;
+function run(prepared=false,continuing=false){
+ if(issue(trial))return;
+ try{
+  drag=null;mode='live';if(!continuing){side=0;fine=false}if(!prepared)prepare(trial);
+  $('uiLang').hidden=true;for(let b of $('nav').children)b.disabled=true;
+  $('edit').hidden=$('history').hidden=true;
+  $('panel').hidden=$('finish').hidden=false;syncPanel();
+  $('brief').textContent=batch?bi('任务目标',"Task goal"):tasks[trial.k][0];$('rule').textContent=objective(trial);
+  if(!batch)$('helpText').textContent=trial.k<4?bi('完成后双爪张开，抬高并回到各自圆环上方。',"Finish with both hands open, raised above their home rings."):bi('按本题目标验收。放置后应脱离物件并等待稳定。',"Follow the goal. Release placed objects and let them settle.");
+  $('target').hidden=trial.k!==0;$('target').innerHTML=trial.k?'':bi('底 → 顶　',"Base → top  ")+shades(trial.order);
+  selectArm(side);changeView(view);
+  clock=stats.begin=performance.now();const id=++runId;
+  if(batch){startClock();if(!sameScreen())return}
+  function loop(t){
+   if(mode!=='live'||runId!==id)return;
+   try{
+    if(batch&&batch.limit&&elapsedTime()>=batch.limit){finishBlind(true);return}
+    const count=Math.min(28,Math.floor(Math.max(0,t-clock)/2));
+    if(count===28)clock=t;else clock+=count*2;
+    for(let i=0;i<count;i++)advance();
+    if(count)render();
+    requestAnimationFrame(loop)
+   }catch(e){failed(e)}
+  }
+  requestAnimationFrame(loop)
+ }catch(e){failed(e)}
+}
+$('start').onclick=()=>{if(mode==='setup')run()};
+const key='robo-panda-local-v1';let history=[],persist=true;
+if(!batch)try{history=JSON.parse(localStorage.getItem(key)||localStorage.getItem('panda-dojo-local-v1')||'[]');if(!Array.isArray(history))history=[]}catch{persist=false}
+function save(r){
+ const st=stats,rec={judgeVersion,panel:st.panel||panelMode,layout:JSON.stringify(trial),date:new Date().toISOString(),task:trial.k,level:trial.level,score:r.score,seconds:Math.round((performance.now()-st.begin)/1000),moves:st.moves,lifts:st.lifts,losses:st.losses,recovered:st.recovered,reason:r.reason};
+ history.push(rec);
+ try{localStorage.setItem(key,JSON.stringify(history))}catch{persist=false}
+ return rec
+}
+$('finish').onclick=()=>{
+ if(batch){finishBlind();return}
+ if(mode!=='live'||drag)return;
+ $('heading').textContent=bi('由布置者验收',"Review this attempt");$('detail').textContent=bi('请确认物件已经停稳，双爪完全张开并抬高，分别回到左右圆环上方。确认后本轮结束并记录结果。',"Check that all objects have settled and both hands are open and raised above their home rings. Confirm to finish and log this attempt.");
+ if(trial.k>=4)$('detail').textContent=bi('将依据本题目标验收。确认后结束本轮并记录结果。',"Check the current state against the goal and record this attempt.");
+ $('back').textContent=bi('继续操作',"Continue");$('accept').textContent=bi('确认结束',"Finish");$('judge').showModal()
+};
+$('judge').oncancel=e=>{if(mode==='done')e.preventDefault()};
+$('back').onclick=()=>{$('judge').close();if(mode==='done')layout(trial)};
+$('accept').onclick=()=>{
+ if(mode==='done'){$('judge').close();run();return}
+ if(mode!=='live')return;
+ const r=verdict(),rec=save(r);mode='done';$('mode').textContent=bi('本轮结束',"Finished");
+ $('heading').textContent=(r.score===100?bi('完成任务',"Task complete"):bi('本轮未通过',"Not passed"))+'　'+r.score+' / 100';
+ $('detail').textContent=(r.reason||(trial.k<4?bi('物件已停稳，双爪已张开并回到起点。',"Objects settled and both hands returned open to their home position."):bi('已满足本题的验收条件。',"The task requirements were met.")))+bi('\n\n用时 ',"\n\nTime ")+rec.seconds+bi(' 秒　操作 '," s · Moves ")+rec.moves+bi(' 次　抓起 '," · Lifts ")+rec.lifts+bi(' 次\n滑落 ',"\nSlips ")+rec.losses+bi(' 次　重新夹起 '," · Recoveries ")+rec.recovered+bi(' 次',"")+(persist?'':bi('\n当前浏览器仅支持本页记录，请及时导出。',"\nStorage is unavailable. Export your results now."));
+ $('back').textContent=bi('返回布置',"Back to setup");$('accept').textContent=bi('同场重试',"Retry layout")
+};
+const ratio=(a,b)=>b?Math.round(100*a/b)+'%':'—';
+$('history').onclick=()=>{
+ if(mode!=='setup')return;
+ const totals=$('totals'),log=$('log');totals.replaceChildren();log.replaceChildren();
+ for(let i=0;i<tasks.length;i++){
+  if(i>=4&&!history.some(r=>r.task===i))continue;
+  let rows=history.filter(r=>r.task===i),success=rows.filter(r=>r.score===100).length,card=document.createElement('div');
+  card.innerHTML=tasks[i][0]+'<b>'+ratio(success,rows.length)+'</b>'+success+' / '+rows.length+bi(' 次通过'," passed");totals.appendChild(card)
+ }
+ const table=document.createElement('table');log.appendChild(table);
+ for(let row of [[bi('任务',"Task"),bi('难度',"Difficulty"),bi('得分',"Score"),bi('用时',"Time"),bi('操作',"Moves"),bi('滑落恢复',"Recoveries")],...history.slice().reverse().map(r=>[tasks[r.task][0],levels[r.level-1],r.score,r.seconds+bi(' 秒'," s"),r.moves,r.recovered+' / '+r.losses])]){
+  const tr=table.insertRow();
+  for(let name of row){let cell=document.createElement(row[0]===bi('任务',"Task")?'th':'td');cell.textContent=name;tr.appendChild(cell)}
+ }
+ const loss=history.reduce((s,r)=>s+r.losses,0),recovery=history.reduce((s,r)=>s+r.recovered,0);
+ $('about').textContent=(history.length?bi('共 ',"Total ")+history.length+bi(' 轮，滑落恢复率 '," trials · Recovery rate ")+ratio(recovery,loss)+bi('。保持夹紧时物件在空中脱离，随后重新夹起算一次恢复。',". A recovery means regrasping an object in the air after a slip with the gripper closed."):bi('还没有验收记录。建议每关随机布置 20 轮，每次验收都会单独记录。',"No results yet. Try 20 random layouts per task. Each attempt is logged separately."))+'\n'+(persist?bi('记录保存在当前浏览器中，导出含本轮初始布局和扰动参数。',"Records stay in this browser. Practice exports include the initial layout and physics parameters."):bi('记录仅在本次打开期间保留，请及时导出。',"Session only. Export before leaving."));
+ $('export').disabled=!history.length;$('records').showModal()
+};
+$('dismiss').onclick=()=>$('records').close();
+$('export').onclick=()=>{
+ const rows=[[bi('验收时间 UTC',"Reviewed UTC"),bi('关卡',"Task"),bi('难度',"Difficulty"),bi('得分',"Score"),bi('用时秒',"Time (s)"),bi('操作次数',"Move count"),bi('提起次数',"Lifts"),bi('夹紧时滑落',"Slips"),bi('再次夹起',"Recoveries"),bi('结果',"Result"),bi('本轮布局与参数 JSON',"Layout and parameters (JSON)"),bi('裁判版本',"Judge version"),bi('移动方式',"Movement")],...history.map(r=>[r.date,tasks[r.task][0],levels[r.level-1],r.score,r.seconds,r.moves,r.lifts,r.losses,r.recovered,r.reason||bi('成功',"Success"),r.layout||'',r.judgeVersion||'legacy',r.panel||'drag'])];
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ let a=document.createElement('a');a.href=url;a.download='robo-panda-'+Date.now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+window.addEventListener('resize',()=>{if(['setup','live','paused','done'].includes(mode)){resizeScene();render()}});
+async function unpack(){
+ if(typeof DecompressionStream==='undefined')throw Error(bi('请使用新版 Safari 或 Chrome 打开此文件',"Open this file in a recent version of Safari or Chrome."));
+ let s=$('pack').textContent.trim(),b=Uint8Array.from(atob(s),c=>c.charCodeAt(0));$('pack').remove();
+ let raw=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ let files={},n=new DataView(raw).getUint32(0,true),pos=4+n;
+ const list=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,4,n)));
+ for(const [key,len] of list){files[key]=new Uint8Array(raw,pos,len);pos+=len}
+ return files
+}
+async function load(bytes){
+ const url=URL.createObjectURL(new Blob([bytes],{type:'text/javascript'}));
+ try{return await import(url)}finally{URL.revokeObjectURL(url)}
+}
+function failed(e){
+ clearInterval(alarm);
+ console.error(e);mode='error';$('loading').hidden=false;$('mode').textContent=bi('已停止',"Stopped");$('info').textContent=bi('未能运行，请在新版 Chrome 中打开并启用 WebGL。',"Could not start. Try a recent Chrome browser with WebGL enabled. ")+String(e?.message||e).slice(0,145)
+}
+async function main(){
+ const pack=await unpack();
+ $('info').textContent=bi('加载双臂模型与材质…',"Loading arms and materials…");
+ const [engine,graphics]=await Promise.all([load(pack.engine),load(pack.three)]);T=graphics;
+ mj=await engine.default();const fs=mj.FS;
+ fs.mkdir('/working');fs.mount(mj.MEMFS,{root:'.'},'/working');fs.mkdir('/working/assets');
+ for(const [path,data] of Object.entries(pack))if(path.startsWith('assets/'))fs.writeFile('/working/'+path,data);
+ modelSource=new TextDecoder().decode(pack['model.xml']);
+ $('info').textContent=bi('初始化关节、碰撞与工作台…',"Initializing joints, collisions and table…");
+ await new Promise(r=>setTimeout(r,25));
+ // Optional launch settings select the initial scene. They never set the pose or the score.
+ const params = new URLSearchParams(runQuery);
+ if(batch){
+  document.body.classList.add('blind');$('uiLang').hidden=true;$('meter').hidden=false;
+  $('nav').hidden=$('edit').hidden=$('history').hidden=$('instructions').hidden=true;
+  startSession(params);
+  if(mode==='live')$('loading').hidden=true;
+  return;
+ }
+ $('start').firstChild && ($('start').firstChild.textContent=bi('开始练习',"Start practice"));
+ const task = taskIds.indexOf(params.get('task'));
+ const level = Number(params.get('level'));
+ prepare(makeTrial(Math.max(0, task), [1,2,3].includes(level) ? level : 1, params.get('shuffle')==='1'));
+ construct(); config();
+ if (params.get('start')==='1') run(true)
+}
+main().catch(failed)
+
+</script><template id="licenses"># robo-panda
+
+Copyright 2026 Panda Dojo contributors. The project is now named robo-panda. Original code and documentation are licensed under the [Apache License, Version 2.0](LICENSE). Retain applicable notices and mark modified files when redistributing changes. Third-party components remain under their own licenses.
+
+## Third-party components
+
+- MuJoCo 3.3.8, Google DeepMind, distributed as the WebAssembly module in [mujoco-js 0.0.7](https://www.npmjs.com/package/mujoco-js/v/0.0.7). See [Apache 2.0](licenses/Apache-2.0.txt).
+- Meshes and original Panda MJCF from [Google DeepMind MuJoCo Menagerie, franka_emika_panda](https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda), [Apache 2.0](licenses/Apache-2.0.txt). Mesh files are unchanged. The derived MJCF duplicates and repositions the arms, changes reference poses and contact settings, adds finger actuation, compliant welds, mocap targets, tool sites, task geometry and an initial keyframe for native use.
+- [Three.js 0.151.3](https://www.npmjs.com/package/three/v/0.151.3), Copyright 2010–2023 Three.js authors, [MIT](licenses/three-MIT.txt).
+
+robo-panda independently implements a set of manipulation objectives inspired by RoboDojo, LIBERO and robosuite, and includes twelve local tasks, six of which reuse existing task templates. No official benchmark code, training data, recorded demonstrations or evaluation splits are bundled. See [source map](docs/SOURCES.md) for scope and references. Scores are specific to this implementation.
+
+The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+</template></body></html>

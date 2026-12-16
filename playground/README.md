@@ -1,0 +1,32 @@
+# RoboUI browser playground
+
+[Open the simulator](https://roboagentlab.github.io/blog/roboui/play/) · [Read the article](https://roboagentlab.github.io/blog/roboui/) · [Test matrix](https://roboagentlab.github.io/blog/roboui/play/cases.csv)
+
+One robot workcell runs in the visitor's browser. It uses the WebAssembly build of MuJoCo and two Panda arms from [robo-panda](https://github.com/vegetabledogzy/robo-panda). Its practice catalog, standard initial layouts and scoring rules stay together. Benchmarks that inspired a task have their own evaluation protocols. Use the exported scores for this browser workcell only.
+
+## Build
+
+Use the [repository build](../README.md#local-preview) first. For changes confined to this playground, run the following from the repository root.
+
+```sh
+.venv/bin/python scripts/roboui.py
+.venv/bin/python scripts/check_roboui.py
+.venv/bin/python -m http.server 8000 --bind 127.0.0.1 --directory _build/site
+```
+
+Open `/blog/roboui/play/?task=lift&ui=touch&arm=left&lang=en` in a desktop browser with WebGL 2 and WebAssembly. The application uses ES modules and isolated frames. Serve the build over HTTP for local testing or HTTPS when hosting. The clipboard API needs a secure context. The preview button next to Copy prompt also supports manual copying.
+
+## Implementation
+
+- `web/blog` contains the blog, the interactive article, and the playground shell. The shell loads one physics frame and at most one adapted control panel. It retains the physics frame while switching interfaces or active hands. A task change or a reset starts a fresh practice round.
+- `vendor/panda` contains the pinned upstream HTML with its compressed payload stored separately. The build reconstructs and hashes the original before it inserts the integration. The physics frame handles controller targets, cameras, the native clock and scoring. The host never writes a block pose or assigns a task score.
+- `layouts` and `adapters` contain browser versions of the controllers. They reuse or reconstruct upstream interfaces with simulation-specific capabilities. Some original controls, including hardware connection and training actions, are unavailable. A planar control, a two-hand queue and a grasping skill expose different capabilities. A listed combination is a test case, not evidence of task completion.
+- `engine.js` translates requests to arm targets. Camera feeds, depth, point clouds and contact displays derive from the running scene. The contact map is a visualization of simulated contacts. Named-object skills read object positions. Group those interfaces separately from screen-only positioning when evaluating agents.
+- Both kinds of frame use sandboxed scripts and isolated message channels. Only the parent coordinates the panels. The build disables network connections inside each frame. No server process, robot hardware, model credentials or proprietary operator is bundled. To run an agent, use a separate session that can see and operate the simulator tab.
+- The browser stores a rolling history of up to 5,000 submitted attempts in local storage. My attempts shows the latest 100 and exports all retained submissions as JSON. Download a copy before clearing site data. A URL reproduces the task, interface, starting hand and language. It opens a new attempt.
+
+## Maintaining the catalog
+
+Keep `tasks.json` aligned with the runtime task picker. The static launcher and CSV use these IDs. Add panel names, source repositories and bilingual instructions to `web/blog/roboui/play/controls.js`. Keep a source revision and file hashes in `sources.json`, and include the corresponding notices in [credits.txt](../web/blog/roboui/credits.txt). Upstream components retain their respective licenses.
+
+For a smoke test, launch Lift a block, submit without input and check for 0/100. Retry with MOSS × Jev and the left arm. Pick CUBE_1, wait for the lift, switch to Skydive Touch to inspect the grasp and submit without releasing. Verify that the judge returns 100/100 and the JSON includes the interfaces in order. This checks the workcell and interface handoff. For a single-interface comparison, keep one UI selected for the whole round and record the agent separately.

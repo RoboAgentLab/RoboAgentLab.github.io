@@ -1,0 +1,4 @@
+# Retain upstream bytes when checking out on Windows.
+vendor/** -text
+layouts/*.html text eol=lf
+adapters/*.html text eol=lf

@@ -1,0 +1,91 @@
+"""Check a built Pages artifact without needing a model, GPU or server."""
+import csv
+from html.parser import HTMLParser
+from itertools import product
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+from roboui import PLAY_URL
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.path = path
+        self.links = []
+        self.pickers = {}
+        self.select = None
+        self.ids = set()
+        self.feed(path.read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            assert attrs["id"] not in self.ids, (self.path, attrs["id"])
+            self.ids.add(attrs["id"])
+        if tag == "select" and "name" in attrs:
+            self.select = self.pickers[attrs["name"]] = set()
+        if tag == "option" and self.select is not None:
+            assert attrs["value"] not in self.select
+            self.select.add(attrs["value"])
+        for key in ("href", "src", "action"):
+            if key in attrs:
+                self.links.append(attrs[key])
+        for key in ("data-view", "data-scene"):
+            if key in attrs:
+                self.links.append(("roboui/" if key == "data-scene" else "") + attrs[key] + ".png")
+
+    def handle_endtag(self, tag):
+        if tag == "select":
+            self.select = None
+
+
+def check(site):
+    blog = site / "blog"
+    play = blog / "roboui/play"
+    index, article, app = [Page(p / "index.html") for p in (blog, play.parent, play)]
+    assert index.pickers == article.pickers
+    tasks, panels = index.pickers["task"], index.pickers["ui"]
+    assert (len(tasks), len(panels)) == (48, 20)
+    for page in (index, article, app):
+        for link in page.links:
+            url = urlsplit(link)
+            if url.scheme or url.netloc:
+                continue
+            path = (page.path.parent / url.path).resolve() if url.path else page.path
+            assert path.is_relative_to(site), link
+            if path.is_dir():
+                path = path / "index.html"
+            assert path.is_file(), (page.path, link)
+            if path == page.path and url.fragment:
+                assert url.fragment in page.ids, link
+            if path == app.path and url.query:
+                params = parse_qs(url.query)
+                assert params["ui"][0] in panels and params["task"][0] in tasks, link
+    assert {"panel", "task", "copy", "inspect", "finish", "workspace", "back"} <= app.ids
+    for name in ("index.html", "library.html", "docs/index.html"):
+        assert "blog/" in (site / name).read_text(encoding="utf-8"), name
+    frames = [play / "sim.html"] + [
+        play / "panels" / f"{p}.html" for p in panels if not p.startswith("rp-")
+    ]
+    for path in frames:
+        html = path.read_text(encoding="utf-8")
+        for marker in ("__PANDA_PACK__", "<!-- inline ", "127.0.0.1", "localhost:", "file:///"):
+            assert marker not in html, (path, marker)
+        assert "Content-Security-Policy" in html and "connect-src 'none'" in html, path
+    with (play / "cases.csv").open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    expected = set(product(tasks, panels))
+    assert len(rows) == len(expected)
+    for row in rows:
+        t, p = row["task_id"], row["interface_id"]
+        expected.remove((t, p))
+        assert row["case_id"] == f"{t}__{p}"
+        for key, lang in (("url", "en"), ("url_zh", "zh")):
+            assert row[key] == f"{PLAY_URL}?task={t}&ui={p}&arm=left&lang={lang}"
+    assert not expected
+    print(f"Verified links, {len(frames)} sandboxed frames and {len(rows)} bilingual cases")
+
+
+if __name__ == "__main__":
+    check(Path(__file__).resolve().parents[1] / "_build/site")

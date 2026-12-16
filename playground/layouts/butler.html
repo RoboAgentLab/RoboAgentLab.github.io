@@ -1,0 +1,131 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>body {
+    position: relative;
+}
+
+#debug-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 5px;
+    border: 1px solid #000;
+    z-index: 2;
+}
+
+#video {
+    width: auto;
+    height: 100%; /* Assumes the image is larger in width than height. */
+    object-fit: contain;
+    box-shadow: 0 16px 32px 0 rgba(0, 0, 0, 0.5), 0 24px 60px 0 rgba(0, 0, 0, 0.2);
+    border: 6px solid rgb(130, 226, 255);
+    border-radius: 10px;
+    box-sizing: border-box;
+
+    /* Disable clicking and other pointer events */
+    /* pointer-events: none;  */
+}
+
+#display-port {
+    text-align: center;
+    width: 98vw;
+    height: 98vh;
+}
+
+.click-animation {
+    position: absolute;
+    border-radius: 50%;
+    background-color: #3498db; /* Change color as needed */
+    animation: clickEffect 0.5s ease-out forwards; /* Adjust timing and effect as needed */
+  }
+
+  @keyframes clickEffect {
+    from {
+      width: 0;
+      height: 0;
+      opacity: 1;
+      margin-left: 0;
+      margin-top: 0;
+    }
+    to {
+      width: 100px; /* Final size of the animation */
+      height: 100px; /* Final size of the animation */
+      margin-left: -50px; /* Adjust to keep the animation centered */
+      margin-top: -50px; /* Adjust to keep the animation centered */
+      opacity: 0;
+    }
+  }
+        /* Add CSS to style and enlarge the buttons */
+        .large-button {
+            font-size: 20px;
+            padding: 15px 30px;
+            margin: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .large-button:hover {
+            background-color: #0056b3;
+        }
+        .large-button:active {
+            background-color: #adb300;
+        }
+        #button-container {
+            position: absolute; /* Change to absolute */
+            top: 20px; /* Adjust as needed */
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        #display-port {
+            position: relative; /* Ensure the parent is positioned */
+        }
+
+        .sub-button {
+            font-size: 16px;
+            padding: 10px 20px;
+            margin: 5px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 150px; /* Add fixed width */
+        }
+
+        .sub-button:hover {
+            background-color: #167380;
+        }
+        .sub-button:active {
+            background-color: #adb300;
+        }
+        #sub-button-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: absolute;
+            top: 100%; /* Position below the button container */
+            left: 0; /* Align with the left edge of the button container */
+            transform: translateX(0); /* No horizontal translation */
+        }
+    </style></head><body tabindex='-1'><div id="app">
+        <div id="display-port">
+            <canvas id="video" aria-label="RobiButler"></canvas></div><div id="button-container">
+            <button class="large-button" data-tool="move">Move</button>
+            <button class="large-button" data-tool="pick">Pick</button>
+            <button class="large-button" data-tool="place">Place</button>
+            <button class="large-button" data-tool="open">Open</button>
+            <button class="large-button" data-tool="ask">Ask</button>
+            <button class="large-button" data-tool="close">Close</button>
+
+            <div hidden id="sub-button-container"></div>
+        </div>
+
+    </div>
+
+    <!-- inline adapters/bridge.html --><!-- inline adapters/strokes.html --><!-- inline adapters/butler.html --></body></html>

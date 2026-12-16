@@ -1,0 +1,558 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>:root {
+  --table: #d5d8db;
+  --body: #1c1e22;
+  --glass: #060708;
+  --cap-top: #3a3e45;
+  --cap-bottom: #26292e;
+  --slot: #0f1012;
+  --print: #f1f0ec;
+  --print-dim: #9ea3ab;
+  --ivory: #f4f2ec;
+  --ink: #17181b;
+  --left: #1f5cf5;
+  --right: #ff5a1f;
+  --success: #25d977;
+  --danger: #e3303a;
+  --grip: 324px;
+  --corner: 88px;
+  --pad: 218px;
+  --gap: 12px;
+  --ground: 0 34px 22px -8px rgb(20 24 30 / .5), 0 60px 60px -20px rgb(20 24 30 / .45);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; padding: 14px 20px 34px;
+  display: grid; grid-template-columns: var(--grip) minmax(0, 1fr) var(--grip);
+  background: radial-gradient(120% 90% at 50% 0%, #f1f2f3, var(--table) 75%); color: var(--print);
+  font: 650 14px/1.2 Inter, system-ui, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+.hidden { display: none !important; }
+svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+svg.arrow { width: 17px; height: 17px; fill: currentColor; stroke-width: 1.5; }
+.flip { transform: scaleX(-1); }
+.flip-y { transform: scaleY(-1); }
+.down { transform: rotate(180deg); }
+.turn-left { transform: rotate(-90deg); }
+.turn-right { transform: rotate(90deg); }
+
+/* A key is a cap that stands --rise out of its slot. Pressing lowers the cap by
+   --travel, and the slot's shadows move back by as much, so the slot stays put. */
+button, select { font: inherit; color: inherit; border: 1px solid transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.key {
+  --rise: 6px; --travel: 0px; --wall: #0e0f11;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  min-width: 0; min-height: 42px; padding: 0 12px; border-radius: 12px; white-space: nowrap;
+  background: radial-gradient(90% 70% at 50% 0%, rgb(255 255 255 / .13), transparent) border-box, linear-gradient(var(--cap-top), var(--cap-bottom)) border-box;
+  translate: 0 var(--travel);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / .3), inset 0 -1px 0 rgb(255 255 255 / .07),
+    0 calc(var(--rise) - var(--travel)) 0 var(--wall),
+    0 calc(0px - var(--travel)) 0 2.5px var(--slot), 0 calc(var(--rise) - var(--travel)) 0 2.5px var(--slot),
+    0 calc(var(--rise) + 1px - var(--travel)) 0 3px rgb(255 255 255 / .12),
+    0 calc(var(--rise) + 7px - 2 * var(--travel)) 8px rgb(0 0 0 / .4);
+  transition: translate .09s ease-out, box-shadow .09s ease-out, filter .09s ease-out;
+}
+.key:not(:disabled):active, .key.latched { --travel: 5px; filter: brightness(.84); }
+@media (hover: hover) { .key:not(:disabled):hover { filter: brightness(1.16); } }
+:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+:disabled { cursor: progress; }
+button:disabled { color: var(--print-dim); }
+.lamp::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0b0c0d; box-shadow: inset 0 1px 1px #000, 0 1px 0 rgb(255 255 255 / .16); }
+.lamp.on::before { background: var(--success); box-shadow: 0 0 7px var(--success); }
+
+/* A slider: printed options in a slot, with an ivory cap on the chosen one. */
+.slider { display: flex; gap: 2px; padding: 4px; border-radius: 16px; background: var(--slot); box-shadow: inset 0 6px 7px rgb(0 0 0 / .75), inset 0 0 0 1px rgb(0 0 0 / .4), 0 1.5px 0 rgb(255 255 255 / .2); }
+.slider button { flex: 1; min-height: 40px; border-radius: 12px; background: none; color: #b9bdc4; white-space: nowrap; }
+.slider button.on {
+  color: var(--ink); background: linear-gradient(#fff, #e6e3da) border-box; translate: 0 -3px;
+  box-shadow: inset 0 1.5px 0 #fff, 0 5px 0 #a9a598, 0 8px 6px rgb(0 0 0 / .7);
+}
+@media (hover: hover) { .slider button:not(.on):hover { color: #fff; } }
+
+/* grips */
+.arm {
+  position: relative; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 4.6vh, 48px);
+  --slot: color-mix(in srgb, var(--accent), #000 68%);
+  --side: color-mix(in srgb, var(--accent), #000 42%);
+  --cap-top: #34373d; --cap-bottom: #1d1f23;
+  color: var(--on-shell);
+  background:
+    radial-gradient(130% 46% at 50% 0%, rgb(255 255 255 / .22), transparent),
+    linear-gradient(90deg, var(--edge-left), transparent 24% 76%, var(--edge-right)),
+    linear-gradient(var(--accent) 60%, color-mix(in srgb, var(--accent), #000 16%));
+  box-shadow:
+    inset 0 3px 2px -1px rgb(255 255 255 / .6), inset 0 -6px 6px -3px rgb(0 0 0 / .35),
+    0 16px 0 var(--side), 0 17px 0 1px rgb(0 0 0 / .35), var(--ground);
+}
+#left { --accent: var(--left); --on-shell: #fff; --edge-left: rgb(0 0 20 / .28); --edge-right: rgb(0 0 20 / .12); order: -1; border-radius: var(--corner) 16px 16px var(--corner); }
+#right { --accent: var(--right); --on-shell: var(--ink); --edge-left: rgb(60 0 0 / .1); --edge-right: rgb(60 0 0 / .26); border-radius: 16px var(--corner) var(--corner) 16px; }
+.arm .key, .arm .slider { color: var(--print); }
+.arm header { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px; }
+.arm .name { font-size: 22px; font-weight: 750; letter-spacing: -.03em; }
+.readout.alert { padding: 3px 8px; border-radius: 7px; background: var(--ink); color: #fff; }
+.grip button { min-height: 52px; font-size: 17px; }
+.reach { display: flex; justify-content: space-between; }
+#right .reach { flex-direction: row-reverse; }
+.pad { position: relative; width: var(--pad); aspect-ratio: 1; flex: none; touch-action: none; }
+.pad .key { position: absolute; width: 24%; aspect-ratio: 1; min-height: 0; padding: 0; flex-direction: column; gap: 0; border-radius: 50%; font-size: 11px; }
+.pad .forward { left: 38%; top: 0; }
+.pad .back { left: 38%; bottom: 0; }
+.pad .to-left { left: 0; top: 38%; }
+.pad .to-right { right: 0; top: 38%; }
+.well {
+  position: absolute; inset: 31%; border-radius: 50%;
+  background: radial-gradient(closest-side, #000 60%, #1c1e21 100%);
+  box-shadow: 0 0 0 4px var(--slot), 0 2px 0 4px rgb(255 255 255 / .22), inset 0 8px 10px #000;
+}
+/* The stick's cap: a knurled rim around a thumb dish, on a stem that shows as its side wall. */
+.stick {
+  position: absolute; inset: 32%; border-radius: 50%; cursor: grab; touch-action: none; translate: 0 -4px;
+  background:
+    radial-gradient(circle at 50% 78%, rgb(255 255 255 / .2), transparent 34%),
+    radial-gradient(closest-side, #1a1c1f 30%, #2a2d32 64%, rgb(255 255 255 / .34) 68%, #17181b 73%, transparent 74%),
+    repeating-conic-gradient(#202226 0 4deg, #4b5058 4deg 8deg);
+  box-shadow: inset 0 2px 1px rgb(255 255 255 / .4), inset 0 -2px 3px rgb(0 0 0 / .5), 0 7px 0 #0b0c0d, 0 16px 12px rgb(0 0 0 / .7);
+  transition: transform .3s cubic-bezier(.2, 0, 0, 1);
+}
+.stick.held { cursor: grabbing; transition: none; }
+.stick.locked { cursor: progress; }
+.height { width: 46px; display: flex; flex-direction: column; gap: 12px; }
+.height .key { flex: 1; flex-direction: column; padding: 0; font-size: 12px; }
+.height .key:first-child { border-radius: 23px 23px 9px 9px; }
+.height .key:last-child { border-radius: 9px 9px 23px 23px; }
+.wrist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 12px; }
+.wrist .key { flex-direction: column; min-height: 64px; padding: 0; gap: 5px; font-size: 12px; }
+
+/* tablet */
+main {
+  position: relative; z-index: 1; min-width: 0; height: calc(100vh - 48px); padding: 16px 20px 20px;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(240px, 1fr) auto auto; gap: 14px;
+  border-radius: 16px; background: linear-gradient(#292c31, var(--body) 12% 88%, #141518);
+  box-shadow: inset 0 2px 1px -.5px rgb(255 255 255 / .42), inset 0 -3px 3px rgb(0 0 0 / .4), 0 0 0 1px #08090a, 0 18px 0 #08090a, 0 18px 0 1px #000, 8px 4px 14px rgb(0 0 0 / .3), -8px 4px 14px rgb(0 0 0 / .3), var(--ground);
+}
+.bar { position: relative; display: flex; align-items: center; gap: var(--gap); }
+.bar .key { min-height: 40px; padding: 0 11px; }
+#taskSelect {
+  appearance: none; field-sizing: content; min-width: 0; margin-right: 4px; text-overflow: ellipsis; padding: 8px 24px 8px 2px; text-transform: capitalize;
+  font-size: 20px; font-weight: 750; letter-spacing: -.025em;
+  background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 11px center / 6px 6px no-repeat,
+    linear-gradient(-45deg, transparent 50%, currentColor 50%) right 5px center / 6px 6px no-repeat;
+}
+#taskSelect option { background: var(--body); font-size: 14px; }
+#status { margin: 0 auto; padding: 9px 13px; border-radius: 99px; color: var(--print-dim); }
+#status.success, #status.failed { padding-inline: 13px; }
+#status.success { background: var(--success); color: var(--ink); }
+#status.failed { background: var(--danger); color: #fff; }
+#recordKey::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; background: #ff4550; }
+#recordKey.on { --cap-top: #f0424c; --cap-bottom: #bd1d28; --wall: #7d0f18; }
+#recordKey.on::before { border-radius: 2px; background: #fff; }
+
+/* glass: 10px picture corners inside a 14px bezel give 24px outer corners */
+.screen-area { container-type: size; display: grid; place-items: center; }
+.glass {
+  padding: 14px 14px 0; border-radius: 24px; background: linear-gradient(155deg, #17191c, var(--glass) 32%);
+  box-shadow: 0 0 0 3px #08090a, 0 2px 0 3px rgb(255 255 255 / .2), inset 0 5px 8px #000, inset 0 -1px 0 rgb(255 255 255 / .12);
+}
+.glass > small { display: block; height: 30px; font: 700 12px/30px Inter, system-ui, sans-serif; letter-spacing: -.01em; text-align: center; color: #868b93; }
+.screen { position: relative; width: min(100cqw - 28px, (100cqh - 44px) * 1.5); aspect-ratio: 3 / 2; overflow: hidden; border-radius: 10px; background: #000; }
+.screen img { display: block; width: 100%; height: 100%; }
+.views { position: absolute; inset: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 3px; pointer-events: none; }
+.views.onboard { grid-template-rows: 360fr 280fr; }
+.views.onboard .head { grid-column: 1 / -1; }
+.views.onboard .outside { display: none; }
+.view { position: relative; outline: 3px solid var(--glass); }
+.view > span { position: absolute; top: 10px; left: 10px; padding: 5px 9px; border-radius: 7px; background: rgb(6 7 8 / .8); color: #fff; font-size: 12px; }
+.view.left > span { background: var(--left); }
+.view.right > span { background: var(--right); color: var(--ink); }
+.outside .slider { position: absolute; right: 10px; bottom: 10px; pointer-events: auto; padding: 3px; border-radius: 11px; box-shadow: none; background: rgb(6 7 8 / .8); }
+.outside .slider button { min-height: 30px; padding: 0 11px; border-radius: 8px; font-size: 13px; }
+.screen::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); transition: box-shadow .3s; }
+.screen.success::after { box-shadow: inset 0 0 0 7px var(--success); }
+.screen.failed::after { box-shadow: inset 0 0 0 7px var(--danger); }
+.outcome {
+  position: absolute; left: 50%; top: 76%; translate: -50% -50%; padding: 12px 30px 15px; border-radius: 99px;
+  background: var(--success); color: var(--ink); font-size: 52px; font-weight: 750; letter-spacing: -.04em; white-space: nowrap;
+  opacity: 0; scale: .8; pointer-events: none; transition: opacity .3s, scale .3s cubic-bezier(.2, 0, 0, 1);
+}
+.success .outcome, .failed .outcome { opacity: 1; scale: 1; }
+.failed .outcome { background: var(--danger); color: #fff; }
+.caption { display: flex; justify-content: space-between; gap: 20px; padding: 0 2px; color: var(--print-dim); }
+#lastAction { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--print); }
+#lastAction.limit { color: #ffc14d; }
+#lastAction.error { color: #ff7a80; }
+
+/* dock */
+.dock { display: grid; grid-template-columns: minmax(0, 3.1fr) minmax(0, 2.5fr) minmax(0, 3fr) auto; gap: 24px; }
+.dock section { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr 1fr; gap: 16px; min-width: 0; }
+.dock .row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
+.dock .fit { display: flex; }
+.dock .fit .key { flex: 1 1 auto; }
+.dock .key { min-height: 46px; padding: 0 8px; }
+h2 { display: flex; align-items: center; gap: 9px; margin: 0; padding: 0 2px; font-size: 13px; font-weight: 650; color: var(--print-dim); white-space: nowrap; }
+.gauge { position: relative; flex: 1; min-width: 24px; height: 5px; border-radius: 3px; background: #08090a; box-shadow: inset 0 1px 2px #000, 0 1px 0 rgb(255 255 255 / .13); }
+.gauge i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--print); transition: width .3s cubic-bezier(.2, 0, 0, 1); }
+.gauge.limit i { background: #ffc14d; }
+.gauge.limit + #height { color: #ffc14d; }
+.key.spent { color: #6d727a; }
+#resetKey { width: 88px; flex-direction: column; border-radius: 18px; --cap-top: #f5505a; --cap-bottom: #cf2833; --wall: #7d0f18; --rise: 8px; color: #fff; }
+#resetKey svg { width: 24px; height: 24px; }
+
+/* saved videos */
+#drawer { position: absolute; z-index: 2; right: 0; top: calc(100% + 10px); width: min(460px, 100%); max-height: 50vh; overflow: auto; overscroll-behavior: contain; padding: 8px; border: 1px solid transparent; border-radius: 18px; background: #2b2e34; box-shadow: 0 0 0 1px #000, 0 20px 50px rgb(0 0 0 / .7), inset 0 1px 0 rgb(255 255 255 / .14); }
+.recording { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 10px; padding: 6px; }
+.recording span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recording a, .recording button { padding: 8px 11px; border-radius: 10px; background: #41454d; color: #fff; text-decoration: none; }
+.recording button { color: #ffa3a7; }
+.recording .size, .empty { color: var(--print-dim); }
+.empty { padding: 10px; }
+
+/* laptops with a browser frame, then windows too narrow for side grips */
+@media (max-height: 800px) and (min-width: 1101px) {
+  :root { --corner: 68px; }
+  .wrist .key { min-height: 48px; }
+  main { gap: 12px; padding-block: 12px 14px; }
+  .dock section { gap: 13px; }
+  .dock .key { min-height: 36px; }
+  .slider button { min-height: 34px; }
+}
+@media (max-width: 1640px) {
+  :root { --grip: 300px; --pad: 200px; }
+  .arm { padding-inline: 22px; }
+  .height { width: 44px; }
+  .bar { gap: 7px; }
+  .bar .key { padding: 0 6px; gap: 5px; font-size: 13px; }
+  .bar svg { width: 16px; height: 16px; }
+  .row:has(.lean:not(.hidden)) svg { display: none; }
+  #taskSelect { font-size: 16px; letter-spacing: -.035em; margin-right: 0; padding-right: 20px; }
+  #status { padding-inline: 6px; }
+  .dock { grid-template-columns: minmax(0, 3fr) minmax(0, 2.1fr) minmax(0, 3.1fr) auto; gap: 18px; }
+  .dock .row { gap: 9px; }
+  .dock .key { padding: 0 4px; gap: 6px; font-size: 13px; }
+  .dock svg:not(.arrow) { width: 16px; height: 16px; }
+  #resetKey { width: 74px; }
+}
+@media (max-width: 1500px) {
+  .bar .key svg, .fit svg, #standKey svg, #crouchKey svg { display: none; }
+}
+@media (max-width: 1400px) {
+  :root { --grip: 264px; --pad: 182px; }
+  body { padding-inline: 12px; }
+  .arm { padding-inline: 16px; }
+  .arm .name { font-size: 20px; }
+  .pad .key, .height .key, .wrist .key { font-size: 11px; }
+  .pad .key { gap: 1px; }
+  .height { width: 38px; }
+  .wrist { gap: 15px 10px; }
+  main { padding-inline: 14px; }
+  .dock { gap: 16px; }
+  .dock .key { padding: 0 2px; gap: 5px; }
+  #taskSelect { font-size: 14px; }
+  .bar { gap: 9px; }
+  .bar .key { padding: 0 7px; }
+  #status { padding-inline: 0; }
+  h2 { gap: 6px; font-size: 12px; }
+  #resetKey { width: 66px; }
+}
+@media (max-width: 1100px) {
+  :root { --corner: 48px; }
+  body { grid-template-columns: 1fr 1fr; padding: 10px; }
+  main { grid-column: 1 / -1; order: -2; height: auto; grid-template-rows: none; border-radius: 28px 28px 8px 8px; }
+  .screen-area { container-type: inline-size; }
+  .screen { width: calc(100cqw - 28px); }
+  .arm > * { width: 100%; max-width: 252px; margin-inline: auto; }
+  #left { border-radius: 8px 8px 8px var(--corner); }
+  #right { border-radius: 8px 8px var(--corner) 8px; }
+  .bar { flex-wrap: wrap; row-gap: 18px; }
+  .dock { grid-template-columns: 1fr 1fr; }
+  #resetKey { width: auto; }
+}
+@media (max-width: 620px) {
+  body, .dock { grid-template-columns: minmax(0, 1fr); }
+  #left { border-radius: 8px; }
+  #right { border-radius: 8px 8px var(--corner) var(--corner); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .key, .stick, .gauge i { transition: none; }
+  .outcome { scale: 1; transition: opacity .3s; }
+}
+</style></head><body tabindex='-1'>
+<!-- Icons: Lucide (https://lucide.dev), ISC license. -->
+<svg class="hidden" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M9 19a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-6a1 1 0 0 1 1-1h3.293a.707.707 0 0 0 .5-1.207l-7.086-7.086a1 1 0 0 0-1.414 0l-7.086 7.086a.707.707 0 0 0 .5 1.207H8a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="turn" viewBox="0 0 24 24"><path d="M20 20v-7a4 4 0 0 0-4-4H4"/><path d="M9 14 4 9l5-5"/></symbol>
+  <symbol id="yaw" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+  <symbol id="roll" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="tip" viewBox="0 0 24 24"><path d="m10 9 5-5 5 5"/><path d="M4 20h7a4 4 0 0 0 4-4V4"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="sync" viewBox="0 0 24 24"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+  <symbol id="saved" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/><path d="M2 21v-4"/><path d="M7 9h.01"/></symbol>
+  <symbol id="dice" viewBox="0 0 24 24"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></symbol>
+  <symbol id="rise" viewBox="0 0 24 24"><path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/></symbol>
+  <symbol id="lean" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+</svg>
+
+<!-- Cloned once per arm by app.js, which prefixes the labels with the side. -->
+<template id="armTemplate">
+  <section class="arm">
+    <header><span class="name"></span><span class="readout"></span></header>
+    <div class="slider grip" role="group" aria-label="gripper">
+      <button class="open" data-command="set_gripper" data-closed="false" aria-label="gripper open">Open</button>
+      <button class="grab" data-command="set_gripper" data-closed="true" aria-label="gripper grab">Grab</button>
+    </div>
+    <div class="reach">
+      <div class="pad">
+        <button class="key forward" data-command="move_arm" data-forward="1" aria-label="arm forward"><svg class="arrow"><use href="#arrow"/></svg>Fwd</button>
+        <button class="key back" data-command="move_arm" data-forward="-1" aria-label="arm back">Back<svg class="arrow down"><use href="#arrow"/></svg></button>
+        <button class="key to-left" data-command="move_arm" data-left="1" aria-label="arm to the robot's left"><svg class="arrow turn-left"><use href="#arrow"/></svg>Left</button>
+        <button class="key to-right" data-command="move_arm" data-left="-1" aria-label="arm to the robot's right"><svg class="arrow turn-right"><use href="#arrow"/></svg>Right</button>
+        <div class="well"></div>
+        <div class="stick" title="Drag to move the arm" aria-label="arm joystick"></div>
+      </div>
+      <div class="height" role="group" aria-label="arm height">
+        <button class="key" data-command="move_arm" data-up="1" aria-label="arm up"><svg class="arrow"><use href="#arrow"/></svg>Up</button>
+        <button class="key" data-command="move_arm" data-up="-1" aria-label="arm down">Down<svg class="arrow down"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="wrist" role="group" aria-label="wrist">
+      <button class="key" data-command="rotate_arm" data-axis="yaw" data-degrees="15" aria-label="wrist yaw left"><svg><use href="#yaw"/></svg>Yaw left</button>
+      <button class="key" data-command="rotate_arm" data-axis="pitch" data-degrees="-15" aria-label="wrist tip up"><svg><use href="#tip"/></svg>Tip up</button>
+      <button class="key" data-command="rotate_arm" data-axis="yaw" data-degrees="-15" aria-label="wrist yaw right"><svg class="flip"><use href="#yaw"/></svg>Yaw right</button>
+      <button class="key" data-command="rotate_arm" data-axis="roll" data-degrees="-15" aria-label="wrist roll left"><svg><use href="#roll"/></svg>Roll left</button>
+      <button class="key" data-command="rotate_arm" data-axis="pitch" data-degrees="15" aria-label="wrist tip down"><svg class="flip-y"><use href="#tip"/></svg>Tip down</button>
+      <button class="key" data-command="rotate_arm" data-axis="roll" data-degrees="15" aria-label="wrist roll right"><svg class="flip"><use href="#roll"/></svg>Roll right</button>
+    </div>
+  </section>
+</template>
+
+<main>
+  <div class="bar">
+    <strong id="task"></strong><div id="status" role="status"></div><button id="zoom" class="key">Main only</button></div><div class="screen-area">
+    <div class="glass">
+      <div id="screen" class="screen">
+        <div id="views" class="views onboard"></div><div id="outcome" class="outcome"></div>
+      </div>
+      <small>BiGym 2.0</small>
+    </div>
+  </div>
+
+  <div class="caption"><span id="lastAction"></span><span id="clock"></span></div>
+
+  <div class="dock">
+    <section role="group" aria-label="Arm step and pose">
+      <h2>Arm step</h2>
+      <div class="slider">
+        <button data-step="0.01" aria-label="Step 1 cm">1 cm</button>
+        <button data-step="0.02" class="on" aria-label="Step 2 cm">2 cm</button>
+        <button data-step="0.03" aria-label="Step 3 cm">3 cm</button>
+      </div>
+
+    </section>
+    <button id="resetKey" class="key" data-command="reset" aria-label="Reset the episode"><svg><use href="#reset"/></svg>Reset</button>
+  </div>
+</main>
+<!-- inline adapters/bridge.html --><!-- BiGym 2.0 web teleoperation, adapted for fixed-base arms. See /credits. -->
+<style>
+body .dock{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+body .dock section h2{display:block;text-align:center}
+body .dock #resetKey{min-height:44px;height:auto}
+.bar #task{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar #status,.bar #zoom{white-space:nowrap;flex-shrink:0}
+.screen .views.onboard{grid-template-rows:minmax(0,1.9fr) minmax(0,1fr)}
+.screen .views.only{display:block}
+.views.only .view:not(.head){display:none}
+.screen .view{min-width:0;min-height:0;overflow:hidden}
+.screen .view img{object-fit:contain;position:absolute;inset:0}
+.screen .view span{font-size:11px;top:5px;left:5px;padding:4px 7px}
+.screen .views.only .head{height:100%}
+.arm .readout{font-size:11px;max-width:58%;text-align:right}
+.arm header{gap:2px;min-height:27px;align-items:center}
+.arm .name{white-space:nowrap}
+body.single .view.aux{grid-column:1/-1}
+body.single .screen .views.onboard{grid-template-rows:minmax(0,2.2fr) minmax(0,1fr)}
+body.single .arm .grip[hidden],body.single .arm .wrist[hidden]{display:none}
+body.single .arm{align-content:center}
+@media(min-width:1101px){body.single{grid-template-columns:var(--grip) minmax(0,1fr)}body.single main{max-width:100%}}
+@media(max-width:1100px){body.single{grid-template-columns:minmax(0,1fr)}body.single #left{max-width:480px;width:100%;margin:auto;border-radius:16px}}
+body :disabled{opacity:.42;cursor:default}
+@media(min-width:1101px){main{height:calc(100dvh - 48px);min-height:525px}.screen{width:min(100cqw - 28px,(100cqh - 44px) * 1.28);aspect-ratio:1.28}}
+@media(max-width:1100px){.screen-area{margin:auto;width:min(100%,77dvh)}.screen{aspect-ratio:1.5}main{max-width:100%}}
+</style>
+<script>
+(()=>{
+ let stepMeters=0.02,busy=false;
+ const $ = (id) => document.getElementById(id);
+
+const DEADZONE = 0.15;
+const MIN_DRAG_METERS = 0.01;
+// How far the stick tilts, in stick widths.
+const STICK_TRAVEL = 0.4;
+
+function setupStick(side, panel) {
+  const pad = panel.querySelector('.pad');
+  const stick = panel.querySelector('.stick');
+  const readout = panel.querySelector('.readout');
+  let drag = null;
+
+  // Up on the screen is forward, left on the screen is the robot's left.
+  function offset() {
+    const tilt = Math.hypot(drag.x, drag.y);
+    const meters = Math.max(tilt * stepMeters, MIN_DRAG_METERS);
+    return { forward: -drag.y / tilt * meters, left: -drag.x / tilt * meters };
+  }
+
+  function describe({ forward, left }) {
+    const ahead = `${forward < 0 ? 'back' : 'fwd'} ${Math.abs(forward * 100).toFixed(1)}`;
+    return `${ahead}, ${left < 0 ? 'right' : 'left'} ${Math.abs(left * 100).toFixed(1)} cm`;
+  }
+
+  function release(commit) {
+    if (!drag) return;
+    const move = commit && Math.hypot(drag.x, drag.y) >= DEADZONE ? offset() : null;
+    drag = null;
+    stick.classList.remove('held');
+    stick.removeAttribute('style');
+    if (move) send('move_arm', { side, ...move });
+  }
+
+  stick.addEventListener('pointerdown', (event) => {
+    if (busy || event.button !== 0) return;
+    event.preventDefault();
+    stick.setPointerCapture(event.pointerId);
+    const box = pad.getBoundingClientRect();
+    drag = {
+      centerX: box.left + box.width / 2,
+      centerY: box.top + box.height / 2,
+      radius: stick.offsetWidth * STICK_TRAVEL,
+      x: 0,
+      y: 0,
+    };
+    stick.classList.add('held');
+  });
+  stick.addEventListener('pointermove', (event) => {
+    if (!drag) return;
+    const dx = event.clientX - drag.centerX;
+    const dy = event.clientY - drag.centerY;
+    const scale = Math.max(Math.hypot(dx, dy), drag.radius);
+    drag.x = dx / scale;
+    drag.y = dy / scale;
+    stick.style.transform = `translate(${drag.x * drag.radius}px, ${drag.y * drag.radius}px)`;
+    const tilt = Math.hypot(drag.x, drag.y);
+    readout.textContent = tilt < DEADZONE ? '' : describe(offset());
+  });
+  stick.addEventListener('pointerup', () => release(true));
+  stick.addEventListener('pointercancel', () => release(false));
+}
+
+for (const [side, name] of [['left', 'Left arm'], ['right', 'Right arm']]) {
+  const panel = $('armTemplate').content.firstElementChild.cloneNode(true);
+  panel.id = side;
+  panel.querySelector('.name').textContent = name;
+  panel.querySelectorAll('[aria-label]').forEach((element) => {
+    element.ariaLabel = `${side === 'left' ? 'Left' : 'Right'} ${element.ariaLabel}`;
+  });
+  panel.querySelectorAll('[data-command]').forEach((button) => {
+    button.dataset.side = side;
+  });
+  document.body.append(panel);
+  setupStick(side, panel);
+}
+
+// A button's data attributes are its command and the command's fields.
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-command]');
+  if (!button) return;
+  const { command, ...data } = button.dataset;
+  const fields = Object.fromEntries(Object.entries(data).map(([key, value]) => {
+    if (['forward', 'left', 'up'].includes(key)) return [key, Number(value) * stepMeters];
+    if (['degrees', 'delta'].includes(key)) return [key, Number(value)];
+    return [key, key === 'closed' ? value === 'true' : value];
+  }));
+  send(command, fields, button);
+});
+
+document.querySelectorAll('[data-step]').forEach((button) => button.addEventListener('click', () => {
+  stepMeters = Number(button.dataset.step);
+  document.querySelectorAll('[data-step]').forEach((other) => other.classList.toggle('on', other === button));
+}));
+
+ let sides;
+ const display=$('views');
+ for(const [id,title] of [['head','Main'],['left','Left wrist'],['right','Right wrist']]){
+  const cell=document.createElement('div'),label=document.createElement('span'),image=document.createElement('img');
+  cell.className='view '+id;
+  label.textContent=title;image.id='view-'+id;image.alt=title;
+  cell.append(image,label);display.append(cell);
+ }
+ $('zoom').onclick=()=>{
+  const main=display.classList.toggle('only');
+  $('zoom').textContent=main?'All views':'Main only';
+ };
+ async function send(command,{side,forward=0,left=0,up=0,axis,degrees,closed},button){
+  if(busy||RAL.busy)return;
+  if(command==='reset'){RAL.reset();return}
+  if(!sides||RAL.frame.ended)return;
+  // The original left pad owns all single-arm gestures, including the stick.
+  if(sides.length===1&&side==='left')side='arm';
+  if(!sides.includes(side))return;
+  const action={arm:side,type:'jog'};
+  if(command==='move_arm')action.mm=[forward*1000,left*1000,up*1000];
+  else if(command==='rotate_arm')action.deg=['roll','pitch','yaw'].map(a=>a===axis?degrees:0);
+  else if(command==='set_gripper'){action.type='grip';action.opening=closed?0:1}
+  else return;
+  busy=true;
+  try{
+   const label=button?.textContent.trim()||'Stick';
+   const value=action.mm?' · '+action.mm.map(n=>Number(n.toFixed(1))).join(' / ')+' mm':'';
+   $('lastAction').textContent=side+' · '+label+value;
+   await RAL.move(action);
+  }catch(e){RAL.error(e)}finally{busy=false}
+ }
+ RAL.observe((f,{state,attached})=>{
+  if(!sides){
+   sides=Object.keys(f.arms);
+   if(sides.length===1){
+    document.body.classList.add('single');
+    $('right').remove();
+    const pad=$('left');
+    pad.querySelector('.name').textContent='Arm';
+    for(const el of pad.querySelectorAll('[aria-label]')){
+     el.setAttribute('aria-label',el.getAttribute('aria-label').replace(/^Left arm /,'Arm ').replace(/^Left /,''));
+    }
+    pad.querySelector('.wrist').hidden=!f.controls.rotation;
+    pad.querySelector('.grip').hidden=!f.controls.grip;
+    $('view-right').parentElement.remove();
+    const aux=$('view-left');
+    aux.id='view-arm';aux.alt=f.images.wrist?'Wrist':'Detail';
+    aux.parentElement.querySelector('span').textContent=aux.alt;
+    aux.parentElement.className='view aux';
+   }
+  }
+  $('task').textContent=state.profile.task;
+  $('clock').textContent='Step '+f.step;
+  $('status').textContent=f.success===true?'Success':f.ended?'Ended':'Running';
+  $('status').className=f.success===true?'success':f.ended?'failed':'';
+  $('resetKey').hidden=attached;
+  RAL.show('view-head',f.rgb);
+  for(const side of sides){
+   const arm=$(side==='arm'?'left':side),position=f.arms[side];
+   RAL.show('view-'+side,f.images[side]||f.images.wrist||f.images.detail);
+   arm.querySelector('.readout').textContent=position.xyz.map(x=>Math.round(x*1000)).join(' / ')+' mm';
+   arm.querySelector('.grab').classList.toggle('on',position.opening<0.5);
+   arm.querySelector('.open').classList.toggle('on',position.opening>=0.5);
+   for(const key of arm.querySelectorAll('button')){
+    key.disabled=f.ended||(key.dataset.command==='rotate_arm'&&!f.controls.rotation)||
+     (key.dataset.command==='set_gripper'&&!f.controls.grip);
+   }
+  }
+ });
+})();
+</script>
+</body></html>

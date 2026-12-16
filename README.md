@@ -2,7 +2,8 @@
 
 The showcase, research library, and documentation live together here.
 
-- `web/`: public homepage and library UI
+- `web/`: public homepage, library, blog and browser playground
+- `playground/`: [RoboUI simulation, adapters and build notes](playground/README.md)
 - `source/`: Markdown documentation, built with Sphinx and PyData
 - `data/`: research records and demo source metadata
 - `assets/`: branding and demonstration media
@@ -16,7 +17,7 @@ python3 -m venv .venv
 .venv/bin/python -m http.server 8000 --directory _build/site
 ```
 
-Open `http://localhost:8000/` and `http://localhost:8000/docs/`.
+Open `http://localhost:8000/`, `http://localhost:8000/blog/` or `http://localhost:8000/docs/`.
 
 Pushes to `main` build and deploy both parts to GitHub Pages. Read the [RoboAgentLab paper](https://arxiv.org/abs/2611.39431) on arXiv.
 
