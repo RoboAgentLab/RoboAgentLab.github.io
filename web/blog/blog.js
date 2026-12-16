@@ -20,6 +20,17 @@
   }
   for (const link of all("a[data-local]")) link.href = local(link.href);
 
+  const clip = $(".clip video");
+  const play = $(".clip button");
+  if (clip && play) {
+    play.hidden = false;
+    play.addEventListener("click", () => clip.play().catch(() => { play.hidden = true; }));
+    clip.addEventListener("play", () => {
+      if (document.activeElement === play) clip.focus({preventScroll:true});
+      play.hidden = true;
+    }, {once:true});
+  }
+
   const previews = all("[data-scene]");
   for (const button of previews) {
     if (zh) button.setAttribute("aria-label", button.dataset.zh);

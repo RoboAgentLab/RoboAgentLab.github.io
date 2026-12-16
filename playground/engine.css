@@ -7,3 +7,21 @@ body .guide { font-size: 12px; text-align: center }
   #field .state {display:none}
   .guide {display:none!important}
 }
+
+/* Reflow the native field and wrists into portrait rather than hiding
+   the jog controls off the right edge of a desktop-shaped canvas. */
+@media(max-width:779px) and (orientation:portrait){
+  html body main {grid-template-columns:1fr;grid-template-rows:clamp(295px,38vh,480px) minmax(0,1fr)}
+  #field {min-height:0}
+  #panel {padding:9px 12px 10px;gap:6px;overflow:visible}
+  #panel .eye {height:clamp(78px,10vh,130px)}
+  #panel .seg button {padding:6px 10px}
+  #panel #jog {padding-top:5px}
+  #panel #jogKeys {grid-template-rows:repeat(3,35px);gap:3px;margin-top:4px}
+  #panel .track {height:28px}
+  #infoBox,#helpText,.guide,#field .state {display:none!important}
+  #views {top:8px;right:8px;padding:2px}
+  #views button {font-size:12px;padding:6px 8px}
+  #rise {padding:7px 0;gap:10px;width:38px;right:8px;top:55%;font-size:11px}
+  #rise #vert {height:clamp(135px,21vh,240px)}
+}

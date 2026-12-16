@@ -16,7 +16,9 @@
   td { padding:2px 4px; vertical-align:top; } td:first-child { color:var(--dim); white-space:nowrap; }
   kbd { background:#333; border-radius:3px; padding:0 4px; font-family:ui-monospace, monospace; }
   .held { color:var(--accent); font-family:ui-monospace, monospace; min-height:1.4em; }
-  #focus { color:var(--warn); }
+  #focus { position:fixed;left:20px;bottom:20px;color:var(--warn);z-index:2;
+    background:#171717ed;border-radius:6px;padding:6px 10px;pointer-events:none; }
+  #focus:empty { display:none; }
   .buttons { display:flex; gap:8px; margin:8px 0; flex-wrap:wrap; }
   button { font:inherit; padding:6px 12px; border-radius:4px; border:1px solid #555; background:#2a2a2a; color:var(--fg); cursor:pointer; }
   button:hover { background:#383838; } button.primary { border-color:var(--accent); color:var(--accent); }
@@ -48,7 +50,7 @@
     </div>
     <div class="instr" id="instruction"></div>
     <div class="held" id="held"></div>
-    <div id="focus"></div>
+    <div id="focus" role="status"></div>
     <table>
       <tr><td><kbd>Enter</kbd></td><td>start / resume</td></tr>
       <tr><td><kbd>P</kbd></td><td>freeze / unfreeze (no sim time passes)</td></tr>
@@ -68,7 +70,7 @@
     </table>
   </aside>
 </main>
-<!-- inline adapters/bridge.html --><!-- RoboClock teleop for the local OXS dual-arm bridge. Source and MIT notice in /credits. -->
+<!-- inline adapters/bridge.html --><!-- RoboClock teleop for the web workcell. See ../credits.txt. -->
 <style>
 body main{min-height:100dvh;box-sizing:border-box;grid-template-columns:minmax(0,3fr) minmax(290px,1fr)}
 .cams{grid-template-rows:minmax(0,2fr) minmax(0,1fr);height:calc(100dvh - 24px);min-height:450px;position:sticky;top:12px}
@@ -225,7 +227,7 @@ dialog::backdrop{background:#0009}dialog form{text-align:right}
     aux.parentElement.classList.add('aux');
    }
   }
-  $('conn').textContent='OXS · step control';
+  $('conn').textContent='robo-panda · step control';
   $('state').className='state '+(f.ended?'finished':'running');
   $('state').textContent=f.ended?'finished':'running';
   $('episode').textContent=state.profile.task+' · seed '+state.seed;

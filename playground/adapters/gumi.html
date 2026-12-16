@@ -1,3 +1,13 @@
+<style>
+@media (max-width:1100px) and (orientation:portrait) {
+  #views {flex:none; grid-template-columns:1fr 1fr; grid-template-rows:min(35vh,58vw) min(17vh,28vw); gap:6px}
+  #views .view:nth-child(2) {grid-row:1;grid-column:1/-1}
+  #views .view .tag {font-size:13px;left:6px;top:6px;padding:3px 6px}
+  #app {gap:6px;padding:7px}
+  #deck .cluster {min-width:0; padding:8px}
+  #deck .abtn {font-size:13px}
+}
+</style>
 <script>
 (()=>{
  const byId=id=>document.getElementById(id);

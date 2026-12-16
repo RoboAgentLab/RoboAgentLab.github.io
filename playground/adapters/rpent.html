@@ -10,6 +10,17 @@
 #primitiveForm>button{cursor:pointer}
 #primitiveStatus{overflow-wrap:anywhere}
 #composer{max-height:120px}
+@media(max-width:779px) and (orientation:portrait) {
+  header { padding:6px 10px; gap:7px }
+  main { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) min(19vh,185px); overflow-y:auto }
+  main > .col.right { grid-row:1; grid-template-rows:min(33vh,62vw) 0 minmax(235px,1fr) }
+  main > .col:not(.right) { grid-row:2 }
+  #gutterV,#gutterH { visibility:hidden }
+  #gutterV { display:none }
+  .primitive-panel {max-height:80%}
+  #composer {display:none}
+  #transcript {padding:6px 9px}
+}
 </style>
 <script>
 (()=>{

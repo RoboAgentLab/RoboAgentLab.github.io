@@ -8,6 +8,21 @@
 #ral-target button{background:#202732;color:#fff;cursor:pointer;border:1px solid #394150;border-radius:4px;padding:4px 7px;margin:4px 4px 0 0}
 #ral-target button:hover{background:#344b6b}
 #btn-record:disabled{opacity:.35;pointer-events:none}
+@media (max-width:780px) and (orientation:portrait) {
+  #app-shell { grid-template-columns:1fr; grid-template-rows: min(50vh, 85vw) minmax(0,1fr) }
+  #viewport { grid-row:1; touch-action:none }
+  #sidebar { grid-row:2; display:grid; grid-template-columns:minmax(0, 5fr) minmax(0,6fr);
+    grid-auto-rows:min-content; align-items:start; gap:9px; padding:10px }
+  #status-panel { grid-column:1/-1; padding:6px 9px }
+  #action-panel { grid-column:1 }
+  #cam-panel { grid-column:2; grid-row:2 / span 3; padding:7px }
+  #cam-feeds { gap:6px }
+  .cam-img { max-height:22vh }
+  #ral-target { font-size:13px }
+  #ral-target button { width:45%; padding:10px 2px; font-size:17px; margin-top:6px }
+  #action-panel .btn { font-size:16px; padding:10px 4px; min-height:44px }
+  #legend-panel { grid-column:1/-1 }
+}
 </style>
 <script>
 /* Retain the pinned VIA / RoboARCade scene, pickers and waypoint editors. All

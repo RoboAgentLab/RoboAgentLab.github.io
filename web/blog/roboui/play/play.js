@@ -27,13 +27,17 @@ let ui=findPanel(wanted)?.id||'rp-xyz', hand=query.get('arm')==='right'?'right':
 let selected=query.get('task')?.replace(/^rp-/,'')||'lift';
 let tasks=[], engine, surface, enginePort, panelPort, lastPacket, status, latest;
 let holding=false, loading=true, failure=false, ended=false, historyOfPanels=[], spinTimer,toastTimer;
-let requestId=0, watchdog, attemptStart=ui;
+let requestId=0, watchdog, attemptStart=ui, startArm=hand;
 const resultKey='ral-roboui-history-v1';
-let log=[];
-try{
-  const saved=JSON.parse(localStorage.getItem(resultKey)||'[]');
-  if(Array.isArray(saved))log=saved.filter(r=>r?.task&&findPanel(r.start)&&Number.isFinite(r.score)).slice(-5000);
-}catch{}
+let log=[],savedHere=true;
+// Other tabs may have finished trials while this simulation was running.
+function readAttempts(){
+  if(!savedHere)return;
+  try{
+    const saved=JSON.parse(localStorage.getItem(resultKey)||'[]');
+    if(Array.isArray(saved))log=saved.filter(r=>r?.task&&findPanel(r.start)&&Number.isFinite(r.score)).slice(-5000);
+  }catch{}
+}
 const taskOpt=k=>tasks.find(t=>t.id===k);
 const caseURL=(task=selected,method=ui,arm=hand,language=lang)=>{
   const href=new URL('./',location.href);
@@ -94,11 +98,15 @@ function sizeStage(){
   const w=$('workspace').clientWidth,h=$('workspace').clientHeight;
   for(const frame of [engine,surface]){
     if(!frame)continue;
-    const minWidth=frame===engine?850:1160, minHeight=frame===engine?600:735;
-    const fit=Math.min(1,w/minWidth,h/minHeight);
-    // Scale the entire original desktop layout, including the pointer targets.
-    // Small portrait displays can pan rather than having content clipped.
-    const scale=w<615&&h>w?Math.max(.67,fit):fit;
+    if(!w||!h)continue;
+    const portrait=w<780&&h>w;
+    // Let responsive upstream panels reflow. Keep the point cloud and both
+    // wrists wide enough to interact with when using a narrow viewport.
+    const narrow={gumi:600,arc:530,via:505,rss:510,yam:500,tidy:480,butler:530,
+      ui:490,touch:450,sky:450,nebius:440,roboclock:480,bigym:530,rpent:500};
+    const minWidth=portrait?(frame===engine?338:narrow[ui]||414):(frame===engine?850:1160);
+    const minHeight=portrait?(frame===engine?884:0):(frame===engine?600:735);
+    const scale=portrait?Math.min(1,w/minWidth):Math.min(1,w/minWidth,h/minHeight);
     frame.style.width=Math.max(minWidth,Math.round(w/scale))+'px';
     frame.style.height=Math.max(minHeight,Math.round(h/scale))+'px';
     frame.style.transform='scale('+scale+')';
@@ -191,7 +199,7 @@ function attachPanel(data){
   if(!data){ready();return}
   const stamp=requestId;
   lastPacket=data;
-  surface=frame('surface','panels/'+ui+'.html',findPanel(ui).name);
+  surface=frame('surface','panels/'+ui+'.html?v=2',findPanel(ui).name);
   surface.addEventListener('load',()=>{
     if(stamp!==requestId)return;
     const wire=new MessageChannel();
@@ -203,7 +211,7 @@ function attachPanel(data){
 function change(kind,method=ui,task=selected,arm=hand){
   if(holding)return;
   if(kind==='switch'&&method!==ui)historyOfPanels.push(method);
-  if(kind!=='switch'){historyOfPanels=[method];attemptStart=method;latest=null}
+  if(kind!=='switch'){historyOfPanels=[method];attemptStart=method;startArm=arm;latest=null}
   ui=method;hand=arm;selected=task;
   closeDialog();lock(kind);cleanPanel();
   enginePort.postMessage({kind,panel:ui,task:selected,arm:hand});
@@ -235,7 +243,12 @@ function receive(event){
     if(lastPacket)panelPort?.postMessage({...lastPacket,error:msg.message});
     toast(msg.message);
   }else if(msg.kind==='result'){
-    ended=true;latest=msg.result;showResult();
+    ended=true;
+    latest={...msg.result,attempt_id:crypto.randomUUID?.()||Date.now().toString(36),
+      date:new Date().toISOString(),case_id:selected+'__'+attemptStart,task:selected,title:status.title,
+      start:attemptStart,arm:startArm,lang,panels:[...historyOfPanels],goal:status.goal,
+      level:'standard',url:caseURL(selected,attemptStart,startArm)};
+    showResult();
   }else if(msg.kind==='frame'||msg.kind==='sensor'){
     if(msg.kind==='frame')lastPacket=msg.data;
     panelPort?.postMessage(msg.data);
@@ -250,7 +263,8 @@ window.addEventListener('message',e=>{
 function boot(){
   lock('init');
   const params=new URLSearchParams({practice:'1',lang,task:selected,start:'1',level:'1',panel:ui==='rp-drag'?'drag':'xyz'});
-  engine=frame('engine','sim.html?'+params,'robo-panda · MuJoCo');
+  // Fragment settings keep the large engine cacheable across all case URLs.
+  engine=frame('engine','sim.html#'+params,'robo-panda · MuJoCo');
   $('workspace').append(engine);sizeStage();
 }
 
@@ -271,7 +285,7 @@ function button(label,fn,primary=false){
 }
 function confirmChange(which,next=selected){
   if(holding||loading)return;
-  const fire=()=>change(which,ui,next,'left');
+  const fire=()=>change(which,ui,next,which==='reset'?hand:'left');
   if(!status?.moves||ended||failure){fire();return}
   $('task').value=selected;
   openDialog(status.title,which==='reset'?tr('Reset this attempt?','重置本轮？'):tr('Switch task?','切换任务？'));
@@ -290,11 +304,10 @@ function review(){
     holding=true;closeDialog();refresh();enginePort.postMessage({kind:'finish'});
   },true);
 }
-let savedHere=true;
 function showResult(reopen=false){
-  const r={...latest,date:new Date().toISOString(),task:selected,title:status.title,
-    start:attemptStart,panels:[...historyOfPanels],goal:status.goal,level:'standard'};
+  const r=latest;
   if(!reopen){
+    readAttempts();
     log.push(r);log=log.slice(-5000);
     savedHere=true;
     try{localStorage.setItem(resultKey,JSON.stringify(log))}catch{savedHere=false}
@@ -304,8 +317,8 @@ function showResult(reopen=false){
   textBlock(r.reason||tr('The robo-panda judge confirmed the goal.','robo-panda 原生判定确认目标已完成。'));
   textBlock(historyOfPanels.map(i=>findPanel(i).name).join(' → ')+' · '+r.moves+tr(' moves',' 次操作')+' · '+r.seconds+' s','small');
   if(!savedHere)textBlock(tr('Storage disabled. Export before closing this tab.','浏览器储存不可用，请关闭前导出记录。'),'small');
-  button(tr('Export JSON','导出 JSON'),()=>download([r],'roboui-'+r.task+'.json'));
-  button(tr('Retry','重试'),()=>change('reset',ui,selected,'left'));
+  button(tr('Export JSON','导出 JSON'),()=>download([r],'roboui-'+r.case_id+'-'+r.attempt_id+'.json'));
+  button(tr('Retry','重试'),()=>change('reset',ui,selected,hand));
   button(tr('Next task','下一任务'),()=>change('start',ui,tasks[(status.index+1)%tasks.length].id,'left'),true);
 }
 function download(rows,name){
@@ -356,6 +369,7 @@ function guide(){
   button(tr('Got it','知道了'),closeDialog,true);
 }
 function options(){
+  readAttempts();
   openDialog('RoboUI · robo-panda',tr('My attempts','我的记录'));
   textBlock(tr('Scores are saved in this browser. Each run uses the standard layout. A link opens a fresh attempt with the same task and controls.',
     '成绩保存在当前浏览器。每次使用标准布局。分享链接会打开相同任务和控制界面的新回合。'),'small');
@@ -364,7 +378,7 @@ function options(){
     const runs=document.createElement('div');runs.className='runs';
     for(const r of log.slice(-100).reverse()){
       const row=document.createElement('div');row.className='run';
-      const link=document.createElement('a');link.href=caseURL(r.task,r.start,'left');link.target='_blank';link.rel='noopener';
+      const link=document.createElement('a');link.href=caseURL(r.task,r.start,r.arm==='right'?'right':'left',r.lang||lang);link.target='_blank';link.rel='noopener';
       link.textContent=(taskOpt(r.task)?.title||r.task)+' · '+findPanel(r.start).name+(r.panels?.length>1?' +'+(r.panels.length-1):'');
       const score=document.createElement('b');score.textContent=r.score+'/100';
       const time=document.createElement('time');time.textContent=new Date(r.date).toLocaleDateString();

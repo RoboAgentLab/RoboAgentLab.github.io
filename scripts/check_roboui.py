@@ -28,7 +28,7 @@ class Page(HTMLParser):
         if tag == "option" and self.select is not None:
             assert attrs["value"] not in self.select
             self.select.add(attrs["value"])
-        for key in ("href", "src", "action"):
+        for key in ("href", "src", "action", "poster"):
             if key in attrs:
                 self.links.append(attrs[key])
         for key in ("data-view", "data-scene"):

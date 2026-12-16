@@ -11,9 +11,9 @@
   <link rel="canonical" href="https://roboagentlab.github.io/blog/roboui/">
   <link rel="icon" href="../../assets/logo.png">
   <link rel="stylesheet" href="../../site.css">
-  <link rel="stylesheet" href="../blog.css">
+  <link rel="stylesheet" href="../blog.css?v=2">
   <script defer src="../../site.js"></script>
-  <script defer src="../blog.js"></script>
+  <script defer src="../blog.js?v=2"></script>
 </head>
 <body>
 <a class="skip-link" href="#main"><span class="en">Skip to content</span><span class="cn" lang="zh-CN">跳到正文</span></a>
@@ -71,6 +71,21 @@
       <h2><span class="en">Try the grasp yourself</span><span class="cn" lang="zh-CN">亲手试一次抓取</span></h2>
       <p><span class="en">Open <a data-local href="play/?task=lift&amp;ui=moss">Lift a block with MOSS × Jev</a>. Keep the left arm selected, choose <b>CUBE_1</b> and click <b>PICK</b>. When the arm stops, switch the RoboUI selector to <b>Skydive Touch</b>. The block stays in the gripper. Check both fingertips and the wrist view, then use <b>Finish</b> and <b>Score attempt</b> while the fingers are still closed.</span><span class="cn" lang="zh-CN">打开 <a data-local href="play/?task=lift&amp;ui=moss">MOSS × Jev 的方块抓取</a>，保留左臂，选择 <b>CUBE_1</b>，点 <b>PICK</b>。等机械臂停稳，把 RoboUI 切到 <b>Skydive Touch</b>。红块仍在夹爪里。对照两指受力和腕部画面，保持夹紧，点<b>结束并验收</b>，再点<b>确认验收</b>。</span></p>
       <p><span class="en">The goal is to lift the block by at least 8 cm and keep it steady for half a second. The touch display visualizes contacts in MuJoCo. A reading on both fingers is useful feedback, but the judge checks the block itself. Switching panels keeps the physical scene. Switching tasks starts over.</span><span class="cn" lang="zh-CN">目标是把红块抬高至少 8 厘米，稳定保持半秒。触觉界面显示 MuJoCo 计算出的接触信息。两指都受力是一个线索，得分还要看方块的实际状态。换界面时会保留现场，换任务会重新开始。</span></p>
+      <figure class="walkthrough" id="demo">
+        <div class="clip">
+          <video id="grasp" controls playsinline preload="none" poster="pickup.png" width="1280" height="800" aria-describedby="demo-note" src="pickup.mp4">
+            <a href="pickup.mp4"><span class="en">Watch the grasp</span><span class="cn" lang="zh-CN">观看抓取演示</span></a>
+          </video>
+          <button type="button" aria-controls="grasp" hidden>
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3.3C4 2.3 5 1.8 5.9 2.4L17 9.1c.8.5.8 1.3 0 1.8L5.9 17.6C5 18.2 4 17.7 4 16.7z"/></svg>
+            <span class="en">Watch demo</span><span class="cn" lang="zh-CN">播放演示</span>
+          </button>
+        </div>
+        <figcaption id="demo-note">
+          <span class="en">Interface demo · 13 s. After MOSS × Jev lifts the block, Skydive Touch shows 8.98 N at each finger. The simulator scores the grasp. No agent was evaluated in this clip.</span>
+          <span class="cn" lang="zh-CN">界面演示 · 13 秒。MOSS × Jev 提起红块后，Skydive Touch 显示两指各受力 8.98 N。最后由仿真器验收抓取。这段演示未评测智能体。</span>
+        </figcaption>
+      </figure>
       <h2><span class="en">Give Skydive the same test</span><span class="cn" lang="zh-CN">把同一道题交给 Skydive</span></h2>
       <ol>
         <li><span class="en">Start a fresh attempt with one interface. Open the arrow beside <b>Copy prompt</b> to review the goal, controls and submission rules.</span><span class="cn" lang="zh-CN">选定一套界面，开始新的一轮。点<b>复制 Prompt</b> 旁的箭头，预览任务目标、操作方法和提交规则。</span></li>
