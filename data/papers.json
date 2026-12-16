@@ -17343,5 +17343,22 @@
       "Nathan Ratliff"
     ],
     "scope_note": "The LLM agent inspects training metrics, revises rewards and curricula, and selects checkpoints for subsequent policy training. The nine-day campaign records 1,021 training launches for eight simulated Unitree H2 tasks; human researchers reviewed rollout videos and reported their observations. The launch count includes unsuccessful jobs, and hardware transfer was not tested. The project lists the code as coming soon."
+  },
+  {
+    "id": "zhu2026interharness",
+    "short_name": "InterHarness",
+    "title": "InterHarness: Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation",
+    "year": 2026,
+    "url": "https://zhuyf456.github.io/InterHarness/",
+    "source_type": "Project",
+    "categories": [
+      "Infrastructure / Dataset Construction"
+    ],
+    "companion_links": [
+      {
+        "label": "Dataset",
+        "url": "https://huggingface.co/datasets/yufeizhu/InterHarness"
+      }
+    ]
   }
 ]
