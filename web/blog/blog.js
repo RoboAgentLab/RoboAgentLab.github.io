@@ -2,7 +2,7 @@
   const $ = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
   const params = new URLSearchParams(location.search);
-  const zh = (params.get("lang") || navigator.language).toLowerCase().startsWith("zh");
+  const zh = /^zh(?:-|$)/i.test(params.get("lang") || "");
   document.documentElement.lang = zh ? "zh-CN" : "en";
   const local = href => {
     const url = new URL(href, location.href);
@@ -53,7 +53,7 @@
       for (const label of all("[data-caption]")) label.hidden = label.dataset.caption !== ui;
       const image = $(".view-image img");
       image.alt = tab.textContent;
-      image.src = ui + ".png";
+      image.src = ui + ".png?v=2";
       for (const link of all(".view-image,.view-open")) link.href = local("play/?task=lift&ui=" + ui);
       $('select[name="ui"]').value = ui;
     });

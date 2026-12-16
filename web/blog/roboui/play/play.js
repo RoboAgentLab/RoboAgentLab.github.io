@@ -2,7 +2,7 @@ import {controls} from './controls.js?v=3';
 
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
-const zh=(query.get('lang')||navigator.language).startsWith('zh');
+const zh=/^zh(?:-|$)/i.test(query.get('lang')||'');
 const tr=(en,cn)=>zh?cn:en, lang=zh?'zh':'en';
 const isNative=id=>id.startsWith('rp-');
 const groupNames={
@@ -104,8 +104,10 @@ function sizeStage(){
     // wrists wide enough to interact with when using a narrow viewport.
     const narrow={gumi:600,arc:530,via:505,rss:510,yam:500,tidy:480,butler:530,
       ui:490,touch:450,sky:450,nebius:440,roboclock:480,bigym:530,rpent:500};
-    const minWidth=portrait?(frame===engine?338:narrow[ui]||414):(frame===engine?850:1160);
-    const minHeight=portrait?(frame===engine?884:0):(frame===engine?600:735);
+    const desktop=frame===engine?[850,600]:ui==='gumi'?[960,560]:[1160,735];
+    const [minWidth,minHeight]=portrait
+      ? (frame===engine?[338,884]:[narrow[ui]||414,0])
+      : desktop;
     const scale=portrait?Math.min(1,w/minWidth):Math.min(1,w/minWidth,h/minHeight);
     frame.style.width=Math.max(minWidth,Math.round(w/scale))+'px';
     frame.style.height=Math.max(minHeight,Math.round(h/scale))+'px';

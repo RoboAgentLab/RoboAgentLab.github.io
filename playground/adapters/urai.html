@@ -8,6 +8,28 @@
 #ral-height{display:flex;gap:8px;align-items:center}
 #ral-height input{max-width:85px}
 #main-hint{overflow-wrap:anywhere}
+/* Keep the image, skill options and execution bar in the same viewport.
+   Expanded details may grow the page without covering the camera. */
+@media (min-width:1101px) {
+ body{height:100dvh;display:flex;flex-direction:column;padding-bottom:0}
+ body>header{height:48px;flex:none}
+ .speed-console{padding-block:6px}
+ main{flex:1 0 auto;width:100%;margin:0 auto;padding-block:10px 6px}
+ .workspace{display:flex;flex-direction:column}
+ .toolbar,.brush-toolbar{margin-bottom:7px}
+ .views{flex:1;min-height:264px;grid-template-rows:minmax(0,1fr)}
+ .main-view{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+ .main-view .canvas-wrap{height:auto}
+ .main-view .view-heading,.main-view .view-foot{height:auto;min-height:30px;padding-block:4px}
+ .feedback,.plan-details,.spatial-panel{margin-top:5px}
+ #execution-progress{display:block;margin-top:5px}
+ .disclosure>summary{padding:6px 12px}
+ .skill-steps{margin:10px 0}
+ .auto-execute{margin-top:0;padding-top:8px}
+ #ral-travel{display:grid;grid-template-columns:1fr 1fr;margin-top:6px}
+ footer{margin-top:0;padding-block:4px}
+ .actions{order:1;position:sticky;flex:none;padding-block:8px}
+}
 </style>
 <script>
 (()=>{

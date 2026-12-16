@@ -1,11 +1,51 @@
 <style>
-@media (max-width:1100px) and (orientation:portrait) {
-  #views {flex:none; grid-template-columns:1fr 1fr; grid-template-rows:min(35vh,58vw) min(17vh,28vw); gap:6px}
+/* Reserve the deck before sizing the three cameras. Image intrinsic sizes
+   must never push START, the grippers or the queue below the fold. */
+#app {
+  --pad:clamp(6px,1.2vh,12px);
+  --gap:clamp(5px,.8vh,8px);
+  height:100vh; height:100dvh; gap:clamp(6px,1vh,10px); padding:var(--pad)
+}
+#topbar,#result {padding:clamp(5px,1vh,12px) 14px}
+#views {
+  flex:1 1 0; min-height:130px; grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:minmax(0,1fr); gap:inherit
+}
+.view img {position:absolute;inset:0;object-fit:contain}
+.view .tag {z-index:1;font-size:clamp(12px,1.85vh,16px)}
+#banners:not(:has(.on)) {display:none}
+.banner {padding:6px 12px}
+#deck {flex-wrap:nowrap;gap:inherit}
+.cluster {min-width:0;padding:var(--pad)}
+.cluster h3 {margin-bottom:var(--gap)}
+.wasd,.pairrow,.recrow {gap:var(--gap)}
+.pairrow,.qrow {margin-top:var(--gap)}
+.abtn {min-height:clamp(36px,6.3vh,58px);font-size:clamp(15px,2.2vh,18px)}
+.qchip {min-height:clamp(30px,4.5vh,42px)}
+#center {flex:0 0 clamp(224px,19vw,262px);order:0;gap:var(--gap)}
+#rec-chip {padding:5px 8px;line-height:18px;min-height:28px}
+.recrow button,#btn-cancel {min-height:clamp(36px,5.6vh,52px);height:auto;font-size:14px}
+@media (max-width:1440px), (max-height:680px) {
+  .abtn {padding:1px 2px 12px;font-size:14px;line-height:1.1}
+  .abtn .kk,.abtn .n {top:auto;bottom:2px;font-size:10px;line-height:10px}
+  .abtn .kk {left:5px}
+  .abtn .n {right:5px}
+  .view .tag {left:6px;top:6px;padding:3px 6px;font-size:13px}
+  .recrow {grid-template-columns:4fr 5fr}
+  .recrow button {padding-inline:3px;font-size:13px}
+}
+@media (max-width:779px) {
+  #app {--pad:6px;--gap:5px;gap:6px}
+  #views {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,2fr) minmax(0,1fr)}
   #views .view:nth-child(2) {grid-row:1;grid-column:1/-1}
-  #views .view .tag {font-size:13px;left:6px;top:6px;padding:3px 6px}
-  #app {gap:6px;padding:7px}
-  #deck .cluster {min-width:0; padding:8px}
-  #deck .abtn {font-size:13px}
+  #deck {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #center {grid-row:1;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+  #rec-chip {grid-column:1/-1}
+  #rec-chip.off {display:none}
+  #commit {grid-row:span 2;min-height:0}
+  .recrow button,#btn-cancel {min-height:clamp(34px,4vh,44px)}
+  .abtn {min-height:clamp(36px,5vh,54px)}
+  #result {white-space:normal;font-size:14px}
 }
 </style>
 <script>
