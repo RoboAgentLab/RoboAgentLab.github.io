@@ -323,19 +323,11 @@ async function handle(request){
   if(['switch','start','reset'].includes(kind)){
     if(drag)throw Error('Release the pointer before switching interfaces.');
     configure(panel,arm);
-    // The live badge should only appear once the new view has replaced the last task.
-    if(!externalPanel()&&!document.hidden){
-      await new Promise(resolve=>{
-        // Painting can be suspended between the two frame callbacks when a tab hides.
-        const finish=()=>{
-          clearTimeout(fallback);
-          document.removeEventListener('visibilitychange',finish);
-          resolve();
-        };
-        const fallback=setTimeout(finish,700);
-        document.addEventListener('visibilitychange',finish);
-        requestAnimationFrame(()=>requestAnimationFrame(finish));
-      });
+    // Compiling the new scene can take several frames. A fixed timer can
+    // expire while the compositor still shows the preceding task.
+    // The host's foreground-only deadline handles a stalled or hidden tab.
+    if(!externalPanel()){
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
     }
     send({kind:'mounted',status:description(),data:externalPanel()?payload():null});
   } else if(kind==='finish'){

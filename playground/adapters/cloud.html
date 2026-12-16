@@ -125,7 +125,7 @@
   close(){this.readyState=3}
  }
  function boot({state,panel,side}){
-  RAL.firstImage($('cam-agentview'));
+  RAL.firstImage($('cam-agentview'),()=>window.ralCloudPainted&&tip?.firstChild?.textContent);
   const f=state.frame,arc=panel==='arc',arms=Object.keys(f.arms),isDual=arms.length>1;
   const cfg={...pose(RAL.arm),ui_z_offset:f.table,num_point:0,gripper_name:arc&&isDual?'yam':'franka',gripper_scale:arc?1:6.85,arms,
    wrist_arms:{left:'left',right:'right'},robot_bases:{left:[0,-1,0],right:[0,1,0]},home_poses:getPoses(f)};
@@ -151,7 +151,12 @@
   const [fx,fy,fz]=f.camera.forward,distance=f.view.distance*10;
   const offset=[-fx*distance,-fz*distance,fy*distance];
   script.textContent=$('ral-script').textContent
-   .replace('scene.add(pointCloud);','pointCloud.frustumCulled=false;scene.add(pointCloud);')
+   .replace('scene.add(pointCloud);',`
+     pointCloud.frustumCulled=false;
+     pointCloud.onAfterRender=()=>{
+       if(pointCloud.geometry.attributes.position.count>0)window.ralCloudPainted=true;
+     };
+     scene.add(pointCloud);`)
    .replace('size: 0.1, vertexColors: true','size: 0.17, vertexColors: true')
    .replace(/new THREE.Vector3\((1 \* )?[78], 7, 0\)/,'new THREE.Vector3('+offset.join(',')+')')
    .replace(/camera\.position\.applyAxisAngle\([^\n;]+;/,'');

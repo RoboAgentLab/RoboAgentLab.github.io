@@ -9,29 +9,19 @@ const RAL=(()=>{
  const ready=new Promise(resolve=>init=resolve),listeners=[];
  // A connected channel can precede the first usable camera or point cloud.
  let waiting=true;
- function firstImage(image){
+ function firstImage(image,viewReady=()=>true){
   if(!waiting)return;
   waiting=false;
   const failed=()=>port?.postMessage({startupError:'首帧未能载入，请重试。'});
   image.addEventListener('load',()=>{
    image.removeEventListener('error',failed);
-   let sent=false;
-   const rendered=()=>{
-    if(sent)return;
-    const target=document.getElementById('ral-target');
-    if(!document.hidden&&target&&!target.querySelector('span')?.textContent){
-      requestAnimationFrame(rendered);
-      return;
-    }
-    sent=true;
-    document.removeEventListener('visibilitychange',rendered);
-    port.postMessage({ready:true});
-   };
-   if(document.hidden)rendered();
-   else {
-    document.addEventListener('visibilitychange',rendered);
-    requestAnimationFrame(()=>requestAnimationFrame(rendered));
+   // Include a paint after the camera and any panel-specific scene are ready.
+   // A hidden tab resumes here on its next actual frame.
+   function rendered(){
+    if(!viewReady()){requestAnimationFrame(rendered);return}
+    requestAnimationFrame(()=>port?.postMessage({ready:true}));
    }
+   requestAnimationFrame(rendered);
   },{once:true});
   image.addEventListener('error',failed,{once:true});
  }

@@ -264,7 +264,7 @@ function boot(){
   lock('init');
   const params=new URLSearchParams({practice:'1',lang,task:selected,start:'1',level:'1',panel:ui==='rp-drag'?'drag':'xyz'});
   // Fragment settings keep the large engine cacheable across all case URLs.
-  engine=frame('engine','sim.html#'+params,'robo-panda · MuJoCo');
+  engine=frame('engine','sim.html'+new URL(import.meta.url).search+'#'+params,'robo-panda · MuJoCo');
   $('workspace').append(engine);sizeStage();
 }
 

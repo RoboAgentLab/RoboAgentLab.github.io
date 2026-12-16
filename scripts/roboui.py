@@ -145,6 +145,9 @@ def assemble(root: Path, out: Path):
     engine_tag = TAG.replace("'wasm-unsafe-eval'", "'unsafe-eval'")
     html = swap(html, "<head>", "<head>" + engine_tag + NOTICE)
     html = swap(html, "</head>", "<style>" + css + "</style></head>")
+    # The search string versions the engine. Case settings belong to the fragment.
+    html = swap(html, "location.search||(location.hash||'').slice(1)",
+                "(location.hash||'').slice(1)||location.search")
     html = swap(html, "main().catch(failed)", bridge)
     # External controls have their own camera feeds. The physics clock and
     # referee still advance when the native viewport is behind another UI.
