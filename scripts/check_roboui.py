@@ -6,7 +6,7 @@ from itertools import product
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from roboui import PLAY_URL
+from roboui import EXERCISES, FEEDBACK, HANDS, HAND_URL, PLAY_URL
 
 
 class Page(HTMLParser):
@@ -41,14 +41,40 @@ class Page(HTMLParser):
             self.select = None
 
 
+def check_hands(hand):
+    assert {"task", "robot", "mode", "preview", "copy", "finish", "stage", "curve", "maps"} <= hand.ids
+    assert hand.pickers == {"robot": set(HANDS), "task": set(EXERCISES) | {"probes"}, "mode": set(FEEDBACK)}
+    for file in hand.path.parent.glob("*.js"):
+        script = file.read_text(encoding="utf-8")
+        for path in re.findall(r"(?:from |new URL\()['\"]([.][^'\"]+)['\"]", script):
+            target = file.parent / path
+            if path.endswith("/"):
+                target /= "index.html"
+            assert target.is_file(), path
+    with hand.path.with_name("cases.csv").open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    expected = set(product(HANDS, EXERCISES, FEEDBACK))
+    assert len(rows) == len(expected) == 30
+    for row in rows:
+        robot, task, mode = row["robot_id"], row["task_id"], row["feedback"]
+        expected.remove((robot, task, mode))
+        assert row["robot"] == HANDS[robot] and row["case_id"] == f"{robot}__{task}__{mode}"
+        for key, lang in (("url", "en"), ("url_zh", "zh")):
+            assert row[key] == f"{HAND_URL}?robot={robot}&task={task}&mode={mode}&lang={lang}"
+    assert not expected
+    print(f"Verified {len(rows)} bilingual hand cases and two unscored probe modes")
+
+
 def check(site):
     blog = site / "blog"
     play = blog / "roboui/play"
     index, article, app = [Page(p / "index.html") for p in (blog, play.parent, play)]
+    hand = Page(play.parent / "hand/index.html")
+    check_hands(hand)
     assert index.pickers == article.pickers
     tasks, panels = index.pickers["task"], index.pickers["ui"]
     assert (len(tasks), len(panels)) == (48, 20)
-    for page in (index, article, app):
+    for page in (index, article, app, hand):
         for link in page.links:
             url = urlsplit(link)
             if url.scheme or url.netloc:
@@ -60,6 +86,12 @@ def check(site):
             assert path.is_file(), (page.path, link)
             if path == page.path and url.fragment:
                 assert url.fragment in page.ids, link
+            if path == hand.path and url.query:
+                params = parse_qs(url.query)
+                for name in ("robot", "task", "mode"):
+                    assert name not in params or params[name][0] in hand.pickers[name], link
+                if params.get("task") == ["probes"]:
+                    assert params.get("robot") != ["sharpa"]
             if path == app.path and url.query:
                 params = parse_qs(url.query)
                 assert params["ui"][0] in panels and params["task"][0] in tasks, link

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:">
+  <meta name="theme-color" content="#132725">
+  <meta name="description" content="Draw a joint curve, try a tactile grasp or inspect a ten-probe sweep. Control Revo 3 and Sharpa hands directly in RoboAgentLab with MuJoCo WebAssembly.">
+  <link rel="icon" href="../../../assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <title>RoboUI Hands · RoboAgentLab</title>
+  <script defer src="media/three.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header id="toolbar">
+  <nav class="primary">
+    <a id="back" href="../" title="RoboUI">
+      <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><img src="../../../assets/logo.png" alt="" width="24" height="24">RoboUI
+    </a>
+    <div class="pickers">
+      <label><span data-zh="灵巧手">Hand</span>
+        <select id="robot" name="robot">
+          <option value="revo">Revo 3 MT</option>
+          <option value="mx">Revo 3 MX</option>
+          <option value="sharpa">Sharpa W01</option>
+        </select>
+      </label>
+      <label><span data-zh="任务">Task</span>
+        <select id="task" name="task">
+          <option value="pose" data-zh="指尖对位">Fingertip alignment</option>
+          <option value="lift" data-zh="提起蓝杯">Lift the blue cup</option>
+          <option value="gentle" data-zh="轻握提杯">Gentle grasp</option>
+          <option value="nest" data-zh="蓝杯套白杯">Nest the cups</option>
+          <option value="insert" data-zh="插入圆销">Insert the peg</option>
+          <option value="probes" data-zh="双手十探针">Ten probes</option>
+        </select>
+      </label>
+      <label id="modeLabel"><span data-zh="反馈">Feedback</span>
+        <select id="mode" name="mode">
+          <option value="touch" data-zh="视觉 + 触觉">Vision + touch</option>
+          <option value="vision" data-zh="仅视觉">Vision only</option>
+        </select>
+      </label>
+    </div>
+    <div class="tools">
+      <div class="copybox">
+        <button id="copy" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h9"/></svg><span data-zh="复制 Prompt">Copy prompt</span></button>
+        <button id="preview" aria-label="Skydive prompt" disabled><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <button id="reset" disabled><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg><span data-zh="重置">Reset</span></button>
+      <button id="finish" disabled data-zh="结束并验收">Finish</button>
+      <button id="export" disabled><svg viewBox="0 0 24 24"><path d="M5 20h14M12 3v12m-5-5 5 5 5-5"/></svg>JSON</button>
+    </div>
+  </nav>
+  <div class="context">
+    <span id="phase" role="status" data-zh="加载中">Loading</span>
+    <button id="goal"></button>
+    <span id="steps"></span>
+    <a id="arms" href="../play/" data-zh="双臂">Arms</a>
+    <button id="help" data-zh="说明">Guide</button>
+    <a id="lang" href="?lang=zh">中文</a>
+  </div>
+</header>
+<div id="load" role="status"><div class="spinner"></div><b data-zh="正在载入灵巧手">Loading hands</b>
+  <span id="loadInfo">MuJoCo · WebAssembly</span><button id="retry" hidden data-zh="重试">Retry</button>
+</div>
+<main id="main" hidden>
+  <div id="top">
+    <section id="leftSide" class="sensors" hidden></section>
+    <section id="view">
+      <div id="stage">
+        <div class="camera tabs" id="camera"></div>
+        <div class="readout" id="distance"><span data-zh="食指与拇指指腹中心距">Index to thumb</span><div><b id="dist">—</b> mm</div></div>
+        <div class="readout" id="progress" hidden>
+          <div id="objectZ"></div><div id="delta"></div>
+          <div id="hold"></div><div class="meter"><i id="fill"></i></div>
+        </div>
+        <div id="probeStatus" hidden></div>
+      </div>
+      <div id="mini" hidden><div id="forces"></div><small>N</small></div>
+    </section>
+    <div id="workspace">
+      <section id="bodyCard">
+        <div class="head">
+          <div id="tabs" class="tabs">
+            <button id="drawTab" data-zh="手型曲线">Joint curve</button>
+            <button id="touchTab" data-zh="触觉">Touch</button>
+          </div>
+          <span id="caption"></span>
+        </div>
+        <div id="chart"><canvas id="curve" aria-label="Joint curve"></canvas></div>
+        <div id="live" hidden>
+          <div id="liveSensors" class="sensors"></div>
+          <aside id="liveMap" class="palm">
+            <header><span data-zh="右手">Right hand</span><span id="mapLabel"></span></header>
+            <canvas></canvas><output></output>
+          </aside>
+        </div>
+      </section>
+      <fieldset id="command" class="card">
+        <div id="vector">
+          <div class="bar"><strong data-zh="整组输入">All joints</strong><span id="count"></span><span class="push" id="order"></span></div>
+          <div class="bar"><textarea rows="1" id="angles" spellcheck="false" autocomplete="off" aria-label="Joint targets"></textarea><button class="primaryBtn" id="execute" data-zh="同步执行 ↵">Apply ↵</button></div>
+        </div>
+        <div id="motion" hidden>
+          <div class="bar">
+            <strong data-zh="手腕">Wrist</strong>
+            <select id="increment" aria-label="Wrist step"><option>1 mm</option><option>5 mm</option><option>10 mm</option><option>20 mm</option><option selected>40 mm</option></select>
+            <div class="row" id="axes"></div>
+            <output id="offset"></output>
+          </div>
+          <div class="bar">
+            <strong data-zh="抓握">Grip</strong>
+            <div id="grips" class="row"></div>
+            <input id="grip" type="range" min="0" max="100" step="1" value="0" aria-label="Grip percentage">
+            <output id="gripValue">0%</output>
+            <button class="primaryBtn" id="pause" data-zh="保持 0.5 s">Hold 0.5 s</button>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+    <section id="rightSide" class="sensors" hidden></section>
+  </div>
+  <section id="playback" hidden>
+    <div class="transport">
+      <button id="play" class="primaryBtn"></button>
+      <output id="time"></output><input type="range" min="0" max="41" step=".01" id="seek" aria-label="Time">
+      <select id="rate" aria-label="Speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+      <div id="stops"></div>
+    </div>
+    <div id="maps">
+      <div id="leftMap" class="palm"><header></header><canvas></canvas><output></output></div>
+      <div id="rightMap" class="palm"><header></header><canvas></canvas><output></output></div>
+    </div>
+  </section>
+  <fieldset id="joints" class="card">
+    <div class="bar">
+      <strong data-zh="关节角度">Joint targets</strong><span id="selected"></span>
+      <button id="selectAll" data-zh="全选">All</button><button id="clear" data-zh="清空">None</button>
+      <div class="push row">
+        <span data-zh="勾选关节联动">Linked joints</span>
+        <button id="minus">−5°</button>
+        <input type="range" min="-5" max="5" value="0" step=".5" id="adjust" aria-label="Adjust linked joints">
+        <button id="plus">+5°</button>
+        <output id="shift">0°</output>
+        <button id="still" class="primaryBtn" data-zh="保持 0.5 s">Hold 0.5 s</button>
+      </div>
+    </div>
+    <div id="digits"></div>
+  </fieldset>
+  <footer><span id="source"></span><a id="cases" href="cases.csv" download data-zh="练习清单">Cases CSV</a><a href="credits.txt" data-zh="来源与许可">Credits</a></footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="dialog" aria-labelledby="title">
+  <div class="bar"><strong id="title"></strong><button id="dismiss" class="push" aria-label="Close">×</button></div>
+  <div id="content"></div>
+  <div class="actions" id="actions"></div>
+</dialog>
+<noscript>This simulation requires JavaScript, WebGL and WebAssembly.</noscript>
+</body>
+</html>

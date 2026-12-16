@@ -1,0 +1,579 @@
+import { addInspectors } from './inspect.js'
+import { Studio } from './scene.js'
+import { Editor } from './editor.js'
+import { Sensors, Palm, forceCells } from './touch.js'
+import { duration, phases } from './sweep.js'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js'
+
+const $=id=>document.getElementById(id)
+const params=new URLSearchParams(location.search)
+let zh=/^zh(?:-|$)/i.test(params.get('lang')||''), lang=zh?'zh':'en'
+const t=(a,b)=>zh?a:b
+const choose=(id,key,otherwise)=>{
+  const value=params.get(key)
+  $(id).value=Array.from($(id).options).some(o=>o.value===value)?value:otherwise
+}
+choose('robot','robot','revo')
+if ($('robot').value==='revo'&&params.get('variant')==='MX') $('robot').value='mx'
+choose('task','task','lift')
+choose('mode','mode','touch')
+const words=[...document.querySelectorAll('[data-zh]')].map(el=>[el,el.textContent])
+function translate() {
+  document.documentElement.lang=zh?'zh-CN':'en'
+  for(const [el,en] of words)el.textContent=t(el.dataset.zh,en)
+  $('back').href='../?lang='+lang
+  const back=new URL('../play/',location.href)
+  if(document.referrer) {
+    const source=new URL(document.referrer)
+    if(source.origin===back.origin && source.pathname===back.pathname) {
+      for(const key of ['ui','arm','task']) {
+        const v=source.searchParams.get(key)
+        if(v && /^[\w-]{1,64}$/.test(v))back.searchParams.set(key,v)
+      }
+    }
+  }
+  back.searchParams.set('lang',lang)
+  $('arms').href=back.href
+  $('lang').textContent=t('EN','中文')
+  $('dismiss').setAttribute('aria-label',t('关闭','Close'))
+  $('preview').setAttribute('aria-label',t('预览 Skydive 提示词','Preview Skydive prompt'))
+  $('curve').setAttribute('aria-label',t('手型曲线','Joint curve'))
+  for (const [id,a,b] of [['robot','灵巧手','Hand'],['task','任务','Task'],['mode','反馈','Feedback'],
+      ['increment','腕部步长','Wrist step'],['angles','整组角度','Joint targets'],['seek','仿真时间','Time'],
+      ['rate','速度','Speed'],['adjust','勾选关节联动','Adjust linked joints'],['grip','抓握比例','Grip percentage']]) {
+    $(id).setAttribute('aria-label',t(a,b))
+  }
+}
+translate()
+
+let settings, worker, studio, editor, sensors, palms, forces, state, details, result, pending
+let sessionId, historyLog, ready=false, working=false, dual=false, desk=false, touchView=false
+let playing=false, requested=false, cursor=0, lastTick=0, lastFrame=0, animation, toastTimer
+const locked=()=>!ready||working||state?.busy||!!result||(!dual&&state?.score.outcome!=='running')
+const terminal=()=>!dual&&state?.score.outcome!=='running'
+const format=x=>Number(x).toFixed(1)
+const elapsed=x=>(x/1000).toFixed(2)+' s'
+
+function makeButton(caption,click,holder,style='') {
+  const button=document.createElement('button')
+  button.textContent=caption
+  button.className=style
+  button.onclick=click
+  holder.append(button)
+  return button
+}
+function active(btn,isOn) {
+  btn.classList.toggle('on',isOn)
+  btn.setAttribute('aria-pressed',String(isOn))
+}
+function toast(message) {
+  clearTimeout(toastTimer)
+  $('toast').hidden=false
+  $('toast').textContent=message
+  toastTimer=setTimeout(()=>{$('toast').hidden=true},3000)
+}
+function invalid(error) {
+  const [key,n]=error.split(':')
+  if(key==='range'&&n!==undefined) {
+    const {j,g}=editor.rows[n]
+    toast(editor.names[g]+' J'+j+t(' 的范围为 ',' range ')+details.ranges[n].join(' … ')+'°')
+    return
+  }
+  const messages={
+    reach:t('手腕超出可达范围。请缩小步长或改变方向。','Outside wrist range. Try a smaller step or a different direction.'),
+    vector:t('请输入 '+details.joints.length+' 个角度，用空格或逗号分隔。','Enter '+details.joints.length+' angles separated by spaces or commas.'),
+    range:t('动作超出范围。','Command outside limits.'),
+    closed:t('回合已结束。','This attempt is closed.')
+  }
+  toast(messages[key]||error)
+}
+
+function syncToolbar() {
+  $('phase').className=''
+  $('copy').disabled=$('preview').disabled=$('reset').disabled=!ready
+  $('finish').hidden=dual||!!result
+  $('finish').disabled=!ready||working
+  $('export').hidden=!dual&&!result
+  $('export').disabled=!ready||dual&&requested&&!playing
+  $('command').disabled=$('joints').disabled=locked()
+  document.body.classList.toggle('busy',working)
+  document.body.classList.toggle('ended',!!result||terminal())
+  $('goal').disabled=$('help').disabled=!ready
+  if(!ready){ $('phase').textContent=t('加载中','Loading'); return }
+  if(dual) {
+    $('phase').textContent=t('传感演示','Sensor demo')
+    $('steps').textContent='MuJoCo · '+settings.variant
+    return
+  }
+  const success=state.score.achieved&&!working
+  $('phase').classList.toggle('success',success)
+  $('phase').classList.toggle('end',!success&&(!!result||terminal()))
+  $('phase').textContent=result?result.score+' / 100':
+    working?t('执行中','Moving'):success?t('已达标','Goal met'):
+    terminal()?t('物体掉落','Dropped'):t('就绪','Ready')
+  $('steps').textContent=state.steps+t(' 次动作',' actions')+' · '+elapsed(state.ms)
+}
+function tab(on) {
+  touchView=on&&settings.mode==='touch'&&!dual
+  active($('drawTab'),!touchView)
+  active($('touchTab'),touchView)
+  $('live').hidden=!touchView
+  $('chart').hidden=touchView
+  $('caption').textContent=touchView?t('法向力 · 六轴力矩 · 触觉响应','Normal load · Wrench · Touch'):
+    t('横向画线，松手执行 · Esc 取消','Draw across joints · Release to apply · Esc cancels')
+  if(!state)return
+  if(touchView) updateSensors()
+  else editor?.draw()
+}
+function updateSensors() {
+  if(!state.touch)return
+  forces(state.touch)
+  if(touchView) {
+    sensors[0].update(state.touch)
+    palms[0]?.update(state.touch.pressure)
+  }
+}
+
+function setGrip(p) {
+  if (p!==null) $('grip').value=p
+  $('gripValue').textContent=p===null?t('自定','Edit'):p+'%'
+  for(const el of $('grips').children)active(el,Number(el.value)===p)
+}
+
+function send(action) {
+  if(locked()||dual)return
+  working=true
+  pending=action
+  syncToolbar()
+  worker.postMessage({type:'act',action})
+}
+function buildControls() {
+  const canSense=settings.mode==='touch'
+  $('touchTab').hidden=!canSense
+  $('liveMap').hidden=!canSense||settings.robot==='sharpa'
+  $('mini').hidden=!canSense||!desk
+  if(canSense) {
+    sensors.push(new Sensors($('liveSensors'),settings))
+    if(details.map) {
+      palms.push(new Palm($('liveMap'),details.map,1,zh))
+      $('mapLabel').textContent=settings.variant+' · '+details.map.at(-1).stop
+    }
+    forces=forceCells($('forces'),zh)
+  }
+  editor=new Editor(details,settings,send,invalid,locked)
+  tab(desk&&canSense&&params.get('view')!=='curve'||!desk&&params.get('view')==='touch')
+  $('axes').replaceChildren()
+  for(const [i,name] of ['X','Y','Z'].entries()){
+    for (const sign of [-1,1]) {
+      makeButton(name+(sign===1?'+':'−'),()=>{
+        const mm=[0,0,0]
+        mm[i]=sign*parseInt($('increment').value,10)
+        send({type:'move',mm})
+      },$('axes'))
+    }
+  }
+  $('grips').replaceChildren()
+  for(const percent of [0,50,80,100])
+    makeButton(percent+'%',()=>send({type:'grip',percent}),$('grips')).value=percent
+  setGrip(0)
+}
+function buildProbes() {
+  for (let i=0;i<2;i++) {
+    const side=i?'right':'left',holder=$(side+'Map')
+    sensors.push(new Sensors($(side+'Side'),settings,i))
+    palms.push(new Palm(holder,details.map[i],i,zh))
+    holder.querySelector('header').textContent=(i?t('右手','Right hand'):t('左手','Left hand'))+' · '+settings.variant
+  }
+  $('stops').replaceChildren()
+  let start=0
+  for(const [key,travel,press] of [...phases,['release',0,1.8]]) {
+    const target=start+travel+Math.min(press*.5,1.75)
+    const btn=makeButton(phaseNames[key][zh?0:1],()=>{setPlaying(false);seek(target)},$('stops'))
+    btn.value=key
+    start+=travel+press
+  }
+}
+function cameraButtons() {
+  const names=dual?t(['掌心','斜视'],['Palm','Oblique']):desk?
+    t(['斜视','俯视','侧面','全景'],['Oblique','Top','Side','Wide']):
+    t(['斜视','掌心','侧面'],['Oblique','Palm','Side'])
+  const holder=$('camera')
+  holder.replaceChildren()
+  names.forEach((name,i)=>{
+    const btn=makeButton(name,()=>{
+      studio.view(i)
+      for(const other of holder.children)active(other,other===btn)
+    },holder)
+    active(btn,i===(studio.viewIndex||0))
+  })
+}
+function updateProbe() {
+  const {hands,time}=state
+  $('seek').value=time
+  $('time').textContent=time.toFixed(2)+' / 41 s'
+  const loads=hands.flatMap(h=>h.loads)
+  const count=loads.filter(x=>x>.0001).length
+  $('probeStatus').innerHTML=t('接触探针 ','In contact ')+'<b>'+count+' / 10</b> · '+
+    t('最大载荷 ','Max load ')+Math.max(...loads).toFixed(2)+' N'
+  for(const node of $('stops').children)active(node,node.value===hands[0].key)
+  hands.forEach((data,i)=>{
+    sensors[i].update(data)
+    palms[i].update(data.pressure)
+  })
+}
+
+function record(action) {
+  const {steps,ms,score,target,measured,offset,distance,touch}=state
+  const entry={steps,ms,action,score,offset_mm:offset,targets_deg:target,measured_deg:measured,span_mm:distance}
+  if(touch) Object.assign(entry,{force_N:touch.force,peak_N:touch.peak,wrench:touch.axes})
+  historyLog.push(entry)
+}
+function update(snapshot) {
+  state=snapshot
+  studio.update(state)
+  if(dual){updateProbe();return}
+  if (settings.mode==='touch')updateSensors()
+  const {score,busy}=state
+  if(!desk) $('dist').textContent=format(state.distance)
+  else {
+    $('offset').textContent=state.offset.join(' / ')+' mm'
+    $('objectZ').innerHTML=t('提起 ','Lift ')+'<b>'+format(Math.max(0,score.height))+'</b> mm'
+    const show=['nest','insert'].includes(settings.task)
+    $('delta').hidden=!show
+    if(show) $('delta').innerHTML='ΔX <b>'+format(score.offset[0])+'</b>  ΔY <b>'+format(score.offset[1])+'</b>'
+    $('hold').textContent=t('稳定 ','Stable ')+(score.held/1000).toFixed(2)+' / '+score.required/1000+' s'
+    $('fill').style.transform='scaleX('+Math.min(1,score.held/score.required)+')'
+  }
+  if(!busy) {
+    working=false
+    editor.set(state.target,state.measured)
+    if(pending) {
+      if(pending.type==='grip')setGrip(pending.percent)
+      if(pending.type==='angles')setGrip(null)
+      record(pending)
+      pending=null
+    }
+    syncToolbar()
+  }
+}
+
+function updateLink() {
+  if(!ready)return
+  const next=address()
+  if(next!==location.href)history.replaceState(null,'',next)
+  $('lang').href=address(zh?'en':'zh')
+}
+function freeze(side) {
+  if(!ready || working)return
+  if(!dual)return {data:state.touch,time:elapsed(state.ms)}
+  cursor=state.time
+  setPlaying(false)
+  return {data:state.hands[side],time:state.time.toFixed(2)+' s'}
+}
+
+function setPlaying(on) {
+  playing=on
+  $('play').textContent=on?t('暂停','Pause'):t('播放','Play')
+  cancelAnimationFrame(animation)
+  if(dual){
+    if(ready)$('export').disabled=!playing&&requested
+    updateLink()
+  }
+  if(on) {
+    if(cursor>=duration)cursor=0
+    lastTick=performance.now()
+    animation=requestAnimationFrame(animate)
+  }
+}
+function seek(time) {
+  cursor=time
+  if(requested||!ready||!dual)return
+  requested=true
+  if(!playing)$('export').disabled=true
+  worker.postMessage({type:'seek',time})
+}
+function animate(now) {
+  if(!playing)return
+  const dt=document.hidden?0:Math.min(.1,(now-lastTick)/1000)
+  lastTick=now
+  cursor=Math.min(duration,cursor+dt*Number($('rate').value))
+  if(!requested && (now-lastFrame>=1000/30 || cursor>=duration)) {
+    seek(cursor)
+    lastFrame=now
+  }
+  if(cursor>=duration){setPlaying(false);return}
+  animation=requestAnimationFrame(animate)
+}
+
+function address(language=lang) {
+  const uri=new URL('./',location.href)
+  uri.search=new URLSearchParams({lang:language,robot:$('robot').value,task:$('task').value,mode:$('mode').value})
+  if(dual && !playing)uri.searchParams.set('time',String(Number(cursor.toFixed(5))))
+  if(!dual && settings.mode==='touch')uri.searchParams.set('view',touchView?'touch':'curve')
+  return uri.href
+}
+
+function buildPanels() {
+  if(dual)buildProbes()
+  else buildControls()
+  if(sensors.length)addInspectors(sensors,palms,freeze,title=>{
+    dialog(title,'')
+    return $('content')
+  },t)
+  cameraButtons()
+}
+
+function switchLanguage(event) {
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!ready)return
+  event.preventDefault()
+  if(working){toast(t('动作结束后再切换语言。','Finish the movement before switching languages.'));return}
+  const linked=editor?.selected, draft=$('angles').value
+  const grip=$('gripValue').textContent.endsWith('%')?Number($('grip').value):null
+  params.set('view',touchView?'touch':'curve')
+  zh=!zh
+  settings.zh=zh
+  lang=t('zh','en')
+  translate()
+  document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
+  $('goal').textContent=goal(settings)
+  $('source').textContent=note(settings)
+  editor?.dispose()
+  sensors=[];palms=[]
+  buildPanels()
+  if(dual) {
+    $('play').textContent=playing?t('暂停','Pause'):t('播放','Play')
+  } else {
+    editor.selected=linked
+    editor.refreshSelection()
+    setGrip(grip)
+  }
+  update(state)
+  if(!dual)$('angles').value=draft
+  syncToolbar()
+  updateLink()
+}
+
+async function start(change) {
+  const idleRig=ready&&!working&&!dual&&settings
+  ready=false
+  setPlaying(false)
+  editor?.dispose()
+  studio?.dispose()
+  editor=studio=pending=state=result=null
+  historyLog=[];sensors=[];palms=[]
+  ready=working=requested=touchView=false
+  cursor=lastFrame=0
+  if($('task').value==='probes'&&$('robot').value==='sharpa') {
+    if(change==='robot')$('task').value='lift'
+    else $('robot').value='revo'
+  }
+  const model=$('robot').value
+  dual=$('task').value==='probes'
+  desk=!dual&&$('task').value!=='pose'
+  if(dual)$('mode').value='touch'
+  settings={robot:model==='sharpa'?'sharpa':'revo',variant:model==='mx'?'MX':'MT',
+    task:$('task').value,mode:$('mode').value,zh}
+  const reuse=idleRig&&!dual&&idleRig.robot===settings.robot&&
+    (idleRig.task==='insert')===(settings.task==='insert')
+  if(!reuse)worker?.terminate()
+  sessionId=crypto.randomUUID()
+  // Remove the previous episode's readouts before entering vision-only mode.
+  for(const key of ['liveSensors','leftSide','rightSide','forces'])$(key).replaceChildren()
+  for(const key of ['leftMap','rightMap','liveMap']) {
+    const map=$(key),canvas=map.querySelector('canvas')
+    canvas.replaceWith(document.createElement('canvas'))
+    map.querySelector('output').replaceChildren()
+  }
+  $('mapLabel').textContent=''
+  document.body.classList.toggle('pose',!desk&&!dual)
+  document.body.classList.toggle('probes',dual)
+  $('modeLabel').hidden=dual
+  $('goal').textContent=goal(settings)
+  $('steps').textContent=''
+  $('source').textContent=note(settings)
+  for(const id of ['leftSide','rightSide','playback','probeStatus'])$(id).hidden=!dual
+  for(const id of ['joints','workspace'])$(id).hidden=dual
+  $('motion').hidden=$('progress').hidden=!desk
+  $('distance').hidden=dual||desk
+  $('still').hidden=desk
+  $('mini').hidden=true
+  $('load').hidden=false
+  $('main').hidden=true
+  $('retry').hidden=true
+  $('load').querySelector('.spinner').hidden=false
+  $('load').querySelector('b').textContent=t('正在载入 ','Loading ')+handName(settings)
+  $('loadInfo').textContent='MuJoCo · WebAssembly'
+  syncToolbar()
+  document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
+  if(!reuse)worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'})
+  const activeWorker=worker
+  function failure(message) {
+    if(worker!==activeWorker)return
+    ready=false
+    setPlaying(false)
+    worker.terminate()
+    $('main').hidden=true
+    $('load').hidden=false
+    $('load').querySelector('.spinner').hidden=true
+    $('load').querySelector('b').textContent=t('仿真无法启动，请重试。','Could not start the simulation. Try again.')
+    $('loadInfo').textContent=message
+    $('retry').hidden=false
+    syncToolbar()
+  }
+  worker.onerror=e=>failure(e.message)
+  worker.onmessage=async({data})=>{
+    if(activeWorker!==worker)return
+    try {
+      if(data.type==='ready') {
+        details=data.details
+        const scene=studio=new Studio($('stage'),settings,details)
+        await scene.load()
+        if(activeWorker!==worker)return
+        buildPanels()
+        ready=true
+        $('main').hidden=false
+        $('load').hidden=true
+        studio.size()
+        update(data.state)
+        if(!dual)record({type:'reset'})
+        syncToolbar()
+        updateLink()
+        if(dual) {
+          const startTime=Math.min(duration,Math.max(0,Number(params.get('time'))||0))
+          if(startTime)seek(startTime)
+          setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches && !params.has('time'))
+        }
+      }
+      if(data.type==='frame') {
+        requested=false
+        if(dual && !playing && Math.abs(cursor-data.state.time)>1/480+.00001)seek(cursor)
+        else {
+          update(data.state)
+          if(dual&&!playing) {
+            $('export').disabled=false
+            cursor=state.time
+            updateLink()
+          }
+        }
+      }
+      if(data.type==='result') {
+        result=data.result
+        working=false
+        syncToolbar()
+        showResult()
+      }
+      if(data.type==='error') {
+        if(data.fatal)failure(data.error)
+        else {pending=null;working=false;syncToolbar();invalid(data.error)}
+      }
+    } catch(e) { console.error(e);failure(e.message) }
+  }
+  worker.postMessage({type:reuse?'reset':'start',...settings})
+}
+
+function dialog(title,text,options=[],editable=false) {
+  const d=$('dialog'),body=$('content')
+  $('title').textContent=title
+  body.textContent=''
+  if(editable) {
+    const area=document.createElement('textarea')
+    area.readOnly=true
+    area.value=text
+    area.setAttribute('aria-label','Prompt')
+    body.append(area)
+  } else body.textContent=text
+  $('actions').replaceChildren()
+  for(const [name,run] of options)makeButton(name,run,$('actions'),'primaryBtn')
+  if(!d.open)d.showModal()
+  if(editable)body.firstChild.select()
+}
+function showResult() {
+  dialog(result.score?t('任务成功 · 100 / 100','Goal met · 100 / 100'):
+    result.outcome==='dropped'?t('物体掉落 · 0 / 100','Object dropped · 0 / 100'):t('未达标 · 0 / 100','Goal missed · 0 / 100'),
+    [handName(settings)+' · '+$('task').selectedOptions[0].textContent,goal(settings),
+      $('steps').textContent+' · '+(desk?$('objectZ').textContent:t('指距 ','Span ')+format(state.distance)+' mm'),
+      t('成绩由本页练习规则判定。','Scored by the rules of this browser exercise.')].join('\n\n'),
+    [[t('再试一次','Try again'),()=>{$('dialog').close();start()}],[t('下载 JSON','Save JSON'),save]])
+}
+function showGuide() {
+  dialog(handName(settings),[goal(settings),...controlText(settings,details),note(settings)].join('\n\n'),
+    [[t('明白了','Got it'),()=>$('dialog').close()]])
+  const link=document.createElement('a')
+  link.href='credits.txt'
+  link.textContent=t('来源与许可','Credits')
+  $('actions').prepend(link)
+}
+function promptPreview() {
+  dialog('Skydive · '+handName(settings),promptText(settings,details),
+    [[t('复制 Prompt','Copy prompt'),copyPrompt]],true)
+}
+async function copyPrompt() {
+  try {
+    await navigator.clipboard.writeText(promptText(settings,details))
+    if($('dialog').open)$('dialog').close()
+    toast(t('已复制当前任务的 Prompt','Task prompt copied'))
+  } catch {
+    promptPreview()
+  }
+}
+function save() {
+  if(dual)freeze(0)
+  const meta={schema:'roboui.hands.v1',session_id:sessionId,simulator:'MuJoCo '+details.version,
+    robot_id:$('robot').value,hand:handName(settings),case_url:address(),task:settings.task,feedback:settings.mode,lang,
+    case_id:dual?null:[$('robot').value,settings.task,settings.mode].join('__'),
+    goal:goal(settings),description:note(settings),wrench_axes:['Fx_N','Fy_N','Fz_N','Tx_Nmm','Ty_Nmm','Tz_Nmm'],
+    digits:['thumb','index','middle','ring','little']}
+  if(settings.mode==='touch') {
+    meta.units={force:'N, fingertip normal load',axes:'local link wrench',p:'local contact point, m',
+      f:'local contact force, N',depth:'mm',peak:'N',speed:'mm/s'}
+    if(settings.robot==='revo') {
+      meta.optics='Estimated from contact overlap and an effective 5 N/mm spring with a 3 mm local load kernel. Display capped at 4 mm.'
+      Object.assign(meta.units,{pressure:'diffused, unitless',raw_pressure:'normalized sample before diffusion',
+        markers_xy_dx_dy_px:'estimated image-plane displacements in px at 1x, displayed at 4x',
+        depth_um:'estimated indentation in micrometers, row-major',xy:'open hand projection in mm'})
+      meta.regions=details.map
+    }
+  }
+  const channels=(sample,i)=>{
+    if(!sample)return
+    sensors[i].update(sample)
+    return {...sample,optical_estimate:sensors[i].estimates()}
+  }
+  if(dual)Object.assign(meta.units,{xyz:'world m',target:'world m',applied:'world N',loads:'probe normal N'})
+  const data=dual?
+    {...meta,kind:'sweep_sample',time_s:state.time,side_order:['left','right'],hands:state.hands.map(channels)}:
+    {...meta,kind:'attempt',result,joints:details.joints,limits_deg:details.ranges,actions:historyLog.slice(1),
+      initial:historyLog[0],final_touch:channels(state.touch,0)}
+  const json=JSON.stringify(data,(_,x)=>ArrayBuffer.isView(x)?Array.from(x):x,2)
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}))
+  a.download='RoboUI-'+$('robot').value+'-'+settings.task+'-'+sessionId.slice(0,8)+'.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+
+for (const name of ['task','robot','mode'])$(name).onchange=()=>{params.delete('time');params.delete('view');start(name)}
+for(const id of ['drawTab','touchTab'])$(id).onclick=()=>{
+  tab(id==='touchTab')
+  params.set('view',touchView?'touch':'curve')
+  updateLink()
+}
+$('grip').oninput=()=>setGrip(Number($('grip').value))
+$('grip').onchange=()=>send({type:'grip',percent:Number($('grip').value)})
+$('pause').onclick=$('still').onclick=()=>send({type:'wait'})
+$('seek').oninput=()=>{if(playing)setPlaying(false);seek(Number($('seek').value))}
+$('play').onclick=()=>playing?freeze(0):setPlaying(true)
+$('reset').onclick=$('retry').onclick=()=>{params.delete('time');params.set('view',touchView?'touch':'curve');start()}
+$('finish').onclick=()=>{
+  if(!ready||working||dual||result)return
+  working=true
+  syncToolbar()
+  worker.postMessage({type:'finish'})
+}
+$('lang').onclick=switchLanguage
+$('copy').onclick=copyPrompt
+$('preview').onclick=promptPreview
+$('dismiss').onclick=()=>$('dialog').close()
+$('goal').onclick=$('help').onclick=showGuide
+$('export').onclick=save
+start()

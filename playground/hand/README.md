@@ -1,0 +1,61 @@
+# RoboUI Hands
+
+[Try Revo 3 MT](https://roboagentlab.github.io/blog/roboui/hand/?robot=revo&task=gentle) · [Try Revo 3 MX](https://roboagentlab.github.io/blog/roboui/hand/?robot=mx&task=pose) · [Try Sharpa W01](https://roboagentlab.github.io/blog/roboui/hand/?robot=sharpa&task=insert) · [Test cases](https://roboagentlab.github.io/blog/roboui/hand/cases.csv)
+
+The browser runs MuJoCo in a Web Worker. Open the page in a recent desktop browser with WebGL, WebAssembly and DecompressionStream. No Python setup, GPU server, account or robot connection is required.
+
+Pick a hand, task and feedback mode. The **Copy prompt** button describes the current setup in the selected language for a screen-operating agent. The adjacent arrow previews it. An agent needs access to this browser tab. The page does not run a model or send the scene to a remote service.
+
+In **Joint curve**, drag across joints or use the per-joint sliders. The curve spans the individual limits of each joint. You can also paste the complete vector in degrees in the displayed order. Use **Hold** to advance simulation time without changing targets. Physics advances during each action and pauses between actions. Changing hand, task or feedback starts a fresh attempt. Switching tabs, camera or language keeps the attempt.
+
+## Scored exercises
+
+Each exercise has three hand configurations and two observation modes. The feedback setting controls which sensors the operator sees. The simulator, initial pose and referee stay fixed for each hand and task. MT and MX share one Revo 3 mechanism with different sensor layouts. Revo uses a three-axis wrist stage. Sharpa uses the D01-S right arm with inverse kinematics. The tabletop exercises start with an open hand around the object.
+
+| Task | Criterion |
+| --- | --- |
+| `pose` | Index and thumb pad centers stay 25–35 mm apart for 0.3 s with every hand joint below 0.05 rad/s in speed. |
+| `lift` | Hold the blue cup upright within 10° and at least 60 mm above the table for one second. The thumb and another finger must touch the cup, with no table or white cup support. Cup speed must stay below 12 mm/s. |
+| `gentle` | Meet the lift rule while keeping the normal load on each distal link at or below 6 N throughout the qualifying second. |
+| `nest` | Lift the blue cup, release it inside the upright white cup and let both settle for 0.5 s with less than 8 mm of lateral error. |
+| `insert` | Lift the peg, seat it on the socket floor and release. It must stay aligned within 0.9 mm laterally, 0.45 mm vertically and 1.6° of the socket axis for 0.5 s. |
+
+The [referee](../../web/blog/roboui/hand/contacts.js) samples every 5 ms at a 1 ms physics step. Any break resets the hold timer. These are RoboUI browser exercises. Cup and peg assets originate in [Real2Worlds2Real](https://github.com/real2worlds2real/real2worlds2real). Scores apply only to this implementation.
+
+**Finish** closes the attempt. Download the JSON before starting another. The `case_id` joins the bilingual CSV. Each export records the initial state, submitted actions, targets and measured angles, simulated times, hold progress and the verdict. Touch mode includes per-action normal loads, peaks, local wrenches and the final sensor snapshot. Vision-only exports omit the sensor channels. A case link starts the same configuration fresh.
+
+## Revo touch
+
+[Ten probes](https://roboagentlab.github.io/blog/roboui/hand/?robot=revo&task=probes) is a separate, unscored 41 s demonstration. Each hand has five 4 mm radius spheres following [RevoSim](https://github.com/BrainCoTech/RevoSim) routes. An independent MuJoCo solve per side drives each sphere with a damped spring at 240 Hz. Both use the [BrainCo right-hand geometry](https://github.com/BrainCoTech/brainco-description) with reflection for the left side and side-specific sample IDs and paths. The hand stays open during a sweep. Select a phase, scrub time, pause or change speed. The paused URL links to the selected instant.
+
+Compare [the tips at 2.93 s](https://roboagentlab.github.io/blog/roboui/hand/?robot=revo&task=probes&time=2.93) with [the palms at 32.6 s](https://roboagentlab.github.io/blog/roboui/hand/?robot=revo&task=probes&time=32.6). Select a fingertip row to enlarge it. Select the map to inspect individual samples and regional maxima. Download JSON to capture the displayed instant. Its `hands` array follows left, right order.
+
+- MT has 519 samples per hand and MX has 387. These counts describe sampling locations. Pressure is a unitless overlap estimate, with tangent-plane spreading within each region. The open-hand projection preserves point identity when the hand closes.
+- Contact load and six-axis wrenches come from MuJoCo contacts. Force uses N and torque uses N·mm around the distal link origin in the link frame. A palm press can activate the array with zero fingertip load.
+- The optical RGB view, 10 × 10 marker displacements and indentation image are browser estimates based on contact geometry and local loads. The display magnifies marker motion fourfold. The estimate is capped at 4 mm. It has no hardware calibration. MuJoCo and the browser optical model can give different results from Isaac Sim and the upstream renderer.
+- Sharpa uses the W01 MuJoCo contact arrays, peak slip speed and local wrenches. [Credits and notices](../../web/blog/roboui/hand/credits.txt) include upstream revisions and asset changes.
+
+## Verification and rebuilding
+
+From the site root with the site's normal build dependencies installed, run
+
+```sh
+python scripts/build.py
+node playground/hand/check.mjs
+python -m http.server 8000 --directory _build/site --bind 127.0.0.1
+```
+
+Visit [the local hand page](http://127.0.0.1:8000/blog/roboui/hand/). The build copies shared Three.js, validates media hashes and generates the hand CSV. The Node check uses the shipped WASM module and deterministic action sequences. It covers successful and idle submissions, excessive force and empty grasps, observation parity, both sweep layouts, seeking and bilingual prompts. This measures simulator behavior. Model evaluation requires separate runs through visible controls.
+
+The prebuilt browser assets are committed. To regenerate just the robot and object packs in a fresh directory, use Python 3.11, Git and Git LFS. Keep the original packs until the generated versions have been reviewed.
+
+```sh
+cache="$(mktemp -d)"
+python3.11 -m venv "$cache/py"
+. "$cache/py/bin/activate"
+python -m pip install mujoco==3.17.0 numpy==2.4.6 Pillow==13.0.0 usd-core==26.11 trimesh==5.2.5 scipy==1.17.1 fast-simplification==0.2.0
+python playground/hand/sources.py "$cache"
+ASSETS="$cache/assets-v2" BRAIN="$cache/brainco-description" REVO="$cache/RevoSim" OUT="$cache/packed" python playground/hand/pack.py
+```
+
+For the runtime, use the unmodified `mujoco.js` and `gzip -n -9 -c mujoco.wasm` from `@mujoco/mujoco@3.17.0`. Compare output files to [hashes.json](hashes.json). Mesh simplification, image codecs and compression can vary across systems. Review any changes, update the corresponding digests and notices, then repeat the build and physics checks.

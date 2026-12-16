@@ -1,0 +1,106 @@
+const goals={
+  pose:[
+    '食指与拇指指腹中心距保持在 25–35 mm，静止 0.3 秒。',
+    'Set the index–thumb distance to 25–35 mm and hold still for 0.3 s.'
+  ],
+  lift:[
+    '用拇指和另一根手指竖直提起蓝杯至少 60 mm，稳定保持 1 秒。',
+    'Lift the blue cup at least 60 mm with the thumb and another finger. Hold it upright and steady for 1 s.'
+  ],
+  gentle:[
+    '竖直提起蓝杯至少 60 mm，稳定保持 1 秒。保持期间每个指尖受力不超过 6 N。',
+    'Lift the blue cup at least 60 mm. Hold upright for 1 s with at most 6 N per fingertip during the hold.'
+  ],
+  nest:[
+    '先提起蓝杯至少 60 mm，再套入白杯，松手后静置 0.5 秒。',
+    'Lift the blue cup at least 60 mm, nest it inside the white cup, release and let it settle for 0.5 s.'
+  ],
+  insert:[
+    '提起圆销至少 60 mm，竖直插到孔底，松手后稳定 0.5 秒。',
+    'Raise the peg by at least 60 mm, seat it upright at the bottom of the socket, release and let it settle for 0.5 s.'
+  ],
+  probes:[
+    '双手各 5 个半径 4 mm 的探针沿指尖、指节、指侧和手掌往返扫过。',
+    'Five probes per hand, each with a 4 mm radius, sweep the tips, finger pads, sides and palms.'
+  ]
+}
+
+export const phaseNames={
+  tip:['指尖','Tips'],pip:['中节','Middle'],mcp:['近节','Proximal'],
+  pip_side_A:['中节 A 侧','Side A'],pip_side_B:['中节 B 侧','Side B'],
+  mcp_side:['近节侧','Prox. side'],palm:['手掌','Palm'],release:['抬起','Release']
+}
+
+export function goal({task,zh}) {
+  return goals[task][zh?0:1]
+}
+
+export function handName({robot,variant}) {
+  return robot==='revo'?'Revo 3 '+variant:'Sharpa D01-S · W01'
+}
+
+export function note({robot,mode,zh,variant,task}) {
+  if(mode==='vision') return zh?'仅显示视觉反馈，评分条件保持一致。':'Vision only. Scoring rules are unchanged.'
+  if(robot==='sharpa')return zh?'MuJoCo 指尖触觉阵列与接触力，速度取接触区域的峰值。':'MuJoCo fingertip arrays and contact wrenches. Slip is the peak speed on the contact patch.'
+  const n=variant==='MT'?519:387
+  const scope=task==='probes'
+    ?zh?'左手使用镜像模型和独立的左手路径。':'The left hand uses mirrored geometry and its own paths.'
+    :''
+  return zh?'RevoSim 每手 '+n+' 个采样点。力与力矩由 MuJoCo 求解，光学、压深、位移和阵列响应为估算。'+scope:
+    'RevoSim · '+n+' samples per hand. MuJoCo contact wrenches. RGB, indentation, marker motion and array response are estimates. '+scope
+}
+
+export function controlText(settings,details) {
+  const {task,mode,zh}=settings
+  const t=(a,b)=>zh?a:b
+  if(task==='probes') return [
+    t('暂停后可拖动时间轴，或点选指尖、指节、指侧和手掌。左、右面板分别对应左手和右手。可拖动视角，滚轮缩放。',
+      'Pause to scrub or jump to a region. The two side panels correspond to the left and right hands. Drag to orbit and scroll to zoom.'),
+    t('每排显示同一指尖的估算光学图、放大 4 倍的标记点位移、压深和六轴力。接触数按实际承受法向力的探针计算。手掌受压时，指尖读数可以为零。',
+      'Each row shows the estimated optical image, marker motion at 4×, indentation and contact wrench of one fingertip. Only force-bearing probes count. Palm contact can leave every fingertip unloaded.'),
+    t('点指尖放大四组信号，点掌面图查看每个点的编号和扩散前后响应。张手投影按 0 到 1 着色。JSON 保留当前帧两手全部读数。',
+      'Select a fingertip to enlarge its four channels or a map to inspect sample IDs and responses before and after diffusion. Color spans 0 to 1. JSON saves the selected frame for both hands.')
+  ]
+  const pose=task==='pose'
+  const message=[
+    t('拖动三维画面转动视角，滚轮缩放。每次操作后等待「就绪」。仿真按动作推进，等待推理时保持当前状态。点「保持 0.5 s」让时间继续推进。',
+      'Drag the 3D view to orbit and scroll to zoom. Wait for Ready after each action. Physics advances on commands and freezes between them. Use Hold 0.5 s to advance time.'),
+    t('在手型曲线上横向画一笔，松手同步执行，Esc 取消。每列独立映射到对应关节限位。实心点为目标，空心点表示实测角度或画线前的目标。可用下方滑块、角度框或 ±5° 联动勾选的关节。',
+      'Draw horizontally across the joint curve and release to apply. Esc cancels. Each column spans that joint’s limits. Solid dots are targets. Hollow dots show measured angles or the previous targets during a stroke. Edit one angle with a slider or number box. The ±5° controls affect checked joints.'),
+    t('切换到「手型曲线」后，整组输入以度为单位。依次填写食指、中指、无名指、小指、拇指，每指从 J0 开始，合计 '+details.joints.length+' 项。用空格或逗号分隔，点「同步执行」。',
+      'In Joint curve, All joints takes '+details.joints.length+' angles in degrees. Enter index, middle, ring, little, then thumb, starting each at J0. Separate with spaces or commas and choose Apply.')
+  ]
+  if(!pose) message.unshift(t(
+    '手腕沿桌面坐标点动，先选步长再点方向。俯视时 +X 向右、+Y 向上，+Z 抬起。高度和目标偏差以毫米显示。偏差为物体中心减去目标中心。抓握比例控制手型，0% 回到初始手型，100% 收紧。',
+    'Choose a step size and jog the wrist in table coordinates. In the top view +X is right, +Y is up, +Z lifts. Height and offsets are in mm. Offsets equal object minus destination. Grip controls finger targets from the starting shape at 0% to the tightest at 100%.'))
+  if(mode==='touch'&&settings.robot==='revo')message.push(t(
+    '点掌面图查看原始编号和局部响应。指尖压深按接触重叠和局部弹簧估算，图像上限 4 mm。阵列颜色反映归一化响应。',
+    'Select the hand map for sample IDs and regional readings. Estimated indentation uses contact overlap and local spring compression, displayed up to 4 mm. Color denotes normalized response.'))
+  if(mode==='touch')message.push(t(
+    '触觉页显示每指法向力和指节局部坐标中的三轴力与力矩。力的单位是 N，力矩是 N·mm。点指尖可放大查看。离散采样点可能漏掉窄接触，请同时看指尖力。',
+    'Touch displays normal load and three force and three torque components per fingertip in link coordinates. Forces are in N, torques in N·mm. Select any fingertip for a close-up. Discrete samples can miss narrow contacts. Check the load as well.'))
+  return message
+}
+
+export function promptText(settings,details) {
+  const {task,zh,mode}=settings
+  const t=(a,b)=>zh?a:b
+  const header=handName(settings)+' · '+(task==='probes'?t('双手十探针','Ten probes'):mode==='touch'?t('视觉 + 触觉','Vision + touch'):t('仅视觉','Vision only'))
+  if(task==='probes')return [header,t('请仅用当前网页的可见控件，分别观察指尖与掌面按压。暂停并记录两次观察的时刻、接触探针数、左右手采样响应和指尖受力差异。此演示不计分。',
+    'Use the visible page controls to compare a fingertip press and a palm press. Pause at each, report the time, contact count, sample responses on both hands and the difference in fingertip forces. This demo is unscored.'),...controlText(settings,details),note(settings)].join('\n\n')
+  const sizes=settings.robot==='sharpa'?[4,4,4,5,5]:[4,4,4,4,5]
+  let offset=0
+  const limits=sizes.map((n,i)=>{
+    const group=(zh?['食指','中指','无名指','小指','拇指']:['Index','Middle','Ring','Little','Thumb'])[i]
+    const line=details.ranges.slice(offset,offset+n).map(([lo,hi],k)=>'J'+k+' ['+Math.ceil(lo)+', '+Math.floor(hi)+']').join('  ')
+    offset+=n
+    return group+'  '+line
+  })
+  return [header,goal(settings),
+    t('请以 Skydive 操作当前标签页的仿真。只看截图，只用可见鼠标、键盘控件。保持当前任务、本体和反馈模式，禁止重置、调用代码、读取页面内部状态或使用开发者工具。',
+      'As Skydive, use only screenshots and visible mouse and keyboard controls in this tab. Keep the current task, hand and feedback mode. Do not reset, run code, read internal state or use developer tools.'),
+    ...controlText(settings,details),t('整度输入范围','Whole-degree limits')+'\n'+limits.join('\n'),
+    t('每次动作后观察结果再调整。达到目标后点击「结束并验收」，只报告页面给出的得分、动作数和最终状态。若无法完成，请如实说明。',
+      'Observe the result after each action and adjust. When the goal is met, click Finish. Report the displayed score, action count and final status. If you cannot complete the task, say so.')
+  ].join('\n\n')
+}

@@ -4,6 +4,8 @@
 
 One robot workcell runs in the visitor's browser. It uses the WebAssembly build of MuJoCo and two Panda arms from [robo-panda](https://github.com/vegetabledogzy/robo-panda). Its practice catalog, standard initial layouts and scoring rules stay together. Benchmarks that inspired a task have their own evaluation protocols. Use the exported scores for this browser workcell only.
 
+[**RoboUI Hands**](https://roboagentlab.github.io/blog/roboui/hand/) adds Revo 3 MT, Revo 3 MX and Sharpa W01. Its [task definitions, sensor assumptions and reproduction steps](hand/README.md) cover 30 hand cases and a separate ten-probe demonstration. These have their own [CSV](https://roboagentlab.github.io/blog/roboui/hand/cases.csv) and scoring rules.
+
 ## Build
 
 Use the [repository build](../README.md#local-preview) first. For changes confined to this playground, run the following from the repository root.

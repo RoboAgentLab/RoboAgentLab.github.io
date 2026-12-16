@@ -39,6 +39,7 @@
       <p><span class="en">Give the same two arms a different set of controls. How does a screen agent learn to pick up a block?</span><span class="cn" lang="zh-CN">用同一对机械臂，换一套操作界面。只看屏幕的智能体会怎样抓起方块？</span></p>
       <div class="actions">
         <a href="roboui/play/?task=lift&amp;ui=rp-xyz" class="action primary" data-local><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3.3C4 2.3 5 1.8 5.9 2.4L17 9.1c.8.5.8 1.3 0 1.8L5.9 17.6c-.9.6-1.9.1-1.9-.9z"/></svg><span class="en">Open playground</span><span class="cn" lang="zh-CN">打开仿真</span></a>
+        <a href="roboui/hand/?robot=revo&amp;task=lift" class="read" data-local><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 12V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-12 5l-4-6a1.7 1.7 0 0 1 2.6-2l2 2.1"/></svg><span class="en">RoboUI Hands</span><span class="cn" lang="zh-CN">灵巧手</span></a>
         <a href="roboui/" class="read" data-local><span class="en">Read the post</span><span class="cn" lang="zh-CN">阅读文章</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
       </div>
     </div>
@@ -81,6 +82,26 @@
       <a href="roboui/play/?task=lift&amp;ui=touch" data-local>
         <div class="thumb"><img width="1198" height="692" src="roboui/touch.png?v=3" loading="lazy" alt="Skydive Touch"></div>
         <h3>Skydive Touch<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></h3><p><span class="en">Adjust the grip with contact feedback.</span><span class="cn" lang="zh-CN">查看两指的接触反馈，调整抓取。</span></p>
+      </a>
+    </div>
+  </section>
+  <section class="suggestions" id="hands" aria-labelledby="hands-heading">
+    <h2 id="hands-heading"><span class="en">What can a hand feel?</span><span class="cn" lang="zh-CN">一只手能感知什么？</span></h2>
+    <div class="samples">
+      <a href="roboui/hand/?robot=revo&amp;task=pose" data-local>
+        <div class="thumb"><img width="1198" height="692" src="roboui/hand/curve.png" loading="lazy" alt="Revo 3 MT"></div>
+        <h3>Revo 3 MT<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></h3>
+        <p><span class="en">Draw a curve to set 21 joint angles. Bring the thumb and index finger together.</span><span class="cn" lang="zh-CN">画一条曲线调整 21 个关节，让食指与拇指靠拢。</span></p>
+      </a>
+      <a href="roboui/hand/?robot=revo&amp;task=probes" data-local>
+        <div class="thumb"><img width="1198" height="692" src="roboui/hand/probes.png" loading="lazy" alt="Revo 3 MT / MX"></div>
+        <h3>Revo 3 MT / MX<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></h3>
+        <p><span class="en">Follow ten probes across both palms. Compare fingertip forces with the contact maps.</span><span class="cn" lang="zh-CN">沿双手追踪十个探针，对照指尖受力和掌面响应。</span></p>
+      </a>
+      <a href="roboui/hand/?robot=sharpa&amp;task=gentle" data-local>
+        <div class="thumb"><img width="1198" height="692" src="roboui/hand/cup.png" loading="lazy" alt="Sharpa W01"></div>
+        <h3>Sharpa W01<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></h3>
+        <p><span class="en">Lift a cup with a five-finger hand and keep the load below 6 N per fingertip.</span><span class="cn" lang="zh-CN">用五指提杯，让每个指尖的受力都不超过 6 N。</span></p>
       </a>
     </div>
   </section>

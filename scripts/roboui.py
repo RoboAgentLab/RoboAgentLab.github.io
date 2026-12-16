@@ -37,6 +37,31 @@ FAMILIES = {
 PLAY_URL = "https://roboagentlab.github.io/blog/roboui/play/"
 
 
+HAND_URL = "https://roboagentlab.github.io/blog/roboui/hand/"
+HANDS = {"revo": "Revo 3 MT", "mx": "Revo 3 MX", "sharpa": "Sharpa W01"}
+EXERCISES = ("pose", "lift", "gentle", "nest", "insert")
+FEEDBACK = ("touch", "vision")
+
+
+def build_hands(source, target):
+    """Keep the hand exercises separate from the Panda test matrix."""
+    media = target / "media"
+    shutil.copyfile(source / "vendor/skydive/three.min.js", media / "three.min.js")
+    pins = json.loads((source / "hand/hashes.json").read_text())
+    for name, expected in pins.items():
+        if hashlib.sha256((media / name).read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Unexpected hand simulation asset {name}")
+    with (target / "cases.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(("case_id", "robot_id", "robot", "task_id", "feedback", "url", "url_zh"))
+        for robot, label in HANDS.items():
+            for task in EXERCISES:
+                for mode in FEEDBACK:
+                    link = HAND_URL + "?" + urlencode({"robot": robot, "task": task, "mode": mode})
+                    writer.writerow((f"{robot}__{task}__{mode}", robot, label, task, mode,
+                                     link + "&lang=en", link + "&lang=zh"))
+
+
 def selection(items, default):
     groups = {}
     for row in items:
@@ -110,6 +135,7 @@ def assemble(root: Path, out: Path):
     target = out / "blog/roboui/play"
     # Copy the unexpanded HTML on each invocation, including standalone rebuilds.
     shutil.copytree(root / "web/blog", out / "blog", dirs_exist_ok=True)
+    build_hands(source, target.parent / "hand")
     layout = target / "panels"
     layout.mkdir(parents=True, exist_ok=True)
 

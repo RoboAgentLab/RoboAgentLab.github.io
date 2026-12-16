@@ -1,0 +1,17 @@
+{
+  "blue.webp": "f572990520ba70b68e4b6e2e7ad749fadddedea56b22847596f0540f922b893e",
+  "hole_block.webp": "ba22e103026e65c16b65cc3c0d34d5be18d231c95a304652df30beedb901071d",
+  "mujoco.js": "b4012b5ca6a8910bc4118321d57a335c04d9ae05b7bec2c08db2ee0fa1c83186",
+  "mujoco.wasm.gz": "26865456f73de5877537cace074ae7b6f89e78c28746b4c7667b9a259811da58",
+  "objects.json.gz": "7dca9ddeba15a8c65ce45c5a5abd52488561b2dc088be5e22b77e660bf3d0738",
+  "peg.webp": "39662267894b1049bb4b147b951e9002169a858edc685143aa39dec1510cb2dd",
+  "revo-cups.json.gz": "b94262691bd595abac3c8a495e5626392be296dfd4db6ce27aeb2729e6713d8f",
+  "revo-layout.json.gz": "f637b5bec9397af507475bf45f7a336883a5d7010ce621efd68d74347dead070",
+  "revo-meshes.json.gz": "51f23e3f86b1838f50fa2c6f743dc92391ee23e5da7bf6b5d366a6d940619172",
+  "revo-peg.json.gz": "10f09b174829374c581dbadc3dcdb00f4753c51761c0cbbe5fdafed04c913564",
+  "revo-probes.json.gz": "9e0794c02b3a554e8f6b4ddf174f533b24964f713b76b21fbad22ea782055a8e",
+  "sharpa-cups.json.gz": "03bfff32a5404eb778636fab458c774b0c81b3dcbe92d1c57644ff564b162a55",
+  "sharpa-meshes.json.gz": "a12bc7158397bb7a03825001058dc25a155cd370425231fbeca0ce09700d3a79",
+  "sharpa-peg.json.gz": "55c41393cc1a3cf3f5cfe950ac457f2fef1148fbd71b1863f150a6f7c7d8e63b",
+  "white.webp": "07408f5872267fca0b247fae2e319dc5b5aa86f7742b8f5a8db062b0c5d0ffaa"
+}

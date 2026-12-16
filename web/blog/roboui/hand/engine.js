@@ -1,0 +1,195 @@
+import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
+import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js'
+
+const homeRotation = [[0,1,0],[0,0,1],[1,0,0]]
+const finite = Number.isFinite
+const rounded = x => Math.round(x*1e4)/1e4
+
+function compile(mj, cfg) {
+  if (mj.mj_versionString()!==cfg.version) throw Error('MuJoCo version mismatch')
+  const spec=mj.parseXMLString(cfg.xml)
+  try {
+    for (const name of cfg.sdf) {
+      const el=mj.mjs_findElement(spec,mj.mjtObj.mjOBJ_MESH,name)
+      const mesh=mj.mjs_asMesh(el)
+      mesh.needsdf=true
+      mesh.delete()
+      el.delete()
+    }
+    const m=mj.mj_compile(spec)
+    if(m.nu!==cfg.kp.length || m.nbody!==cfg.bodies.length || m.nq!==m.nu+14 ||
+       m.nsensor!==(cfg.robot==='revo'?0:5)) throw Error('Robot model mismatch')
+    m.dof_armature.set(cfg.inertia)
+    m.dof_damping.set(cfg.damping)
+    return m
+  } finally { spec.delete() }
+}
+
+export class Rig {
+  constructor(mj,cfg,layout) {
+    this.mj=mj
+    this.cfg=cfg
+    this.revo=cfg.robot==='revo'
+    this.m=compile(mj,cfg)
+    const m=this.m
+    this.d=new mj.MjData(m)
+    this.contact=new Contacts(mj,m,cfg)
+    this.ranges=cfg.order.map(id=>cfg.ranges[id].map(v=>Math.round(v/RAD*100)/100))
+    if(!this.revo) {
+      this.scratch=new mj.MjData(m)
+      this.jac=[new mj.DoubleBuffer(3*m.nv),new mj.DoubleBuffer(3*m.nv)]
+    } else {
+      this.layout=layout
+    }
+  }
+  dispose() {
+    this.jac?.forEach(buf=>buf.delete())
+    this.scratch?.delete()
+    this.contact.wrench.delete()
+    this.d.delete()
+    this.m.delete()
+  }
+  reset(task, mode='touch', variant='MT') {
+    if (!['pose','lift','gentle','nest','insert'].includes(task) ||
+        this.cfg.pin!==(task==='insert') || !['vision','touch'].includes(mode) ||
+        !['MT','MX'].includes(variant)) throw Error('settings')
+    const {mj,m,d,cfg}=this
+    this.task=task
+    this.mode=mode
+    this.variant=variant
+    this.score=new Score(task)
+    this.steps=this.ms=0
+    this.busy=this.closed=false
+    this.offset=[0,0,0]
+    if(this.revo) {
+      this.regions=this.layout[variant].right.regions.map(r=>({...r,bodyId:cfg.bodies.indexOf(r.body)}))
+      this.diffuse=mode==='touch'?buildDiffusion(this.regions):null
+      if(this.regions.some(r=>r.bodyId<0)) throw Error('Revo tactile link mismatch')
+    }
+    mj.mj_resetData(m,d)
+    d.qpos.set(task==='pose'?cfg.pose:cfg.start)
+    this.target=Array.from(d.qpos.subarray(0,m.nu))
+    mj.mj_forward(m,d)
+    for(let s=0;s<150;s++) this.step(this.target,this.target,1)
+    mj.mj_forward(m,d)
+    this.contact.peak.fill(0)
+    this.contact.read(d)
+    // Initial telemetry is a sample at t=0. It must not advance a hold timer.
+    this.score.update(cfg,d,this.contact)
+    this.score.held=0
+    return this.frame()
+  }
+  ik(target) {
+    const {m,mj,cfg,scratch:d}=this, bid=cfg.palm
+    let q=this.target.slice(5,12)
+    for (let it=0;it<42;it++) {
+      d.qpos.set(q,5)
+      mj.mj_kinematics(m,d)
+      mj.mj_comPos(m,d)
+      const delta=sub(target,pos(d,bid)), R=mat(d,bid)
+      let omega=[0,0,0]
+      for(let j=0;j<3;j++) omega=add(omega,scale(cross([R[j],R[j+3],R[j+6]],homeRotation[j]),.5))
+      if(length(delta)<2e-5 && length(omega)<2e-4) return q
+      mj.mj_jacBody(m,d,...this.jac,bid)
+      const J=this.jac.flatMap(buf=>{
+        const a=buf.GetView()
+        return [0,1,2].map(r=>Array.from(a.subarray(r*m.nv+5,r*m.nv+12)))
+      })
+      const dq=leastSquares(J,[...delta,...omega])
+      const k=Math.max(1,Math.max(...dq.map(Math.abs))/.13)
+      q=q.map((x,i)=>clip(x+dq[i]/k,cfg.ranges[i+5][0]+.015,cfg.ranges[i+5][1]-.015))
+    }
+    throw Error('reach')
+  }
+  plan(action) {
+    if(this.busy || this.closed || this.score.outcome!=='running') throw Error('closed')
+    const {cfg,ranges}=this
+    let steps=450, pause=150, offset=this.offset, goal=this.target.slice()
+    if(action.type==='angles') {
+      const v=action.deg
+      if(!Array.isArray(v) || v.length!==ranges.length) throw Error('vector')
+      cfg.order.forEach((id,i)=>{
+        const [lo,hi]=ranges[i]
+        if(!finite(v[i]) || v[i]<lo-1e-6 || v[i]>hi+1e-6) throw Error('range')
+        goal[id]=clip(v[i]*RAD,...cfg.ranges[id])
+      })
+    } else if(action.type==='grip' && this.task!=='pose') {
+      const p=action.percent
+      if(!finite(p)||p<0||p>100) throw Error('range')
+      const k=p<=50?0:p<=80?1:2
+      const stops=[0,50,80,100]
+      const g=mix(cfg.grasps[k],cfg.grasps[k+1],(p-stops[k])/(stops[k+1]-stops[k]))
+      for(let i=0;i<g.length;i++) goal[i+(this.revo?3:12)]=g[i]
+    } else if(action.type==='move' && this.task!=='pose') {
+      const mm=action.mm
+      if(!Array.isArray(mm) || mm.length!==3 || !mm.every(finite) || !(length(mm)>0 && length(mm)<=40)) throw Error('range')
+      if(length(mm)>20) { steps=350; pause=150 }
+      else { steps=225; pause=125 }
+      offset=add(this.offset,mm)
+      const point=add(cfg.mount,scale(offset,.001))
+      if(point.some((x,i)=>x<[.284,-.313,.773][i] || x>[.585,.178,1.024][i])) throw Error('reach')
+      if(this.revo) goal.splice(0,3,...scale(offset,.001))
+      else goal.splice(5,7,...this.ik(point))
+    } else if(action.type==='wait') {
+      steps=500; pause=0
+    } else throw Error('action')
+    this.busy=true
+    this.action=action
+    this.prev=this.target
+    this.target=goal
+    this.offset=offset
+    this.motion=steps
+    this.duration=steps+pause
+    this.tick=0
+    this.contact.peak.fill(0)
+  }
+  step(start,end,t) {
+    const {cfg,d,mj,m}=this
+    const ctrl=d.ctrl,bias=d.qfrc_bias,q=d.qpos,kp=cfg.kp
+    for(let k=0;k<kp.length;k++) ctrl[k]=bias[k]+kp[k]*(start[k]+(end[k]-start[k])*t-q[k])
+    mj.mj_step(m,d)
+  }
+  advance(count) {
+    if(!this.busy) throw Error('idle')
+    const stop=Math.min(this.duration,this.tick+count)
+    while(this.tick<stop) {
+      this.step(this.prev,this.target,smooth(Math.min(++this.tick/this.motion,1)))
+      if(++this.ms%5===0) {
+        this.mj.mj_forward(this.m,this.d)
+        if(Math.abs(1000*this.d.time-150-this.ms)>.05 || !this.d.qpos.every(finite)) throw Error('unstable')
+        this.contact.read(this.d)
+        this.score.update(this.cfg,this.d,this.contact)
+        if(this.score.outcome!=='running') break
+      }
+    }
+    if(this.tick===this.duration || this.score.outcome!=='running') {
+      this.busy=false
+      this.steps++
+    }
+  }
+  frame() {
+    const {d,cfg,score,contact:c}=this
+    const tip=centers(cfg,d), distance=1000*length(sub(tip[0],tip[1]))
+    const target=cfg.order.map((id,i)=>clip(rounded(this.target[id]/RAD),...this.ranges[i]))
+    const measured=cfg.order.map(id=>rounded(d.qpos[id]/RAD))
+    const state={
+      xpos:d.xpos.slice(),xmat:d.xmat.slice(),tip,distance,measured,target,
+      ms:this.ms,steps:this.steps,busy:this.busy,offset:this.offset,
+      score:{...score,achieved:score.achieved}
+    }
+    if (this.mode==='touch') {
+      state.touch={force:c.force.slice(),peak:c.peak.slice(),axes:c.axes}
+      if(this.revo) {
+        Object.assign(state.touch,this.diffuse(revoSamples(cfg,this.regions,d)))
+        state.touch.patches=c.patches
+      } else state.touch.fingers=c.sharpa(d)
+    }
+    return state
+  }
+  finish() {
+    if(this.busy || this.closed) throw Error('closed')
+    this.closed=true
+    return {score:this.score.achieved?100:0, outcome:this.score.achieved?'success':
+      this.score.outcome==='dropped'?'dropped':'incomplete'}
+  }
+}

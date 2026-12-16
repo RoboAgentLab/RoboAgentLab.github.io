@@ -46,6 +46,7 @@ const caseURL=(task=selected,method=ui,arm=hand,language=lang)=>{
 };
 function applyLocale(){
   document.documentElement.lang=tr('en','zh-CN');
+  $('hands').href='../hand/?robot=revo&task=lift&lang='+lang;
   if(zh){
     document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=el.dataset.zh);
     $('language').textContent='EN';$('back').href='../?lang=zh';
