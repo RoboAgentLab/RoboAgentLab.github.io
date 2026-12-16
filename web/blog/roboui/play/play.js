@@ -54,9 +54,21 @@ const caseURL=(task=selected,method=ui,arm=hand,language=lang)=>{
   href.search=new URLSearchParams({task,ui:method,...(single(task)?{}:{arm}),lang:language});
   return href.href;
 };
+// Carry over the interaction style, never the arm's pose, grasp or score.
+// Picking a target in Hands only previews a wrist position, even for skill panels.
+const wristByPanel={
+  'rp-xyz':'jog','rp-drag':'drag',sky:'jog',touch:'jog',
+  gumi:'keys',nebius:'keys',roboclock:'keys',bigym:'drag',
+  via:'gizmo',rss:'gizmo',yam:'gizmo',ui:'path',arc:'path',urai:'path',
+  tidy:'point',butler:'point',moss:'point',rpent:'pose',insp:'pose',strands:'sliders'
+};
+function linkHands(){
+  const wrist=wristByPanel[ui]||'jog';
+  $('hands').href='../hand/?'+new URLSearchParams({robot:'revo',task:'lift',wrist,mode:'touch',view:'both',lang});
+}
 function applyLocale(){
   document.documentElement.lang=tr('en','zh-CN');
-  $('hands').href='../hand/?robot=revo&task=lift&lang='+lang;
+  linkHands();
   if(zh){
     document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=el.dataset.zh);
     $('language').textContent='EN';$('back').href='../?lang=zh';
@@ -243,6 +255,7 @@ function change(kind,method=ui,task=selected,arm=hand){
   if(kind==='switch'&&method!==ui)historyOfPanels.push(method);
   if(kind!=='switch'){historyOfPanels=[method];attemptStart=method;startArm=arm;latest=null}
   ui=method;hand=arm;selected=task;
+  linkHands();
   closeDialog();cleanPanel();
   if(resetFrame){
     refreshTasks();boot();return;
