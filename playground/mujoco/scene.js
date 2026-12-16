@@ -1,0 +1,145 @@
+// Visuals follow MuJoCo's geom frames, not a separate animation. Keep the
+// original meshes, materials and textures. Goal outlines never collide and
+// are excluded from depth so a click always picks an actual surface.
+function drawWorld(T,sim){
+  const {m,d,cfg}=sim;
+  const family=cfg.family, isFetch=family==='fetch', isMW=family==='mw';
+  const table=isFetch?.4:0, slide=cfg.id.endsWith('-slide');
+  const center=isFetch?[slide?1.24:1.365,.79,.508]:isMW?[0,.677,.102]:[slide?.792:.63,-.012,.123];
+  // Look into cabinets, housings and receptacles from the open side.
+  const frontal=/^mw-(shelf|door|drawer|coffee|button|window|handle|peg-insert|pick-place-wall|push-wall|reach-wall|stick|soccer)/.test(cfg.id);
+  const home={yaw:isMW?(frontal?-42:12):slide?-52:15,pitch:isMW?-47:-40,
+    distance:isFetch?(slide?1.27:.93):isMW?1.04:.91};
+  const scene = new T.Scene();
+  scene.background=new T.Color(0xd6dfea);
+  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',alpha:false});
+  renderer.setSize(720,480,false);
+  renderer.outputEncoding=T.sRGBEncoding;
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=T.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate=false;
+  const ambient=new T.HemisphereLight(0xfffaf2,0xd6e2f4,.94);
+  ambient.position.set(0,0,1);scene.add(ambient);
+  const sun=new T.DirectionalLight(0xfff4e2,1.24);
+  sun.position.set(center[0]+1.2,center[1]-1.1,2.6);
+  sun.target.position.set(...center);
+  sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);
+  Object.assign(sun.shadow.camera,{left:-1.15,right:1.15,top:1.15,bottom:-1.15,near:.2,far:5});
+  sun.shadow.normalBias=.00055;sun.shadow.bias=-.00008;sun.shadow.radius=2;
+  scene.add(sun,sun.target);
+  const fill=new T.DirectionalLight(0xd5ebff,.52);
+  fill.position.set(-1,1,1);scene.add(fill);
+  const geometries=new Map(), materials=new Map(), textures=new Map(), parts=[];
+  function triangleMesh(k){
+    if(geometries.has(k))return geometries.get(k);
+    const a=m.mesh_vertadr[k], b=m.mesh_normaladr[k], i=m.mesh_faceadr[k]*3;
+    const count=m.mesh_facenum[k]*3, vertices=m.mesh_vert, faces=m.mesh_face;
+    const N=m.mesh_normal, nf=m.mesh_facenormal;
+    const pos=new Float32Array(count*3), normal=new Float32Array(count*3);
+    const uv=new Float32Array(count*2), tex=m.mesh_texcoord, tf=m.mesh_facetexcoord, t=m.mesh_texcoordadr[k];
+    for(let j=0;j<count;j++){
+      const v=(a+faces[i+j])*3,n=(b+nf[i+j])*3;
+      for(let l=0;l<3;l++){
+        pos[3*j+l]=vertices[v+l];normal[3*j+l]=N[n+l];
+      }
+      if(t>=0&&tf[i+j]>=0){
+        const p=(t+tf[i+j])*2;uv[2*j]=tex[p];uv[2*j+1]=tex[p+1];
+      }else{
+        uv[2*j]=.5+vertices[v]*2;uv[2*j+1]=.5+vertices[v+1]*2;
+      }
+    }
+    const mesh=new T.BufferGeometry();
+    mesh.setAttribute('position',new T.BufferAttribute(pos,3));
+    if(b>=0)mesh.setAttribute('normal',new T.BufferAttribute(normal,3));else mesh.computeVertexNormals();
+    mesh.setAttribute('uv',new T.BufferAttribute(uv,2));
+    geometries.set(k,mesh);
+    return mesh;
+  }
+  function geometry(i,type){
+    const [a,b,c]=read3(m.geom_size,i);
+    switch(type){
+      case 0:return new T.PlaneGeometry(10,10);
+      case 2:return new T.SphereGeometry(a,28,18);
+      case 3:return new T.CapsuleGeometry(a,2*b,8,24).rotateX(Math.PI/2);
+      case 4:return new T.SphereGeometry(1,24,16).scale(a,b,c);
+      case 5:return new T.CylinderGeometry(a,a,2*b,40).rotateX(Math.PI/2);
+      case 6:return new T.BoxGeometry(2*a,2*b,2*c);
+      case 7:return triangleMesh(m.geom_dataid[i]);
+      default:throw Error('Unsupported MuJoCo shape '+type);
+    }
+  }
+  function texture(id,material,type){
+    if(id<0)return null;
+    const key=material+'/'+type;
+    if(textures.has(key))return textures.get(key);
+    const w=m.tex_width[id],h=Math.min(m.tex_height[id],w*2),channels=m.tex_nchannel[id];
+    const data=m.tex_data, start=m.tex_adr[id], rgba=new Uint8Array(4*w*h);
+    for(let i=0;i<w*h;i++){
+      const j=start+channels*i;
+      rgba[4*i]=data[j];rgba[4*i+1]=data[j+1];rgba[4*i+2]=data[j+2];rgba[4*i+3]=255;
+    }
+    const tex=new T.DataTexture(rgba,w,h,T.RGBAFormat);
+    tex.encoding=T.sRGBEncoding;tex.wrapS=tex.wrapT=T.RepeatWrapping;
+    tex.generateMipmaps=true;tex.minFilter=T.LinearMipMapLinearFilter;tex.magFilter=T.LinearFilter;
+    const repeat=type===0?3:1;
+    tex.repeat.set(m.mat_texrepeat[2*material]*repeat,m.mat_texrepeat[2*material+1]*repeat);
+    tex.needsUpdate=true;textures.set(key,tex);
+    return tex;
+  }
+  for(let i=0;i<m.ngeom;i++){
+    // Native default group visibility. Avoid duplicate collision approximations.
+    if(m.geom_group[i]>2||m.body_mocapid[m.geom_bodyid[i]]>=0)continue;
+    const mat=m.geom_matid[i],type=m.geom_type[i];
+    const explicit=Array.from(m.geom_rgba.subarray(i*4,i*4+4));
+    const useMaterial=mat>=0&&explicit.every((c,j)=>c===(j===3?1:.5));
+    const rgba=useMaterial?Array.from(m.mat_rgba.subarray(mat*4,mat*4+4)):explicit;
+    if(rgba[3]<.01)continue;
+    const key=[mat,type,...rgba].join('/');
+    if(!materials.has(key)){
+      const numRoles=m.nmat?m.mat_texid.length/m.nmat:0;
+      const map=mat>=0?texture(m.mat_texid[numRoles*mat+1],mat,type):null;
+      const color=new T.Color().setRGB(...rgba.slice(0,3)).convertSRGBToLinear();
+      // Preserve contrast on Fetch's nearly white table and fingers.
+      if(isFetch&&type===6&&m.geom_size[i*3]>.15)color.multiplyScalar(.48);
+      else if(isFetch)color.multiplyScalar(.78);
+      if(map&&!useMaterial&&type!==0)color.lerp(new T.Color(0xffffff),.1);
+      const metallic=mat<0?.04:Math.max(.02,Math.min(.36,m.mat_specular[mat]*.44));
+      const shade=new T.MeshStandardMaterial({color,map,metalness:metallic,roughness:map?.78:.52,
+        transparent:rgba[3]<1,opacity:rgba[3],side:T.DoubleSide});
+      materials.set(key,shade);
+    }
+    const part=new T.Mesh(geometry(i,type),materials.get(key));
+    part.castShadow=type!==0;part.receiveShadow=true;part.matrixAutoUpdate=false;
+    parts.push([i,part]);scene.add(part);
+  }
+  const goal=new T.Group();
+  function highlight(geometry,opacity){
+    const mesh=new T.Mesh(geometry,new T.MeshBasicMaterial({color:0xf71d22,transparent:true,opacity,depthWrite:false}));
+    mesh.layers.set(1);goal.add(mesh);return mesh;
+  }
+  const [x,y,z]=cfg.target;
+  const radius=isMW?.017:.022;
+  // Some tests express the goal as a joint angle or an internal landmark.
+  // Their physical object (not an unrelated floating target) indicates the goal.
+  if(!/^(mw-(hammer|lever-pull|dial-turn|assembly|disassemble|faucet-|door-|handle-|button-|window-|coffee-button|drawer-|peg-|stick-|basketball))/.test(cfg.id)){
+    if(z-table>radius*2.2){
+      highlight(new T.SphereGeometry(radius,24,16),.75).position.set(x,y,z);
+      const halo=highlight(new T.TorusGeometry(radius,.00145,10,48),.93);
+      halo.position.set(x,y,z);halo.rotation.x=Math.PI/2;
+    }
+    highlight(new T.RingGeometry(.029,.035,54),.92).position.set(x,y,table+.0012);
+    if(z-table>radius*2.2)highlight(new T.CylinderGeometry(.0009,.0009,z-table,10).rotateX(Math.PI/2),.55).position.set(x,y,(z+table)/2);
+    scene.add(goal);
+  }
+  function sync(){
+    const p=d.geom_xpos,r=d.geom_xmat;
+    for(const [i,part] of parts){
+      const j=i*9,k=i*3;
+      part.matrix.set(r[j],r[j+1],r[j+2],p[k],r[j+3],r[j+4],r[j+5],p[k+1],
+        r[j+6],r[j+7],r[j+8],p[k+2],0,0,0,1);
+      part.matrixWorldNeedsUpdate=true;
+    }
+    renderer.shadowMap.needsUpdate=true;
+  }
+  return {renderer,scene,home,center,table,sync};
+}

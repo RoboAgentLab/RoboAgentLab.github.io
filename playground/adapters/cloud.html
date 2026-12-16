@@ -126,8 +126,8 @@
  }
  function boot({state,panel,side}){
   RAL.firstImage($('cam-agentview'),()=>window.ralCloudPainted&&tip?.firstChild?.textContent);
-  const f=state.frame,arc=panel==='arc',arms=Object.keys(f.arms),isDual=arms.length>1;
-  const cfg={...pose(RAL.arm),ui_z_offset:f.table,num_point:0,gripper_name:arc&&isDual?'yam':'franka',gripper_scale:arc?1:6.85,arms,
+  const f=state.frame,arc=panel==='arc',arms=Object.keys(f.arms);
+  const cfg={...pose(RAL.arm),ui_z_offset:f.table,num_point:0,gripper_name:arc?'yam':'franka',gripper_scale:arc?1:6.85,arms,
    wrist_arms:{left:'left',right:'right'},robot_bases:{left:[0,-1,0],right:[0,1,0]},home_poses:getPoses(f)};
   window.UI_CONFIG=cfg;
   window.BASE_PORT=8100;window.JSON_BASE='';window.MESH_BASE='';

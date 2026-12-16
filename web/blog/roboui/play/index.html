@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#132725">
-  <meta name="description" content="Control two simulated Panda arms in your browser. Try 20 robot interfaces on the same 48 manipulation tasks and copy a task-specific prompt for Skydive.">
+  <meta name="description" content="Operate Sawyer, Fetch or Franka arms with RoboUI in your browser. Choose a task, try different controls and copy a tailored Skydive prompt.">
   <meta property="og:image" content="https://roboagentlab.github.io/blog/roboui/sort.png">
   <link rel="icon" href="../../../assets/logo.png">
-  <link rel="stylesheet" href="play.css?v=3">
+  <link rel="stylesheet" href="play.css?v=4">
   <title>RoboUI Playground · RoboAgentLab</title>
-  <script type="module" src="play.js?v=7"></script>
+  <script type="module" src="play.js?v=8"></script>
 </head>
 <body>
 <header id="toolbar">
@@ -19,6 +19,7 @@
       <img src="../../../assets/logo.png" width="25" height="25" alt=""><strong>RoboUI</strong>
     </a>
     <div class="pickers">
+      <label class="suite"><span data-zh="环境">Suite</span><select id="suite" aria-label="Suite" disabled></select></label>
       <label><span data-zh="任务">Task</span><select id="task" aria-label="Task" disabled><option>Loading…</option></select></label>
       <label><span>RoboUI</span><select id="panel" aria-label="RoboUI" disabled></select></label>
       <label id="hand" hidden><span data-zh="操作臂">Arm</span><select id="side" aria-label="Arm" disabled>

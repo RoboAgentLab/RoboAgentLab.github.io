@@ -2,7 +2,7 @@
 
 [Open the simulator](https://roboagentlab.github.io/blog/roboui/play/) · [Read the article](https://roboagentlab.github.io/blog/roboui/) · [Test matrix](https://roboagentlab.github.io/blog/roboui/play/cases.csv)
 
-One robot workcell runs in the visitor's browser. It uses the WebAssembly build of MuJoCo and two Panda arms from [robo-panda](https://github.com/vegetabledogzy/robo-panda). Its practice catalog, standard initial layouts and scoring rules stay together. Benchmarks that inspired a task have their own evaluation protocols. Use the exported scores for this browser workcell only.
+The visitor's browser runs MuJoCo in WebAssembly. The two-arm [robo-panda](https://github.com/vegetabledogzy/robo-panda) workcell retains its 48 practice tasks, layouts and scoring rules. Single-arm workcells load upstream MuJoCo models, a reset snapshot and the goal predicate for a fixed scene. A trial scores the submitted state. Official benchmark evaluations have their own distributions, horizons and trial counts.
 
 [**RoboUI Hands**](https://roboagentlab.github.io/blog/roboui/hand/) adds Revo 3 MT, Revo 3 MX and Sharpa W01. Its [task definitions, sensor assumptions and reproduction steps](hand/README.md) cover 30 hand cases and a separate ten-probe demonstration. These have their own [CSV](https://roboagentlab.github.io/blog/roboui/hand/cases.csv) and scoring rules.
 
@@ -23,7 +23,7 @@ Open `/blog/roboui/play/?task=lift&ui=touch&arm=left&lang=en` in a desktop brows
 - `web/blog` contains the blog, the interactive article, and the playground shell. The shell loads one physics frame and at most one adapted control panel. It retains the physics frame while switching interfaces or active hands. A task change or a reset starts a fresh practice round.
 - `vendor/panda` contains the pinned upstream HTML with its compressed payload stored separately. The build reconstructs and hashes the original before it inserts the integration. The physics frame handles controller targets, cameras, the native clock and scoring. The host never writes a block pose or assigns a task score.
 - `layouts` and `adapters` contain browser versions of the controllers. They reuse or reconstruct upstream interfaces with simulation-specific capabilities. Some original controls, including hardware connection and training actions, are unavailable. A planar control, a two-hand queue and a grasping skill expose different capabilities. A listed combination is a test case, not evidence of task completion.
-- `engine.js` translates requests to arm targets. Camera feeds, depth, point clouds and contact displays derive from the running scene. The contact map is a visualization of simulated contacts. Named-object skills read object positions. Group those interfaces separately from screen-only positioning when evaluating agents.
+- `common.js` translates panel commands to arm targets. The two-arm driver is in `engine.js`. Single-arm controls and dynamics are in `mujoco/adapter.js` and `mujoco/physics.mjs`. Camera feeds, depth, point clouds and contact displays derive from the running scene. The contact map is a visualization of simulated contacts. Named-object skills read object positions. Group those interfaces separately from screen-only positioning when evaluating agents.
 - Both kinds of frame use sandboxed scripts and isolated message channels. Only the parent coordinates the panels. The build disables network connections inside each frame. No server process, robot hardware, model credentials or proprietary operator is bundled. To run an agent, use a separate session that can see and operate the simulator tab.
 - The browser stores a rolling history of up to 5,000 submitted attempts in local storage. My attempts shows the latest 100 and exports all retained submissions as JSON. Download a copy before clearing site data. The exported `case_id` joins the result to `cases.csv` using the starting task and interface. Each submission has a unique `attempt_id`. Check `panels` for switches during a trial. A URL opens a new attempt with the recorded task, starting interface, starting hand and language.
 
@@ -32,6 +32,21 @@ For **Lift the tray** with RobiButler, click the top of the selected arm's handl
 On **Lift the tray** and **Lift a block**, the exported `liftCheck` records the last 50 Hz sample used by the native referee. Height is in metres relative to the initial height, speed in metres per second and spin in radians per second. `handles` is a contact mask for the two left fingers (bits 0 and 1) and two right fingers (bits 2 and 3) at their assigned handles. `consecutive` counts continuous qualifying samples. The score and original reason come from the upstream judge.
 
 ## Maintaining the catalog
+
+### Single-arm scenes
+
+The manifests in `mujoco/packs/index.json` and `mujoco/goals.json` cover Meta-World v3, Gymnasium Robotics Fetch v4 and Panda MuJoCo Gym sparse v0. The parent verifies each download against SHA-256 and passes the engine, family assets and task data to the sandbox. Projects share the runtime. Each family stores shared models once. The browser receives no scripted policies, solution paths or Python.
+
+For a rebuild, use a separate Python 3.11 environment with MuJoCo 3.3.7, metaworld 3.0.0 and gymnasium-robotics 1.4.2. Put checkout `e9881d993234875ee1d55d717176bf7999bdb583` of [Panda MuJoCo Gym](https://github.com/zichunxx/panda_mujoco_gym) on PYTHONPATH. Run from the repository root with Node 22 or newer.
+
+```sh
+python scripts/export_roboui_mujoco.py --traces /tmp/roboui-traces
+node scripts/check_roboui_dynamics.mjs /tmp/roboui-traces
+```
+
+Python exports the post-reset MJCF dependencies and state at seed 42. The differential test replays actions from the upstream Meta-World policies and seven local control fixtures in `scripts/roboui_qa` through MuJoCo WASM. It compares the goal predicate on identical states and the final outcome of each trajectory. Small solver differences can change the first successful step. This test exercises physics and scoring. Test the visible controls separately and keep these checks separate from agent trials.
+
+### Two-arm scenes and controls
 
 Keep `tasks.json` aligned with the runtime task picker. The static launcher and CSV use these IDs. Add panel names, source repositories and bilingual instructions to `web/blog/roboui/play/controls.js`. Keep a source revision and file hashes in `sources.json`, and include the corresponding notices in [credits.txt](../web/blog/roboui/credits.txt). Upstream components retain their respective licenses.
 

@@ -1,5 +1,6 @@
 """Check a built Pages artifact without needing a model, GPU or server."""
 import csv
+import json
 import re
 from html.parser import HTMLParser
 from itertools import product
@@ -73,7 +74,12 @@ def check(site):
     check_hands(hand)
     assert index.pickers == article.pickers
     tasks, panels = index.pickers["task"], index.pickers["ui"]
-    assert (len(tasks), len(panels)) == (48, 20)
+    assert (len(tasks), len(panels)) == (105, 20)
+    catalog = json.loads((play / "catalog.js").read_text().removeprefix("export default ").strip().removesuffix(";"))
+    single = {t["id"] for t in catalog["tasks"] if "native" in t}
+    assert len(single) == 57 and {t["id"] for t in catalog["tasks"]} == tasks
+    for key in catalog["hashes"]:
+        assert (play / "worlds" / (key + ".pack")).is_file()
     for page in (index, article, app, hand):
         for link in page.links:
             url = urlsplit(link)
@@ -95,10 +101,10 @@ def check(site):
             if path == app.path and url.query:
                 params = parse_qs(url.query)
                 assert params["ui"][0] in panels and params["task"][0] in tasks, link
-    assert {"panel", "task", "copy", "inspect", "finish", "workspace", "back"} <= app.ids
+    assert {"panel", "task", "suite", "copy", "inspect", "finish", "workspace", "back"} <= app.ids
     for name in ("index.html", "library.html", "docs/index.html"):
         assert "blog/" in (site / name).read_text(encoding="utf-8"), name
-    frames = [play / "sim.html"] + [
+    frames = [play / "sim.html", play / "mujoco.html", play / "panels/gumi-arm.html"] + [
         play / "panels" / f"{p}.html" for p in panels if not p.startswith("rp-")
     ]
     for path in frames:
@@ -111,14 +117,15 @@ def check(site):
         assert "Content-Security-Policy" in html and "connect-src 'none'" in html, path
     with (play / "cases.csv").open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
-    expected = set(product(tasks, panels))
+    expected = {(t, p) for t, p in product(tasks, panels) if t not in single or not p.startswith("rp-")}
     assert len(rows) == len(expected)
     for row in rows:
         t, p = row["task_id"], row["interface_id"]
         expected.remove((t, p))
         assert row["case_id"] == f"{t}__{p}"
         for key, lang in (("url", "en"), ("url_zh", "zh")):
-            assert row[key] == f"{PLAY_URL}?task={t}&ui={p}&arm=left&lang={lang}"
+            arm = "" if t in single else "&arm=left"
+            assert row[key] == f"{PLAY_URL}?task={t}&ui={p}{arm}&lang={lang}"
     assert not expected
     print(f"Verified links, {len(frames)} sandboxed frames and {len(rows)} bilingual cases")
 

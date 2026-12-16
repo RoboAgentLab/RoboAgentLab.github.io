@@ -45,6 +45,14 @@
     });
   }
 
+  const chooser = $('select[name="task"]'), panel = $('select[name="ui"]');
+  function matchPanel(){
+    const single = /^(mw|fetch|franka)-/.test(chooser.value);
+    for(const opt of panel.options)if(opt.value.startsWith('rp-'))opt.disabled = opt.hidden = single;
+    if(single && panel.value.startsWith('rp-'))panel.value = 'sky';
+    panel.options[0].closest('optgroup').hidden = single;
+  }
+  chooser.addEventListener('change',matchPanel);matchPanel();
   const tabs = all("[data-view]");
   for (const tab of tabs) {
     tab.addEventListener("click", () => {

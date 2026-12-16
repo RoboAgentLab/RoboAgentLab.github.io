@@ -1,0 +1,195 @@
+// Inside the same opaque sandbox as the original two-arm controller. Pack
+// loading happens in the parent. Only the private MessagePort accepts inputs.
+const sides=['arm'],activeSide='arm',worldUp=[0,0,1],deg2rad=Math.PI/180,clamp=limit;
+let mj,T,sim,world,m,d,cfg,task,renderer,scene,defaultView,overview,fingerIds,vocabulary;
+let activePanel,sessionId=0,version=0,stats,openingTarget,finished,zh=false;
+const tr=(en,cn)=>zh?cn:en;
+const position=()=>sim.tcp();
+function objectPositions(){
+  if(/^(fetch-reach|mw-reach(-wall)?)$/.test(cfg.id)){
+    return activePanel==='moss'?{marker:cfg.target}:{};
+  }
+  const objects={[task.object||'object']:sim.object()};
+  if(activePanel==='moss'&&/^(mw-(pick-place(-wall)?|pick-out-of-hole|shelf-place|basketball|bin-picking)|fetch-pick-place|franka-pick-place)$/.test(cfg.id)){
+    objects.goal=cfg.target;
+  }
+  return objects;
+}
+
+async function decompress(bytes){
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return unpackBytes(new Uint8Array(await new Response(stream).arrayBuffer()));
+}
+async function moduleFrom(bytes){
+  const url=URL.createObjectURL(new Blob([bytes],{type:'text/javascript'}));
+  try{return await import(url)}finally{URL.revokeObjectURL(url)}
+}
+async function setup(req){
+  if(sim)throw Error('Already initialized.');
+  task=req.task;zh=req.lang==='zh';
+  const [runtime,common,local]=await Promise.all(req.packs.map(decompress));
+  const [engine,graphics]=await Promise.all([moduleFrom(runtime.get('engine')),moduleFrom(runtime.get('three'))]);
+  mj=await engine.default();T=graphics;
+  sim=installModel(mj,common,local);
+  ({m,d,cfg,fingerIds}=sim);
+  if(cfg.id!==task.id||cfg.native!==task.native)throw Error('Wrong model for '+task.native);
+  world=drawWorld(T,sim);
+  ({renderer,scene,home:defaultView}=world);
+  vocabulary=[...Object.keys(directions),...(cfg.hasGrip?['GRASP','RELEASE']:[])];
+  start();
+  send({kind:'ready',status:description()});
+}
+function start(){
+  sim.reset();finished=false;sessionId++;
+  overview={...defaultView};
+  stats={moves:0,steps:0,started:performance.now(),inputs:[]};
+  openingTarget=cfg.hasGrip?Number(sim.opening()>.5):0;
+}
+function description(){
+  return {task:cfg.id,title:task.native,suite:task.suite,goal:task.goal,side:activeSide,
+    moves:stats.moves,steps:stats.steps,version,sessionId,message:lastMessage};
+}
+function cameraFor(name){
+  const close=name==='arm',w=close?384:720,h=close?256:480;
+  const cam=new T.PerspectiveCamera(close?68:41,w/h,.002,6);
+  if(close){
+    const p=new T.Vector3(...position());
+    const mw=cfg.family==='mw';
+    const a=mw?.08:defaultView.yaw*deg2rad;
+    const dist=mw?.115:.118;
+    cam.position.copy(p).add(new T.Vector3(dist*Math.cos(a),dist*Math.sin(a),.106));
+    cam.up.set(-Math.cos(a),-Math.sin(a),0);cam.lookAt(p.clone().add(new T.Vector3(0,0,-.019)));
+  }else{
+    const view=name==='back'?{yaw:153,pitch:-55,distance:defaultView.distance}:overview;
+    const yaw=view.yaw*deg2rad,pitch=-view.pitch*deg2rad;
+    const center=new T.Vector3(...world.center);
+    const dir=new T.Vector3(Math.cos(pitch)*Math.cos(yaw),Math.cos(pitch)*Math.sin(yaw),Math.sin(pitch));
+    cam.position.copy(center).addScaledVector(dir,view.distance);
+    cam.up.set(...worldUp);cam.lookAt(center);
+  }
+  cam.updateMatrixWorld();
+  const v=cam.matrixWorld.elements;
+  return {w,h,cam,camera:{origin:cam.position.toArray(),right:v.slice(0,3),up:v.slice(4,7),
+    forward:v.slice(8,11).map(n=>-n),focal:h/(2*Math.tan(cam.fov*deg2rad*.5)),width:w,height:h}};
+}
+function readings(){
+  const q=[],ranges=[];
+  const prefix=cfg.family==='mw'?'right_j':cfg.family==='fetch'?'robot0:':'joint';
+  const joints=cfg.family==='fetch'?
+    ['shoulder_pan','shoulder_lift','upperarm_roll','elbow_flex','forearm_roll','wrist_flex','wrist_roll'].map(s=>prefix+s+'_joint'):
+    Array.from({length:7},(_,j)=>prefix+(j+Number(cfg.family==='franka')));
+  for(const name of joints){
+    const j=sim.index(3,name);
+    q.push(d.qpos[m.jnt_qposadr[j]]);
+    ranges.push(m.jnt_limited[j]?[m.jnt_range[2*j],m.jnt_range[2*j+1]]:[-2*Math.PI,2*Math.PI]);
+  }
+  const body=sim.index(1,cfg.family==='fetch'?'robot0:gripper_link':'hand');
+  const basis=[0,1,2].map(j=>read3(d.xmat,3*body+j));
+  return {xyz:position(),basis,opening:sim.opening(),targetOpening:openingTarget,
+    q,ranges,pads:touchReadings()};
+}
+function payload(request={}){
+  const cloud=['arc','via'].includes(activePanel);
+  const pixels=cloud||['ui','butler','tidy','rpent','urai','moss'].includes(activePanel);
+  latestDepth={};world.sync();
+  const head=capture('head',pixels,cloud),wrist=capture('arm',cloud||activePanel==='ui',cloud);
+  const frame={...head,images:{wrist:wrist.rgb},views:cloud?{wrist,back:capture('back',true,true)}:{},
+    view:{...overview},viewDefault:defaultView,table:world.table,arms:{arm:readings()},step:stats.moves,
+    reward:null,ended:finished,success:sim.evaluate().success,engine:'MuJoCo '+mj.mj_versionString(),
+    objects:objectPositions(),message:lastMessage,last:latestPath,
+    controls:{grip:cfg.hasGrip,rotation:false,joints:false}};
+  const profile={id:task.id,task:task.native,label:task.native,robot:task.robot,work:task.suite,driver:task.family};
+  return {side:activeSide,panel:activePanel,goal:task.goal,attached:false,
+    applied:request.action,panelState:request.panelState,
+    state:{id:String(sessionId),version,profile,vocabulary,seed:cfg.seed,frame}};
+}
+async function moveTogether(commands){
+  if(commands.length!==1||commands[0].i!==0)throw Error('This environment uses a single arm.');
+  const cmd=commands[0],from=position();
+  if(cmd.deg&&tuple(cmd.deg,180).some(v=>Math.abs(v)>.0001))throw Error('This task has a fixed wrist orientation.');
+  let goal=cmd.xyz?tuple(cmd.xyz,4):from;
+  if(cmd.mm)goal=tuple(cmd.mm,150).map((x,i)=>goal[i]+x/1000);
+  if(cmd.opening!==undefined&&cfg.hasGrip)openingTarget=clipped(cmd.opening,0,1);
+  const mw=cfg.family==='mw', fetchRobot=cfg.family==='fetch';
+  let delta=goal.map((x,i)=>x-from[i]);
+  // Integrate Meta-World displacements at the mocap body; Fetch and Franka
+  // define their actions relative to the measured end effector each step.
+  const aim=mw?delta.map((v,i)=>clamp(d.mocap_pos[i]+v,cfg.low[i],cfg.high[i])):goal;
+  const step=mw?cfg.scale:.05;
+  const n=Math.max(1,Math.ceil(Math.max(...delta.map(Math.abs))/step));
+  const settle=mw?10:fetchRobot?4:1;
+  const nmax=Math.min(n+settle,mw?112:32);
+  stats.moves++;
+  let lastPaint=performance.now(),count=0;
+  for(let j=0;j<nmax;j++){
+    const base=mw?d.mocap_pos:position();
+    const action=aim.map((x,i)=>clamp((x-base[i])/step,-1,1));
+    // Preserve the straight direction of a Cartesian drag or a long move.
+    if(!mw){
+      const denom=Math.max(step,...aim.map((x,i)=>Math.abs(x-base[i])));
+      for(let i=0;i<3;i++)action[i]=(aim[i]-base[i])/denom;
+    }
+    if(mw){
+      const force=openingTarget===0?1:openingTarget===1?-1:
+        clamp((sim.opening()-openingTarget)*4,-1,1);
+      action.push(force);
+    }else if(fetchRobot||cfg.hasGrip){
+      const target=openingTarget===0?-1:openingTarget===1?1:
+        (openingTarget-sim.opening())*(fetchRobot?.05:.4);
+      action.push(cfg.hasGrip?target:0);
+    }
+    sim.step(action);stats.steps++;count++;
+    if(j>=n-1&&!mw&&distance(position(),goal)<.0008&&
+       (cmd.opening===undefined||j>=settle-1))break;
+    if(j<nmax-1&&(performance.now()-lastPaint>95||(j<n-1&&(j+1)%(mw?5:2)===0))){
+      world.sync();send({kind:'motion',rgb:capture('head').rgb});
+      await new Promise(resolve=>setTimeout(resolve,16));lastPaint=performance.now();
+    }
+  }
+  const reached=position();
+  if(distance(goal,reached)>.027)lastMessage=tr('Motion limited by contact or reach.','接触或工作空间限制了移动。');
+  latestPath.push({step:stats.moves,arms:{arm:reached}});
+  stats.inputs.push({xyz:goal,opening:openingTarget,steps:count});
+}
+function verdict(){
+  const v=sim.evaluate(),ok=v.success;
+  const scale=v.unit==='m'?1000:180/Math.PI,unit=v.unit==='m'?' mm':'°';
+  const criterion=(v.error*scale).toFixed(2)+unit+(v.strict?' < ':' ≤ ')+(v.tolerance*scale).toFixed(2)+unit;
+  const reason=ok?tr('Goal reached.','已达到目标。'):!v.extra?
+    tr('The required contact or alignment was not maintained.','未满足接触或对齐条件。'):
+    tr('Goal error','目标误差')+' '+(v.error*scale).toFixed(2)+unit+tr(' · required ',' · 要求 ')+
+      (v.strict?'< ':'≤ ')+(v.tolerance*scale).toFixed(2)+unit;
+  return {score:ok?100:0,reason,moves:stats.moves,seconds:Math.round((performance.now()-stats.started)/1000),
+    suite:task.suite,native:cfg.native,seed:cfg.seed,sourceVersion:cfg.sourceVersion,physics:mj.mj_versionString(),
+    simulationSeconds:d.time-cfg.time,environmentSteps:stats.steps,judgeVersion:'browser-predicate-v1',
+    check:{...v,criterion,target:cfg.target},inputs:stats.inputs};
+}
+async function handle(req){
+  if(req.kind==='init')return setup(req);
+  if(!sim)throw Error('The simulator has not started.');
+  if(req.kind==='reset')start();
+  if(finished)throw Error('Start a fresh attempt.');
+  if(['switch','reset'].includes(req.kind)){
+    activePanel=req.panel;latestPath=[];lastMessage='';version++;
+    send({kind:'mounted',status:description(),data:payload()});
+  }else if(req.kind==='action'){
+    if(req.version!==version)throw Error('The view changed. Use the latest frame.');
+    await dispatch(req.action);
+    send({kind:'frame',status:description(),data:payload(req)});
+  }else if(req.kind==='sensor'){
+    const name=['wrist','left_wrist','arm'].includes(req.sensor)?'arm':'head';
+    const image=latestDepth[name];
+    if(req.version!==version||!image)throw Error('Select a point in the current view.');
+    send({kind:'sensor',data:{sensor:{...image.camera,depth:b64(image.full)}}});
+  }else if(req.kind==='finish'){
+    finished=true;
+    send({kind:'result',status:description(),result:verdict()});
+  }else throw Error('Unknown simulation command.');
+}
+webLink.port1.onmessage=e=>{
+  serial=serial.then(()=>handle(e.data)).catch(error=>{
+    send({kind:!sim||e.data.kind==='init'?'fatal':'error',message:String(error.message||error)});
+  });
+};
+if(parent!==window)parent.postMessage({kind:'roboui-engine'},'*',[webLink.port2]);
+else location.replace('./'+location.search);

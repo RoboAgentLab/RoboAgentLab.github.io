@@ -1,0 +1,873 @@
+{
+  "tasks": [
+    {
+      "id": "mw-assembly",
+      "native": "assembly-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-basketball",
+      "native": "basketball-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-bin-picking",
+      "native": "bin-picking-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-box-close",
+      "native": "box-close-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-button-press-topdown",
+      "native": "button-press-topdown-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-button-press-topdown-wall",
+      "native": "button-press-topdown-wall-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-button-press",
+      "native": "button-press-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-button-press-wall",
+      "native": "button-press-wall-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-coffee-button",
+      "native": "coffee-button-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-coffee-pull",
+      "native": "coffee-pull-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-coffee-push",
+      "native": "coffee-push-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-dial-turn",
+      "native": "dial-turn-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-disassemble",
+      "native": "disassemble-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-door-close",
+      "native": "door-close-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-door-lock",
+      "native": "door-lock-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-door-open",
+      "native": "door-open-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-door-unlock",
+      "native": "door-unlock-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-drawer-close",
+      "native": "drawer-close-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-drawer-open",
+      "native": "drawer-open-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-faucet-close",
+      "native": "faucet-close-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-faucet-open",
+      "native": "faucet-open-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-hammer",
+      "native": "hammer-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-hand-insert",
+      "native": "hand-insert-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-handle-press-side",
+      "native": "handle-press-side-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-handle-press",
+      "native": "handle-press-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-handle-pull-side",
+      "native": "handle-pull-side-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-handle-pull",
+      "native": "handle-pull-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-lever-pull",
+      "native": "lever-pull-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-peg-insert-side",
+      "native": "peg-insert-side-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-peg-unplug-side",
+      "native": "peg-unplug-side-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-pick-out-of-hole",
+      "native": "pick-out-of-hole-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-pick-place",
+      "native": "pick-place-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-pick-place-wall",
+      "native": "pick-place-wall-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-plate-slide-back-side",
+      "native": "plate-slide-back-side-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-plate-slide-back",
+      "native": "plate-slide-back-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-plate-slide-side",
+      "native": "plate-slide-side-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-plate-slide",
+      "native": "plate-slide-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-push-back",
+      "native": "push-back-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-push",
+      "native": "push-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-push-wall",
+      "native": "push-wall-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-reach",
+      "native": "reach-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-reach-wall",
+      "native": "reach-wall-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-shelf-place",
+      "native": "shelf-place-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-soccer",
+      "native": "soccer-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-stick-pull",
+      "native": "stick-pull-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-stick-push",
+      "native": "stick-push-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-sweep-into",
+      "native": "sweep-into-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-sweep",
+      "native": "sweep-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-window-close",
+      "native": "window-close-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "mw-window-open",
+      "native": "window-open-v3",
+      "family": "mw",
+      "suite": "Meta-World",
+      "robot": "Sawyer",
+      "source": "Farama-Foundation/Metaworld",
+      "sourceVersion": "3.0.0",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "fetch-reach",
+      "native": "FetchReach-v4",
+      "family": "fetch",
+      "suite": "Gymnasium Robotics",
+      "robot": "Fetch",
+      "source": "Farama-Foundation/Gymnasium-Robotics",
+      "sourceVersion": "1.4.2",
+      "seed": 42,
+      "hasGrip": false
+    },
+    {
+      "id": "fetch-pick-place",
+      "native": "FetchPickAndPlace-v4",
+      "family": "fetch",
+      "suite": "Gymnasium Robotics",
+      "robot": "Fetch",
+      "source": "Farama-Foundation/Gymnasium-Robotics",
+      "sourceVersion": "1.4.2",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "fetch-push",
+      "native": "FetchPush-v4",
+      "family": "fetch",
+      "suite": "Gymnasium Robotics",
+      "robot": "Fetch",
+      "source": "Farama-Foundation/Gymnasium-Robotics",
+      "sourceVersion": "1.4.2",
+      "seed": 42,
+      "hasGrip": false
+    },
+    {
+      "id": "fetch-slide",
+      "native": "FetchSlide-v4",
+      "family": "fetch",
+      "suite": "Gymnasium Robotics",
+      "robot": "Fetch",
+      "source": "Farama-Foundation/Gymnasium-Robotics",
+      "sourceVersion": "1.4.2",
+      "seed": 42,
+      "hasGrip": false
+    },
+    {
+      "id": "franka-pick-place",
+      "native": "FrankaPickAndPlaceSparse-v0",
+      "family": "franka",
+      "suite": "Panda MuJoCo Gym",
+      "robot": "Franka Panda",
+      "source": "zichunxx/panda_mujoco_gym",
+      "sourceVersion": "e9881d9",
+      "seed": 42,
+      "hasGrip": true
+    },
+    {
+      "id": "franka-push",
+      "native": "FrankaPushSparse-v0",
+      "family": "franka",
+      "suite": "Panda MuJoCo Gym",
+      "robot": "Franka Panda",
+      "source": "zichunxx/panda_mujoco_gym",
+      "sourceVersion": "e9881d9",
+      "seed": 42,
+      "hasGrip": false
+    },
+    {
+      "id": "franka-slide",
+      "native": "FrankaSlideSparse-v0",
+      "family": "franka",
+      "suite": "Panda MuJoCo Gym",
+      "robot": "Franka Panda",
+      "source": "zichunxx/panda_mujoco_gym",
+      "sourceVersion": "e9881d9",
+      "seed": 42,
+      "hasGrip": false
+    }
+  ],
+  "files": {
+    "mw-assembly": {
+      "bytes": 883,
+      "sha256": "7a6d6c354cc862c0134dbef3c5c5c95a3f431289561cc29aeca690ba2eeac064"
+    },
+    "mw-basketball": {
+      "bytes": 62965,
+      "sha256": "84b105ede45ba8025a05471a5bc211c8c8573d271b5f9ea4609754ac03377c78"
+    },
+    "mw-bin-picking": {
+      "bytes": 1711,
+      "sha256": "194a04e1d732720b38f55ecd89567d9da218182842efed642c97b19df787bf1e"
+    },
+    "mw-box-close": {
+      "bytes": 15262,
+      "sha256": "ca58f89c69eb3108eaa65dc8668267444d18307124f14ac7169241014a078198"
+    },
+    "mw-button-press-topdown": {
+      "bytes": 1140,
+      "sha256": "92ddcc419ea97fc1b9e5c5c7d09f8f982702fa0b735e0e3f9cf99d168cbd1e63"
+    },
+    "mw-button-press-topdown-wall": {
+      "bytes": 1174,
+      "sha256": "292764ab3c3762c9479f4ee5109a317dff1cc0014c4e0877ee98fb3634ea7110"
+    },
+    "mw-button-press": {
+      "bytes": 1088,
+      "sha256": "07c535c2d363e68dbc9e3bc6694689ee17623d1455950f363d571eb5f6eb5b2d"
+    },
+    "mw-button-press-wall": {
+      "bytes": 1129,
+      "sha256": "538ac875d7254a2a8d7e611bf241f28ca05dfa70d4a91bc85ddbbc8ca6b02c63"
+    },
+    "mw-coffee-button": {
+      "bytes": 875,
+      "sha256": "4a3cd1a2d91b5cd14afded3197422d9805335ca7d89c5aff906463ab8ddf5489"
+    },
+    "mw-coffee-pull": {
+      "bytes": 910,
+      "sha256": "b9d981fb35b0f20758b56c28477d30f1809d5df5ce5dd55116706c9faca4730a"
+    },
+    "mw-coffee-push": {
+      "bytes": 903,
+      "sha256": "5422376e432bc41aea9c5fa3b45f72efb0997a134441e9bcec3a9986d3ebe777"
+    },
+    "mw-dial-turn": {
+      "bytes": 4989,
+      "sha256": "70b82a9a4fcc7b190981de8160096bc8fcf0fca9d2209e53464bb0efb7d7ab28"
+    },
+    "mw-disassemble": {
+      "bytes": 914,
+      "sha256": "83e625affb0732808d326dc263b6745ecf3fee39b33cda0df6f71ccccee0d8f2"
+    },
+    "mw-door-close": {
+      "bytes": 775,
+      "sha256": "0dda4339a1eac5963580eff4bfbff12bec6d6f3328d398ec2037d9e2cb758882"
+    },
+    "mw-door-lock": {
+      "bytes": 797,
+      "sha256": "24496b863c89b004cb2c473402c052e568748c0f48bb124b3f370d44e878b006"
+    },
+    "mw-door-open": {
+      "bytes": 746,
+      "sha256": "ec606e95e500cc0fb127f2fc5c2229697a9ffe16879b38ba78b7aa1edcc4c2d2"
+    },
+    "mw-door-unlock": {
+      "bytes": 781,
+      "sha256": "78b0badb433d491b8d612cafd60deaa982e1660ec20438fb72170449c96a9408"
+    },
+    "mw-drawer-close": {
+      "bytes": 771,
+      "sha256": "cd55288ec9f55ff0d7b1f02d1d12bab5cf173cdad637f4fc4477244d09957deb"
+    },
+    "mw-drawer-open": {
+      "bytes": 782,
+      "sha256": "b829a22ba722b2bd6ef56933ce26f405830f1f23392bfbc77aeeeabc6f2fb9b5"
+    },
+    "mw-faucet-close": {
+      "bytes": 762,
+      "sha256": "a5c530fe5556da9e7181846c2fbbef950fe1292c37f726d6335b3830dda2db5f"
+    },
+    "mw-faucet-open": {
+      "bytes": 759,
+      "sha256": "f439a4a89340bd5a5296bb42d59922afffabcc23c03b36afc27a0fcd3eaea752"
+    },
+    "mw-hammer": {
+      "bytes": 11062,
+      "sha256": "7cf430ab186745164592702ea105b9a40bff99529d7e22a0e13648dc9ebbb4fe"
+    },
+    "mw-hand-insert": {
+      "bytes": 884,
+      "sha256": "5f93b5762e60117fc98eb29f5956f6ba5b91f51aa3c3e916b3e9e001547b3678"
+    },
+    "mw-handle-press-side": {
+      "bytes": 772,
+      "sha256": "1658db018960cabc45bf331b03f18aeb644e974275931c9fc169aba00c6c654a"
+    },
+    "mw-handle-press": {
+      "bytes": 745,
+      "sha256": "d206fcd808a485ff61a861a5613703eed7c1b33720b5643fc610452c06704e88"
+    },
+    "mw-handle-pull-side": {
+      "bytes": 750,
+      "sha256": "a7d200dde254adcd648ee4c97694b79c129989eac464eaf08a215126bac768da"
+    },
+    "mw-handle-pull": {
+      "bytes": 748,
+      "sha256": "7336b014a2707c58ef6bfc66fb1a17608496ed54fc69f12f58a3b7ef3c70b090"
+    },
+    "mw-lever-pull": {
+      "bytes": 38946,
+      "sha256": "413e3538e6189febc8d15db7abba9d33d1265e08a48961d198459a163bbf1f91"
+    },
+    "mw-peg-insert-side": {
+      "bytes": 4845,
+      "sha256": "8003476ebc652b082ec9a5bbd18676e65201871d208f6d0a82c6a5f0172dedee"
+    },
+    "mw-peg-unplug-side": {
+      "bytes": 250791,
+      "sha256": "288ff3d49f0897d824eb07046cbf53d11ab790ec9288f3d90e636a2cd6718446"
+    },
+    "mw-pick-out-of-hole": {
+      "bytes": 1933,
+      "sha256": "8833bdf558156ffd4e48f02073b2d3eb4669600dc3ec4380b421699c833fabce"
+    },
+    "mw-pick-place": {
+      "bytes": 1441,
+      "sha256": "deb419dde8f1d2dea3a47e577d4d246526500dd379f2a7093596f6f7dfdf5e02"
+    },
+    "mw-pick-place-wall": {
+      "bytes": 1450,
+      "sha256": "3717925143ecc0f548269f30d7f0a13089df7c165bf1d77383c0cf4564da7597"
+    },
+    "mw-plate-slide-back-side": {
+      "bytes": 761,
+      "sha256": "2e3bcefd35b9ea3e18e6ffde6da1482c75673879a7e640582b8b767d23510806"
+    },
+    "mw-plate-slide-back": {
+      "bytes": 748,
+      "sha256": "e2b1ea6b724c8c3ead4350ca6986feece71666791dfc1960a92cc33597df9bad"
+    },
+    "mw-plate-slide-side": {
+      "bytes": 745,
+      "sha256": "325765a6e5305029bad637a7329e1e5264fc105b4d435042142d9d67a3d33a55"
+    },
+    "mw-plate-slide": {
+      "bytes": 763,
+      "sha256": "33378e0e81bffe1cf00ed98e943bd9172d267404c9a3272c6d34a892463c4132"
+    },
+    "mw-push-back": {
+      "bytes": 1348,
+      "sha256": "f0673849213ba90ad0f34bc60808d71828dd8dc0b994932746bb6b23ac5e5c57"
+    },
+    "mw-push": {
+      "bytes": 1429,
+      "sha256": "b078d3cd7d29e896e1f6f3bc9f909e18dce9e08909e5008b80ddfb2c1d08476f"
+    },
+    "mw-push-wall": {
+      "bytes": 1444,
+      "sha256": "766cb1407ae76bd450abd511cfd8d9ae74769cfc196c6543668ba70de4d686ec"
+    },
+    "mw-reach": {
+      "bytes": 1366,
+      "sha256": "5d802456f7aebb3edba2fc588c952434d14c4ddb359998ddbd4f41105e97f05b"
+    },
+    "mw-reach-wall": {
+      "bytes": 1439,
+      "sha256": "7d0777415b245ad2da206fcf465fd0bd05a3c098035e8b29c93a69d1ad8f1bc6"
+    },
+    "mw-shelf-place": {
+      "bytes": 7626,
+      "sha256": "b5a8a1082ba36452531a0574414e89dd444bd9a3742f621a49f451767c372580"
+    },
+    "mw-soccer": {
+      "bytes": 101885,
+      "sha256": "b37eed977f5843aa484805039a7a19c739e1df2989f58d0339b1e0786f6cf064"
+    },
+    "mw-stick-pull": {
+      "bytes": 873,
+      "sha256": "5259016c60b51ef2c1bd1587abea997508b94be9200a2402a18dc9a354a6358b"
+    },
+    "mw-stick-push": {
+      "bytes": 888,
+      "sha256": "7b2d52b921400c635e9b6ce302b0d3eebfb58d3cfa2fa40bda191b0058e3c765"
+    },
+    "mw-sweep-into": {
+      "bytes": 825,
+      "sha256": "3bfefcf0751a7eac44f404944f759692ddb5f9947078728082ba023dabf0c078"
+    },
+    "mw-sweep": {
+      "bytes": 1288,
+      "sha256": "74a22343a91a89e73b0e916eb4fed2c01f3e49bff756eed8238a240079449ed0"
+    },
+    "mw-window-close": {
+      "bytes": 764,
+      "sha256": "2d7835ae881a9598f31378094ca471f1448607c714ea4f23bcce8b021a91c635"
+    },
+    "mw-window-open": {
+      "bytes": 783,
+      "sha256": "8168ffe52ea4b04418b42c8c1f3aa1aec66645bb7525cd1126a72b66c3cd1f34"
+    },
+    "mw": {
+      "bytes": 9308617,
+      "sha256": "0e7a9d0039d19bc13c609e78e6fdf4c454c65949e2bc638cecc67b36912f2bc8"
+    },
+    "fetch-reach": {
+      "bytes": 1144,
+      "sha256": "48ba206c2ae80912829ff410681c10039ba892f4a8d1f7585b42c0724e34fa2a"
+    },
+    "fetch-pick-place": {
+      "bytes": 1468,
+      "sha256": "8098a5398911a7382ebb75c192ff7e6bbd303c7cdd42d6a29f8cbbccce2599fa"
+    },
+    "fetch-push": {
+      "bytes": 1374,
+      "sha256": "8a5f9caa6f79fe4bf80854789f98676598784e0e182f951435ee1451a0238f89"
+    },
+    "fetch-slide": {
+      "bytes": 1402,
+      "sha256": "4451f1560ce2933522c51f6c748bf762ac5615cc91f6094805a7cae487a08bab"
+    },
+    "fetch": {
+      "bytes": 665972,
+      "sha256": "6cef77e37f9b3155b60ef2570da3be1602feeed66595d53d1aff009ea350384c"
+    },
+    "franka-pick-place": {
+      "bytes": 1640,
+      "sha256": "5648fdb497adedaa029be637201e7c365e84ad4768911e620d59e0f7afcd9f6b"
+    },
+    "franka-push": {
+      "bytes": 1642,
+      "sha256": "ff0f0498ebef2cc5cc0d36136a9167574bb9d781e05fcf1eb78bbbeeb039a36a"
+    },
+    "franka-slide": {
+      "bytes": 1621,
+      "sha256": "991858831dcefb4bf78697096a49640caa0387f0c0ab80866159c835fda345c1"
+    },
+    "franka": {
+      "bytes": 4953192,
+      "sha256": "138cecf763e7e2151020e94fc2e5f5122ad1e981eca6e3fc15d04443926f1f81"
+    }
+  }
+}

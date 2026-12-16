@@ -47,6 +47,33 @@
   .abtn {min-height:clamp(36px,5vh,54px)}
   #result {white-space:normal;font-size:14px}
 }
+/* Single-arm GUMI has two cameras and sends each press immediately. */
+#app:has(#cam-agent){--kw:min(10.6vw,142px)}
+#app:has(#cam-agent) #views{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+#app:has(#cam-agent) #deck{display:flex}
+#app:has(#cam-agent) #centre{min-width:min(326px,30vw);order:0;gap:var(--gap);margin:0;flex:1}
+#app:has(#cam-agent) #btn-grasp{min-height:clamp(58px,9vh,94px)}
+#app:has(#cam-agent) .recrow button{font-size:clamp(12px,1vw,16px);min-height:clamp(32px,5vh,46px)}
+#app:has(#cam-agent) .key{min-height:clamp(45px,8vh,78px)}
+#app:has(#cam-agent) .stack{gap:var(--gap)}
+#app:has(#cam-agent) #message,#app:has(#cam-agent) #cmdbar{padding:var(--gap) 12px}
+#app:has(#cam-agent) #status{gap:var(--gap)}
+#app:has(#cam-agent) #status .st{padding:5px 8px}
+#app:has(#cam-agent) #status .st:has(#st-place){display:none}
+#app:has(#cam-agent) #btn-edit{display:none}
+@media(max-width:1060px){
+  #app:has(#cam-agent) .cluster h3 .sub{display:none}
+  #app:has(#cam-agent) .cluster:has(#key-z){display:none}
+  #app:has(#cam-agent) #centre{min-width:0}
+  #app:has(#cam-agent) .key{font-size:14px}
+}
+@media(max-width:779px){
+  #app:has(#cam-agent) #views .view:nth-child(2){grid-column:auto;grid-row:auto}
+  #app:has(#cam-agent) #deck{display:grid;grid-template-columns:3fr 1fr;--kw:100%}
+  #app:has(#cam-agent) .wasd{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #app:has(#cam-agent) #centre{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.7fr}
+  #app:has(#cam-agent) #btn-grasp{grid-row:span 2}
+}
 </style>
 <script>
 (()=>{
@@ -63,6 +90,19 @@
    next_gripper:isClosed(arm)?'RELEASE':'GRASP',ee_pos:arm.xyz.map(x=>Math.round(x*1000)),
    task_done:f.success===true,can_stop:start>=0,available:true}
  }
+ function sequence(text){
+  const keys={W:'MV_FWD',S:'MV_BACK',A:'MV_LEFT',D:'MV_RIGHT',R:'MV_UP',F:'MV_DOWN',G:'GRASP',O:'RELEASE'};
+  const commands=[];
+  for(const part of String(text).trim().toUpperCase().split(/[\s,]+/)){
+   const match=/^([A-Z_]+)(?:\*(\d{1,2}))?$/.exec(part);
+   if(!match)throw Error('Expected a key or motion name, optionally followed by * and a count.');
+   const key=keys[match[1]]||match[1],n=Number(match[2]||1);
+   if(!RAL.packet.state.vocabulary.includes(key))throw Error('Unavailable action: '+part);
+   if(n<1||commands.length+n>64)throw Error('Use between 1 and 64 actions.');
+   for(let j=0;j<n;j++)commands.push(key);
+  }
+  return commands;
+ }
  window.fetch=async(path,opts)=>{
   await RAL.ready;
   const op=path.split('/').pop(),body=JSON.parse(opts?.body||'{}');
@@ -70,7 +110,7 @@
   try{
    const count=RAL.frame.step;
    if(op==='move'||op==='step'){
-    const action=body.token?{unit:body.token}:body;
+    const action=body.command?{unit:sequence(body.command)}:body.token?{unit:body.token}:body;
     const f=await RAL.move({type:'gumi',...action});
     if(start>=0)events.push({action,step:f.step,arms:f.arms,success:f.success});
    }else if(op==='cancel'){start=-1;events=[];RAL.reset()}
@@ -87,7 +127,10 @@
  RAL.observe(f=>{
   RAL.show('cam-agent',f.rgb);RAL.show('img-front',f.rgb);
   RAL.show('cam-wrist',f.images.wrist||f.images.detail);RAL.show('img-wl',f.images.left);RAL.show('img-wr',f.images.right);
-  if(!f.controls.grip)RAL.disable(byId('btn-grasp'));
+  if(!f.controls.grip){
+   RAL.disable(byId('btn-grasp'));
+   if(byId('cmd'))byId('cmd').placeholder='w*3 a r   ·   MV_FWD*3 MV_UP';
+  }
   RAL.disable(byId('btn-edit'),'Select a task from the top bar.');
   document.querySelectorAll('button[data-token]').forEach(el=>{
    const name=el.dataset.token;

@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 import re
 import shutil
+import struct
 
 POLICY = (
     "default-src 'none'; base-uri 'none'; form-action 'none'; "
@@ -65,12 +66,12 @@ def build_hands(source, target):
 def selection(items, default):
     groups = {}
     for row in items:
-        if "family" in row:
+        if "family" in row and "native" not in row:
             key = FAMILIES[row["family"]]
             en = zh = row["name"]
         else:
             suite = row["suite"]
-            key = (suite, suite) if suite == "robo-panda" else (suite + " inspired", suite + " 灵感任务")
+            key = (suite, suite) if suite == "robo-panda" or "native" in row else (suite + " inspired", suite + " 灵感任务")
             en, zh = row["en"], row["zh"]
         selected = " selected" if row["id"] == default else ""
         groups.setdefault(key, []).append(
@@ -80,10 +81,53 @@ def selection(items, default):
                      + "".join(rows) + "</optgroup>" for (en, zh), rows in groups.items())
 
 
+def build_worlds(source, target):
+    path = source / "mujoco"
+    manifest = json.loads((path / "packs/index.json").read_text())
+    goals = json.loads((path / "goals.json").read_text())
+    if set(goals) != {row["id"] for row in manifest["tasks"]}:
+        raise ValueError("Provide a task goal for each native reset")
+    out = target / "worlds"
+    out.mkdir(exist_ok=True)
+    hashes = {}
+    for name, info in manifest["files"].items():
+        if not re.fullmatch("[a-z0-9-]+", name):
+            raise ValueError("Unsafe pack name")
+        blob = (path / "packs" / (name + ".pack")).read_bytes()
+        sha = hashlib.sha256(blob).hexdigest()
+        if sha != info["sha256"] or len(blob) != info["bytes"]:
+            raise ValueError(f"Corrupt robot pack: {name}")
+        hashes[name] = sha
+        (out / (name + ".pack")).write_bytes(blob)
+    # Reuse the exact browser physics and Three.js versions in the pinned
+    # robo-panda bundle without downloading the two-arm scene for other suites.
+    raw = gzip.decompress((source / "vendor/panda/payload.gz").read_bytes())
+    n = struct.unpack_from("<I", raw)[0]
+    components = json.loads(raw[4:4+n])[:2]
+    assert [k for k, size in components] == ["engine", "three"]
+    header = json.dumps(components).encode()
+    length = sum(size for key, size in components)
+    runtime = gzip.compress(struct.pack("<I", len(header)) + header + raw[4+n:4+n+length], mtime=0)
+    (out / "runtime.pack").write_bytes(runtime)
+    hashes["runtime"] = hashlib.sha256(runtime).hexdigest()
+    worlds = []
+    for item in manifest["tasks"]:
+        goal = goals[item["id"]]
+        assert item["id"] in hashes and item["family"] in hashes
+        assert not re.search(r"[\u3400-\u9fff]", goal["en"])
+        worlds.append(dict(**item, en=item["native"], zh=item["native"], object=goal["object"],
+                           objective={"en": goal["en"], "zh": goal["zh"]}))
+    return worlds, hashes
+
+
 def build_cases(source, target, panels):
     text = (target / "controls.js").read_text(encoding="utf-8").strip()
     controls = json.loads(text.removeprefix("export const controls = ").removesuffix(";"))
     tasks = json.loads((source / "tasks.json").read_text(encoding="utf-8"))
+    worlds, hashes = build_worlds(source, target)
+    tasks.extend(worlds)
+    data = json.dumps({"tasks": tasks, "hashes": hashes}, ensure_ascii=False, separators=(",", ":"))
+    (target / "catalog.js").write_text("export default " + data + ";\n", encoding="utf-8")
     for items in (controls, tasks):
         ids = {entry["id"] for entry in items}
         if len(ids) != len(items) or not all(re.fullmatch(r"[a-z0-9-]+", k) for k in ids):
@@ -95,7 +139,7 @@ def build_cases(source, target, panels):
                 raise ValueError(f"Non-English prompt or title in {entry['id']}")
     if {row["id"] for row in controls} != panels | {"rp-xyz", "rp-drag"}:
         raise ValueError("Interface choices do not match panel files")
-    if (len(tasks), len(controls)) != (48, 20):
+    if (len(tasks), len(controls)) != (105, 20):
         raise ValueError("Update the article, case list and labels for the new catalog")
     for dest in (target.parent.parent / "index.html", target.parent / "index.html"):
         page = dest.read_text(encoding="utf-8")
@@ -108,7 +152,12 @@ def build_cases(source, target, panels):
         for task in tasks:
             for panel in controls:
                 t, p = task["id"], panel["id"]
-                link = PLAY_URL + "?" + urlencode({"task": t, "ui": p, "arm": "left"})
+                if "native" in task and p.startswith("rp-"):
+                    continue
+                params = {"task": t, "ui": p}
+                if "native" not in task:
+                    params["arm"] = "left"
+                link = PLAY_URL + "?" + urlencode(params)
                 writer.writerow((f"{t}__{p}", t, task["en"], p, panel["name"], link + "&lang=en", link + "&lang=zh"))
 
 
@@ -153,8 +202,9 @@ def assemble(root: Path, out: Path):
     if panels != pins.keys() - {"robopanda"}:
         raise ValueError("Each panel requires a source attribution")
     build_cases(source, target, panels)
-    for name in sorted(panels):
-        html = (source / "layouts" / f"{name}.html").read_text(encoding="utf-8")
+    for name in sorted(panels | {"gumi-arm"}):
+        layout_path = source / ("mujoco/gumi.html" if name == "gumi-arm" else f"layouts/{name}.html")
+        html = layout_path.read_text(encoding="utf-8")
         html = INCLUDE.sub(include, html)
         if "<!-- inline " in html or "localhost:" in html or "127.0.0.1" in html:
             raise ValueError(f"Unresolved panel dependencies in {name}")
@@ -169,7 +219,8 @@ def assemble(root: Path, out: Path):
     if hashlib.sha256(html.encode()).hexdigest() != pins["robopanda"]["files"]["sim.html"]:
         raise ValueError("robo-panda checksum does not match the pinned source")
     css = (source / "engine.css").read_text(encoding="utf-8")
-    bridge = (source / "engine.js").read_text(encoding="utf-8")
+    common = (source / "common.js").read_text(encoding="utf-8")
+    bridge = common + (source / "engine.js").read_text(encoding="utf-8")
     # This Emscripten build creates JS function wrappers for MuJoCo bindings.
     # Keep that permission in the opaque, network-disabled physics sandbox.
     engine_tag = TAG.replace("'wasm-unsafe-eval'", "'unsafe-eval'")
@@ -188,6 +239,12 @@ def assemble(root: Path, out: Path):
     html = swap(html, "renderer.setScissorTest(true);renderer.shadowMap.needsUpdate=true;",
                 "renderer.shadowMap.needsUpdate=true;if(externalPanel())return;renderer.setScissorTest(true);")
     (target / "sim.html").write_text(html, encoding="utf-8")
+    modules = ["physics.mjs", "scene.js", "adapter.js"]
+    world = "\n".join((source / "mujoco" / file).read_text(encoding="utf-8") for file in modules)
+    shell = ('<!doctype html><html lang="en"><head><meta charset="utf-8">' + engine_tag + NOTICE +
+             '<title>MuJoCo</title></head><body><script type="module">\n' +
+             common + world + '\n</script></body></html>')
+    (target / "mujoco.html").write_text(shell, encoding="utf-8")
     print(f"Built browser simulator with {len(panels)} adapted panels and both native controls")
 
 

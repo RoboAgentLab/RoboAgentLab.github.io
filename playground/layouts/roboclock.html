@@ -227,7 +227,7 @@ dialog::backdrop{background:#0009}dialog form{text-align:right}
     aux.parentElement.classList.add('aux');
    }
   }
-  $('conn').textContent='robo-panda · step control';
+  $('conn').textContent=(state.profile.work||'robo-panda')+' · step control';
   $('state').className='state '+(f.ended?'finished':'running');
   $('state').textContent=f.ended?'finished':'running';
   $('episode').textContent=state.profile.task+' · seed '+state.seed;

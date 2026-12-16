@@ -1,0 +1,287 @@
+{
+  "mw-assembly": {
+    "object": "nut",
+    "en": "Slide the ring over the upright peg.",
+    "zh": "把螺母套到竖直的插销上。"
+  },
+  "mw-basketball": {
+    "object": "ball",
+    "en": "Lift the ball to the hoop opening.",
+    "zh": "把球抬到篮筐开口。"
+  },
+  "mw-bin-picking": {
+    "object": "block",
+    "en": "Move the block from the first bin to the marked bin.",
+    "zh": "把方块从第一个箱子移到目标箱。"
+  },
+  "mw-box-close": {
+    "object": "lid",
+    "en": "Place the lid on the box.",
+    "zh": "把盖子盖到盒子上。"
+  },
+  "mw-button-press-topdown": {
+    "object": "button",
+    "en": "Press the button down from above.",
+    "zh": "从上方按下按钮。"
+  },
+  "mw-button-press-topdown-wall": {
+    "object": "button",
+    "en": "Reach over the wall and press the button down.",
+    "zh": "越过挡板，从上面按下按钮。"
+  },
+  "mw-button-press": {
+    "object": "button",
+    "en": "Press the front button into its housing.",
+    "zh": "按下正面的按钮。"
+  },
+  "mw-button-press-wall": {
+    "object": "button",
+    "en": "Reach past the wall to press the front button.",
+    "zh": "绕过挡板，按下正面的按钮。"
+  },
+  "mw-coffee-button": {
+    "object": "button",
+    "en": "Push the button on the coffee machine.",
+    "zh": "按下咖啡机按钮。"
+  },
+  "mw-coffee-pull": {
+    "object": "mug",
+    "en": "Pull the mug out to the target ring.",
+    "zh": "把杯子从咖啡机里拉到目标圈。"
+  },
+  "mw-coffee-push": {
+    "object": "mug",
+    "en": "Push the mug under the coffee machine.",
+    "zh": "把杯子推到咖啡机下方。"
+  },
+  "mw-dial-turn": {
+    "object": "dial",
+    "en": "Turn the dial toward the target.",
+    "zh": "将旋钮转到目标位置。"
+  },
+  "mw-disassemble": {
+    "object": "nut",
+    "en": "Lift the ring clear of the peg.",
+    "zh": "把螺母向上提离插销。"
+  },
+  "mw-door-close": {
+    "object": "handle",
+    "en": "Push the hinged door closed.",
+    "zh": "推上铰链门。"
+  },
+  "mw-door-lock": {
+    "object": "lock",
+    "en": "Press the lock down.",
+    "zh": "向下压门锁。"
+  },
+  "mw-door-open": {
+    "object": "handle",
+    "en": "Pull the handle to swing the door open.",
+    "zh": "拉动把手，打开铰链门。"
+  },
+  "mw-door-unlock": {
+    "object": "lock",
+    "en": "Move the latch sideways to unlock the door.",
+    "zh": "横向拨动门闩解锁。"
+  },
+  "mw-drawer-close": {
+    "object": "handle",
+    "en": "Push the drawer shut.",
+    "zh": "推上抽屉。"
+  },
+  "mw-drawer-open": {
+    "object": "handle",
+    "en": "Pull the drawer open by its handle.",
+    "zh": "用把手拉开抽屉。"
+  },
+  "mw-faucet-close": {
+    "object": "handle",
+    "en": "Turn the faucet off.",
+    "zh": "关闭水龙头。"
+  },
+  "mw-faucet-open": {
+    "object": "handle",
+    "en": "Turn the faucet on.",
+    "zh": "打开水龙头。"
+  },
+  "mw-hammer": {
+    "object": "hammer",
+    "en": "Use the hammer to drive the nail into the box.",
+    "zh": "用锤子把钉子敲入盒子。"
+  },
+  "mw-hand-insert": {
+    "object": "block",
+    "en": "Place the block into the hole in the table.",
+    "zh": "将方块放进桌面孔内。"
+  },
+  "mw-handle-press-side": {
+    "object": "handle",
+    "en": "Press the side handle down.",
+    "zh": "向下压侧把手。"
+  },
+  "mw-handle-press": {
+    "object": "handle",
+    "en": "Press the front handle down.",
+    "zh": "向下压正面把手。"
+  },
+  "mw-handle-pull-side": {
+    "object": "handle",
+    "en": "Lift the side handle.",
+    "zh": "向上拉起侧把手。"
+  },
+  "mw-handle-pull": {
+    "object": "handle",
+    "en": "Lift the front handle.",
+    "zh": "向上拉起正面把手。"
+  },
+  "mw-lever-pull": {
+    "object": "lever",
+    "en": "Pull the lever through a quarter turn.",
+    "zh": "将拉杆扳动四分之一圈。"
+  },
+  "mw-peg-insert-side": {
+    "object": "peg",
+    "en": "Insert the peg into the side opening.",
+    "zh": "把插销插入侧孔。"
+  },
+  "mw-peg-unplug-side": {
+    "object": "peg",
+    "en": "Pull the peg out of the side socket.",
+    "zh": "从侧孔拔出插销。"
+  },
+  "mw-pick-out-of-hole": {
+    "object": "block",
+    "en": "Lift the block from the hole to the red marker.",
+    "zh": "从孔里取出方块并移到红色标记。"
+  },
+  "mw-pick-place": {
+    "object": "block",
+    "en": "Grasp the block and lift it to the red marker.",
+    "zh": "抓起方块，移到红色标记。"
+  },
+  "mw-pick-place-wall": {
+    "object": "block",
+    "en": "Carry the block over the wall to the marker.",
+    "zh": "把方块移过挡板，送到红色标记。"
+  },
+  "mw-plate-slide-back-side": {
+    "object": "puck",
+    "en": "Slide the puck sideways out of the slot to the ring.",
+    "zh": "把圆盘从槽里横向滑出，移到目标圈。"
+  },
+  "mw-plate-slide-back": {
+    "object": "puck",
+    "en": "Slide the puck out of the slot toward the ring.",
+    "zh": "把圆盘从槽里拉向目标圈。"
+  },
+  "mw-plate-slide-side": {
+    "object": "puck",
+    "en": "Slide the puck into the side slot.",
+    "zh": "把圆盘滑入侧槽。"
+  },
+  "mw-plate-slide": {
+    "object": "puck",
+    "en": "Slide the puck into the slot.",
+    "zh": "把圆盘滑入槽内。"
+  },
+  "mw-push-back": {
+    "object": "block",
+    "en": "Pull the block back to the red ring.",
+    "zh": "把方块拉回红色目标圈。"
+  },
+  "mw-push": {
+    "object": "block",
+    "en": "Push the block to the red ring.",
+    "zh": "把方块推到红色目标圈。"
+  },
+  "mw-push-wall": {
+    "object": "block",
+    "en": "Push the block around the wall to the red ring.",
+    "zh": "把方块推过挡板，送到红色目标圈。"
+  },
+  "mw-reach": {
+    "object": "block",
+    "en": "Move the center of the fingertips to the floating red marker.",
+    "zh": "将两指中心移到空中的红色标记。"
+  },
+  "mw-reach-wall": {
+    "object": "block",
+    "en": "Reach over the wall to the floating red marker.",
+    "zh": "越过挡板，将两指中心移到空中的红色标记。"
+  },
+  "mw-shelf-place": {
+    "object": "block",
+    "en": "Put the block on the shelf at the marker.",
+    "zh": "把方块放到架子的标记处。"
+  },
+  "mw-soccer": {
+    "object": "ball",
+    "en": "Push the ball into the goal.",
+    "zh": "把球送进球门。"
+  },
+  "mw-stick-pull": {
+    "object": "stick",
+    "en": "Insert the stick into the handle and pull the container toward you.",
+    "zh": "把棒插进把手，将容器拉近。"
+  },
+  "mw-stick-push": {
+    "object": "stick",
+    "en": "Grasp the stick and use it to push the container away.",
+    "zh": "抓起棒，用它把容器推远。"
+  },
+  "mw-sweep-into": {
+    "object": "puck",
+    "en": "Sweep the puck into the hole in the table.",
+    "zh": "把圆盘扫入桌面孔内。"
+  },
+  "mw-sweep": {
+    "object": "puck",
+    "en": "Sweep the puck to the target at the edge.",
+    "zh": "把圆盘扫到桌边的目标位置。"
+  },
+  "mw-window-close": {
+    "object": "handle",
+    "en": "Slide the window closed.",
+    "zh": "滑动窗户将其关闭。"
+  },
+  "mw-window-open": {
+    "object": "handle",
+    "en": "Slide the window open.",
+    "zh": "滑动窗户将其打开。"
+  },
+  "fetch-reach": {
+    "object": "gripper",
+    "en": "Move the gripper center within 5 cm of the floating marker.",
+    "zh": "把夹爪中心移到空中标记 5 厘米内。"
+  },
+  "fetch-pick-place": {
+    "object": "cube",
+    "en": "Pick up the cube and place it at the red ring.",
+    "zh": "抓起方块并放在红色目标圈。"
+  },
+  "fetch-push": {
+    "object": "cube",
+    "en": "Push the cube into the red ring with the closed gripper.",
+    "zh": "用闭合的夹爪将方块推到红色目标圈。"
+  },
+  "fetch-slide": {
+    "object": "puck",
+    "en": "Slide the puck across the long table to the red ring.",
+    "zh": "把圆盘沿长桌滑到红色目标圈。"
+  },
+  "franka-pick-place": {
+    "object": "cube",
+    "en": "Lift the cube to the floating red marker.",
+    "zh": "提起方块至空中的红色标记。"
+  },
+  "franka-push": {
+    "object": "cube",
+    "en": "Push the cube to the red ring.",
+    "zh": "把方块推到红色目标圈。"
+  },
+  "franka-slide": {
+    "object": "puck",
+    "en": "Slide the puck to the distant red ring.",
+    "zh": "将圆盘滑到远处的红色目标圈。"
+  }
+}

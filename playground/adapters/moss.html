@@ -130,12 +130,13 @@ main{min-height:330px;height:clamp(330px,calc(100vh - 336px),850px)}
    set('version-label',state.profile.work);
    q('.disclosure span').textContent='Simulation only · '+state.profile.robot;
    const actions=['reposition','approach','align','lower','close','lift','retry','clear','carry','release','home'];
-   const canPick=object&&f.controls.grip;
-   $('run').textContent=canPick?'PICK →':'LIFT →';$('run').onclick=()=>execute(canPick?'pick':'lift');
+   const canPick=object&&object!=='marker'&&f.controls.grip;
+   const first=canPick?'pick':object?'approach':'lift';
+   $('run').textContent=first.toUpperCase()+' →';$('run').onclick=()=>execute(first);
    for(const name of actions){
     const b=document.createElement('button');b.textContent=name.toUpperCase();b.onclick=()=>execute(name);$('manual').append(b);
     if(name==='carry')carryButton=b;
-    if((!object&&['approach','align','lower','retry'].includes(name))||(!f.controls.grip&&['close','release','retry'].includes(name)))RAL.disable(b)
+    if((!canPick&&name==='retry')||(!object&&['approach','align','lower','retry'].includes(name))||(!f.controls.grip&&['close','release','retry'].includes(name)))RAL.disable(b)
    }
   }
   // When resuming a recording after CARRY, LOWER is relative to this
