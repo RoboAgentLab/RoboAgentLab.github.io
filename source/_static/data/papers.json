@@ -8390,7 +8390,13 @@
       "Self-Evolver / Programs and Skills"
     ],
     "code_url": "https://github.com/swirl-uk/BiGym2",
-    "short_name": "BiGym 2.0"
+    "short_name": "BiGym 2.0",
+    "companion_links": [
+      {
+        "label": "BiGym 2.0 Teleop",
+        "url": "https://github.com/swirl-uk/BiGym2#drive-a-humanoid-with-a-computer-use-agent"
+      }
+    ]
   },
   {
     "id": "zhang2026localrecovery",
@@ -17267,5 +17273,48 @@
       "O2 / A1 Code"
     ],
     "scope_note": "The VLM consumes supplied RGB-D geometry and streams numeric end-effector and gripper phases. A fixed executor starts validated prefixes during decoding, tracks targets, and blends trajectories. Five benchmark families were evaluated in simulation; the reported 1.25 ms in one redirection demo is stream cancellation, not physical stop time."
+  },
+  {
+    "id": "skydiveharness2026",
+    "short_name": "Skydive Robot Harness",
+    "title": "Skydive Robot Harness · RoboDojo",
+    "year": 2026,
+    "url": "https://github.com/by-luckk/skydive-robot-harness",
+    "code_url": "https://github.com/by-luckk/skydive-robot-harness",
+    "source_type": "Repository",
+    "categories": [
+      "O2 / A1 Code"
+    ],
+    "companion_links": [
+      {
+        "label": "Results and traces",
+        "url": "https://github.com/by-luckk/skydive-robot-harness/blob/main/RESULTS.md"
+      }
+    ],
+    "scope_note": "Skydive reads a desktop view combining three RGB streams and robot readings, and enters one fixed-schema command at a time. Calibrated vision tools translate commands into geometric targets for a fixed inverse-kinematics controller. RoboDojo reports seven passes in ten fixed-layout simulation retests; physics pauses between commands. The replay checks reuse recorded decisions."
+  },
+  {
+    "id": "xue2026ora",
+    "short_name": "Ora (Amazon FAR)",
+    "title": "Ora: Real-Time, Long-Context Robot Intelligence",
+    "year": 2026,
+    "url": "https://ora-omni.github.io/",
+    "project_url": "https://ora-omni.github.io/",
+    "code_url": "https://github.com/amazon-far/Ora",
+    "source_type": "Project / report",
+    "categories": [
+      "O1 / A1 Code"
+    ],
+    "companion_links": [
+      {
+        "label": "Model weights",
+        "url": "https://huggingface.co/collections/Amazon-FAR/ora"
+      },
+      {
+        "label": "Interactive demo",
+        "url": "https://huggingface.co/spaces/Amazon-FAR/Ora"
+      }
+    ],
+    "scope_note": "A 9B vision-language-action policy interleaves free-form reasoning and native robot action tokens, directly driving two arms. DFlash2 is a speculative token drafter, not a separate action planner. The open release includes policy and drafter checkpoints; the technical report is listed as forthcoming. This work is unrelated to ORA: Open Robot-Use Agents."
   }
 ]
