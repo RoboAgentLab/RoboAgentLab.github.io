@@ -17408,5 +17408,39 @@
       "O2 / A2"
     ],
     "scope_note": "Executes candidate retries from saved simulator failures to train a mobile manipulation agent to retry with revised parameters or replan. Deploys with measured skill outcomes and perception tools; trained in simulation with real-robot transfer. Model: https://huggingface.co/GammaRobotics/ActiveMoMa | Data: https://huggingface.co/datasets/GammaRobotics/ActiveMoMa-Data"
+  },
+  {
+    "id": "xia2026roboprocessbench",
+    "short_name": "RoboProcessBench",
+    "title": "Robo2Process: Benchmarking and Learning Process-Aware Understanding in Vision-Language Robotic Manipulation",
+    "authors": [
+      "Dayu Xia",
+      "Yue Shi",
+      "Yao Mu",
+      "Huiting Ji",
+      "Chaofan Ma",
+      "Yingjie Zhou",
+      "Jiezhang Cao",
+      "Hua Chen",
+      "Yang Liu",
+      "Guangtao Zhai"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2606.13040",
+    "source_type": "Paper",
+    "venue": "NeurIPS 2026",
+    "code_url": "https://github.com/ProcessBench-2026/RoboProcessBench",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "aliases": [
+      "Robo2Process"
+    ],
+    "scope_note": "Offline evaluation of vision-language models on recorded manipulation: phase, contact, motion, coordination, progress, and the order and outcome of action primitives. It does not evaluate closed-loop control or recovery. The public annotations and scoring code are available; full visual reconstruction requires the upstream recordings under their original terms.",
+    "companion_links": [
+      {
+        "label": "ProcessData annotations and benchmark card",
+        "url": "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench"
+      }
+    ]
   }
 ]
