@@ -44,7 +44,10 @@ assert.deepEqual(trials[0].inputs[0].actions,trials[2].inputs[0].actions);
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(trials));
 
 const byFamily={},issues=[];
-for (const task of manifest.tasks) {
+const prefixes = (process.env.ROBOUI_QA_PREFIXES || '').split(',').filter(Boolean);
+const tasks = manifest.tasks.filter(task => !prefixes.length || prefixes.some(p => task.id.startsWith(p + '-')));
+for (const prefix of prefixes) assert.ok(tasks.some(t => t.id.startsWith(prefix + '-')), 'Unknown task prefix ' + prefix);
+for (const task of tasks) {
   let sim;
   try {
     sim=simulation(task);
@@ -69,5 +72,5 @@ for (const task of manifest.tasks) {
     if(issues.length<8)console.error(task.id,e.stack.slice(0,300));
   } finally {sim?.dispose()}
 }
-console.log(JSON.stringify({byFamily,issues:issues.length,total:manifest.tasks.length}));
+console.log(JSON.stringify({byFamily,issues:issues.length,total:tasks.length}));
 assert.equal(issues.length,0);

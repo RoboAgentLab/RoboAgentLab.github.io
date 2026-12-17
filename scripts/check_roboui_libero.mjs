@@ -10,11 +10,13 @@ const [dir,key]=process.argv.slice(2);
 if(!dir)throw Error('Supply a directory of native LIBERO test traces.');
 const text=path=>JSON.parse(readFileSync(path,'utf8'));
 const delta=(a,b)=>a.reduce((d,v,i)=>Math.max(d,Math.abs(v-b[i])),0);
-if(!key||key==='--variants'){
-  const variants=key==='--variants';
-  const works={lpro:'libero-pro',boss:'boss',lgap:'langgap'};
-  const tasks=text(new URL('../playground/mujoco/packs/index.json',import.meta.url)).tasks.filter(t=>t.family==='lib'&&!!t.variant===variants);
-  assert.equal(tasks.length,variants?436:130);
+if(!key||key==='--variants'||key==='--suites'){
+  const variants=!!key;
+  const works={lpro:'libero-pro',boss:'boss',lgap:'langgap',lcf:'libero-cf',l10r:'libero-10-r',locc:'libero-occ',lx:'libero-x'};
+  const subset=key==='--suites'?process.argv.slice(4):key?['lpro','boss','lgap']:[undefined];
+  const tasks=text(new URL('../playground/mujoco/packs/index.json',import.meta.url)).tasks.filter(t=>t.family==='lib'&&subset.includes(t.variant));
+  assert.ok(subset.length && subset.every(s=>tasks.some(t=>t.variant===s)));
+  if(key!=='--suites')assert.equal(tasks.length,variants?436:130);
   const rows=tasks.map(t=>{
     const folder=variants?join(dir,works[t.variant],'traces'):dir;
     return JSON.parse(execFileSync(process.execPath,[fileURLToPath(import.meta.url),folder,t.id],{encoding:'utf8'}));
@@ -58,9 +60,9 @@ if(!key||key==='--variants'){
   }
   s.reset();
   assert.ok(!s.evaluate().success&&!s.firstHit);
-  if(s.cfg.cachedOSC){
-    assert.equal(meta.variant,'lgap');
-    const extra=text(join(dir,'..','initial',key+'.diag.json'));
+  if(s.cfg.cachedOSC || ['lcf','locc','lx'].includes(meta.variant)){
+    assert.ok(['lgap','lcf','locc','lx'].includes(meta.variant));
+    const extra=text(join(meta.variant==='lgap'?join(dir,'..','initial'):dir,key+'.diag.json'));
     assert.equal(extra.length,3);
     for(const r of extra){
       s.step(r.action);

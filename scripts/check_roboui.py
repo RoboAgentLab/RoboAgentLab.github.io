@@ -101,7 +101,10 @@ def check(site):
     assert len(panels) == 21 and "timed" in panels
     catalog = json.loads((play / "catalog.js").read_text().removeprefix("export default ").strip().removesuffix(";"))
     single = {t["id"] for t in catalog["tasks"] if "native" in t}
-    variants = {"lpro": ("LIBERO-PRO", 285), "boss": ("BOSS", 99), "lgap": ("LangGap", 52)}
+    variants = {
+        "lpro": ("LIBERO-PRO", 285), "boss": ("BOSS", 99), "lgap": ("LangGap", 52),
+        "lcf": ("LIBERO-CF", 27), "l10r": ("LIBERO-10-R", 41), "locc": ("LIBERO-Occ", 37),
+    }
     extras = sum(n for _, n in variants.values())
     assert len(single) == 542 + extras and len(tasks) == 590 + extras
     assert {t["id"] for t in catalog["tasks"]} == tasks

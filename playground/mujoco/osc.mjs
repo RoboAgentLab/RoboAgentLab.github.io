@@ -149,24 +149,70 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
       return false;
     }finally{contacts.delete()}
   }
+  // LIBERO-X f528726. Keep its geometric tests separate from base LIBERO.
+  function boxExtent(R,half){
+    return [0,3,6].map(i=>Math.abs(R[i])*half[0]+Math.abs(R[i+1])*half[1]+Math.abs(R[i+2])*half[2]);
+  }
+  function xCenter(r,p){
+    if(r.top!==undefined&&r.bottom!==undefined){
+      const top=pos(d.site_xpos,r.top),bottom=pos(d.site_xpos,r.bottom);
+      return top.map((v,i)=>(v+bottom[i])/2);
+    }
+    if(!r.boxes?.length)return p;
+    const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+    for(const id of r.boxes){
+      const center=pos(d.geom_xpos,id);
+      const half=boxExtent(d.geom_xmat.subarray(9*id,9*id+9),pos(m.geom_size,id));
+      for(let i=0;i<3;i++){
+        lo[i]=Math.min(lo[i],center[i]-half[i]);
+        hi[i]=Math.max(hi[i],center[i]+half[i]);
+      }
+    }
+    return lo.map((v,i)=>(v+hi[i])/2);
+  }
+  function xOrientation(r,R){
+    if(r.op!=='uprighton'&&r.op!=='sideon')return true;
+    let up;
+    if(r.top!==undefined&&r.bottom!==undefined){
+      const bottom=pos(d.site_xpos,r.bottom);
+      up=pos(d.site_xpos,r.top).map((v,i)=>v-bottom[i]);
+    }
+    if(!up||Math.hypot(...up)<=1e-6)up=[2,5,8].map(i=>d.xmat[9*r.body+i]);
+    let normal=[0,0,1];
+    if(R){
+      const k=[0,1,2].reduce((a,b)=>Math.abs(R[6+b])>Math.abs(R[6+a])?b:a);
+      const n=[R[k],R[k+3],R[k+6]],scale=(n[2]<0?-1:1)/(Math.hypot(...n)+1e-9);
+      normal=n.map(v=>v*scale);
+    }
+    const cosine=dot(up,normal)/Math.hypot(...up);
+    return r.op==='uprighton'?cosine>=.8:Math.abs(cosine)<=.3;
+  }
   function rule(r){
     if(r.joints){
       const test=i=>r.comparison==='gt'?d.qpos[i]>r.threshold:r.comparison==='ge'?d.qpos[i]>=r.threshold:d.qpos[i]<r.threshold;
       return r.op==='open'||r.op==='turnon'?r.joints.some(test):r.joints.every(test);
     }
+    if(r.op==='incontact')return contact(r.a,r.b);
     const p=pos(d.xpos,r.body);
     if(r.site===undefined){
       const b=pos(d.xpos,r.targetBody);
-      return b[2]<=p[2]&&Math.hypot(p[0]-b[0],p[1]-b[1])<.03&&contact(r.a,r.b);
+      const center=r.liberoX?xCenter(r,p):p;
+      return b[2]<=center[2]&&Math.hypot(center[0]-b[0],center[1]-b[1])<.03&&contact(r.a,r.b)&&xOrientation(r);
     }
     const R=d.site_xmat.subarray(9*r.site,9*r.site+9),s=pos(d.site_xpos,r.site);
+    if(r.liberoX&&(r.op==='in'||r.op==='exactin')){
+      const center=xCenter(r,p),half=boxExtent(R,r.size);
+      if(!center.every((v,i)=>v>=s[i]-half[i]-.02&&v<=s[i]+half[i]+.02))return false;
+      const bottom=r.bottom===undefined?p[2]:d.site_xpos[3*r.bottom+2];
+      return r.op==='in'||Math.abs(bottom-r.tableZ)<=.04;
+    }
     if(r.op==='in'){
       const size=rotate(R,r.size).map(Math.abs);
       return p.every((x,i)=>x>s[i]-size[i]-(i===2?.01:0)&&x<s[i]+size[i]);
     }
     const [x,y,z]=rotate(R,p.map((v,i)=>v-s[i]));
     return Math.abs(x)<r.size[0]&&Math.abs(y)<r.size[1]&&z>r.size[2]-.005&&z<r.size[2]+.1&&
-      (!r.a||contact(r.a,r.b));
+      (!r.a||contact(r.a,r.b))&&xOrientation(r,R);
   }
   function suiteTerms(r){
     const term=(op,argument,met,destination=argument)=>({op,argument,destination,met});

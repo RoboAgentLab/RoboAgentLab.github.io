@@ -19,7 +19,12 @@ VARIANTS = {
     "libero-pro": ("lpro", "LIBERO-PRO"),
     "boss": ("boss", "BOSS"),
     "langgap": ("lgap", "LangGap"),
+    "libero-cf": ("lcf", "LIBERO-CF"),
+    "libero-10-r": ("l10r", "LIBERO-10-R"),
+    "libero-occ": ("locc", "LIBERO-Occ"),
+    "libero-x": ("lx", "LIBERO-X"),
 }
+ORIGINAL = ("libero-pro", "boss", "langgap")
 
 def read(path):
     return json.loads(path.read_text())
@@ -49,9 +54,10 @@ def verified(path, uid):
     first = path/"initial"/(uid+".json")
     patched = first.is_file()
     q = read(path/("patched" if patched else "wasm")/(uid+".json"))
+    diagnostic = patched or row.get("init") == 0
     if not (q.get("ok") and q["id"] == uid and q["steps"] == 24 and
             q["motion"] and q["clean"] and q["positive"] and q["negative"] and
-            (not patched or q.get("extraOK") and q.get("diagnosticSteps") == 3)):
+            (not diagnostic or q.get("extraOK") and q.get("diagnosticSteps") == 3)):
         raise ValueError(f"Unverified browser task {uid}")
     return row, read(first) if patched else None
 
@@ -62,11 +68,13 @@ def group_label(uid, native):
     stem = stem.replace("/extended/", " · ").replace("libero_", "").replace("_", " ")
     return stem[0].upper() + stem[1:]
 
-def run(source, out):
+def run(source, out, works=ORIGINAL):
+    """Refresh the specified suites only. Preserve every unrelated published pack."""
+    selected = {VARIANTS[w][0] for w in works}
     base = out/"packs"
     manifest = read(base/"index.json")
     goals = read(out/"goals.json")
-    tasks = [t for t in manifest["tasks"] if not t.get("variant")]
+    tasks = [t for t in manifest["tasks"] if t.get("variant") not in selected]
     inventory = {k:v for t in tasks for k in (t["id"],t["family"],*t.get("assets",[]))
                  for v in [manifest["files"][k]]}
     base_ids = {t["id"] for t in tasks}
@@ -74,7 +82,7 @@ def run(source, out):
     # Reuse complete asset-only groups, never a different task's model or reset.
     groups = {}
     for key in sorted(inventory):
-        if key == "lib" or key.startswith("lib-set-"):
+        if key == "lib" or key.startswith(("lib-set-", "lib-ext-")):
             binary = base/(key+".pack")
             if sha(binary.read_bytes()) != inventory[key]["sha256"]:
                 raise ValueError(key)
@@ -84,8 +92,10 @@ def run(source, out):
             groups[key] = group
     pending = defaultdict(set)
     scenes, metadata, counts = {}, {}, Counter()
-    hashes = set()
+    hashes = {t["definitionSha256"] for t in tasks if "definitionSha256" in t}
     for work,(variant, label) in VARIANTS.items():
+        if variant not in selected:
+            continue
         path = source/work
         pool = sorted((path/"results").glob("*.json"),key=lambda p:read(p)["key"])
         if not pool:
@@ -109,6 +119,8 @@ def run(source, out):
             cfg = json.loads(raw["reset.json"])
             if cfg != x["cfg"] or cfg["seed"] != meta["seed"] or not cfg["rules"]:
                 raise ValueError(uid)
+            if cfg.get("cachedOSC") and row.get("init") != 0:
+                raise ValueError("Controller cache without reference state "+uid)
             cfg["suite"] = label
             if cached:
                 if work != "langgap" or row["init"] != 0:
@@ -120,7 +132,7 @@ def run(source, out):
                 raise ValueError(uid)
             scenes[uid] = raw
             files.difference_update(groups["lib"])
-            for key, shared in groups.items():
+            for key, shared in sorted(groups.items()):
                 if key!="lib" and shared and shared<=files:
                     meta["assets"].append(key)
                     files.difference_update(shared)
@@ -157,6 +169,12 @@ def run(source, out):
     manifest["tasks"]=tasks+list(metadata.values())
     manifest["files"]={**{k:inventory[k] for k in manifest["files"] if k in inventory and k not in scenes},
                        **{k:inventory[k] for k in sorted(scenes)}}
+    # Preserve the order of existing tasks, including when refreshing a subset.
+    order = {t["id"]:i for i,t in enumerate(read(base/"index.json")["tasks"])}
+    if not set(order) <= {t["id"] for t in manifest["tasks"]}:
+        raise ValueError("A refresh cannot silently drop existing tasks")
+    manifest["tasks"].sort(key=lambda t:order.get(t["id"],len(order)))
+    goals = {t["id"]:goals[t["id"]] for t in manifest["tasks"]}
     for path, data in [(out/"goals.json",goals),(base/"index.json",manifest)]:
         path.write_text(json.dumps(data, ensure_ascii=False,indent=2)+"\n")
     print(dict(counts),len(scenes),"packs",round(size/2**20,2),"MiB")
@@ -165,5 +183,6 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("source",type=Path)
     cli.add_argument("--out",type=Path,default=OUT)
+    cli.add_argument("--works",nargs="+",choices=tuple(VARIANTS),default=ORIGINAL)
     args=cli.parse_args()
-    run(args.source,args.out)
+    run(args.source,args.out,args.works)

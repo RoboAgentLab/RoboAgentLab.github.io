@@ -37,7 +37,7 @@ def sample(t, seed):
     return w
 
 
-def predicate(e, m, term):
+def predicate(e, m, term, *, profile="libero"):
     op, key = term[0], term[-1]
     state = e.object_states_dict[key]
     obj = e.get_object(key)
@@ -59,14 +59,34 @@ def predicate(e, m, term):
             assert bool(check(x)) == dict(lt=x < threshold, gt=x > threshold, ge=x >= threshold)[comparison]
         rule.update(joints=joints, comparison=comparison, threshold=threshold, parent=parent)
         return rule
-    assert op in ("on", "in")
+    allowed = {"on", "in"}
+    if profile == "libero-x":
+        allowed.update(("uprighton", "sideon", "exactin"))
+    elif profile == "libero-10-r":
+        allowed.add("incontact")
+    assert op in allowed, term
     rule["body"] = e.obj_body_id[term[1]]
     if site:
+        assert op != "incontact"
         rule.update(site=m.site(key).id, size=obj.size)
     else:
-        assert op == "on"
+        assert op in ("on", "uprighton", "sideon", "incontact")
         rule["targetBody"] = e.obj_body_id[key]
-    if parent is not None and op == "on":
+    if profile == "libero-x":
+        # LIBERO-X uses the object's geometric centre in its region test.
+        # Markers are optional. Objects without markers can have several boxes.
+        rule["liberoX"] = True
+        for end in ("bottom", "top"):
+            try:
+                rule[end] = m.site(term[1] + "_" + end + "_site").id
+            except KeyError:
+                pass
+        if site and op in ("in", "exactin") and not {"bottom", "top"} <= rule.keys():
+            boxes = np.flatnonzero((m.geom_bodyid == rule["body"]) & (m.geom_type == 6))
+            rule["boxes"] = boxes.tolist()
+        if op == "exactin":
+            rule["tableZ"] = float(e.workspace_offset[2])
+    if parent is not None and op in ("on", "uprighton", "sideon", "incontact"):
         def colliders(k):
             return [m.geom(n).id for n in e.get_object(k).contact_geoms]
         rule.update(a=colliders(term[1]), b=colliders(parent))
@@ -74,7 +94,7 @@ def predicate(e, m, term):
     return rule
 
 
-def snapshot(w, group, number, task, seed):
+def snapshot(w, group, number, task, seed, *, profile="libero"):
     e = w.env
     r = e.robots[0]
     c = r.controller
@@ -91,7 +111,7 @@ def snapshot(w, group, number, task, seed):
     assert m.nu == 9 and list(r._ref_joint_actuator_indexes) == list(range(7))
     assert list(r._ref_joint_pos_indexes) == list(r._ref_joint_vel_indexes) == list(range(7))
     assert list(r._ref_joint_gripper_actuator_indexes) == [7, 8]
-    rules = [predicate(e, m, term) for term in e.parsed_problem["goal_state"]]
+    rules = [predicate(e, m, term, profile=profile) for term in e.parsed_problem["goal_state"]]
     assert not e._check_success()
     bodies = {k: v for k, v in e.obj_body_id.items() if k in e.objects_dict or k in e.fixtures_dict}
     key = f"lib-{group}-{number:02d}"

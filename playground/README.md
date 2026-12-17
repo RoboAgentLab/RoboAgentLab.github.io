@@ -95,3 +95,14 @@ four goals. A fixed reset uses seed 0 with the suite's OSC_POSE controller
 and Rethink gripper. The page shares models across tasks and loads only
 the assets for the current combination. See the [comparison and replay
 instructions](../scripts/roboui_qa/README.md#composuite).
+
+## Fixed LIBERO scenes
+
+The suite picker keeps [LIBERO-CF](https://github.com/yuffish/VLA-CF), [LIBERO-10-R](https://github.com/NVlabs/Libero-10-r) and [LIBERO-Occ](https://github.com/litsh/Libero-Occ) separate from base LIBERO. The definition digest omits the language field so paraphrases of one goal in one layout share an entry. CF and Occ use the first supplied reset. 10-R uses a seeded environment reset and checks object-to-object contact where the task requires it.
+
+To refresh these suites from paired native and WebAssembly fixtures, run the following from the repository root. The fixture folder contains the upstream traces and offline positive and negative goal tests. Only the model, initial controller state, predicate configuration and display resources ship to the browser.
+
+```sh
+python scripts/export_roboui_variants.py "$FIXTURES" --works libero-cf libero-10-r libero-occ
+node scripts/check_roboui_libero.mjs "$FIXTURES" --suites lcf l10r locc
+```
