@@ -25981,6 +25981,71 @@
       "runtime": "runtime-3170",
       "maxSteps": 50,
       "successMode": "terminal"
+    },
+    {
+      "id": "robopal-pick",
+      "family": "robopal",
+      "native": "PickAndPlace-v1",
+      "suite": "RoboPal",
+      "source": "NoneJou072/robopal",
+      "sourceVersion": "df5a503",
+      "seed": 42,
+      "robot": "Panda",
+      "hasGrip": true,
+      "maxSteps": 50,
+      "successMode": "final"
+    },
+    {
+      "id": "robopal-stack",
+      "family": "robopal",
+      "native": "MultiCubeStack-v1",
+      "suite": "RoboPal",
+      "source": "NoneJou072/robopal",
+      "sourceVersion": "df5a503",
+      "seed": 42,
+      "robot": "Diana",
+      "hasGrip": true,
+      "maxSteps": 50,
+      "successMode": "final"
+    },
+    {
+      "id": "robopal-drawer",
+      "family": "robopal",
+      "native": "Drawer-v1",
+      "suite": "RoboPal",
+      "source": "NoneJou072/robopal",
+      "sourceVersion": "df5a503",
+      "seed": 42,
+      "robot": "Diana",
+      "hasGrip": true,
+      "maxSteps": 50,
+      "successMode": "final"
+    },
+    {
+      "id": "robopal-cabinet",
+      "family": "robopal",
+      "native": "LockedCabinet-v1",
+      "suite": "RoboPal",
+      "source": "NoneJou072/robopal",
+      "sourceVersion": "df5a503",
+      "seed": 42,
+      "robot": "Diana",
+      "hasGrip": true,
+      "maxSteps": 50,
+      "successMode": "all-flags"
+    },
+    {
+      "id": "robopal-box",
+      "family": "robopal",
+      "native": "DrawerBox-v1",
+      "suite": "RoboPal",
+      "source": "NoneJou072/robopal",
+      "sourceVersion": "df5a503",
+      "seed": 42,
+      "robot": "Diana",
+      "hasGrip": true,
+      "maxSteps": 50,
+      "successMode": "all-flags"
     }
   ],
   "files": {
@@ -30707,6 +30772,30 @@
     "lowcost": {
       "bytes": 1957242,
       "sha256": "c21cdd689e19f6353a7386a1cd3a08a13218d09442cdf2bfd28728b3b1a57575"
+    },
+    "robopal-pick": {
+      "bytes": 5409,
+      "sha256": "20bf2d3ef762c0529d3fc437b4c86e0d1d601f93db4f488e792a4622a9e7d6bd"
+    },
+    "robopal-stack": {
+      "bytes": 4197,
+      "sha256": "87ca35d783873a2b15c35be09cf554395df296e110fba26fa2d72a1eb132f2f7"
+    },
+    "robopal-drawer": {
+      "bytes": 4144,
+      "sha256": "d5328ef84741665c1ef0096105145df004686e78f31efb617e57a2b4e0aba477"
+    },
+    "robopal-cabinet": {
+      "bytes": 4517,
+      "sha256": "8c26755854337fc2ab65f03f68db17901da922d193d7a466877e24a2f4baf6fa"
+    },
+    "robopal-box": {
+      "bytes": 4381,
+      "sha256": "bcc5ca8062f1e9442919106c76d1351e6c3875ae565087a53b3ba867b7a8f074"
+    },
+    "robopal": {
+      "bytes": 8559345,
+      "sha256": "8b568a26f295374c8fef2a97795ee99280b76299c0154bd4d879e440f627ffd3"
     }
   }
 }

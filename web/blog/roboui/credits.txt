@@ -4115,3 +4115,13 @@ https://github.com/AlexanderKoch-Koch/low_cost_robot
 The XML and STL files are bundled from the source. The JavaScript controller
 and goal tests adapt the EE mode of ReachCube, PushCube, PickPlaceCube and
 StackTwoCubes. The viewer uses a separate camera. Each task starts at seed 42.
+
+RoboPal
+-------
+https://github.com/NoneJou072/robopal/tree/df5a503657cb4772f5ec7e09d694c584b0d8e172
+Haoran Zhou, Yichao Huang, Yuhan Zhao and Yang Lu. Apache License 2.0.
+The Panda model directory also includes the Apache License 2.0 reproduced above.
+The browser uses exported single-arm models and a JavaScript adaptation of
+RoboPal's CARTIK controller with bounded least squares based on MuJoCo 3.1.6
+minimize.py. Colored markers visualize the goal sites. The two compound
+exercises check both original subgoal flags at submission.

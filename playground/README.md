@@ -121,3 +121,20 @@ sample. The stack test uses a 5 cm tolerance around a point 3 cm above the red
 cube. It can pass while the gripper is still holding the blue cube. Results
 after 50 control steps are extended practice. LiftCube and PushCubeLoop have
 no terminal success signal and are excluded from the binary comparison.
+
+### RoboPal
+
+Use a scratch checkout of NoneJou072/robopal at df5a503 with MuJoCo 3.1.6.
+The upstream model builder writes robot.xml inside its asset tree. Install
+that checkout in a separate Python environment and run from the site root.
+
+```sh
+python scripts/export_roboui_robopal.py --traces /tmp/robopal-reference
+node scripts/check_roboui_robopal.mjs /tmp/robopal-reference
+```
+
+The browser integrates Cartesian velocity targets, solves inverse kinematics
+and applies the joint impedance controller. The tests compare post-step
+states, controls and success flags for all five single-arm tasks. A composite
+task requires all its native flags on the same step. The original 50 steps
+count toward the reference budget. Further steps are extended practice.

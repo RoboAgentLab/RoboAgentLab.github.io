@@ -18,6 +18,12 @@ function drawWorld(T,sim){
     home.distance=(loc[2]-table-.09)/Math.max(.2,z[2]);
     for(let i=0;i<3;i++)center[i]=loc[i]-home.distance*z[i];
   }
+  if(family==='robopal'){
+    const drawer=['drawer','box','cabinet'].includes(cfg.kind);
+    center.splice(0,3,drawer?.485:.413,0,cfg.kind==='pick'?.635:cfg.kind==='cabinet'?.56:.525);
+    Object.assign(home,{yaw:drawer?-122:cfg.kind==='pick'?-35:16,
+      pitch:drawer?-50:cfg.kind==='pick'?-33:-40,distance:cfg.kind==='pick'?1.05:drawer?.82:.74});
+  }
   if(family==='lowcost'){
     center.splice(0,3,.03,.115,.108);
     Object.assign(home,{yaw:9,pitch:-41,distance:.54});
@@ -139,7 +145,8 @@ function drawWorld(T,sim){
       const map=mat>=0?texture(m.mat_texid[numRoles*mat+1],mat,type):null;
       const color=new T.Color().setRGB(...rgba.slice(0,3)).convertSRGBToLinear();
       // Preserve contrast on Fetch's nearly white table and fingers.
-      if(nativeCamera)color.multiplyScalar(.55);
+      if(family==='robopal')color.multiplyScalar(type===0?.28:.58);
+      else if(nativeCamera)color.multiplyScalar(.55);
       else if(desk)color.setRGB(...rgba.slice(0,3).map(x=>.65*Math.min(x,1))).convertSRGBToLinear();
       else if(isFetch&&type===6&&m.geom_size[i*3]>.15)color.multiplyScalar(.48);
       else if(isFetch)color.multiplyScalar(.78);
@@ -213,6 +220,20 @@ function drawWorld(T,sim){
     plate.setRotationFromMatrix(mat);
     scene.add(goal);
   }
+  // Show the task's native target sites without affecting depth or picking.
+  const targets=[];
+  if(family==='robopal'){
+    for(const [,,dst,radius] of cfg.goals){
+      const slot=sim.index(6,dst);
+      const color=new T.Color().setRGB(...m.site_rgba.subarray(4*slot,4*slot+3));
+      const geom=new T.SphereGeometry(m.site_size[3*slot],20,14);
+      const shell=new T.Mesh(geom,new T.MeshBasicMaterial({color,opacity:.57,transparent:true,depthWrite:false}));
+      const ring=new T.Mesh(new T.TorusGeometry(radius,.0016,8,36),new T.MeshBasicMaterial({color}));
+      for(const obj of [shell,ring]){
+        obj.layers.set(1);scene.add(obj);targets.push([obj,slot]);
+      }
+    }
+  }
   let burner;
   if(nativeCamera&&cfg.burner){
     const [id]=cfg.burner;
@@ -223,6 +244,7 @@ function drawWorld(T,sim){
     burner.layers.set(1);scene.add(burner);
   }
   function sync(){
+    for(const [obj,id] of targets)obj.position.set(...read3(d.site_xpos,id));
     if(burner){
       const [id,address]=cfg.burner;
       burner.visible=family==='zoo'?sim.stoveOn:d.qpos[address]>=.5;

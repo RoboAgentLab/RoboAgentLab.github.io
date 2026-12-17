@@ -1,4 +1,4 @@
-import catalog from './catalog.js?v=19';
+import catalog from './catalog.js?v=20';
 import {controls} from './controls.js?v=5';
 
 const $=id=>document.getElementById(id);
@@ -33,6 +33,7 @@ const single=k=>!!taskOpt(k)?.native;
 const suiteOf=k=>taskOpt(k)?.variant||taskOpt(k)?.family||'rp';
 const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
   lowcost:['Gym Low Cost Robot','lowcost-reach'],
+  robopal:['RoboPal','robopal-pick'],
   fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue'],
   og:['OGBench','og-cube-single-1'],lib:['LIBERO','lib-spatial-01'],suite:['robosuite','suite-lift'],
   compo:['CompoSuite','compo-panda-box-none-push'],zoo:['robosuite Task Zoo','zoo-tool'],hil:['gym-hil','hil-pick'],nexus:['SO101-Nexus','nexus-touch']};
@@ -397,7 +398,7 @@ function review(){
   else if(single(selected))textBlock(tr('This fixed-layout practice uses the original task’s success condition at submission.','本次固定布局练习按提交时的状态检查原任务成功条件。'),'small');
   else textBlock(tr('Wait until the motion you want to score has settled. The native robo-panda judge checks the simulation when you confirm.',
     '等待动作完成再确认。robo-panda 的原生判定会在你确认时读取当前仿真状态。'),'small');
-  const max=['hil','nexus','lowcost','compo'].includes(taskOpt(selected).family)?taskOpt(selected).maxSteps:0;
+  const max=['hil','nexus','lowcost','robopal','compo'].includes(taskOpt(selected).family)?taskOpt(selected).maxSteps:0;
   if(max)textBlock(status.steps+tr(' control steps · ',' 个控制步 · ')+(status.steps>max?
     tr('extended practice beyond the '+max+'-step limit','已超过原版 '+max+' 步，记为延长练习'):
     tr('native limit of '+max,'原版上限 '+max+' 步')),'small');
@@ -510,6 +511,10 @@ function instructions(p){
       if(selected.startsWith('suite-pick-place'))notes.push(tr('The objects in the second bin show the target compartments. After sorting, pull the gripper away.','按第二个箱子中的样品位置分拣。放好后移开夹爪。'));
       if(selected.startsWith('suite-nut-'))notes.push(tr('Grasp a nut by its tab, lower it over the matching peg and withdraw.','夹住螺母的把手，对准对应销钉放下，再移开夹爪。'));
       notes.push(tr('Click Finish while the goal is still satisfied.','保持任务目标成立时点击结束提交。'));
+    }else if(task.family==='robopal'){
+      notes.push(tr('The wrist orientation is fixed. Open the fingers before descending. Translucent markers show the goal sites. The final pose is scored.','腕部朝向固定。下降前先打开夹爪，半透明标记表示目标位置，按提交时的状态判分。'));
+      if(task.successMode==='all-flags')notes.push(tr('Practice requires both native subgoals at submission.','练习需要提交时同时达到两个原生子目标。'));
+      if(selected==='robopal-stack')notes.push(tr('Stack red, then green, then blue from bottom to top.','从底到顶依次为红、绿、蓝。'));
     }else if(task.family==='lowcost'){
       notes.push(tr('Use XYZ translation. The end effector follows the original damped IK controller. Stop at the first goal signal and click Finish. The native limit is 50 control steps.','用 XYZ 平移。原版阻尼逆解控制末端，首次达到目标时点击结束并验收。原版上限是 50 个控制步。'));
       if(selected==='lowcost-stack')notes.push(tr('The judge checks the distance from the blue cube to a point 3 cm above the red cube. It does not require release.','判定依据为蓝块到红块中心上方 3 厘米处的距离，无须松开。'));

@@ -55,7 +55,7 @@ function start(){
   sim.reset();finished=false;sessionId++;
   overview={...defaultView};
   stats={moves:0,steps:0,started:performance.now(),inputs:[]};
-  openingTarget=usesOSC()||cfg.family==='nexus'||cfg.family==='lowcost'?sim.gripCommand:['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
+  openingTarget=usesOSC()||cfg.family==='nexus'||cfg.family==='lowcost'||cfg.family==='robopal'?sim.gripCommand:['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
 }
 function description(){
   return {task:cfg.id,title:task.native,suite:task.suite,goal:task.goal,side:activeSide,
@@ -127,7 +127,7 @@ function payload(request={}){
   const pixels=cloud||['ui','butler','tidy','rpent','urai','moss'].includes(activePanel);
   latestDepth={};world.sync();
   const head=capture('head',pixels,cloud),wrist=capture('arm',cloud||activePanel==='ui',cloud);
-  const frame={...head,images:{wrist:wrist.rgb,...(cfg.family==='lowcost'?{detail:wrist.rgb}:{})},views:cloud?{wrist,back:capture('back',true,true)}:{},
+  const frame={...head,images:{wrist:wrist.rgb,...(['lowcost','robopal'].includes(cfg.family)?{detail:wrist.rgb}:{})},views:cloud?{wrist,back:capture('back',true,true)}:{},
     view:{...overview},viewDefault:defaultView,table:world.table,arms:{arm:readings()},step:stats.moves,
     reward:null,ended:finished,success:!!sim.firstHit||(cfg.family!=='og'&&sim.evaluate().success),engine:'MuJoCo '+mj.mj_versionString(),
     objects:objectPositions(),message:lastMessage,last:latestPath,
@@ -169,6 +169,28 @@ async function moveTogether(commands){
   let goal=cmd.xyz?tuple(cmd.xyz,4):from;
   if(cmd.mm)goal=tuple(cmd.mm,150).map((x,i)=>goal[i]+x/1000);
   if(cmd.opening!==undefined&&cfg.hasGrip)openingTarget=clipped(cmd.opening,0,1);
+  if(cfg.family==='robopal'){
+    const xyz=cmd.xyz||cmd.mm?goal:undefined,actions=[];
+    stats.moves++;
+    // Track the user's chosen point with the native 20 Hz velocity commands.
+    // Hold the previous joint target when only the fingers are commanded.
+    const count=xyz?15:10;
+    for(let i=0;i<count;i++){
+      const action=sim.action(xyz,openingTarget);
+      sim.step(action);stats.steps++;actions.push(action);
+      if(i>=5&&xyz&&distance(goal,position())<.002&&cmd.opening===undefined)break;
+      if(i===4||i===9){
+        world.sync();send({kind:'motion',rgb:capture('head').rgb});
+        await new Promise(resolve=>setTimeout(resolve,16));
+      }
+    }
+    const at=position();
+    if(xyz&&distance(at,xyz)>.01)lastMessage=tr('Motion limited by contact or reach.','接触或工作空间限制了移动。');
+    else if(sim.horizon)lastMessage=tr('Extended practice · native time limit reached.','已达到原版步数上限，进入延长练习。');
+    latestPath.push({step:stats.moves,arms:{arm:at}});
+    stats.inputs.push({xyz,opening:openingTarget,steps:actions.length,actions});
+    return;
+  }
   if(cfg.family==='lowcost'){
     const completed=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
     if(sim.firstHit){lastMessage=completed;return}
@@ -383,7 +405,7 @@ async function moveTogether(commands){
   stats.inputs.push({xyz:goal,opening:openingTarget,steps:count});
 }
 function verdict(){
-  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',hil=cfg.family==='hil',compo=cfg.family==='compo',bounded=hil||cfg.family==='nexus'||cfg.family==='lowcost'||compo,ok=(og||bounded)?!!sim.firstHit:v.success;
+  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',hil=cfg.family==='hil',compo=cfg.family==='compo',bounded=hil||cfg.family==='nexus'||cfg.family==='lowcost'||compo||cfg.family==='robopal',ok=(og||bounded)&&cfg.family!=='robopal'?!!sim.firstHit:v.success;
   const scale=v.unit==='m'?1000:180/Math.PI,unit=v.unit==='m'?' mm':'°';
   const termSummary=v.terms?.map(x=>x.op+'('+[x.argument,x.destination].filter((s,i,all)=>all.indexOf(s)===i).join(', ')+') '+(x.met?'✓':'✗')).join(' · ');
   const gap=termSummary||(v.error*scale).toFixed(2)+unit+(v.strict?' < ':' ≤ ')+(v.tolerance*scale).toFixed(2)+unit;

@@ -5433,5 +5433,30 @@
     "en": "Move the blue cube onto the red cube. The target is 3 cm above its center.",
     "zh": "把蓝色方块放到红色方块上，目标在红色方块中心上方 3 厘米。",
     "object": "blue cube"
+  },
+  "robopal-pick": {
+    "en": "Move the green block to the target, within 2 cm of its center.",
+    "zh": "把绿色方块移到目标位置，距离小于 2 厘米。",
+    "object": "green block"
+  },
+  "robopal-stack": {
+    "en": "Stack the red, green and blue blocks at their matching targets. Each center must be within 2 cm.",
+    "zh": "把红、绿、蓝方块叠放到对应目标，每个距离小于 2 厘米。",
+    "object": "colored blocks"
+  },
+  "robopal-drawer": {
+    "en": "Open the drawer to bring its handle within 2 cm of the target.",
+    "zh": "拉开抽屉，直到把手距离目标小于 2 厘米。",
+    "object": "drawer handle"
+  },
+  "robopal-cabinet": {
+    "en": "Unlock the cabinet and open its left door. Both target distances must be below 3 cm.",
+    "zh": "解开柜门锁，打开左侧柜门。两个目标距离都要小于 3 厘米。",
+    "object": "cabinet latch and left handle"
+  },
+  "robopal-box": {
+    "en": "Open the drawer and place the green block at its target. Both target distances must be below 2 cm.",
+    "zh": "拉开抽屉，把绿色方块放到目标处。两个目标距离都要小于 2 厘米。",
+    "object": "drawer and green block"
   }
 }

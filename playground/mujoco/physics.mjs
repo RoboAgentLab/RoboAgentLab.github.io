@@ -1,6 +1,7 @@
 import {nexusDriver} from './nexus.mjs';
 import {oscDriver} from './osc.mjs';
 import {ogDriver} from './og.mjs';
+import {robopalDriver} from './robopal.mjs';
 import {lowcostDriver} from './lowcost.mjs';
 import {deskDriver} from './desk.mjs';
 // The same functions are exercised by the offline Python↔WASM differential test.
@@ -64,6 +65,7 @@ function installModel(mj, common, local){
   if(['lib','suite','zoo','compo','hil'].includes(cfg.family))return oscDriver({mj,m,d,cfg,index,site,limit,distance});
   if(cfg.family==='nexus')return nexusDriver({mj,m,d,cfg,index,site,limit,distance});
   if(cfg.family==='og')return ogDriver({mj,m,d,cfg,index,site,geom,joint,limit,distance});
+  if(cfg.family==='robopal')return robopalDriver({mj,m,d,cfg,index,site,body,limit,distance});
   if(cfg.family==='lowcost')return lowcostDriver({mj,m,d,cfg,index,site,body,limit,distance});
   if(cfg.family==='desk')return deskDriver({mj,m,d,cfg,index,body,site,geom,joint,limit,distance});
   const mw = cfg.family==='mw', fetchRobot = cfg.family==='fetch';

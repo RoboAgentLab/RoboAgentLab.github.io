@@ -112,7 +112,13 @@ def check(site):
     assert all(t["runtime"] == "runtime-3170" and t["maxSteps"] == 50 and t["seed"] == 42
                and t["successMode"] == "terminal" for t in lowcost)
     assert {t["id"] for t in lowcost if t["hasGrip"]} == {"lowcost-pick", "lowcost-stack"}
-    assert len(single) == 542 + len(lowcost) + extras and len(tasks) == 590 + len(lowcost) + extras
+    robopal = [t for t in catalog["tasks"] if t.get("family") == "robopal"]
+    assert len(robopal) == 5 and {t["native"] for t in robopal} == {
+        "PickAndPlace-v1", "MultiCubeStack-v1", "Drawer-v1", "LockedCabinet-v1", "DrawerBox-v1"}
+    assert all(t["maxSteps"] == 50 and t["seed"] == 42 and t["hasGrip"] for t in robopal)
+    assert {t["id"] for t in robopal if t["successMode"] == "all-flags"} == {"robopal-box", "robopal-cabinet"}
+    additional = extras + len(lowcost) + len(robopal)
+    assert len(single) == 542 + additional and len(tasks) == 590 + additional
     assert {t["id"] for t in catalog["tasks"]} == tasks
     libero = [t for t in catalog["tasks"] if t.get("family") == "lib"]
     original = [t for t in libero if not t.get("variant")]
