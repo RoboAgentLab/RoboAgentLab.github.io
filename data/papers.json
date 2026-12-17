@@ -17384,5 +17384,29 @@
       "O2 / A1 Code"
     ],
     "scope_note": "Skydive uses depth-derived geometry and outputs timed 3D waypoints and gripper targets for a fixed trajectory and tracking stack; it can edit future waypoints in motion. The conveyor demonstration runs at 0.25x simulation speed. No real-robot validation is reported."
+  },
+  {
+    "id": "qian2026activemoma",
+    "short_name": "ActiveMoMa",
+    "title": "ActiveMoMa: Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation",
+    "authors": [
+      "Lin Qian",
+      "Yuehao Huang",
+      "Xinhai Li",
+      "Xiaotao Zhang",
+      "Xuanrui Cui",
+      "Hujun Yin",
+      "Chenjia Bai",
+      "Xuelong Li"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.03729",
+    "source_type": "Paper",
+    "project_url": "https://activemoma.github.io/",
+    "code_url": "https://github.com/Gamma-Robot/ActiveMoMa",
+    "categories": [
+      "O2 / A2"
+    ],
+    "scope_note": "Executes candidate retries from saved simulator failures to train a mobile manipulation agent to retry with revised parameters or replan. Deploys with measured skill outcomes and perception tools; trained in simulation with real-robot transfer. Model: https://huggingface.co/GammaRobotics/ActiveMoMa | Data: https://huggingface.co/datasets/GammaRobotics/ActiveMoMa-Data"
   }
 ]
