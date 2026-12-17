@@ -55,7 +55,7 @@ function start(){
   sim.reset();finished=false;sessionId++;
   overview={...defaultView};
   stats={moves:0,steps:0,started:performance.now(),inputs:[]};
-  openingTarget=usesOSC()||cfg.family==='nexus'?sim.gripCommand:['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
+  openingTarget=usesOSC()||cfg.family==='nexus'||cfg.family==='lowcost'?sim.gripCommand:['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
 }
 function description(){
   return {task:cfg.id,title:task.native,suite:task.suite,goal:task.goal,side:activeSide,
@@ -127,7 +127,7 @@ function payload(request={}){
   const pixels=cloud||['ui','butler','tidy','rpent','urai','moss'].includes(activePanel);
   latestDepth={};world.sync();
   const head=capture('head',pixels,cloud),wrist=capture('arm',cloud||activePanel==='ui',cloud);
-  const frame={...head,images:{wrist:wrist.rgb},views:cloud?{wrist,back:capture('back',true,true)}:{},
+  const frame={...head,images:{wrist:wrist.rgb,...(cfg.family==='lowcost'?{detail:wrist.rgb}:{})},views:cloud?{wrist,back:capture('back',true,true)}:{},
     view:{...overview},viewDefault:defaultView,table:world.table,arms:{arm:readings()},step:stats.moves,
     reward:null,ended:finished,success:!!sim.firstHit||(cfg.family!=='og'&&sim.evaluate().success),engine:'MuJoCo '+mj.mj_versionString(),
     objects:objectPositions(),message:lastMessage,last:latestPath,
@@ -169,6 +169,32 @@ async function moveTogether(commands){
   let goal=cmd.xyz?tuple(cmd.xyz,4):from;
   if(cmd.mm)goal=tuple(cmd.mm,150).map((x,i)=>goal[i]+x/1000);
   if(cmd.opening!==undefined&&cfg.hasGrip)openingTarget=clipped(cmd.opening,0,1);
+  if(cfg.family==='lowcost'){
+    const completed=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
+    if(sim.firstHit){lastMessage=completed;return}
+    const xyz=cmd.xyz||cmd.mm?goal:undefined,actions=[];
+    stats.moves++;
+    // Reobserve after each native sample. Submit bounded EE actions only.
+    const budget=Math.max(xyz?6:1,cmd.opening===undefined?1:17);
+    for(let i=0;i<budget;i++){
+      const a=sim.action(xyz||position(),openingTarget);
+      sim.step(a);stats.steps++;actions.push(a);
+      if(sim.firstHit)break;
+      const near=!xyz||distance(position(),goal)<.003;
+      if(near&&(cmd.opening===undefined||Math.abs(openingTarget-sim.opening())<.025))break;
+      if(i===5||i===11){
+        world.sync();send({kind:'motion',rgb:capture('head').rgb});
+        await new Promise(resolve=>setTimeout(resolve,16));
+      }
+    }
+    const reached=position();
+    if(sim.firstHit)lastMessage=completed;
+    else if(xyz&&distance(goal,reached)>.01)lastMessage=tr('Motion limited by contact or reach.','接触或工作空间限制了移动。');
+    else if(sim.horizon)lastMessage=tr('Extended practice · native time limit reached.','已达到原版步数上限，进入延长练习。');
+    latestPath.push({step:stats.moves,arms:{arm:reached}});
+    stats.inputs.push({xyz,opening:openingTarget,steps:actions.length,actions});
+    return;
+  }
   if(cfg.family==='nexus'){
     const completed=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
     if(sim.firstHit){lastMessage=completed;return}
@@ -357,7 +383,7 @@ async function moveTogether(commands){
   stats.inputs.push({xyz:goal,opening:openingTarget,steps:count});
 }
 function verdict(){
-  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',hil=cfg.family==='hil',compo=cfg.family==='compo',bounded=hil||cfg.family==='nexus'||compo,ok=(og||bounded)?!!sim.firstHit:v.success;
+  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',hil=cfg.family==='hil',compo=cfg.family==='compo',bounded=hil||cfg.family==='nexus'||cfg.family==='lowcost'||compo,ok=(og||bounded)?!!sim.firstHit:v.success;
   const scale=v.unit==='m'?1000:180/Math.PI,unit=v.unit==='m'?' mm':'°';
   const termSummary=v.terms?.map(x=>x.op+'('+[x.argument,x.destination].filter((s,i,all)=>all.indexOf(s)===i).join(', ')+') '+(x.met?'✓':'✗')).join(' · ');
   const gap=termSummary||(v.error*scale).toFixed(2)+unit+(v.strict?' < ':' ≤ ')+(v.tolerance*scale).toFixed(2)+unit;

@@ -25925,6 +25925,62 @@
         "lib-set-dfaf7b4d44dd2864",
         "lib-set-e18398d07fe6d144"
       ]
+    },
+    {
+      "id": "lowcost-reach",
+      "native": "ReachCube-v0",
+      "family": "lowcost",
+      "suite": "Gym Low Cost Robot",
+      "source": "perezjln/gym-lowcostrobot",
+      "sourceVersion": "a1a2286",
+      "seed": 42,
+      "hasGrip": false,
+      "robot": "Low Cost Robot",
+      "runtime": "runtime-3170",
+      "maxSteps": 50,
+      "successMode": "terminal"
+    },
+    {
+      "id": "lowcost-push",
+      "native": "PushCube-v0",
+      "family": "lowcost",
+      "suite": "Gym Low Cost Robot",
+      "source": "perezjln/gym-lowcostrobot",
+      "sourceVersion": "a1a2286",
+      "seed": 42,
+      "hasGrip": false,
+      "robot": "Low Cost Robot",
+      "runtime": "runtime-3170",
+      "maxSteps": 50,
+      "successMode": "terminal"
+    },
+    {
+      "id": "lowcost-pick",
+      "native": "PickPlaceCube-v0",
+      "family": "lowcost",
+      "suite": "Gym Low Cost Robot",
+      "source": "perezjln/gym-lowcostrobot",
+      "sourceVersion": "a1a2286",
+      "seed": 42,
+      "hasGrip": true,
+      "robot": "Low Cost Robot",
+      "runtime": "runtime-3170",
+      "maxSteps": 50,
+      "successMode": "terminal"
+    },
+    {
+      "id": "lowcost-stack",
+      "native": "StackTwoCubes-v0",
+      "family": "lowcost",
+      "suite": "Gym Low Cost Robot",
+      "source": "perezjln/gym-lowcostrobot",
+      "sourceVersion": "a1a2286",
+      "seed": 42,
+      "hasGrip": true,
+      "robot": "Low Cost Robot",
+      "runtime": "runtime-3170",
+      "maxSteps": 50,
+      "successMode": "terminal"
     }
   ],
   "files": {
@@ -30631,6 +30687,26 @@
     "locc-f2d44b9de0474f": {
       "bytes": 18772,
       "sha256": "4c4170110eb2238842277448cfa68a60d59a44853f66eb95aae2fe58e48c0517"
+    },
+    "lowcost-reach": {
+      "bytes": 1154,
+      "sha256": "613e9cbb18c76243dee4c901672bfa9a0a8132a6f5951c380fe050d4d5f0d32b"
+    },
+    "lowcost-push": {
+      "bytes": 1334,
+      "sha256": "ff58a79a592b51e332bfa665ef001303e5bca094a9698e145d92b3354c59d7e0"
+    },
+    "lowcost-pick": {
+      "bytes": 1343,
+      "sha256": "9d351af4802164564a40d9361011789bec2ae19d195b0b1c79e691b706a19fd0"
+    },
+    "lowcost-stack": {
+      "bytes": 1286,
+      "sha256": "0fd751bde96e348bd0a88e1438ae264f2ee3cc564fc6436a482742dadd2cc0fe"
+    },
+    "lowcost": {
+      "bytes": 1957242,
+      "sha256": "c21cdd689e19f6353a7386a1cd3a08a13218d09442cdf2bfd28728b3b1a57575"
     }
   }
 }

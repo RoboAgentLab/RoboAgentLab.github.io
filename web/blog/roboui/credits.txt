@@ -4104,3 +4104,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Gym Low Cost Robot
+------------------
+https://github.com/perezjln/gym-lowcostrobot/tree/a1a2286bcaa45ee2844a695f339fd48d9055da83
+Copyright 2024 Julien Perez
+Apache License 2.0. See the Apache license included above.
+Robot design credited by the project to Alexander Koch's Low Cost Robot.
+https://github.com/AlexanderKoch-Koch/low_cost_robot
+The XML and STL files are bundled from the source. The JavaScript controller
+and goal tests adapt the EE mode of ReachCube, PushCube, PickPlaceCube and
+StackTwoCubes. The viewer uses a separate camera. Each task starts at seed 42.

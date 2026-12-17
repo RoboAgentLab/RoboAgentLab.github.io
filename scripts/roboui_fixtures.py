@@ -56,6 +56,7 @@ def write_packages(out, inventory, records, packages):
     # Keep other suites intact when refreshing one isolated environment.
     entries = {}
     existing = {}
+    old = {"tasks": [], "files": {}}
     if index.is_file():
         old = json.loads(index.read_text())
         for item in old["tasks"]:
@@ -77,6 +78,11 @@ def write_packages(out, inventory, records, packages):
                 files[key] = info[key]
         if items:
             files[group] = info[group]
+    # Adding a family must leave the other suites in the same order, even
+    # when later packs for the same controller were published separately.
+    order = {t["id"]: n for n,t in enumerate(old["tasks"])}
+    all_records.sort(key=lambda t: order.get(t["id"], len(order)))
+    files = {**{k: files[k] for k in old["files"] if k in files}, **files}
     index.write_text(json.dumps(dict(tasks=all_records, files=files), ensure_ascii=False, indent=2) + "\n")
     print(f"{len(records)} native resets, {sum(map(len, packages.values())) / 2**20:.2f} MiB")
 

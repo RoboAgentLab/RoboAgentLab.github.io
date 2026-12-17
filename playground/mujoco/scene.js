@@ -18,6 +18,10 @@ function drawWorld(T,sim){
     home.distance=(loc[2]-table-.09)/Math.max(.2,z[2]);
     for(let i=0;i<3;i++)center[i]=loc[i]-home.distance*z[i];
   }
+  if(family==='lowcost'){
+    center.splice(0,3,.03,.115,.108);
+    Object.assign(home,{yaw:9,pitch:-41,distance:.54});
+  }
   if(family==='nexus'){
     center.splice(0,3,.202,.069,.084);
     Object.assign(home,{yaw:-57,pitch:-37,distance:.674});
@@ -147,6 +151,10 @@ function drawWorld(T,sim){
     }
     const part=new T.Mesh(geometry(i,type),materials.get(key));
     part.castShadow=type!==0;part.receiveShadow=true;part.matrixAutoUpdate=false;
+    if(family==='lowcost'&&cfg.target&&i===sim.index(5,'target_region')){
+      part.layers.set(1);
+      part.castShadow=false;
+    }
     parts.push([i,part]);scene.add(part);
   }
   const goal=new T.Group();
@@ -158,7 +166,7 @@ function drawWorld(T,sim){
   const radius=isMW?.017:.022;
   // Some tests express the goal as a joint angle or an internal landmark.
   // Their physical object (not an unrelated floating target) indicates the goal.
-  if(cfg.target&&!/^(mw-(hammer|lever-pull|dial-turn|assembly|disassemble|faucet-|door-|handle-|button-|window-|coffee-button|drawer-|peg-|stick-|basketball))/.test(cfg.id)){
+  if(cfg.target&&family!=='lowcost'&&!/^(mw-(hammer|lever-pull|dial-turn|assembly|disassemble|faucet-|door-|handle-|button-|window-|coffee-button|drawer-|peg-|stick-|basketball))/.test(cfg.id)){
     if(z-table>radius*2.2){
       highlight(new T.SphereGeometry(radius,24,16),.75).position.set(x,y,z);
       const halo=highlight(new T.TorusGeometry(radius,.00145,10,48),.93);

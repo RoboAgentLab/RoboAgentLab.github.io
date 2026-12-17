@@ -106,3 +106,18 @@ To refresh these suites from paired native and WebAssembly fixtures, run the fol
 python scripts/export_roboui_variants.py "$FIXTURES" --works libero-cf libero-10-r libero-occ
 node scripts/check_roboui_libero.mjs "$FIXTURES" --suites lcf l10r locc
 ```
+
+### Gym Low Cost Robot
+
+With gym-lowcostrobot at a1a2286 on the Python path, Gymnasium 1.4.0,
+NumPy 2.4.6 and MuJoCo 3.17.0, run
+    python scripts/export_roboui_lowcost.py --traces /tmp/lowcost-reference
+    node scripts/check_roboui_lowcost.mjs /tmp/lowcost-reference
+
+The browser and Python use the same MuJoCo release. A GUI target produces a
+series of bounded EE actions. Each control step advances 20 physics steps.
+The four tasks use the upstream distance tests on the post-step body or site
+sample. The stack test uses a 5 cm tolerance around a point 3 cm above the red
+cube. It can pass while the gripper is still holding the blue cube. Results
+after 50 control steps are extended practice. LiftCube and PushCubeLoop have
+no terminal success signal and are excluded from the binary comparison.

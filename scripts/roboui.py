@@ -322,6 +322,7 @@ def assemble(root: Path, out: Path):
     world = swap(world, "import {deskDriver} from './desk.mjs';", (source / "mujoco/desk.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {ogDriver} from './og.mjs';", (source / "mujoco/og.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {nexusDriver} from './nexus.mjs';", (source / "mujoco/nexus.mjs").read_text(encoding="utf-8"))
+    world = swap(world, "import {lowcostDriver} from './lowcost.mjs';", (source / "mujoco/lowcost.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {oscDriver} from './osc.mjs';", (source / "mujoco/osc.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {hilDriver} from './hil.mjs';", (source / "mujoco/hil.mjs").read_text(encoding="utf-8"))
     shell = ('<!doctype html><html lang="en"><head><meta charset="utf-8">' + engine_tag + NOTICE +

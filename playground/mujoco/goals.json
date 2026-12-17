@@ -5413,5 +5413,25 @@
     "object": "akita_black_bowl_1",
     "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
     "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "lowcost-reach": {
+    "en": "Bring the end effector within 5 cm of the red cube.",
+    "zh": "让末端接近红色方块，距离小于 5 厘米。",
+    "object": "red cube"
+  },
+  "lowcost-push": {
+    "en": "Push the red cube within 5 cm of the blue target.",
+    "zh": "把红色方块推到距蓝色目标 5 厘米以内。",
+    "object": "red cube"
+  },
+  "lowcost-pick": {
+    "en": "Lift the red cube within 5 cm of the elevated blue target.",
+    "zh": "把红色方块举到空中的蓝色目标附近，距离小于 5 厘米。",
+    "object": "red cube"
+  },
+  "lowcost-stack": {
+    "en": "Move the blue cube onto the red cube. The target is 3 cm above its center.",
+    "zh": "把蓝色方块放到红色方块上，目标在红色方块中心上方 3 厘米。",
+    "object": "blue cube"
   }
 }

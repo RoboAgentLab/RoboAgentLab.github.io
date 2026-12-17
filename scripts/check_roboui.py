@@ -106,7 +106,13 @@ def check(site):
         "lcf": ("LIBERO-CF", 27), "l10r": ("LIBERO-10-R", 41), "locc": ("LIBERO-Occ", 37),
     }
     extras = sum(n for _, n in variants.values())
-    assert len(single) == 542 + extras and len(tasks) == 590 + extras
+    lowcost = [t for t in catalog["tasks"] if t.get("family") == "lowcost"]
+    assert len(lowcost) == 4 and {t["native"] for t in lowcost} == {
+        "ReachCube-v0", "PushCube-v0", "PickPlaceCube-v0", "StackTwoCubes-v0"}
+    assert all(t["runtime"] == "runtime-3170" and t["maxSteps"] == 50 and t["seed"] == 42
+               and t["successMode"] == "terminal" for t in lowcost)
+    assert {t["id"] for t in lowcost if t["hasGrip"]} == {"lowcost-pick", "lowcost-stack"}
+    assert len(single) == 542 + len(lowcost) + extras and len(tasks) == 590 + len(lowcost) + extras
     assert {t["id"] for t in catalog["tasks"]} == tasks
     libero = [t for t in catalog["tasks"] if t.get("family") == "lib"]
     original = [t for t in libero if not t.get("variant")]
