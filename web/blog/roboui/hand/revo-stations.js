@@ -3,25 +3,12 @@
 import { RAD, add, sub } from './math.js'
 
 export const stationNames={
+  ...objectNames,
   coffee_handle_turn:['Turn the portafilter','旋转咖啡机手柄'],
   open_stapler:['Open the stapler','开合订书机']
 }
-const ink=0x263347, bright=0xf1f4f3, orange=0xff9f34, steel=0xb5c2cd,
-      steelDark=0x546478, aqua=0x147f83, blue=0x3066ae, red=0xbd3730, gold=0xe2b14c
-
-// A disc uses radius and full height. A box uses full side lengths.
-// Decorations carry no mass and have no contact surface.
-const disc=(x,y,z,r,h,color,hit=true,rx=0,rz=0)=>({shape:'cylinder',p:[x,y,z],size:[r,h/2],color,hit,rx,rz})
-const box=(x,y,z,w,l,h,color,hit=true,rx=0,rz=0)=>({shape:'box',p:[x,y,z],size:[w/2,l/2,h/2],color,hit,rx,rz})
-const tau=2*Math.PI
-function handle(color){
-  return [disc(0,0,0,.033,.106,color),
-    disc(0,0,.053,.031,.001,steel,false),disc(0,0,-.052,.0334,.002,steelDark,false),
-    ...Array.from({length:40},(_,i)=>{
-      const a=i*tau/40
-      return box(.033*Math.cos(a),.033*Math.sin(a),0,.0005,.0011,.09,steelDark,false,0,a)
-    })]
-}
+import {ink,bright,orange,steel,steelDark,aqua,disc,box,handle} from './revo-parts.js'
+import {objectNames,objectStation} from './revo-objects.js'
 function espresso(){
   const y=.138
   const moving=[...handle(ink),disc(0,0,.062,.013,.018,steel),
@@ -70,7 +57,7 @@ export function station(id){
   switch(id){
     case 'coffee_handle_turn':return espresso()
     case 'open_stapler':return stapler()
-    default:throw Error('Unknown station')
+    default:return objectStation(id)
   }
 }
 function body(list,material){
@@ -82,15 +69,19 @@ function body(list,material){
 export function mechanism(cfg,id,center,surface){
   const s=station(id)
   const origin=add(center,[0,0,s.rise]), pos=origin.join(' ')
-  const joint='<joint name="axle" pos="'+s.pivot.join(' ')+'" type="hinge" axis="'+s.axis.join(' ')+
+  const joint=s.free?'<freejoint name="object"/>':'<joint name="axle" pos="'+s.pivot.join(' ')+'" type="hinge" axis="'+s.axis.join(' ')+
     '" range="'+s.range.join(' ')+'" damping="'+s.damping+'" frictionloss="'+(s.friction||0)+'" solreflimit=".004 1"/>'
   const parts='<body name="load" pos="'+pos+'">'+joint+
     '<inertial pos="'+s.com.join(' ')+'" mass="'+s.mass+'" diaginertia="'+s.inertia.join(' ')+'"/>'+
-    body(s.moving,surface)+'</body><body name="base" pos="'+pos+'">'+body(s.fixed,surface)+'</body>'
+    body(s.moving,surface)+'</body><body name="base" pos="'+pos+'">'+body(s.fixed,s.free?.kind==='pen'?surface.replace('condim="3"','condim="6"').replace('1 .001 .0001','1 .001 .0008'):surface)+'</body>'
   const a=cfg.xml.indexOf('<body name="blue_cup"'),b=cfg.xml.indexOf('</worldbody>',a)
   if(a<0||b<a)throw Error('Fixture mount missing')
   const xml=cfg.xml.slice(0,a)+parts+cfg.xml.slice(b)
   const n=cfg.kp.length
+  if(s.free)return {...cfg,xml,bodies:cfg.bodies.slice(0,-2).concat('load','base'),fixture:id,origin,
+    rise:s.rise,free:s.free,passive:7,mount:add(cfg.mount,[0,0,s.rise]),
+    start:cfg.start.slice(0,n).concat(origin,[1,0,0,0]),inertia:cfg.inertia.slice(0,n).concat(Array(6).fill(0)),
+    damping:cfg.damping.slice(0,n).concat(Array(6).fill(0)),sdf:[]}
   return {...cfg,xml,bodies:cfg.bodies.slice(0,-2).concat('load','base'),fixture:id,origin,
     rise:s.rise,pivot:add(origin,s.pivot),axis:s.axis,passive:1,mount:add(cfg.mount,[0,0,s.rise]),
     start:cfg.start.slice(0,n).concat(0),inertia:cfg.inertia.slice(0,n).concat(0),

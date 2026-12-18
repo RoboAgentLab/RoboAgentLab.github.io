@@ -3,7 +3,8 @@
 // or success label is used by the controller or the judge.
 import { RAD, add, length, mix, pos, scale, sub } from './math.js'
 
-import { stationNames, mechanism, arcCenter, checkHinge } from './revo-stations.js'
+import {checkObject} from './revo-objects.js'
+import { stationNames, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=2'
 export const fixtureIds=['rotate_knob','lift_kettle_lid',...Object.keys(stationNames)]
 const fingers=['thumb','index','middle','ring','little']
 const center=[.475,-.17,.796]
@@ -129,6 +130,7 @@ export class FixtureScore {
     const contact=stable[0]&&stable.slice(1).some(Boolean)
     const loaded=stable.every(Boolean)
     this.peak=Math.max(this.peak,...force)
+    if(cfg.free)return checkObject(this,cfg,d,c,contact)
     if(cfg.pivot)return checkHinge(this,cfg,d,c,contact)
     this.height=1000*d.qpos[k]
     if(this.task==='lift_kettle_lid'){

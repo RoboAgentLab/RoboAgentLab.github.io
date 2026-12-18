@@ -1,6 +1,6 @@
 import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
-import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=10'
-import { FixtureScore, toolPath } from './revo-fixtures.js?v=1'
+import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=11'
+import { FixtureScore, toolPath } from './revo-fixtures.js?v=2'
 
 import { mountRevo, mountBounds, rotatedFrame } from './mount.js'
 const finite = Number.isFinite
@@ -211,6 +211,7 @@ export class Rig {
     if(cfg.fixture) {
       const {task,outcome,phase,height,angle,held,required,achieved}=score
       state.score={task,outcome,phase,height,angle,held,required,achieved}
+      if(cfg.free)Object.assign(state.score,{offset:score.offset?.slice()||[0,0],depth:score.depth||0})
     }
     if (this.mode==='touch') {
       state.touch={force:c.force.slice(),nonTip:c.nonTip.slice(),peak:c.peak.slice(),axes:c.axes}
@@ -226,6 +227,6 @@ export class Rig {
     if(this.busy || this.closed) throw Error('closed')
     this.closed=true
     return {score:this.score.achieved?100:0, outcome:this.score.achieved?'success':
-      this.score.outcome==='dropped'?'dropped':'incomplete'}
+      this.score.outcome==='running'?'incomplete':this.score.outcome}
   }
 }

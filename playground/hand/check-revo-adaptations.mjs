@@ -15,6 +15,15 @@ const layout=read('revo-layout')
 const wrist=(z,yaw=0)=>({type:'wrist',mm:[0,0,z],deg:[0,0,yaw]})
 const grip=percent=>({type:'grip',percent})
 const wait={type:'wait'}
+const place=(x,y,z)=>({...wrist(z),mm:[x,y,z]})
+function insert(task,robot){
+  const z=robot==='sharpa'?60:56,y=task==='insert_peg'?115:78
+  const path=task==='insert_pen'?
+    [place(0,0,80),place(10,30,80),place(10,100,80),place(10,100,10)]:
+    [place(0,0,z),...[25,50,70,y].map(j=>place(-4,j,z))]
+  const depart=task==='insert_pen'?place(10,90,20):place(-4,y-10,z+10)
+  return [grip(80),wait,...path,wait,grip(0),depart,...Array(6).fill(wait)]
+}
 const done=[]
 let prompts=0
 for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
@@ -45,12 +54,12 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
       for(const zh of [false,true])for(const ui of ['jog','keys','drag','gizmo','point','path','pose','sliders']){
         const prompt=promptText({task,robot,zh,mode,variant,wrist:ui},
           {joints:cfg.joints,ranges:r.ranges,bounds:r.bounds})
-        assert.ok(prompt.includes('RevoBench')&&prompt.includes(hinge?(stapler?'23°':'30°'):dial?'35°':'60 mm')&&!prompt.includes('undefined'))
+        assert.ok(prompt.includes('RevoBench')&&prompt.includes(cfg.free?Math.round(cfg.free.depth*1000)+' mm':hinge?(stapler?'23°':'30°'):dial?'35°':'60 mm')&&!prompt.includes('undefined'))
         prompts++
       }
       const run={task,robot,variant,mode,peak:0,high:0}
       r.reset(task,mode,variant)
-      const steps=hinge?[grip(80),wait,turn,wait,wrist(0),wait]:dial?[grip(80),wait,wrist(0,yaw),wait,grip(0),wrist(90,yaw),wait]:
+      const steps=cfg.free?insert(task,robot):hinge?[grip(80),wait,turn,wait,wrist(0),wait]:dial?[grip(80),wait,wrist(0,yaw),wait,grip(0),wrist(90,yaw),wait]:
         [grip(80),wrist(80),wait,wrist(0),wait,grip(0),wait]
       for(const step of steps){
         const s=move(step,run)
@@ -60,7 +69,12 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
         assert.ok(r.d.qpos.every(Number.isFinite))
         if(s.score.achieved)break
       }
-      if(hinge){
+      if(cfg.free){
+        run.depth=r.score.depth
+        run.max_load=r.score.load
+        assert.ok(r.score.depth>=cfg.free.depth*1000 && !r.contact.touching && r.contact.nested)
+        assert.ok(r.score.load<=20&&r.score.bump<=.1&&r.score.held>=300)
+      }else if(hinge){
         run.opened=r.score.heldAngle
         run.closed=r.score.angle
         assert.ok(stapler?run.opened>=23:Math.abs(run.opened-30)<=3)
@@ -83,7 +97,22 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
     }
     const reset=()=>r.reset(task,'vision')
     reset()
-    if(hinge){
+    if(cfg.free){
+      const steps=insert(task,robot)
+      const j=steps.findIndex(a=>a.percent===0)
+      for (const command of steps.slice(0,j))move(command)
+      assert.equal(r.score.phase,'release')
+      assert.equal(r.finish().score,0) // still in hand
+      reset()
+      for(const command of steps.slice(0,j-3))move(command)
+      assert.equal(r.finish().score,0) // shallow or not inserted
+      reset()
+      for(const command of [steps[0],wait,steps[2],grip(0),wait])move(command)
+      assert.equal(r.finish().score,0) // dropped on desk
+      reset()
+      for(const command of [steps[2],wait,wrist(0),wait])move(command)
+      assert.equal(r.finish().score,0) // no grip
+    }else if(hinge){
       for(const command of [turn,wait,wrist(0),wait])move(command)
       assert.equal(r.finish().score,0) // wrist movement alone
       reset()

@@ -1,6 +1,18 @@
 import { wristText } from './wrist-modes.js?v=9'
-import {stationNames} from './revo-stations.js'
+import {stationNames} from './revo-stations.js?v=2'
 const goals={
+  insert_peg:[
+    '提起圆销，对准孔口，沿 +Y 插入至少 60 mm。松手后稳定 0.3 秒。',
+    'Lift the peg. Align the tip and insert at least 60 mm along +Y. Release and let it settle for 0.3 s.'
+  ],
+  plug_charger:[
+    '提起充电器，沿 +Y 将两脚插入对应插孔至少 32 mm。松手后稳定 0.3 秒。',
+    'Lift the charger. Insert both pins at least 32 mm along +Y into their own slots. Release and let it settle for 0.3 s.'
+  ],
+  insert_pen:[
+    '将笔提至筒口上方，竖直插入至少 48 mm，松手后稳定 0.3 秒。',
+    'Lift the pen above the rim. Insert it upright at least 48 mm. Release and let it settle for 0.3 s.'
+  ],
   coffee_handle_turn:[
     '拇指配合另一指握稳手柄。逆时针转至 30°（±3°），保持 0.18 秒，再握住转回零位并稳定 0.25 秒。',
     'Grip with the thumb and another finger. Turn the portafilter 30° counterclockwise (±3°). Hold for 0.18 s, then turn it back to zero and settle for 0.25 s.'
@@ -94,6 +106,15 @@ export function controlText(settings,details) {
   if(task==='rotate_knob'||task==='lift_kettle_lid'||Object.hasOwn(stationNames,task)){
     message[1]=t('RevoBench 任务改编。RoboUI 使用重建的装置和独立判分规则。抓握比例调节五指，0% 张开，100% 最紧。',
       'RevoBench adaptation with a reconstructed fixture and RoboUI scoring. Grip adjusts all five fingers, from open at 0% to tight at 100%.')
+    if(['insert_peg','plug_charger','insert_pen'].includes(task)){
+      message.splice(2,0,task==='insert_pen'?
+        t('用拇指和另一指握住笔，提起超过 65 mm。先在筒口上方对齐 ΔX 和 ΔY，再竖直下降。笔尖低于筒口时深度为正，单位是 mm。',
+          'Grip with the thumb and another finger. Lift more than 65 mm. Align ΔX and ΔY above the rim, then lower vertically. Positive depth means the tip is below the rim. Readings are in mm.'):
+        t('用拇指和另一指握住，提起超过 25 mm。移动腕部使 ΔX 和 ΔZ 接近零，再向 +Y 推进。偏差是销尖或左插脚相对孔心的位置，深度取最浅的插脚。单位是 mm。',
+          'Grip with the thumb and another finger. Lift more than 25 mm. Bring ΔX and ΔZ near zero before moving along +Y. Errors show the peg tip or left pin minus its hole center. Depth uses the shallowest tip. Units are mm.'),
+        t('提起后握稳 0.15 秒，插入后握稳 0.1 秒。等到显示松手时再张开手指。手和机械臂不要碰装置或桌面。工具与装置间总法向力上限为 20 N。',
+          'Hold for 0.15 s once lifted and 0.1 s once inserted. Open only at Release. Keep your hand and arm clear of the table and stand. Total normal force between tool and stand must stay at or below 20 N.'))
+    }
     if(task==='open_stapler'||task==='coffee_handle_turn'){
       message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the hinge.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是转轴。')
       message.splice(2,0,task==='open_stapler'?

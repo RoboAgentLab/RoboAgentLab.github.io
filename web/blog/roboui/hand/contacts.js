@@ -43,6 +43,7 @@ export class Contacts {
     this.patches=digits.map(()=>[])
     this.fingers=new Set()
     if(cfg.fixture)this.objectLoad=[0,0,0,0,0]
+    if(cfg.free)this.fixtureLoad=this.bump=0
     this.probeLoads=[0,0,0,0,0]
     this.onDesk=this.support=this.touching=this.nested=this.bottomed=false
     // Embind contact handles and the vector are borrowed views with JS wrappers.
@@ -53,10 +54,14 @@ export class Contacts {
         let g=c.geom1, h=c.geom2, a=this.parts[g], b=this.parts[h], sign=-1
         if (a>b) { [a,b]=[b,a]; [g,h]=[h,g]; sign=1 }
         const probe=Math.max(m.geom_bodyid[g],m.geom_bodyid[h])-cfg.bodies.length
-        if (a>RECEIVER || b<OBJECT) continue
+        if (b<OBJECT || (a>RECEIVER && !(cfg.free&&a===TABLE&&b===ROBOT))) continue
         mj.mj_contactForce(m,d,i,this.wrench)
         const w=this.wrench.GetView()
         if (w[0]<1e-4) continue
+        if(cfg.free){
+          if(a===OBJECT&&b===RECEIVER)this.fixtureLoad+=w[0]
+          if(((a===RECEIVER||a===TABLE)&&b===ROBOT) || (a<OBJECT&&(b===RECEIVER||b===TABLE)))this.bump+=w[0]
+        }
         if (probe>=0 && (a<OBJECT || b===ROBOT)) this.probeLoads[probe]+=w[0]
         const pad=this.pads[g]
         // A proximal phalanx can hit the cup with a completely clear pad.
