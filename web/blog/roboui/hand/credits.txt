@@ -5081,12 +5081,14 @@ contacts. Models and data are used under the upstream terms. See
 benchmarks/licenses.txt for source and runtime notices.
 
 RevoBench tasks · RoboUI adaptation
+Original viewer and controllers · https://github.com/BrainCoTech/RevoBench/tree/f1caff4a3cebdb111fc7b274985dc946c90fa787
 Task descriptions · https://huggingface.co/datasets/BrainCoTech/RevoTac_OXT/tree/46dcfaa7c2509546b508fdd4d13c98378955e7b9
 Dial checks · https://huggingface.co/datasets/DavidLXu/RevoBench-Refactor/blob/e44e15a700a21f77dcac6121a98c7defb537dc3a/meta/acceptance/rotate_knob/physical_report.json
-RoboUI reconstructs 19 single-hand and three two-hand tasks with local
-object models and scoring rules. The two-hand tasks start near the grasp.
-They share wrist and grip commands and resolve contacts separately for
-each hand. The reference episodes are not packaged with the simulator.
+The 22 task names follow the reference episodes. The MuJoCo objects and
+checks are local reconstructions. Three scenes always use both hands.
+Four more have optional two-hand layouts and five have left-hand layouts.
+Each hand has separate contacts. No reference episode, upstream policy or
+Isaac Sim scene is bundled in these reconstructions.
 Results here do not count toward an official RevoBench score.
 
 DexJoCo interface references
@@ -5096,7 +5098,12 @@ RoboUI implements these layouts and commands in the browser. Both control
 the same local simulation. Each command advances a bounded number of
 steps. Cockpit controls apply only to the current tab.
 
-RevoBench interface reference
+RevoBench interface references
+TacDive · https://github.com/flyingc2004/tacdive/tree/839ccfd06d6f7beb8a6bde6bec5b867cea28108e
+The independent browser controls use the RevoBench adaptations. Five simulated
+finger loads replace the parallel gripper sensors. The console has no access
+to object poses or suggested grasps. No TacDive assets are bundled here.
+
 GraspDock · https://github.com/jinjjm/graspdock/tree/f264629315c8eb7d4c5140773959ef3445143990
 The independent browser implementation uses Sharpa W01 and Revo 3 grasp
 calibrations, independent or linked targets for both arms and stepped MuJoCo

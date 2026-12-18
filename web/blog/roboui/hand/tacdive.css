@@ -1,0 +1,140 @@
+/* Two live cameras and the controller share the same robot state. */
+body.tacdive{--edge:#2d3845;--slate:#171e27;--mint:#64ebc9;--soft:#acbdce;--tcgap:clamp(4px,.79dvh,10px);
+  --h:clamp(26px,3.8dvh,41px);background:#0c1016}
+.tacdive #toolbar{background:#0d131a}
+.tacdive #main{padding:10px clamp(8px,1.5vw,26px)}
+.tacdive #top{grid-template-columns:minmax(0,1fr) clamp(372px,32.6vw,492px);gap:clamp(9px,1.1vw,20px)}
+.tacdive #motion{color-scheme:dark}
+.tacdive #command{padding:clamp(8px,1.4dvh,18px) clamp(10px,1.45vw,24px);border-radius:15px;background:#171d26}
+.tacdive #motion #wrist{column-gap:12px;row-gap:var(--tcgap)}
+.tacdive #view #stage{background:#0b1017}
+.tacdive #wrist strong{color:inherit}
+.tacdive #motion :is(input,button,select),.tacdive .tcShots button,.tcReview button{
+  box-sizing:border-box;display:block;background:#25303e;color:#eef5fa;font-weight:570;border:1px solid #384456;
+  border-radius:7px;padding:2px 5px;height:var(--h);min-width:0;line-height:1.05;font-size:clamp(11px,.9vw,14px);
+  margin:0;box-shadow:none;text-transform:none}
+.tacdive #motion :is(select,input){background:#0d131c;font-weight:500}
+.tacdive #motion :is(input,select):focus-visible,.tacdive button:focus-visible{outline:2px solid #61dafb;outline-offset:2px}
+.tacdive #motion input[type=number]{width:100%;appearance:textfield;min-height:0;
+  font:500 clamp(12px,1vw,15px) ui-monospace,monospace;padding:2px 8px}
+.tacdive input::-webkit-inner-spin-button,.tacdive input::-webkit-outer-spin-button{appearance:none}
+.tacdive #motion .tcFields label,.tacdive #motion .tcPanel small,.tcShots small{
+  display:block;line-height:1.25;color:var(--soft);font-size:clamp(11px,.8vw,13px);font-weight:450}
+.tacdive .tcPanel,.tacdive .tcPage,.tacdive .tcBottom,.tacdive .tcPose{display:grid;gap:var(--tcgap);min-width:0}
+.tacdive .tcPanel{margin:0 0 var(--tcgap);border:0;padding:0;font-size:clamp(13px,1vw,16px);line-height:1.28}
+.tacdive .tcLine,.tacdive .tcGroup,.tacdive .tcRow,.tcReview .tcRow{
+  display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
+.tacdive #motion .tcGroup{background:#0d131c;border-radius:8px;padding:3px;gap:3px}
+.tacdive #motion .tcGroup button{background:transparent;border-color:transparent;color:var(--soft);flex:1;
+  height:calc(var(--h) * .83);padding-inline:6px;white-space:nowrap}
+.tacdive #motion .tcLine .tcGroup button{height:calc(var(--h) * .68)}
+.tacdive #motion .tcGroup button[aria-pressed=true]{background:#1b3e39;border-color:#2b5751;color:var(--mint)}
+.tacdive #motion .tcLine select{height:calc(var(--h) * .9);width:auto}
+.tacdive #motion .tcGroup button:hover,.tacdive .tcShots button:enabled:hover,.tcReview button:hover{border-color:#a2ccc7}
+.tacdive #motion .tcRow>*:not(.tcFields),.tcReview .tcRow>*{flex:1}
+.tacdive #motion .tcJog button{padding-inline:2px}
+.tacdive #motion .tcJog button:nth-child(-n+2),.tacdive .tcRead div:first-child small{color:#ffab99}
+.tacdive #motion .tcJog button:nth-child(3),.tacdive #motion .tcJog button:nth-child(4),.tacdive .tcRead div:nth-child(2) small{color:#73efd0}
+.tacdive #motion .tcJog button:nth-child(n+5),.tacdive .tcRead div:nth-child(3) small{color:#99cbff}
+.tacdive .tcStatus{color:var(--mint);background:#153b34;font-size:11px;font-weight:650;text-transform:uppercase;
+  padding:4px 9px;border-radius:16px;letter-spacing:.03em}
+.tacdive .tcStatus::before{content:"";display:inline-block;height:6px;width:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:2px}
+.tacdive.busy .tcStatus{color:#ffd594;background:#56371c}
+.tacdive .tcRead,.tacdive .tcFields{display:grid;gap:6px;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+.tacdive #motion .tcFields input{margin-top:3px}
+.tacdive #motion .tcRow .tcFields{flex:.85}
+.tacdive #motion .tcRow .tcFields label{font-size:0}
+.tacdive #motion .tcRow .tcFields input{margin:0;text-align:center}
+.tacdive .tcRead,.tacdive .tcShift,.tacdive .tcPose,.tcReview .tcPreview,.tacdive .tcHist time{
+  font:500 clamp(12px,1vw,15px)/1.36 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.tacdive .tcShift{color:var(--mint);font-size:12px}
+.tacdive .tcRead output{display:block;color:#f2f6fa}
+.tacdive .tcRule,.tacdive .tcBottom{padding-top:calc(var(--tcgap) + 1px);margin-top:2px;border-top:1px solid var(--edge)}
+.tacdive #motion button.tcApply{background:#193d36;border-color:#2a6054;color:#7dfbda}
+.tacdive #motion button.tcPrimary,.tacdive .tcReview button.tcPrimary{flex:1.45;background:var(--mint);color:#092322;border-color:#70eed1}
+.tacdive #motion button:is(.tcApply,.tcPrimary):enabled:hover{filter:brightness(1.14)}
+.tacdive .tcPose,.tcReview .tcPreview{background:#111821;border:1px solid var(--edge);padding:10px;
+  border-radius:9px;white-space:pre-line;color:#c1d0e0}
+.tacdive .tcReview{max-width:400px;background:#19232e;color:#f3f7fa;border:1px solid var(--edge);max-height:86dvh;overflow:auto}
+.tcReview h2{color:inherit;font-size:19px;margin:0 0 14px}
+.tcReview p{font-size:13px}
+.tcReview .tcRow{margin-top:12px}
+.tcReview .tcPreview{display:grid;gap:4px;margin:6px 0}
+.tcReview .tcPreview b{color:var(--mint)}
+.tacdive .tcShots{--g:clamp(7px,1vw,17px);position:absolute;inset:0;pointer-events:none;display:grid;
+  background:transparent;grid-template-columns:minmax(0,38fr) minmax(0,62fr);grid-template-rows:minmax(0,1fr) minmax(0,26%);
+  grid-template-areas:'large large' 'small hist';gap:var(--g);color:#eaf1f9;font-size:clamp(12px,1vw,16px)}
+.tacdive .tcShots.hasTouch{grid-template-columns:minmax(0,68fr) minmax(0,32fr);
+  grid-template-areas:'large small' 'large hist' 'contact contact';grid-template-rows:minmax(0,29%) minmax(0,1fr) minmax(0,27%)}
+.tacdive .tcPicture{min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden;
+  border-radius:14px;box-shadow:0 0 0 12px #0b1017;clip-path:inset(-3px);isolation:isolate}
+.tacdive .tcPicture.large{grid-area:large}
+.tacdive .tcPicture.small{grid-area:small}
+.tacdive .tcFrame{position:relative;flex:1;min-height:0}
+.tacdive .tcTag,.tacdive .tcShots .tcSwap{position:absolute;top:10px;left:10px;background:#10151dec;padding:6px 9px;
+  color:#f6faff;font-size:12px;line-height:1;border-radius:6px;border:1px solid #ffffff20}
+.tacdive .tcTag:before{content:'';display:inline-block;width:11px;height:8px;margin-right:6px;border-radius:2px;
+  background:radial-gradient(circle,#18212c 1px,white 1.3px 2px,transparent 2.4px);border:1px solid currentColor}
+.tacdive .tcTag.tcCount,.tacdive .tcShots .tcSwap{right:10px;left:auto}
+.tacdive .tcCount:before{display:none}
+.tacdive .tcShots .tcSwap{pointer-events:auto;font-size:18px;padding:2px 8px}
+.tacdive .tcCursor{position:absolute;transform:translate(-50%,-50%);color:#89ffe0;text-shadow:0 1px 4px #031910,0 -1px 2px #031910;font-size:26px}
+.tacdive .tcAim,.tacdive .tcHist,.tacdive .tcContact{pointer-events:auto;background:#171d26;position:relative}
+.tacdive .tcAim{display:flex;align-items:center;gap:9px;padding:9px;justify-content:space-between}
+.tacdive .tcPoint{font-size:12px;font-weight:500;flex:1;font-variant-numeric:tabular-nums}
+.tacdive .tcAim button:disabled{opacity:.5}
+.tacdive .tcHist,.tacdive .tcContact{border:1px solid var(--edge);border-radius:13px;padding:clamp(8px,1.1vw,17px);
+  display:flex;flex-direction:column;gap:10px;min-height:0}
+.tacdive .tcHist{grid-area:hist}
+.tacdive .tcHist ol{list-style:none;margin:0;padding:0;overflow:auto;min-height:0;scrollbar-width:thin}
+.tacdive .tcHist li{display:flex;gap:6px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+  padding:8px 0;border-top:1px solid var(--edge);font-size:12px}
+.tacdive .tcHist li span{font-weight:570}
+.tacdive .tcHist li span::before{content:'✓';color:var(--mint);margin-right:6px}
+.tacdive .tcHist time{color:var(--soft);font-size:11px}
+.tacdive .tcContact{grid-area:contact}
+.tacdive .tcSignals{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.tacdive .tcTrace,.tacdive .tcCell{display:flex;flex:1;min-width:0;min-height:0;gap:7px}
+.tacdive .tcTrace>b{align-self:center}
+.tacdive .tcCell{flex-direction:column;gap:3px;border-radius:8px;background:#101720;color:#acbbca;padding:5px 8px}
+.tacdive .tcCell.tcHit{background:#123732;color:var(--mint)}
+.tacdive .tcCell output{font:550 13px ui-monospace,monospace;color:white}
+.tacdive .tcCell svg{flex:1;width:100%;min-height:0;display:block;fill:none;stroke:var(--mint);stroke-width:2;opacity:.86;
+  background:linear-gradient(transparent 48%,#ffffff21 49% 51%,transparent 52%)}
+.tacdive .tcCell polyline{vector-effect:non-scaling-stroke}
+@media(max-height:790px){
+  body.tacdive{--tcgap:4px;--h:27px}
+  .tacdive #command{padding:8px 11px}
+}
+@media(max-width:1080px){
+  .tacdive .tcTag,.tacdive .tcShots .tcSwap{font-size:11px;padding:4px;top:6px;left:6px}
+  .tacdive .tcShots .tcSwap,.tacdive .tcCount{right:6px;left:auto}
+  .tacdive .tcCell{padding-inline:4px}
+  .tacdive .tcContact{padding:8px;gap:5px}
+  .tacdive .tcCell .tcLine{flex-wrap:wrap;gap:1px;font-size:11px}
+}
+@media(max-width:910px){
+  .tacdive #top{grid-template-columns:minmax(0,1fr)}
+  .tacdive #view{position:relative;align-self:stretch}
+  body.tacdive #top #view #stage{flex:none;min-height:390px;height:60vw}
+  .tacdive #motion :is(button,select,input){scroll-margin-top:30px}
+}
+@media(max-width:660px){
+  body.tacdive{--h:32px;--tcgap:7px}
+  body.tacdive #top #view #stage{height:125vw;min-height:480px}
+  .tacdive .tcShots,.tacdive .tcShots.hasTouch{grid-template-columns:minmax(0,40fr) minmax(0,60fr);
+    grid-template-areas:'large large' 'small hist';grid-template-rows:minmax(0,70fr) minmax(0,30fr)}
+  .tacdive .tcShots.hasTouch{grid-template-areas:'large large' 'small hist' 'contact contact';
+    grid-template-rows:minmax(0,51fr) minmax(0,22fr) minmax(0,27fr)}
+  .tacdive .tcTrace{gap:3px}
+  .tacdive .tcCell{padding:3px}
+  .tacdive .tcCell .tcLine{font-size:10px;display:block}
+  .tacdive .tcCell output{font-size:11px;display:block}
+  .tacdive .tcContact,.tacdive .tcHist{gap:4px;padding:6px}
+  .tacdive .tcSignals{gap:3px}
+  .tacdive .tcAim{padding:5px;gap:5px}
+  .tacdive .tcPoint{font-size:11px}
+  .tacdive .tcShots .small .tcTag{top:4px;white-space:nowrap;font-size:10px;border:0}
+  .tacdive #motion .tcGroup button{padding-inline:4px}
+  .tacdive #motion .tcJog button{font-size:11px}
+}

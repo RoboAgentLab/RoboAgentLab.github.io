@@ -1,7 +1,7 @@
 import { clip } from './math.js'
 import { wristModes } from './wrist-modes.js?v=9'
 import { stepMM,stepDeg,stepGrip,moveWrist,mixCommand,readMix,contact,pinch } from './dock-motion.js?v=28'
-import { DockViews } from './dock-views.js?v=28'
+import { DockViews } from './dock-views.js?v=29'
 
 const $=key=>document.getElementById(key)
 const add=(base,tag,cls='',text='')=>{
@@ -22,25 +22,29 @@ const active=(b,value)=>b.setAttribute('aria-pressed',String(value))
 const each=(container,fn)=>Array.from(container.children).forEach(fn)
 
 export function wristId(settings){
-  return settings.team?'dock-pair':settings.leftOnly?'dock-left':settings.wrist
+  return settings.wrist+(settings.team?'-pair':settings.leftOnly?'-left':'')
 }
 export function dockOption(settings,switchUI,t){
   const el=$('wristUI')
   const current=settings.wrist
-  const original=current==='dock'?null:el.onchange
+  const custom=id=>/^(?:dock|tacdive)(?:-left|-pair)?$/.test(id)
+  const original=custom(current)?null:el.onchange
   if(!original){
     el.replaceChildren(...Object.entries(wristModes).map(([id,v])=>new Option(v[settings.zh?0:1],id)))
-    el.title='GraspDock'
+    el.title=current==='tacdive'?'TacDive':'GraspDock'
   }
   el.add(new Option('GraspDock','dock'))
   if(settings.canTeam)el.add(new Option(t('GraspDock · 双手','GraspDock · Two hands'),'dock-pair'))
   if(settings.canLeft)el.add(new Option(t('GraspDock · 左手','GraspDock · Left hand'),'dock-left'))
+  el.add(new Option('TacDive','tacdive'))
+  if(settings.canTeam)el.add(new Option(t('TacDive · 双手','TacDive · Two hands'),'tacdive-pair'))
+  if(settings.canLeft)el.add(new Option(t('TacDive · 左手','TacDive · Left hand'),'tacdive-left'))
   el.value=wristId(settings)
   el.setAttribute('aria-label',t('控制界面','Control interface'))
   $('wrist').querySelector('label strong').textContent=t('界面','Interface')
   el.onchange=()=>{
     el.blur()
-    if(el.value==='dock'||el.value==='dock-pair'||el.value==='dock-left'||settings.wrist==='dock')switchUI(el.value)
+    if(custom(el.value)||custom(current))switchUI(el.value)
     else original.call(el)
   }
 }

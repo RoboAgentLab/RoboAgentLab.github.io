@@ -1,4 +1,5 @@
-import { Dock,dockOption,wristId } from './dock.js?v=28'
+import { Dock,dockOption,wristId } from './dock.js?v=29'
+import { TacDive } from './tacdive.js?v=29'
 import { Wrist } from './wrist.js?v=8'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
@@ -7,7 +8,7 @@ import { Editor } from './editor.js?v=9'
 import { GENTLE_LIMIT_N } from './contacts.js?v=28'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=28'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=29'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -112,7 +113,11 @@ function syncToolbar() {
   $('finish').disabled=!ready||working
   $('export').hidden=!dual&&!result
   $('export').disabled=!ready||dual&&requested&&!playing
-  $('command').disabled=$('joints').disabled=locked()
+  $('joints').disabled=locked()
+  if(wrist instanceof TacDive){
+    $('command').disabled=!ready
+    wrist.toolbar(locked())
+  }else $('command').disabled=locked()
   document.body.classList.toggle('busy',working)
   document.body.classList.toggle('ended',!!result||terminal())
   $('goal').disabled=$('help').disabled=!ready
@@ -179,11 +184,11 @@ function connectWrist() {
     $('source').textContent=note(settings)
     updateLink()
   }
-  const Driver=adapted&&settings.wrist==='dock'?Dock:Wrist
+  const Driver=adapted&&settings.wrist==='tacdive'?TacDive:adapted&&settings.wrist==='dock'?Dock:Wrist
   wrist=new Driver({studio,settings,details,locked,toast,send,change,t,read:()=>state})
   if(adapted)dockOption(settings,id=>{
     if(locked())return
-    if(id==='dock-pair'||id==='dock-left'||settings.team||settings.leftOnly){
+    if(id.endsWith('-pair')!==!!settings.team||id.endsWith('-left')!==!!settings.leftOnly){
       const reset=()=>{
         $('dialog').close()
         params.set('wrist',id)
@@ -196,7 +201,7 @@ function connectWrist() {
       }else reset()
       return
     }
-    settings.wrist=id
+    settings.wrist=id.replace(/-(pair|left)$/,'')
     change(id)
     connectWrist()
     studio.size()
@@ -541,15 +546,12 @@ async function start(change) {
     settings.canTeam=teamTasks.includes(settings.task)
     settings.canLeft=leftTasks.includes(settings.task)
   }
-  if(settings.wrist==='dock-left'){
-    settings.leftOnly=!!settings.canLeft
-    settings.wrist=adapted?'dock':'jog'
-    if(!settings.leftOnly)params.set('wrist',settings.wrist)
-  }
-  if(settings.wrist==='dock-pair'){
-    settings.team=!!settings.canTeam
-    settings.wrist=adapted?'dock':'jog'
-    if(!settings.team)params.set('wrist',settings.wrist)
+  const handSetup=/^(dock|tacdive)-(left|pair)$/.exec(settings.wrist)
+  if(handSetup){
+    settings.leftOnly=!!settings.canLeft&&handSetup[2]==='left'
+    settings.team=!!settings.canTeam&&handSetup[2]==='pair'
+    settings.wrist=adapted?handSetup[1]:'jog'
+    params.set('wrist',wristId(settings))
   }
   const reuse=idleRig&&!dual&&idleRig.robot===settings.robot&&!!idleRig.team===!!settings.team&&
     !!idleRig.leftOnly===!!settings.leftOnly&&
@@ -585,7 +587,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js?v=28',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=29',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return
@@ -652,7 +654,7 @@ async function start(change) {
 }
 
 function dialog(title,text,options=[],editable=false) {
-  if(wrist instanceof Dock)wrist.cancel()
+  if(wrist instanceof Dock||wrist instanceof TacDive)wrist.cancel()
   const d=$('dialog'),body=$('content')
   $('title').textContent=title
   body.textContent=''
@@ -710,8 +712,8 @@ function save() {
     ...(adapted?{suite:'revobench',protocol:settings.team?'roboui-bimanual-v1':settings.leftOnly?'roboui-left-v1':'roboui-adaptation-v1',official:false}:{}),
     wrist_ui:desk?wristId(settings):null,
     ...(settings.leftOnly?{active_hand:'left'}:{}),
-    ...(adapted&&(settings.wrist==='dock'||settings.depthPicks.length)?{surface_picks:settings.depthPicks}:{}),
-    case_id:dual?null:[$('robot').value,settings.task,settings.mode,...(settings.team||settings.leftOnly?[wristId(settings)]:[])].join('__'),
+    ...(adapted&&(settings.wrist==='dock'||settings.wrist==='tacdive'||settings.depthPicks.length)?{surface_picks:settings.depthPicks}:{}),
+    case_id:dual?null:[$('robot').value,settings.task,settings.mode,...(settings.team||settings.leftOnly||adapted&&settings.wrist==='tacdive'?[wristId(settings)]:[])].join('__'),
     goal:goal(settings),description:note(settings),wrench_axes:['Fx_N','Fy_N','Fz_N','Tx_Nmm','Ty_Nmm','Tz_Nmm'],
     digits:['thumb','index','middle','ring','little']}
   if(settings.mode==='touch') {
@@ -759,7 +761,7 @@ $('play').onclick=()=>playing?freeze(0):setPlaying(true)
 $('reset').onclick=$('retry').onclick=()=>{params.delete('time');params.set('view',panel);start()}
 $('finish').onclick=()=>{
   if(!ready||working||dual||result)return
-  if(wrist instanceof Dock)wrist.cancel()
+  if(wrist instanceof Dock||wrist instanceof TacDive)wrist.cancel()
   working=true
   syncToolbar()
   worker.postMessage({type:'finish'})

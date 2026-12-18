@@ -3,7 +3,8 @@ import init from './media/mujoco.js'
 import { Rig } from './engine.js?v=28'
 import { fixture } from './revo-fixtures.js?v=28'
 import { calibrate } from './dock-motion.js?v=28'
-import { mountViews } from './dock-views.js?v=28'
+import { mountViews } from './dock-views.js?v=29'
+import {geometry} from './tacdive-motion.js?v=29'
 import { asset } from './math.js'
 import { Sweep, projection } from './sweep.js'
 
@@ -38,7 +39,7 @@ function reset({task,mode,variant}) {
   const {cfg,mj,m,revo,layout}=simulation
   details.map=revo&&!cfg.leftOnly&&mode==='touch'?projection(mj,m,cfg,layout[variant])[1]:null
   const state=simulation.reset(task,mode,variant)
-  if(cfg.fixture)details.dock={...calibrate(cfg),views:mountViews(state,cfg)}
+  if(cfg.fixture)details.dock={...calibrate(cfg),views:mountViews(state,cfg),tool:geometry(cfg)}
   postMessage({type:'ready',details,state})
 }
 

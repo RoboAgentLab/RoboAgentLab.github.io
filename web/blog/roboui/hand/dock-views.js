@@ -12,7 +12,7 @@ export function mountViews(frame,cfg){
   return {right:mount(cfg.palm,-1),left:cfg.pair&&mount(cfg.pair.palm,1)}
 }
 
-function cameraPose(key,c,studio) {
+export function cameraPose(key,c,studio) {
   const {config,frame}=studio
   if(key==='orbit') {
     const {yaw,pitch,zoom,width,height,target}=studio
