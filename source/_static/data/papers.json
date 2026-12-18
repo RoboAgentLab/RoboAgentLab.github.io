@@ -17567,5 +17567,39 @@
       "Infrastructure / Environment Generation"
     ],
     "scope_note": "Between episodes, an agent branches from matched simulated states to test alternatives, then revises skills and GaP transitions. Real interaction replay guides deformable asset refinement. The policy graph is frozen during deployment; 36/52 to 44/52 is the combined model and policy update."
+  },
+  {
+    "id": "hu2026code2rsi",
+    "short_name": "Code2RSI",
+    "title": "Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models",
+    "authors": [
+      "Jingyu Hu",
+      "Haoxuan Cao",
+      "Zeyu Zhang",
+      "Mingju Gao",
+      "Hao Tang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.40749",
+    "arxiv_id": "2611.40749",
+    "source_type": "Paper",
+    "code_url": "https://github.com/AIGeeksGroup/Code2RSI",
+    "project_url": "https://aigeeksgroup.github.io/Code2RSI/",
+    "categories": [
+      "Infrastructure / Environment Generation",
+      "Self-Evolver / Programs and Skills"
+    ],
+    "scope_note": "A coding agent constructs and repairs executable Real-to-Sim programs using simulator evidence. An outer loop updates reusable modeling guidance and harness skills for future constructions with weights fixed. Robot manipulation is evaluated in simulation; more outer-loop rounds do not consistently improve task completion."
+  },
+  {
+    "id": "bartberkeley2026",
+    "short_name": "BART (Berkeley Agentic Robotics Toolkit)",
+    "title": "BART: Berkeley Agentic Robotics Toolkit",
+    "year": 2026,
+    "url": "https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit",
+    "source_type": "Repository",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "Beta integration toolkit for coding agents. It routes tasks to separate modules including RoboSimStudio, Graph-as-Policy, Agentic Self-Learning, Agentic Data Curation, ARISE Harness, Open Robot Skills and VABAR. This is a software collection rather than a new independently evaluated method. Ongoing projects listed by the toolkit are not necessarily included."
   }
 ]
