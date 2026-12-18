@@ -5101,3 +5101,11 @@ GraspDock · https://github.com/jinjjm/graspdock/tree/f264629315c8eb7d4c51407739
 The independent browser implementation uses Sharpa W01 and Revo 3 grasp
 calibrations, linked wrist targets for two-hand tasks and stepped MuJoCo
 commands. The original project uses a different robot and hand.
+
+RoboPianist · Shadow Hand
+https://github.com/google-research/robopianist
+RoboPianist 1.0.10 with fixed reset and per-frame evaluation in MuJoCo
+WebAssembly. See benchmarks/licenses.txt for credits and modifications.
+Piano Desk is an independent browser panel inspired by the layout and
+finger controls of https://github.com/Hu-xiao-max/robot_skydive
+It uses the forearm and wrist controls available in RoboPianist.

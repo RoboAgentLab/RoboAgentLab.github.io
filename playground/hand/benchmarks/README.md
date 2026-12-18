@@ -82,3 +82,43 @@ python "$TOOLS/verify_dex.py" episodes downloaded-run.json
 ```
 
 `check-dex.mjs` needs only the shipped assets. The dataset check sends each original trajectory through the same browser solver as the UI, with up to 60 additional hold steps. It compares early joint coordinates and final success, and reports the first successful step on both platforms. Floating-point differences in contacts can change the trajectory and the step at which a task finishes. The final command checks one exported GUI run against the upstream Python environment. Demonstration actions stay outside the web application.
+
+## RoboPianist
+
+RoboPianist 1.0.10 supplies eight built-in debug pieces. There are also
+two one-hand configurations of its Rousseau Twinkle excerpt. These use
+the original one-hand class and retain the whole target part. They
+disable the two-hand colour cues. All start at seed 0. The dual-hand
+scene stays dual even for a one-hand scale. The PIG repertoire is omitted.
+
+The underlying Shadow Hand has 22 actuators per hand. The final action
+value controls sustain. A 50 ms tick advances ten native physics steps.
+Piano Desk sends fixed finger gestures and joint increments. Joint
+targets sends all staged actuator values together. Tap adds two release
+ticks. Between commands, time pauses. Neither panel actuates the keys.
+The optional load in newtons sums the normal forces between each distal
+link and keys. Finger labels estimate lateral alignment.
+
+The native MidiEvaluationWrapper calculates precision, recall and F1 for
+each frame and then averages the frames. Empty prediction and empty
+target earn 1 together, so a silent prelude can contribute substantially.
+Note and sustain metrics stay separate. A stopped take has no final
+score. Save JSON exports the executed controls, per-frame detections,
+and any UI switches. Use the same piece and configuration for comparisons.
+
+To regenerate, set TOOLS to this directory and use a separate Python
+3.11 environment. The exporter reads score targets and never opens an
+audio device.
+
+```sh
+python -m pip install --no-deps robopianist==1.0.10
+python -m pip install mujoco==3.17.0 dm-control==1.0.50 dm-env-wrappers==0.0.13 mujoco-utils==0.0.6 pretty-midi==0.2.11.post0 note-seq==0.0.5 scikit-learn==1.9.1 imageio==2.38.2 pillow==13.0.0 fast-simplification==0.2.0 setuptools==81.0.0
+python "$TOOLS/export_recital.py"
+node "$TOOLS/check-recital.mjs"
+```
+
+The check compares every activation, pedal state, termination tick,
+pose samples and all six final metrics with the Python environment.
+It also checks the two panels, ten configurations, both feedback modes,
+English and Chinese prompts, and physical press and release of each finger.
+These deterministic test actions are excluded from agent results.

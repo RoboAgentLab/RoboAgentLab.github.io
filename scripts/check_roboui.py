@@ -124,9 +124,15 @@ def check_hands(hand):
                for r in adapted)
     assert {(r["task"], r["robot"], r["feedback"], r["wrist"]) for r in adapted} == set(
         product(("rotate_knob", "lift_kettle_lid", "coffee_handle_turn", "open_stapler", "insert_peg", "plug_charger", "insert_pen", "insert_pipette", "power_drill", "pan_to_stove", "hammer", "cup_hang", "pour_can", "kettle_pour", "set_table", "arrange_condiments", "pack_groceries", "kitchen", "stack_blocks", "tray_carry", "lift_carton", "carry_dutch_oven"), HANDS, FEEDBACK, (*WRIST, "dock")))
+    piano = [r for r in pairings if r["suite"] == "robopianist"]
+    assert len(piano) == 40 and len({r["native_id"] for r in piano}) == 10
+    assert all(r["protocol"] == "midi-frame-f1" for r in piano)
+    assert {(r["task"], r["feedback"], r["wrist"]) for r in piano} == set(
+        product(("twinkle", "c-major", "c-major-duet", "d-major", "d-major-duet", "chords",
+                 "twinkle-rousseau", "nocturne", "twinkle-left", "twinkle-right"), FEEDBACK, ("piano", "sliders")))
     check_exam(hand.path.parent, pairings)
     for suite, task in tasks:
-        if suite == "dexhand":
+        if suite in ("dexhand", "robopianist"):
             continue
         for mode in FEEDBACK:
             wrists = {r["wrist"] for r in pairings if (r["suite"], r["task"], r["feedback"]) == (suite, task, mode)}

@@ -7,9 +7,10 @@ async function launch(){
   const adapted='revobench'
   picker.add(new Option('RevoBench · adapted',adapted))
   picker.add(new Option('DexHand · EFE','dexhand'))
+  picker.add(new Option('RoboPianist','robopianist'))
   const current=query.get('suite')
   const bench=Object.hasOwn(suites,current)
-  picker.value=bench||current===adapted||current==='dexhand'?current:'lab'
+  picker.value=bench||current===adapted||current==='dexhand'||current==='robopianist'?current:'lab'
   picker.onchange=()=>{
     const keep=new URLSearchParams(location.search)
     const dest=new URLSearchParams()
@@ -22,7 +23,9 @@ async function launch(){
     }
     location.search=dest
   }
-  if(current==='dexhand'){
+  if(current==='robopianist'){
+    await import('./benchmarks/recital/app.js')
+  }else if(current==='dexhand'){
     const css=document.createElement('link')
     css.rel='stylesheet'
     css.href='benchmarks/exam/style.css'

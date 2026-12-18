@@ -1681,3 +1681,18 @@ system/lib/libc/musl/COPYRIGHT
 The third_party/ subdirectory contains code with other licenses. None of it is
 used by default, but certain options use it (e.g., the optional closure compiler
 flag will run closure compiler from third_party/).
+
+RoboPianist 1.0.10 and Shadow Hand
+Copyright 2023 The RoboPianist Authors.
+https://github.com/google-research/robopianist
+Shadow Hand models supplied with RoboPianist, from MuJoCo Menagerie
+https://github.com/google-deepmind/mujoco_menagerie/tree/1afc8be64233dcfe943b2fe0c505ec1e87a0a13e/shadow_hand
+Apache License 2.0 (full license above). Modified for RoboUI by exporting
+compiled models, simplifying display meshes, adding camera and tactile
+feedback, and implementing the per-frame MIDI evaluation in JavaScript.
+Excerpt credits and permitted benchmark use are described here:
+https://github.com/google-research/robopianist/tree/0d9736c64eba5faafdf214ed7d38d648ffbd5c7f/robopianist/music/data
+Two short pieces credited to Rousseau in RoboPianist are evaluated
+using key and sustain targets for this benchmark. No MIDI files,
+recorded performances, PIG data or sound fonts are bundled.
+Optional tones are synthesized from the simulated key presses.
