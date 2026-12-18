@@ -7,8 +7,8 @@ export const stationNames={
   coffee_handle_turn:['Turn the portafilter','旋转咖啡机手柄'],
   open_stapler:['Open the stapler','开合订书机']
 }
-import {ink,bright,orange,steel,steelDark,aqua,disc,box,handle} from './revo-parts.js?v=7'
-import {objectNames,objectStation} from './revo-objects.js?v=7'
+import {ink,bright,orange,steel,steelDark,aqua,disc,box,handle} from './revo-parts.js?v=8'
+import {objectNames,objectStation} from './revo-objects.js?v=8'
 function espresso(){
   const y=.138
   const moving=[...handle(ink),disc(0,0,.062,.013,.018,steel),
@@ -66,8 +66,13 @@ function body(list,material){
     '" quat="'+[Math.cos(rx/2)*Math.cos(rz/2),Math.sin(rx/2)*Math.cos(rz/2),
       Math.sin(rx/2)*Math.sin(rz/2),Math.cos(rx/2)*Math.sin(rz/2)].join(' ')+'" '+material+'/>').join('')
 }
+import {pairedRig} from './revo-bimanual.js?v=8'
 export function mechanism(cfg,id,center,surface){
   const s=station(id)
+  if(s.free?.kind==='pair'){
+    cfg=pairedRig(cfg)
+    center=[center[0],0,center[2]]
+  }
   const origin=add(center,[0,0,s.rise]), pos=origin.join(' ')
   const joint=s.free?'<freejoint name="object"/>':'<joint name="axle" pos="'+s.pivot.join(' ')+'" type="hinge" axis="'+s.axis.join(' ')+
     '" range="'+s.range.join(' ')+'" damping="'+s.damping+'" frictionloss="'+(s.friction||0)+'" solreflimit=".004 1"/>'

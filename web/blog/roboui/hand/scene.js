@@ -1,6 +1,6 @@
 import { asset, clip, pos } from './math.js'
-import {stationNames} from './revo-stations.js?v=7'
-import { addFixture } from './revo-display.js?v=7'
+import {stationNames} from './revo-stations.js?v=8'
+import { addFixture } from './revo-display.js?v=8'
 
 const T=window.THREE
 export const colours=['#ce752d','#325dd7','#1e927d','#8b58be','#cb5487']
@@ -76,7 +76,15 @@ export class Studio {
         color=joint?'#1b2027':dark?'#d2d7dc':s.color[0]>170?'#333d47':'#a6b2bc'
       }
       if(name.includes('palm_led'))color='#8ddefd'
-      this.attach(mesh(s,1e-5,{color,metalness:dark?.03:this.dual?.32:.23,roughness:dark?.74:this.dual?.32:.46}),s.id)
+      const options={color,metalness:dark?.03:this.dual?.32:.23,roughness:dark?.74:this.dual?.32:.46}
+      this.attach(mesh(s,1e-5,options),s.id)
+      if(!this.sharpa&&this.config.freeKind==='pair'&&name.startsWith('right_')){
+        const id=bodies.indexOf(name.replace('right_','left_'))
+        if(id<0)throw Error('Missing reflected mesh link')
+        const p=s.p.map((x,i)=>i%3?x:-x)
+        const t=s.t.map((index,i)=>s.t[i-i%3+2-i%3])
+        this.attach(mesh({...s,p,t},1e-5,options),id)
+      }
     }
     if(this.dual) {
       this.other=this.root.clone(true)
@@ -178,7 +186,11 @@ export class Studio {
         presets[0]=[.9,.57,tall?.425:.35,tall?.55:.46]
         presets[1]=[0,1.56,.44,.5]
         presets[2]=[1.48,.19,.42,.535]
-        if(this.config.freeKind==='multi'){
+        if(this.config.freeKind==='pair'){
+          presets[0]=[1.29,.81,.48,.80]
+          presets[1]=[0,1.56,.77,.64]
+          presets[2]=[1.57,.14,.46,.82]
+        }else if(this.config.freeKind==='multi'){
           presets[0]=[.84,.88,.58,.75]
           presets[1]=[0,1.56,.65,.71]
           presets[2]=[1.56,.28,.58,.68]
@@ -250,7 +262,8 @@ export class Studio {
       if (this.viewIndex===3) this.target.set(this.sharpa?.28:.49,-.06,this.sharpa?.87:.76)
       else if(Object.hasOwn(stationNames,this.config.fixture)){
         const horizontal=['insert_peg','plug_charger'].includes(this.config.fixture)
-        if(this.config.freeKind==='multi')this.target.set(.551,-.061,.831)
+        if(this.config.freeKind==='pair')this.target.set(.523,0,.843)
+        else if(this.config.freeKind==='multi')this.target.set(.551,-.061,.831)
         else if(['pour_can','kettle_pour'].includes(this.config.fixture))this.target.set(.529,-.077,.834)
         else if(this.config.fixture==='hammer')this.target.set(.547,-.093,.827)
         else if(this.config.fixture==='cup_hang')this.target.set(.539,-.046,.86)

@@ -10,7 +10,7 @@ import {promptText} from '../../web/blog/roboui/hand/tasks.js'
 const base=new URL('../../web/blog/roboui/hand/media/',import.meta.url)
 const file=name=>gunzipSync(readFileSync(new URL(name+'.gz',base)))
 const read=id=>JSON.parse(file(id+'.json'))
-const mj=await init({wasmBinary:file('mujoco.wasm')})
+const wasmBinary=file('mujoco.wasm')
 const layout=read('revo-layout')
 const wrist=(z,yaw=0)=>({type:'wrist',mm:[0,0,z],deg:[0,0,yaw]})
 const grip=percent=>({type:'grip',percent})
@@ -24,7 +24,10 @@ function insert(task,robot){
   const depart=task==='insert_pen'?place(10,90,20):place(-4,y-10,z+10)
   return [grip(80),wait,...path,wait,grip(0),depart,...Array(6).fill(wait)]
 }
+const carryGrip=(task,robot)=>task==='lift_carton'?(robot==='sharpa'?50:43):80
 function tilt(task,robot){
+  if(['tray_carry','lift_carton','carry_dutch_oven'].includes(task))
+    return [grip(carryGrip(task,robot)),wait,wrist(98),wait,place(140,0,98),place(140,0,12),place(140,0,0),wait,grip(0),wait,wait]
   if(task==='kitchen')return [place(0,0,20),grip(80),wait,place(0,0,141),place(175,0,144),place(175,0,41),
       wait,grip(0),wait,place(175,0,135),place(0,112,135),place(0,112,20),
       grip(80),wait,place(0,112,145),place(175,112,143),place(175,112,41),wait,
@@ -86,6 +89,9 @@ function tilt(task,robot){
 const done=[]
 let prompts=0
 for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
+  // Match the browser worker lifetime. A single heap for the entire suite
+  // accumulates MuJoCo mesh allocations until the wasm32 ceiling is hit.
+  const mj=await init({wasmBinary})
   const cfg=fixture(read(robot+'-cups'),task)
   const dial=task==='rotate_knob',stapler=task==='open_stapler',hinge=!!cfg.pivot
   const turn=stapler?{...wrist(0),deg:[-27,0,0]}:wrist(0,30)
@@ -125,11 +131,16 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
         assert.equal(!!s.touch,mode==='touch')
         assert.equal('turnContact' in s.score || 'peak' in s.score,false)
         if(s.touch) assert.deepEqual(s.touch.digitLoad,r.contact.objectLoad)
+        if(cfg.pair&&s.touch)assert.deepEqual(s.touch.leftLoad,r.contact.leftLoad)
         assert.ok(r.d.qpos.every(Number.isFinite))
         if(s.score.achieved)break
       }
       if(cfg.free?.pivot){
-        if(cfg.free.kind==='multi'){
+        if(cfg.pair){
+          assert.equal(r.score.phase,'release')
+          assert.ok(run.high>=75&&r.score.lifted&&r.score.drift<12&&r.score.held>=400)
+          assert.ok(!r.contact.touching&&r.contact.onDesk&&Math.hypot(...r.score.offset)<=19)
+        }else if(cfg.free.kind==='multi'){
           run.placed=r.score.overall.filter(Boolean).length
           assert.equal(run.placed,cfg.free.items.length)
           assert.ok(r.score.held>=(task==='stack_blocks'?700:350)&&run.high>cfg.free.lift&&r.score.slot===run.placed-1)
@@ -193,7 +204,21 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
     }
     const reset=()=>r.reset(task,'vision')
     reset()
-    if(cfg.free?.kind==='multi'){
+    if(cfg.pair){
+      for(const cmd of [wrist(98),place(140,0,98),wait]){
+        if(r.score.outcome!=='running')break
+        move(cmd)
+      }
+      assert.equal(r.score.lifted,false)
+      assert.equal(r.finish().score,0)
+      reset()
+      for(const cmd of [grip(carryGrip(task,robot)),wait,wrist(98),wait])move(cmd)
+      assert.equal(r.score.phase,'carry')
+      for(const load of [r.contact.leftLoad,r.contact.objectLoad]){
+        assert.ok(load[0]>=.05&&load.slice(1).some(v=>v>=.05))
+      }
+      assert.equal(r.finish().score,0)
+    }else if(cfg.free?.kind==='multi'){
       const steps=tilt(task,robot)
       for(const cmd of steps){
         if(r.score.slot===1)break

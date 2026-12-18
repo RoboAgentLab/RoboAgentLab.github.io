@@ -1,5 +1,5 @@
 import {RAD,mat,sub} from './math.js'
-import {ink,steel,steelDark,orange,red,box,disc,handle} from './revo-parts.js?v=7'
+import {ink,steel,steelDark,orange,red,box,disc,handle} from './revo-parts.js?v=8'
 
 // The striking face sits below a short offset mallet.
 // The nail has one passive sliding degree of freedom, resisted by friction.

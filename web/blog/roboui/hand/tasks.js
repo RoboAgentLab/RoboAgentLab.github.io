@@ -1,6 +1,18 @@
 import { wristText } from './wrist-modes.js?v=9'
-import {stationNames} from './revo-stations.js?v=7'
+import {stationNames} from './revo-stations.js?v=8'
 const goals={
+  tray_carry:[
+    '双手将托盘平稳提起 75 mm 以上，放到标记区后松开，两份食物都要留在原位。',
+    'Lift the tray at least 75 mm with both hands. Keep both portions in place. Set it down on the marked area and release.'
+  ],
+  lift_carton:[
+    '双手从两侧提起纸箱至少 75 mm，水平移到标记区，放稳后松手。',
+    'Lift the carton at least 75 mm by gripping both ends. Carry it level to the marked area, set it down and release.'
+  ],
+  carry_dutch_oven:[
+    '双手握住双耳锅提起至少 75 mm，水平移到标记区，放稳后松手。',
+    'Use both handles to lift the Dutch oven at least 75 mm. Move it level to the marked area, set it down and release.'
+  ],
   stack_blocks:[
     '把黄色方块放到橙色方块上，再叠上蓝色圆柱。两次松手后都需要保持稳定 0.7 秒。',
     'Stack the yellow cube on the orange cube, then add the blue cylinder on top. Release and let the tower stand for 0.7 s at each level.'
@@ -154,6 +166,13 @@ export function controlText(settings,details) {
   if(task==='rotate_knob'||task==='lift_kettle_lid'||Object.hasOwn(stationNames,task)){
     message[1]=t('RevoBench 任务改编。RoboUI 使用重建的装置和独立判分规则。抓握比例调节五指，0% 张开，100% 最紧。',
       'RevoBench adaptation with a reconstructed fixture and RoboUI scoring. Grip adjusts all five fingers, from open at 0% to tight at 100%.')
+    if(['tray_carry','lift_carton','carry_dutch_oven'].includes(task)){
+      message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the shared grip midpoint.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是双手抓握中点。')
+      message.splice(2,0,t('双手同步，手指目标左右镜像，腕部控制共同的抓握中点。双手都要用拇指与其他手指对握。提稳 0.15 秒，再移到目标中心 19 mm 内停稳 0.2 秒，倾角低于 5°。ΔXY 是物体中心减目标中心。保持抓握直到放稳，松手静置 0.4 秒。',
+        'Grip and joint controls mirror both hands. Wrist controls move the shared midpoint. Use the thumb and another digit on each hand. Steady the lift for 0.15 s. Align within 19 mm for 0.2 s with less than 5° tilt. ΔXY is object minus goal. Keep holding until resting on the table, then release for 0.4 s.'))
+      if(task==='tray_carry')message.push(t('每份食物相对托盘的偏移须小于 12 mm。','Keep both portions within 12 mm of their starting points on the tray.'))
+      if(mode==='touch')message.push(t('L 和 R 是左右手承力的手指数。指尖面板显示右手。','L and R count loaded digits on each hand. The fingertip panels show the right hand.'))
+    }
     if(task==='kitchen'||task==='stack_blocks'){
       message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the starting grip reference.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持参考位置。')
       message.splice(2,0,t('XYZ 为当前物体相对参考位置的毫米坐标，Δ 是物体减目标。拇指与其他手指对握提稳 0.15 秒，水平对齐后再降低。到达松手提示时张开，垂直抬高空手，再移到下一件物体上方。',

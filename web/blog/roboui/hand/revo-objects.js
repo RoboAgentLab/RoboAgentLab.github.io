@@ -1,13 +1,15 @@
 import {RAD,sub,length,world,mat,pos} from './math.js'
-import {ink,bright,orange,steel,steelDark,blue,red,gold,disc,box,tau,handle} from './revo-parts.js?v=7'
+import {ink,bright,orange,steel,steelDark,blue,red,gold,disc,box,tau,handle} from './revo-parts.js?v=8'
 
-import {drill,pipette,tiltCheck} from './revo-lab.js?v=7'
-import {pan,seatPan} from './revo-special.js?v=7'
-import {hammer,drive} from './revo-hammer.js?v=7'
-import {cup,hang} from './revo-cup.js?v=7'
-import {pour,measurePour} from './revo-pour.js?v=7'
-import {multiNames,multiple,arrange} from './revo-multi.js?v=7'
+import {drill,pipette,tiltCheck} from './revo-lab.js?v=8'
+import {pan,seatPan} from './revo-special.js?v=8'
+import {hammer,drive} from './revo-hammer.js?v=8'
+import {cup,hang} from './revo-cup.js?v=8'
+import {pour,measurePour} from './revo-pour.js?v=8'
+import {multiNames,multiple,arrange} from './revo-multi.js?v=8'
+import {pairNames,carrier,deliver} from './revo-bimanual.js?v=8'
 export const objectNames={
+  ...pairNames,
   ...multiNames,
   kettle_pour:['Pour from the kettle','水壶倾倒'],
   pour_can:['Pour from a can','罐中倾倒'],
@@ -60,6 +62,7 @@ function plug(double){
     free:{kind:'slot',xs,z,tip,x:0,y,zGoal:h+z,r,a,depth:double?.032:.06}}
 }
 export function objectStation(id){
+  if(Object.hasOwn(pairNames,id))return carrier(id)
   if(Object.hasOwn(multiNames,id))return multiple(id)
   if(id==='kettle_pour')return pour(true)
   if(id==='pour_can')return pour()
@@ -85,6 +88,7 @@ export function checkObject(s,cfg,d,c,grip){
     s.outcome=s.bump>.1?'collision':'overload'
     return
   }
+  if(p.kind==='pair')return deliver(s,cfg,d,c,grip,v,w,center)
   if(p.kind==='multi')return arrange(s,cfg,d,c)
   if(p.kind==='pour')return measurePour(s,cfg,d,c,grip,v,w,local)
   if(p.kind==='cup')return hang(s,cfg,d,c,grip,v,w)

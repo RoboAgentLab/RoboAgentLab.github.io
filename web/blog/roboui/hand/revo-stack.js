@@ -1,5 +1,5 @@
 import {RAD,sub,length,mat,pos} from './math.js'
-import {ink,aqua,bright,blue,gold,orange,disc,box} from './revo-parts.js?v=7'
+import {ink,aqua,bright,blue,gold,orange,disc,box} from './revo-parts.js?v=8'
 
 // The three pieces are free bodies. The two pickup stands only lift the
 // pieces clear of the fingertips during the initial approach.

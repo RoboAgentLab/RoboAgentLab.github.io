@@ -1,8 +1,8 @@
 import {RAD,mat,sub,pos,length} from './math.js'
-import {ink,bright,aqua,blue,gold,orange,red,steel,disc,box,tau} from './revo-parts.js?v=7'
+import {ink,bright,aqua,blue,gold,orange,red,steel,disc,box,tau} from './revo-parts.js?v=8'
 
-import {kitchen} from './revo-kitchen.js?v=7'
-import {stack,stackScore} from './revo-stack.js?v=7'
+import {kitchen} from './revo-kitchen.js?v=8'
+import {stack,stackScore} from './revo-stack.js?v=8'
 
 const names={
   kitchen:['From pot to bowl','食材分装'],

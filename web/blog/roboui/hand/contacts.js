@@ -43,6 +43,7 @@ export class Contacts {
     this.axes=digits.map(()=>[0,0,0,0,0,0])
     this.patches=digits.map(()=>[])
     this.fingers=new Set()
+    if(cfg.pair)this.leftLoad=[0,0,0,0,0]
     if(cfg.fixture)this.objectLoad=[0,0,0,0,0]
     if(cfg.free)this.fixtureLoad=this.bump=0
     const multi=cfg.item!==undefined&&cfg.item+2<cfg.bodies.length
@@ -67,6 +68,11 @@ export class Contacts {
           // Negative keys identify table, arm and individual fingers.
           const which=(p,i)=>p===TABLE?-1:p===ROBOT?-2:p<OBJECT?-3-p:m.geom_bodyid[i]-cfg.item
           this.pairs.push([which(a,g),which(b,h),w[0]])
+        }
+        if(cfg.pair&&!extra&&a===OBJECT&&b===ROBOT){
+          const name=cfg.bodies[m.geom_bodyid[h]].replace('_pinky_','_little_')
+          const digit=digits.findIndex(x=>name.startsWith('left_'+x+'_'))
+          if(digit>=0)this.leftLoad[digit]+=w[0]
         }
         if(cfg.free&&!extra){
           if(a===OBJECT&&b===RECEIVER)this.fixtureLoad+=w[0]

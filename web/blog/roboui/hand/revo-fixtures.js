@@ -3,9 +3,9 @@
 // or success label is used by the controller or the judge.
 import { RAD, add, length, mix, pos, scale, sub } from './math.js'
 
-import { rotatedFrame } from './mount.js?v=7'
-import {checkObject} from './revo-objects.js?v=7'
-import { stationNames, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=7'
+import { rotatedFrame } from './mount.js?v=8'
+import {checkObject} from './revo-objects.js?v=8'
+import { stationNames, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=8'
 export const fixtureIds=['rotate_knob','lift_kettle_lid',...Object.keys(stationNames)]
 const fingers=['thumb','index','middle','ring','little']
 const center=[.475,-.17,.796]
@@ -100,6 +100,18 @@ export function toolPath(rig,offset,rotation) {
     if(revo)goal.splice(0,6,...add(scale(wrist,.001),[0,0,cfg.rise]),...scale(angles,RAD).reverse())
     else goal.splice(5,7,...rig.ik(palm,angles,prev.slice(5,12)))
     for(let k=revo?3:5;k<(revo?6:12);k++)peak=Math.max(peak,Math.abs(goal[k]-prev[k]))
+    if(cfg.pair){
+      // One commanded midpoint and orientation, two independently solved wrists.
+      const [ey,ez,ex]=rotatedFrame(angles)
+      const left=add(add(cfg.origin,scale(mm,.001)),add(scale(ex,x),add(scale(ey,-y),scale(ez,z))))
+      const delta=sub(left,cfg.pair.mount)
+      if(Math.abs(delta[1]*1000)>bounds[1][1]+1e-6||[0,2].some(k=>
+        1000*(delta[k]-(k===2?cfg.rise:0))<bounds[k][0]-1e-6||
+        1000*(delta[k]-(k===2?cfg.rise:0))>bounds[k][1]+1e-6))throw Error('reach')
+      if(revo)goal.splice(27,6,...delta,...scale(angles,RAD).reverse())
+      else goal.splice(34,7,...rig.ik(left,angles,prev.slice(34,41),true))
+      for(let k=revo?30:34;k<(revo?33:41);k++)peak=Math.max(peak,Math.abs(goal[k]-prev[k]))
+    }
     path.push(goal)
   }
   // Bound the target velocity even at peak smoothstep slope (1.5).

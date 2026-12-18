@@ -1,4 +1,4 @@
-import {steel,steelDark,bright,aqua,ink,gold,disc,box,tau} from './revo-parts.js?v=7'
+import {steel,steelDark,bright,aqua,ink,gold,disc,box,tau} from './revo-parts.js?v=8'
 
 // Shallow enamel dishes. Segment walls and undersides are collision geometry.
 // Food is carried discretely without changing collision masks at pickup.

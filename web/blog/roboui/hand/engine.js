@@ -1,8 +1,8 @@
 import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
-import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=13'
-import { FixtureScore, toolPath } from './revo-fixtures.js?v=7'
+import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=14'
+import { FixtureScore, toolPath } from './revo-fixtures.js?v=8'
 
-import { mountRevo, mountBounds, rotatedFrame } from './mount.js?v=7'
+import { mountRevo, mountBounds, rotatedFrame } from './mount.js?v=8'
 const finite = Number.isFinite
 const rounded = x => Math.round(x*1e4)/1e4
 
@@ -32,6 +32,7 @@ export class Rig {
     cfg=mountRevo(cfg)
     this.cfg=cfg
     this.bounds=mountBounds(cfg.mount)
+    if(cfg.pair)this.bounds[1][1]=-this.bounds[1][0]
     if(cfg.free?.roll)this.bounds[3]=[-cfg.free.roll,cfg.free.roll]
     this.revo=cfg.robot==='revo'
     this.m=compile(mj,cfg)
@@ -80,6 +81,10 @@ export class Rig {
       this.offset[2]=startLift
       if(this.revo)this.target[2]+=(cfg.rise||0)+startLift*.001
       else this.target.splice(5,7,...this.ik(add(cfg.mount,[0,0,startLift*.001]),this.rotation))
+      if(cfg.pair){
+        if(this.revo)this.target[29]=this.target[2]
+        else this.target.splice(34,7,...this.ik(add(cfg.pair.mount,[0,0,cfg.rise+startLift*.001]),this.rotation,undefined,true))
+      }
       d.qpos.set(this.target)
     }
     mj.mj_forward(m,d)
@@ -92,12 +97,13 @@ export class Rig {
     this.score.held=0
     return this.frame()
   }
-  ik(target,rotation,seed) {
+  ik(target,rotation,seed,left=false) {
     const homeRotation=rotatedFrame(rotation)
-    const {m,mj,cfg,scratch:d}=this, bid=cfg.palm
-    let q=seed||this.target.slice(5,12)
+    const {m,mj,cfg,scratch:d}=this, bid=left?cfg.pair.palm:cfg.palm, first=left?34:5
+    if(left)for(const i of [0,1])homeRotation[i]=scale(homeRotation[i],-1)
+    let q=seed||this.target.slice(first,first+7)
     for (let it=0;it<42;it++) {
-      d.qpos.set(q,5)
+      d.qpos.set(q,first)
       mj.mj_kinematics(m,d)
       mj.mj_comPos(m,d)
       const delta=sub(target,pos(d,bid)), R=mat(d,bid)
@@ -107,11 +113,11 @@ export class Rig {
       mj.mj_jacBody(m,d,...this.jac,bid)
       const J=this.jac.flatMap(buf=>{
         const a=buf.GetView()
-        return [0,1,2].map(r=>Array.from(a.subarray(r*m.nv+5,r*m.nv+12)))
+        return [0,1,2].map(r=>Array.from(a.subarray(r*m.nv+first,r*m.nv+first+7)))
       })
       const dq=leastSquares(J,[...delta,...omega])
       const k=Math.max(1,Math.max(...dq.map(Math.abs))/.13)
-      q=q.map((x,i)=>clip(x+dq[i]/k,cfg.ranges[i+5][0]+.015,cfg.ranges[i+5][1]-.015))
+      q=q.map((x,i)=>clip(x+dq[i]/k,cfg.ranges[i+first][0]+.015,cfg.ranges[i+first][1]-.015))
     }
     throw Error('reach')
   }
@@ -164,6 +170,10 @@ export class Rig {
     } else if(action.type==='wait') {
       steps=500; pause=0
     } else throw Error('action')
+    if(cfg.pair&&(action.type==='grip'||action.type==='angles')){
+      if(this.revo)goal.splice(33,21,...goal.slice(6,27))
+      else goal.splice(41,22,...goal.slice(12,34))
+    }
     this.busy=true
     this.action=action
     this.path=path
@@ -225,6 +235,7 @@ export class Rig {
     }
     if (this.mode==='touch') {
       state.touch={force:c.force.slice(),nonTip:c.nonTip.slice(),peak:c.peak.slice(),axes:c.axes}
+      if(cfg.pair)state.touch.leftLoad=c.leftLoad.slice()
       if(cfg.fixture)state.touch.digitLoad=c.objectLoad.slice()
       if(this.revo) {
         Object.assign(state.touch,this.diffuse(revoSamples(cfg,this.regions,d)))

@@ -1,12 +1,12 @@
 import { Wrist } from './wrist.js?v=8'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
-import { Studio } from './scene.js?v=12'
+import { Studio } from './scene.js?v=13'
 import { Editor } from './editor.js?v=9'
-import { GENTLE_LIMIT_N } from './contacts.js?v=13'
+import { GENTLE_LIMIT_N } from './contacts.js?v=14'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=17'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=18'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -16,7 +16,7 @@ const choose=(id,key,otherwise)=>{
   const value=params.get(key)
   $(id).value=Array.from($(id).options).some(o=>o.value===value)?value:otherwise
 }
-import {stationNames} from './revo-stations.js?v=7'
+import {stationNames} from './revo-stations.js?v=8'
 const adapted=params.get('suite')==='revobench'
 if(adapted) {
   $('task').replaceChildren()
@@ -242,6 +242,7 @@ function record(action) {
   const entry={steps,ms,action,score,offset_mm:offset,rotation_deg:state.rotation,wrist_measured_mm:state.wrist_mm,
     wrist_ui:settings.wrist,targets_deg:target,measured_deg:measured,span_mm:distance}
   if(touch?.digitLoad)entry.digit_load_N=touch.digitLoad
+  if(touch?.leftLoad)entry.left_digit_load_N=touch.leftLoad
   if(touch) Object.assign(entry,{force_N:touch.force,non_tip_N:touch.nonTip,peak_N:touch.peak,wrench:touch.axes})
   historyLog.push(entry)
 }
@@ -281,6 +282,16 @@ function update(snapshot) {
       phase.align=t('移至筒口上方','Align above rim')
       phase.insert=t('插入并停稳','Insert and hold')
       phase.release=t('松手并等待','Release and settle')
+      if(['tray_carry','lift_carton','carry_dutch_oven'].includes(settings.task)){
+        const left=state.touch?.leftLoad, count=a=>a.filter(v=>v>=.05).length
+        $('objectZ').textContent=t('提起 ','Lift ')+format(Math.max(0,score.height))+' mm · '+format(score.angle)+'°'
+        $('delta').textContent='ΔXY '+score.offset.map(Math.round).join(' ')+' mm'+(left?' · '+t('左','L')+count(left)+' '+t('右','R')+count(load):'')
+        if(left)$('delta').title=t('各指接触力（N） 左 / 右','Digit contact (N), left / right')+' · '+[left,load].map(a=>a.map(v=>v.toFixed(2)).join(' ')).join(' / ')
+        phase.grasp=t('双手提起 ≥75 mm','Lift both ≥75 mm')
+        phase.carry=t('对齐框心 ≤19 mm','Center within 19 mm')
+        phase.lower=t('平稳放下','Set down level')
+        phase.release=t('松开双手','Release both')
+      }
       if(score.which){
         const stacking=settings.task==='stack_blocks',cooking=settings.task==='kitchen'
         const label={cube:t('方块','Cube'),cylinder:t('圆柱','Cylinder'),potato:t('土豆','Potato'),
@@ -521,7 +532,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js?v=12',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=13',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return

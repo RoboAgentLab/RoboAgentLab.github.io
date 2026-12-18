@@ -1,5 +1,5 @@
 import {RAD,mat,pos,sub,local as localPoint} from './math.js'
-import {bright,steel,orange,blue,red,gold,ink,disc,box,tau} from './revo-parts.js?v=7'
+import {bright,steel,orange,blue,red,gold,ink,disc,box,tau} from './revo-parts.js?v=8'
 
 function wall(list,x,y,z,r,h,width,color,count=24){
   for(let i=0;i<count;i++){
