@@ -1,12 +1,12 @@
 import { Wrist } from './wrist.js?v=8'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
-import { Studio } from './scene.js?v=5'
+import { Studio } from './scene.js?v=6'
 import { Editor } from './editor.js?v=9'
 import { GENTLE_LIMIT_N } from './contacts.js?v=10'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=10'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=11'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -16,10 +16,11 @@ const choose=(id,key,otherwise)=>{
   const value=params.get(key)
   $(id).value=Array.from($(id).options).some(o=>o.value===value)?value:otherwise
 }
+import {stationNames} from './revo-stations.js'
 const adapted=params.get('suite')==='revobench'
 if(adapted) {
   $('task').replaceChildren()
-  for(const [id,en,cn] of [['rotate_knob','Turn the knob','五指转动旋钮'],['lift_kettle_lid','Lift the kettle lid','提放壶盖']]){
+  for(const [id,en,cn] of [['rotate_knob','Turn the knob','五指转动旋钮'],['lift_kettle_lid','Lift the kettle lid','提放壶盖'],...Object.entries(stationNames).map(([id,pair])=>[id,...pair])]){
     const option=new Option(en,id)
     option.dataset.zh=cn
     $('task').add(option)
@@ -64,7 +65,7 @@ let panel='both', strip, beforeAction, wrist
 let playing=false, requested=false, cursor=0, lastTick=0, lastFrame=0, animation, toastTimer
 const locked=()=>!ready||working||state?.busy||!!result||(!dual&&state?.score.outcome!=='running')
 const terminal=()=>!dual&&state?.score.outcome!=='running'
-const format=x=>Number(x).toFixed(1)
+const format=x=>(Math.abs(x)<.05?0:Number(x)).toFixed(1)
 const elapsed=x=>(x/1000).toFixed(2)+' s'
 
 function makeButton(caption,click,holder,style='') {
@@ -248,7 +249,9 @@ function update(snapshot) {
   if(!desk) $('dist').textContent=format(state.distance)
   else {
     const dial=settings.task==='rotate_knob'
-    $('objectZ').innerHTML=dial?t('旋钮 ','Dial ')+'<b>'+format(score.angle)+'°</b> / 35°':
+    const stapler=settings.task==='open_stapler',hinge=stapler||settings.task==='coffee_handle_turn'
+    $('objectZ').innerHTML=hinge?(stapler?t('上盖 ','Lid '):t('手柄 ','Handle '))+'<b>'+format(score.angle)+'°</b>':
+      dial?t('旋钮 ','Dial ')+'<b>'+format(score.angle)+'°</b> / 35°':
       t('提起 ','Lift ')+'<b>'+format(Math.max(0,score.height))+'</b> mm'
     const show=['nest','insert'].includes(settings.task)
     const load=adapted&&state.touch?.digitLoad
@@ -258,7 +261,9 @@ function update(snapshot) {
       $('delta').title=t('各指与物体接触力，拇指到小指（N）','Object contact per digit, thumb to little finger (N)')+' · '+load.map(x=>x.toFixed(2)).join(' / ')
     } else $('delta').removeAttribute('title')
     if(show) $('delta').innerHTML='ΔX <b>'+format(score.offset[0])+'</b>  ΔY <b>'+format(score.offset[1])+'</b>'
-    const phase={grasp:dial?t('五指抓握','Grip with five fingers'):t('提起 60 mm','Lift 60 mm'),
+    const phase={grasp:hinge?t('握稳把手','Hold grip'):dial?t('五指抓握','Grip with five fingers'):t('提起 60 mm','Lift 60 mm'),
+      open:t('掀开 ≥23°','Open ≥23°'),rotate:t('转至 30°','Turn to 30°'),
+      close:t('轻轻合上','Close gently'),return:t('回到 0°','Return to 0°'),
       turn:t('逆时针旋转','Turn CCW'),lower:t('放回壶盖','Lower lid'),release:t('松手','Release'),withdraw:t('撤离 50 mm','Withdraw 50 mm')}
     $('hold').textContent=adapted?(score.achieved?t('完成','Done'):phase[score.phase]):
       t('稳定 ','Stable ')+(score.held/1000).toFixed(2)+' / '+score.required/1000+' s'
@@ -435,7 +440,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js?v=5',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=6',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return

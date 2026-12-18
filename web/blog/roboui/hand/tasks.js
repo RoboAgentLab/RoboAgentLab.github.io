@@ -1,5 +1,14 @@
 import { wristText } from './wrist-modes.js?v=9'
+import {stationNames} from './revo-stations.js'
 const goals={
+  coffee_handle_turn:[
+    '拇指配合另一指握稳手柄。逆时针转至 30°（±3°），保持 0.18 秒，再握住转回零位并稳定 0.25 秒。',
+    'Grip with the thumb and another finger. Turn the portafilter 30° counterclockwise (±3°). Hold for 0.18 s, then turn it back to zero and settle for 0.25 s.'
+  ],
+  open_stapler:[
+    '用拇指和另一指握住上盖把手。将上盖掀开至少 23°，保持 0.18 秒。轻合上盖，在底座上静置 0.25 秒。',
+    'Grip the lid handle with the thumb and another finger. Open the stapler at least 23°. Hold for 0.18 s. Close gently and rest it on the base for 0.25 s.'
+  ],
   pose:[
     '食指与拇指指腹中心距保持在 25–35 mm，静止 0.3 秒。',
     'Set the index–thumb distance to 25–35 mm and hold still for 0.3 s.'
@@ -82,11 +91,19 @@ export function controlText(settings,details) {
   if(!pose) message.unshift(wristText(settings,details.bounds),t(
     '高度和目标偏差以毫米显示。偏差为物体中心减去目标中心。抓握比例控制手型，0% 回到初始手型，100% 收紧。保持当前腕部控制方式。',
     'Heights and errors are in mm. Errors equal object minus destination. Grip controls the hand shape from the start at 0% to tight at 100%. Keep the selected wrist control.'))
-  if(task==='rotate_knob'||task==='lift_kettle_lid'){
+  if(task==='rotate_knob'||task==='lift_kettle_lid'||Object.hasOwn(stationNames,task)){
     message[1]=t('RevoBench 任务改编。RoboUI 使用重建的装置和独立判分规则。抓握比例调节五指，0% 张开，100% 最紧。',
       'RevoBench adaptation with a reconstructed fixture and RoboUI scoring. Grip adjusts all five fingers, from open at 0% to tight at 100%.')
+    if(task==='open_stapler'||task==='coffee_handle_turn'){
+      message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the hinge.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是转轴。')
+      message.splice(2,0,task==='open_stapler'?
+        t('把手已对准。腕部绕上盖转轴转动，Rx 负向掀开。等阶段更新后再合盖。显示角度取自上盖。',
+          'The hand starts around the grip. Wrist rotation is relative to the hinge. Negative Rx raises the lid. Watch the measured lid angle and wait for the phase change before closing.'):
+        t('把手已对准。腕部绕滤杯中心转动，Rz 正向为逆时针。观察手柄角度，阶段更新后再转回。',
+          'The hand starts around the grip. Wrist rotation is relative to the brew head. Positive Rz turns counterclockwise. Watch the measured handle angle and wait for the phase change before returning.'))
+    }
     if(task==='rotate_knob'){
-      message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the tool center.')
+      message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the tool center.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是工具中心。')
       message.splice(2,0,t('该任务以旋钮轴为工具中心。Rz 正方向为逆时针。控制值是手的目标，读数是旋钮的实测角。松开后不要用手带回原位。',
         'The wrist tool center starts on the dial axis. Positive Rz is counterclockwise. You command the hand. The dial readout shows the measured angle. Let go without turning it back.'))
     }

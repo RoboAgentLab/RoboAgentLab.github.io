@@ -103,7 +103,7 @@ def build_hands(source, target):
                                      {"adroit": "adroit", "shadow": "shadow", "dexjoco": "panda-allegro",
                                       "bench2dex": "revo-dual"}[suite]))
         for robot in HANDS:
-            for task in ("rotate_knob", "lift_kettle_lid"):
+            for task in ("rotate_knob", "lift_kettle_lid", "coffee_handle_turn", "open_stapler"):
                 for mode in FEEDBACK:
                     for wrist in WRIST:
                         query = {"suite": "revobench", "robot": robot, "task": task, "mode": mode, "wrist": wrist}

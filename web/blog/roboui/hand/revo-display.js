@@ -1,6 +1,7 @@
 // Render the moving and stationary bodies separately. Decorative grooves,
 // ticks and enamel follow body transforms and never feed back into MuJoCo.
-import {fittings,kettlePoint} from './revo-fixtures.js'
+import {fittings,kettlePoint} from './revo-fixtures.js?v=1'
+import {stationNames,station} from './revo-stations.js'
 const T=window.THREE
 const tau=2*Math.PI
 export function addFixture(studio) {
@@ -13,6 +14,22 @@ export function addFixture(studio) {
     part.castShadow=part.receiveShadow=true
     group.add(part)
     return part
+  }
+  if(Object.hasOwn(stationNames,fixture)) {
+    const {moving,fixed}=station(fixture)
+    for(const [i,parts] of [moving,fixed].entries()) {
+      const group=i?base:rotating
+      for(const {shape:kind,p,size,color,rx,rz} of parts) {
+        const cylinder=kind==='cylinder'
+        const geometry=cylinder?new T.CylinderGeometry(size[0],size[0],size[1]*2,56):
+          new T.BoxGeometry(...size.map(half=>2*half))
+        const mesh=shape(group,geometry,color,...p)
+        mesh.rotation.set(rx+(cylinder?Math.PI/2:0),0,rz,'ZYX')
+      }
+      group.matrixAutoUpdate=false
+      studio.attach(group,bodies.length-2+i)
+    }
+    return
   }
   function drum(group,r,h,z,color,metal,rough){
     const item=shape(group,new T.CylinderGeometry(r,r,h,80),color,0,0,z,metal,rough)

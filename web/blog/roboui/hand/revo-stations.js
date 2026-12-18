@@ -1,0 +1,128 @@
+// Mechanics of the tabletop variants in RoboUI. Lengths are metres, local
+// to the grip at reset. The rendering and collision models share dimensions.
+import { RAD, add, sub } from './math.js'
+
+export const stationNames={
+  coffee_handle_turn:['Turn the portafilter','旋转咖啡机手柄'],
+  open_stapler:['Open the stapler','开合订书机']
+}
+const ink=0x263347, bright=0xf1f4f3, orange=0xff9f34, steel=0xb5c2cd,
+      steelDark=0x546478, aqua=0x147f83, blue=0x3066ae, red=0xbd3730, gold=0xe2b14c
+
+// A disc uses radius and full height. A box uses full side lengths.
+// Decorations carry no mass and have no contact surface.
+const disc=(x,y,z,r,h,color,hit=true,rx=0,rz=0)=>({shape:'cylinder',p:[x,y,z],size:[r,h/2],color,hit,rx,rz})
+const box=(x,y,z,w,l,h,color,hit=true,rx=0,rz=0)=>({shape:'box',p:[x,y,z],size:[w/2,l/2,h/2],color,hit,rx,rz})
+const tau=2*Math.PI
+function handle(color){
+  return [disc(0,0,0,.033,.106,color),
+    disc(0,0,.053,.031,.001,steel,false),disc(0,0,-.052,.0334,.002,steelDark,false),
+    ...Array.from({length:40},(_,i)=>{
+      const a=i*tau/40
+      return box(.033*Math.cos(a),.033*Math.sin(a),0,.0005,.0011,.09,steelDark,false,0,a)
+    })]
+}
+function espresso(){
+  const y=.138
+  const moving=[...handle(ink),disc(0,0,.062,.013,.018,steel),
+    box(0,y/2,.077,.033,y+.029,.019,ink),box(0,y/2,.086,.027,y+.015,.003,steel,false),
+    disc(0,y,.078,.041,.035,steel),disc(0,y,.065,.043,.006,steelDark,false),
+    disc(0,y,.048,.014,.024,steelDark),box(0,.045,.088,.006,.037,.002,orange,false)]
+  const fixed=[box(0,.132,-.133,.220,.298,.014,ink),
+    box(0,.238,.013,.212,.079,.288,aqua),
+    box(0,.167,.136,.22,.216,.075,bright),
+    box(0,.167,.175,.22,.216,.008,ink,false),
+    box(0,.058,.135,.192,.005,.052,steelDark,false),
+    disc(0,y,.097,.044,.002,ink,false),
+    box(0,.063,-.115,.188,.139,.022,steelDark),
+    box(0,.204,.026,.181,.022,.146,steel),
+    disc(0,.051,.135,.020,.015,ink,false,Math.PI/2),
+    box(0,.043,.143,.002,.002,.013,bright,false),
+    ...[-1,1].flatMap(s=>[.045,.071].flatMap(x=>[
+      disc(s*x,.053,.136,.010,.006,ink,false,Math.PI/2),
+      disc(s*x,.049,.136,.007,.004,x===.071?orange:bright,false,Math.PI/2)])),
+    ...Array.from({length:15},(_,i)=>box((i-7)*.012,.064,-.103,.008,.119,.002,steel,false))]
+  for(let k=-2;k<8;k++){
+    const a=k*5*RAD
+    fixed.push(box(.09*Math.sin(a),y-.09*Math.cos(a),-.1015,.003,k===6||k===0?.024:.011,.001,k===6?orange:k===0?bright:ink,false,0,a))
+  }
+  return {moving,fixed,rise:.079,pivot:[0,y,0],axis:[0,0,1],range:[-.24,.76],friction:.002,
+    damping:.032,mass:.093,com:[0,.055,.035],inertia:[.00066,.00037,.00053]}
+}
+function stapler(){
+  const y=.144,z=-.069
+  const moving=[...handle(aqua),disc(0,0,-.058,.016,.010,steel),
+    box(0,.052,z,.049,.173,.012,aqua),box(0,.058,z-.006,.041,.160,.003,steel,false),
+    box(0,-.024,z+.0065,.043,.019,.002,orange,false),
+    box(0,y,z,.061,.017,.015,steel)]
+  const fixed=[box(0,.056,-.101,.079,.206,.012,ink),
+    box(0,.056,-.088,.068,.202,.014,steelDark),
+    box(0,-.011,-.078,.044,.036,.006,steel),
+    box(0,-.011,-.0749,.021,.003,.0005,ink,false),
+    ...[-1,1].flatMap(side=>[
+      box(side*.035,y,-.078,.007,.027,.040,ink),
+      box(side*.039,y,-.069,.002,.015,.015,orange,false)]),
+    ...Array.from({length:8},(_,i)=>box(.027,.02+i*.013,-.0806,.009,.001,.001,bright,false))]
+  return {moving,fixed,rise:.046,pivot:[0,y,z],axis:[-1,0,0],range:[0,.76],
+    damping:.045,mass:.079,com:[0,.036,-.026],inertia:[.00046,.00034,.00029]}
+}
+export function station(id){
+  switch(id){
+    case 'coffee_handle_turn':return espresso()
+    case 'open_stapler':return stapler()
+    default:throw Error('Unknown station')
+  }
+}
+function body(list,material){
+  return list.filter(q=>q.hit).map(({shape,p,size,rx,rz})=>
+    '<geom type="'+shape+'" pos="'+p.join(' ')+'" size="'+size.join(' ')+
+    '" quat="'+[Math.cos(rx/2)*Math.cos(rz/2),Math.sin(rx/2)*Math.cos(rz/2),
+      Math.sin(rx/2)*Math.sin(rz/2),Math.cos(rx/2)*Math.sin(rz/2)].join(' ')+'" '+material+'/>').join('')
+}
+export function mechanism(cfg,id,center,surface){
+  const s=station(id)
+  const origin=add(center,[0,0,s.rise]), pos=origin.join(' ')
+  const joint='<joint name="axle" pos="'+s.pivot.join(' ')+'" type="hinge" axis="'+s.axis.join(' ')+
+    '" range="'+s.range.join(' ')+'" damping="'+s.damping+'" frictionloss="'+(s.friction||0)+'" solreflimit=".004 1"/>'
+  const parts='<body name="load" pos="'+pos+'">'+joint+
+    '<inertial pos="'+s.com.join(' ')+'" mass="'+s.mass+'" diaginertia="'+s.inertia.join(' ')+'"/>'+
+    body(s.moving,surface)+'</body><body name="base" pos="'+pos+'">'+body(s.fixed,surface)+'</body>'
+  const a=cfg.xml.indexOf('<body name="blue_cup"'),b=cfg.xml.indexOf('</worldbody>',a)
+  if(a<0||b<a)throw Error('Fixture mount missing')
+  const xml=cfg.xml.slice(0,a)+parts+cfg.xml.slice(b)
+  const n=cfg.kp.length
+  return {...cfg,xml,bodies:cfg.bodies.slice(0,-2).concat('load','base'),fixture:id,origin,
+    rise:s.rise,pivot:add(origin,s.pivot),axis:s.axis,passive:1,mount:add(cfg.mount,[0,0,s.rise]),
+    start:cfg.start.slice(0,n).concat(0),inertia:cfg.inertia.slice(0,n).concat(0),
+    damping:cfg.damping.slice(0,n).concat(s.damping),sdf:[]}
+}
+
+// The tool reference is part of the commanded wrist transform. There is no
+// constraint between the hand and the tool and no object state in this path.
+export function arcCenter(cfg,angles){
+  const [x,y,z]=sub(cfg.mount,cfg.pivot)
+  if(cfg.axis[0]){
+    const a=angles[0]*RAD
+    return add(cfg.pivot,[x,Math.cos(a)*y-Math.sin(a)*z,Math.sin(a)*y+Math.cos(a)*z])
+  }
+  const a=angles[2]*RAD
+  return add(cfg.pivot,[Math.cos(a)*x-Math.sin(a)*y,Math.sin(a)*x+Math.cos(a)*y,z])
+}
+
+export function checkHinge(s,cfg,d,c,grip){
+  const k=cfg.kp.length, v=Math.abs(d.qvel[k]), open=s.task==='open_stapler'
+  const a=s.angle=d.qpos[k]/RAD
+  const ready=open?'open':'rotate', back=open?'close':'return'
+  if(s.phase==='grasp'){
+    s.held=grip&&Math.abs(a)<4&&v<.16?s.held+5:0
+    if(s.held>=s.required)s.change(ready,180)
+  }else if(s.phase===ready){
+    if(!grip||a>(open?42:38)){s.change('grasp',150);return}
+    s.held=(open?a>=23:Math.abs(a-30)<=3)&&v<.1?s.held+5:0
+    if(s.held>=s.required){s.heldAngle=a;s.change(back,250)}
+  }else if(s.phase===back){
+    if(!grip&&a>3){s.change('grasp',150);return}
+    s.held=Math.abs(a)<=2.5&&v<.09&&(!open||c.nested)?s.held+5:0
+    if(s.held>=s.required)s.outcome='success'
+  }
+}

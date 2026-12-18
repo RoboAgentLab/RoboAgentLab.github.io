@@ -3,7 +3,8 @@
 // or success label is used by the controller or the judge.
 import { RAD, add, length, mix, pos, scale, sub } from './math.js'
 
-export const fixtureIds=['rotate_knob','lift_kettle_lid']
+import { stationNames, mechanism, arcCenter, checkHinge } from './revo-stations.js'
+export const fixtureIds=['rotate_knob','lift_kettle_lid',...Object.keys(stationNames)]
 const fingers=['thumb','index','middle','ring','little']
 const center=[.475,-.17,.796]
 const surface='group="3" contype="1" conaffinity="262143" solref=".004 1" solimp=".95 .99 .0005" friction="1 .001 .0001" condim="3"'
@@ -49,6 +50,7 @@ function grasps(cfg) {
 export function fixture(cfg,id) {
   if(!fixtureIds.includes(id))return cfg
   if(cfg.pin||cfg.probes||cfg.bodies.at(-2)!=='blue_cup'||cfg.bodies.at(-1)!=='white_cup')throw Error('Wrong stand')
+  if(Object.hasOwn(stationNames,id))return mechanism({...cfg,grasps:grasps(cfg)},id,center,surface)
   const dial=id==='rotate_knob'
   const rise=dial ? .020 : .093
   const origin=add(center,[0,0,rise])
@@ -84,7 +86,7 @@ export function toolPath(rig,offset,rotation) {
     const angles=mix(rig.rotation,rotation,i/count)
     const mm=mix(rig.offset,offset,i/count),yaw=angles[2]*RAD
     const [x,y,z]=sub(cfg.mount,cfg.origin), c=Math.cos(yaw), s=Math.sin(yaw)
-    const palm=add(add(cfg.origin,[c*x-s*y,s*x+c*y,z]),scale(mm,.001))
+    const palm=add(cfg.pivot?arcCenter(cfg,angles):add(cfg.origin,[c*x-s*y,s*x+c*y,z]),scale(mm,.001))
     const wrist=sub(palm,cfg.mount).map(x=>1000*x)
     if(wrist.some((x,k)=>x<bounds[k][0]-1e-6||x>bounds[k][1]+1e-6))throw Error('reach')
     const prev=path.at(-1), goal=prev.slice()
@@ -127,6 +129,7 @@ export class FixtureScore {
     const contact=stable[0]&&stable.slice(1).some(Boolean)
     const loaded=stable.every(Boolean)
     this.peak=Math.max(this.peak,...force)
+    if(cfg.pivot)return checkHinge(this,cfg,d,c,contact)
     this.height=1000*d.qpos[k]
     if(this.task==='lift_kettle_lid'){
       if(this.phase==='grasp') {

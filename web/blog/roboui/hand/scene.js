@@ -1,5 +1,6 @@
 import { asset, clip, pos } from './math.js'
-import { addFixture } from './revo-display.js'
+import {stationNames} from './revo-stations.js'
+import { addFixture } from './revo-display.js?v=1'
 
 const T=window.THREE
 export const colours=['#ce752d','#325dd7','#1e927d','#8b58be','#cb5487']
@@ -172,6 +173,12 @@ export class Studio {
       presets[0]=[1.10,.82,.318,.405]
       presets[1]=[0,1.56,.30,.39]
       presets[2]=[-.12,.14,.338,.40]
+      if(Object.hasOwn(stationNames,this.config.fixture)){
+        const tall=this.config.fixture==='coffee_handle_turn'
+        presets[0]=[.9,.57,tall?.425:.35,tall?.55:.46]
+        presets[1]=[0,1.56,.44,.5]
+        presets[2]=[1.48,.19,.42,.535]
+      }
     }
     ;[this.yaw,this.pitch,this.height,this.width]=presets[i]||presets[0]
     this.render()
@@ -217,6 +224,9 @@ export class Studio {
     if(!this.ready||this.gone)return
     if(this.desk&&!this.customCamera) {
       if (this.viewIndex===3) this.target.set(this.sharpa?.28:.49,-.06,this.sharpa?.87:.76)
+      else if(Object.hasOwn(stationNames,this.config.fixture)){
+        this.target.set(.464,-.113,this.config.fixture==='coffee_handle_turn'?.898:.86)
+      }
       else if(this.config.fixture)this.target.set(.454,-.18,this.config.fixture==='rotate_knob'?.82:.866)
       else this.target.set(this.config.pin?.45:.464,-.109,.807)
     }

@@ -1,6 +1,6 @@
 import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
 import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=10'
-import { FixtureScore, toolPath } from './revo-fixtures.js'
+import { FixtureScore, toolPath } from './revo-fixtures.js?v=1'
 
 import { mountRevo, mountBounds, rotatedFrame } from './mount.js'
 const finite = Number.isFinite
@@ -145,7 +145,7 @@ export class Rig {
       if(dist<1e-8)throw Error('unchanged')
       steps=dist<=20?225:Math.max(350,Math.ceil(dist/40*70)*5)
       pause=!this.revo&&abs&&length(sub(rotation,this.rotation))>.1?350:dist<=20?125:150
-      if(cfg.fixture==='rotate_knob'){
+      if(cfg.fixture==='rotate_knob'||cfg.pivot){
         const plan=toolPath(this,offset,rotation)
         path=plan.path
         steps=Math.max(steps,plan.ticks)

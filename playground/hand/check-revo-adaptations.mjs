@@ -19,7 +19,8 @@ const done=[]
 let prompts=0
 for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
   const cfg=fixture(read(robot+'-cups'),task)
-  const dial=task==='rotate_knob'
+  const dial=task==='rotate_knob',stapler=task==='open_stapler',hinge=!!cfg.pivot
+  const turn=stapler?{...wrist(0),deg:[-27,0,0]}:wrist(0,30)
   const r=new Rig(mj,cfg,layout)
   const yaw=robot==='sharpa'?35:37
   const reps=robot==='sharpa'?['MT']:['MT','MX']
@@ -44,12 +45,12 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
       for(const zh of [false,true])for(const ui of ['jog','keys','drag','gizmo','point','path','pose','sliders']){
         const prompt=promptText({task,robot,zh,mode,variant,wrist:ui},
           {joints:cfg.joints,ranges:r.ranges,bounds:r.bounds})
-        assert.ok(prompt.includes('RevoBench')&&prompt.includes(dial?'35°':'60 mm')&&!prompt.includes('undefined'))
+        assert.ok(prompt.includes('RevoBench')&&prompt.includes(hinge?(stapler?'23°':'30°'):dial?'35°':'60 mm')&&!prompt.includes('undefined'))
         prompts++
       }
       const run={task,robot,variant,mode,peak:0,high:0}
       r.reset(task,mode,variant)
-      const steps=dial?[grip(80),wait,wrist(0,yaw),wait,grip(0),wrist(90,yaw),wait]:
+      const steps=hinge?[grip(80),wait,turn,wait,wrist(0),wait]:dial?[grip(80),wait,wrist(0,yaw),wait,grip(0),wrist(90,yaw),wait]:
         [grip(80),wrist(80),wait,wrist(0),wait,grip(0),wait]
       for(const step of steps){
         const s=move(step,run)
@@ -59,7 +60,12 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
         assert.ok(r.d.qpos.every(Number.isFinite))
         if(s.score.achieved)break
       }
-      if(dial){
+      if(hinge){
+        run.opened=r.score.heldAngle
+        run.closed=r.score.angle
+        assert.ok(stapler?run.opened>=23:Math.abs(run.opened-30)<=3)
+        assert.ok(Math.abs(run.closed)<=2.5)
+      }else if(dial){
         run.held=r.score.heldAngle
         run.released=r.score.releaseAngle
         run.returned=r.score.angle
@@ -77,7 +83,17 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
     }
     const reset=()=>r.reset(task,'vision')
     reset()
-    if(dial){
+    if(hinge){
+      for(const command of [turn,wait,wrist(0),wait])move(command)
+      assert.equal(r.finish().score,0) // wrist movement alone
+      reset()
+      for(const command of [grip(80),wait,turn,wait])move(command)
+      assert.equal(r.score.phase,stapler?'close':'return')
+      assert.equal(r.finish().score,0) // second phase required
+      reset()
+      for(const command of [grip(80),wait,wait])move(command)
+      assert.equal(r.finish().score,0) // stationary grip
+    }else if(dial){
       move(wrist(0,yaw))
       assert.equal(r.finish().score,0) // reporting the nominal angle with open fingers
       reset()
