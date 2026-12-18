@@ -1,6 +1,18 @@
 import { wristText } from './wrist-modes.js?v=9'
-import {stationNames} from './revo-stations.js?v=5'
+import {stationNames} from './revo-stations.js?v=6'
 const goals={
+  pack_groceries:[
+    '依次提起易拉罐、牛奶和零食罐，直立装入篮子的近、中、远三处。松手后都要稳定。',
+    'Pack the can, milk and snack jar upright in the near, middle and far ends of the basket, in order. Release and settle all three.'
+  ],
+  set_table:[
+    '先将马克杯放到青环，再将高脚杯放到蓝环。两个杯子都须直立，松手后停稳。',
+    'Move the mug to the teal ring, then the goblet to the blue ring. Release both upright and let them settle.'
+  ],
+  arrange_condiments:[
+    '将白色盐瓶放到青环，再将黑色胡椒瓶放到金环。两瓶都须直立，松手后停稳。',
+    'Move white salt to the teal ring, then black pepper to the gold ring. Release both upright and let them settle.'
+  ],
   pour_can:[
     '提起罐子超过 75 mm，向碗内倾倒。放回原位并松手，至少 52 / 64 颗在碗内静置 1 秒。',
     'Lift the can over 75 mm. Pour into the bowl, return it upright and release. Settle at least 52 of 64 grains inside for 1 s.'
@@ -134,6 +146,13 @@ export function controlText(settings,details) {
   if(task==='rotate_knob'||task==='lift_kettle_lid'||Object.hasOwn(stationNames,task)){
     message[1]=t('RevoBench 任务改编。RoboUI 使用重建的装置和独立判分规则。抓握比例调节五指，0% 张开，100% 最紧。',
       'RevoBench adaptation with a reconstructed fixture and RoboUI scoring. Grip adjusts all five fingers, from open at 0% to tight at 100%.')
+    if(['pack_groceries','arrange_condiments','set_table'].includes(task)){
+      message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the starting grip center.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持中心。')
+      message.splice(2,0,t('XYZ 为当前物体相对初始握持中心的坐标，Δ 为物体减目标的距离，单位为毫米。张手从上方接近。以拇指和另一指握住，提起超过 45 mm 并稳定 0.15 秒，再对准落点。松手后保持 0.35 秒，换物时先抬高空手，避免碰倒之前的物品。',
+      'XYZ locates the active item relative to the starting grip center. Δ is item minus goal in mm. Approach open from above. Grip with opposing fingers, lift over 45 mm for 0.15 s, then center over the destination. After release, wait 0.35 s. Raise the open hand before moving to the next item. Keep previous items in place.'),
+      task==='pack_groceries'?t('对准篮内区域，横纵各误差小于 38 mm，降到离底部 46 mm 内再松开。','Align within 38 mm per axis. Lower to less than 46 mm above the basket floor before releasing.'):
+      t('轻放到离环心 16 mm 以内，倾角小于 10°。','Set down within 16 mm of the ring center and 10° of upright.'))
+    }
     if(task==='pour_can'||task==='kettle_pour'){
       message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the starting grip center.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持中心。')
       message.splice(2,0,t('握住容器外壁。提稳 0.15 秒，负向调 Rx 让开口朝前并向下。ΔX、ΔY 是倾倒口减去接收容器中心的偏差，单位为 mm。先在上方对齐再继续倾倒，等颗粒落定。回程时偏差切换为容器相对原位的距离。扶正到 15° 以内，放到距原位 40 mm 以内。显示松手提示后张开，按保持推进计时。手不要接触颗粒。',

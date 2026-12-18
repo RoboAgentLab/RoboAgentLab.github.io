@@ -1,5 +1,5 @@
 import {RAD,mat,length,local,pos,world,sub,rot} from './math.js'
-import {bright,aqua,orange,disc,box,tau} from './revo-parts.js?v=5'
+import {bright,aqua,orange,disc,box,tau} from './revo-parts.js?v=6'
 
 // Model the inner wall as well as the outside. The rack is a second free
 // body with a weighted base and an upward-sloping lower branch.

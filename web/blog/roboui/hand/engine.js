@@ -1,8 +1,8 @@
 import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
-import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=12'
-import { FixtureScore, toolPath } from './revo-fixtures.js?v=5'
+import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=13'
+import { FixtureScore, toolPath } from './revo-fixtures.js?v=6'
 
-import { mountRevo, mountBounds, rotatedFrame } from './mount.js?v=5'
+import { mountRevo, mountBounds, rotatedFrame } from './mount.js?v=6'
 const finite = Number.isFinite
 const rounded = x => Math.round(x*1e4)/1e4
 
@@ -218,6 +218,7 @@ export class Rig {
       const {task,outcome,phase,height,angle,held,required,achieved}=score
       state.score={task,outcome,phase,height,angle,held,required,achieved}
       if(cfg.free)Object.assign(state.score,{offset:score.offset?.slice()||[0,0],depth:score.depth||0,clearance:score.clearance,aim:score.aim,travel:score.travel,
+        which:score.which,slot:score.slot,from:score.from,overall:score.overall,
         drift:score.drift,collected:score.collected,steady:score.steady})
     }
     if (this.mode==='touch') {

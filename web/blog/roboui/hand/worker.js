@@ -1,7 +1,7 @@
 // Physics stays off the UI thread. One worker owns exactly one live session.
 import init from './media/mujoco.js'
-import { Rig } from './engine.js?v=10'
-import { fixture } from './revo-fixtures.js?v=5'
+import { Rig } from './engine.js?v=11'
+import { fixture } from './revo-fixtures.js?v=6'
 import { asset } from './math.js'
 import { Sweep, projection } from './sweep.js'
 
@@ -16,7 +16,7 @@ async function start({robot,variant,task,mode}) {
   ])
   const cfg=fixture(source,task)
   const {palm, tips, bodies, order, joints, version, pin}=cfg
-  details={palm,tips,bodies,order,joints,version,pin,fixture:cfg.fixture}
+  details={palm,tips,bodies,order,joints,version,pin,fixture:cfg.fixture,freeKind:cfg.free?.kind}
   if (probes) {
     simulation=new Sweep(mj,cfg,layout[variant])
     details.map=simulation.projection

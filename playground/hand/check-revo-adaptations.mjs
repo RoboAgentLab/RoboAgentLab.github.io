@@ -25,6 +25,18 @@ function insert(task,robot){
   return [grip(80),wait,...path,wait,grip(0),depart,...Array(6).fill(wait)]
 }
 function tilt(task,robot){
+  if(task==='pack_groceries'){
+    return [grip(80),wait,wrist(83),place(175,-27,83),place(175,-27,44),wait,grip(0),wait,
+      place(175,-27,149),place(12,120,136),place(12,120,0),grip(80),wait,
+      place(12,120,87),place(175,105,87),place(175,105,44),wait,grip(0),wait,
+      place(175,105,155),place(12,240,141),place(12,240,0),grip(80),wait,
+      place(12,240,85),place(169,237,77),place(169,237,44),wait,grip(0),wait,wait]
+  }
+  if(task==='set_table'||task==='arrange_condiments'){
+    return [grip(80),wait,place(10,0,78),place(142,24,78),place(142,24,12),place(142,24,0),wait,grip(0),wait,
+      place(142,24,138),place(33,160,138),place(0,160,138),place(0,160,2),grip(80),wait,
+      place(0,160,89),place(142,191,78),place(142,191,12),place(142,191,0),wait,grip(0),wait,wait]
+  }
   if(task==='pour_can'||task==='kettle_pour'){
     const roll=(x,y,z,rx)=>({...place(x,y,z),deg:[rx,0,0]})
     const approach=[place(42,12,85),place(140,61,108),roll(140,61,108,-45)]
@@ -101,7 +113,11 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
         if(s.score.achieved)break
       }
       if(cfg.free?.pivot){
-        if(task==='pour_can'||task==='kettle_pour'){
+        if(cfg.free.kind==='multi'){
+          run.placed=r.score.overall.filter(Boolean).length
+          assert.equal(run.placed,cfg.free.items.length)
+          assert.ok(r.score.held>=350&&run.high>45&&r.score.slot===run.placed-1)
+        }else if(task==='pour_can'||task==='kettle_pour'){
           run.settled=r.score.steady
           assert.equal(r.score.rest.length,cfg.free.count)
           assert.ok(r.score.initialChecked&&run.high>75&&run.settled>=cfg.free.count*.8)
@@ -161,7 +177,15 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
     }
     const reset=()=>r.reset(task,'vision')
     reset()
-    if(task==='pour_can'||task==='kettle_pour'){
+    if(cfg.free?.kind==='multi'){
+      const steps=tilt(task,robot)
+      for(const cmd of steps.slice(0,task==='pack_groceries'?8:9))move(cmd)
+      assert.equal(r.score.slot,1)
+      assert.equal(r.finish().score,0)
+      reset()
+      for(const cmd of steps.slice(0,4))move(cmd)
+      assert.equal(r.finish().score,0)
+    }else if(task==='pour_can'||task==='kettle_pour'){
       for(const cmd of [grip(80),place(42,12,85),wait])move(cmd)
       assert.equal(r.score.phase,'pour')
       assert.equal(r.score.collected,0)

@@ -1,6 +1,6 @@
 import { asset, clip, pos } from './math.js'
-import {stationNames} from './revo-stations.js?v=5'
-import { addFixture } from './revo-display.js?v=5'
+import {stationNames} from './revo-stations.js?v=6'
+import { addFixture } from './revo-display.js?v=6'
 
 const T=window.THREE
 export const colours=['#ce752d','#325dd7','#1e927d','#8b58be','#cb5487']
@@ -178,7 +178,11 @@ export class Studio {
         presets[0]=[.9,.57,tall?.425:.35,tall?.55:.46]
         presets[1]=[0,1.56,.44,.5]
         presets[2]=[1.48,.19,.42,.535]
-        if(['pour_can','kettle_pour'].includes(this.config.fixture)){
+        if(this.config.freeKind==='multi'){
+          presets[0]=[.84,.88,.58,.75]
+          presets[1]=[0,1.56,.65,.71]
+          presets[2]=[1.56,.28,.58,.68]
+        }else if(['pour_can','kettle_pour'].includes(this.config.fixture)){
           presets[0]=[.81,.74,.49,.66]
           presets[1]=[0,1.56,.52,.59]
           presets[2]=[1.56,.23,.46,.59]
@@ -246,7 +250,8 @@ export class Studio {
       if (this.viewIndex===3) this.target.set(this.sharpa?.28:.49,-.06,this.sharpa?.87:.76)
       else if(Object.hasOwn(stationNames,this.config.fixture)){
         const horizontal=['insert_peg','plug_charger'].includes(this.config.fixture)
-        if(['pour_can','kettle_pour'].includes(this.config.fixture))this.target.set(.529,-.077,.834)
+        if(this.config.freeKind==='multi')this.target.set(.551,-.061,.831)
+        else if(['pour_can','kettle_pour'].includes(this.config.fixture))this.target.set(.529,-.077,.834)
         else if(this.config.fixture==='hammer')this.target.set(.547,-.093,.827)
         else if(this.config.fixture==='cup_hang')this.target.set(.539,-.046,.86)
         else if(this.config.fixture==='pan_to_stove')this.target.set(.552,-.071,.815)

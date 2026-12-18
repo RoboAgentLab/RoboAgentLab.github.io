@@ -85,7 +85,10 @@ export class Contacts {
           this.axes[pad]=add(this.axes[pad], [...f,...scale(torque,1000)])
           this.patches[pad].push({p,f,load:w[0],depth:Math.max(0,-c.dist*1000)})
         }
-        if(extra)continue
+        if(extra){
+          if(cfg.free.kind==='multi'&&a<OBJECT&&b===OBJECT)this.objectLoad[a]+=w[0]
+          continue
+        }
         if (a<OBJECT && b===OBJECT) {
           this.fingers.add(a)
           if(cfg.fixture)this.objectLoad[a]+=w[0]
