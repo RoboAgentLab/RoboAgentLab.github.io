@@ -1696,3 +1696,19 @@ Two short pieces credited to Rousseau in RoboPianist are evaluated
 using key and sustain targets for this benchmark. No MIDI files,
 recorded performances, PIG data or sound fonts are bundled.
 Optional tones are synthesized from the simulated key presses.
+
+MyoSuite 3.1.0 and Myo-Sim 0.2.5
+Copyright (c) MyoSuite Authors. All rights reserved.
+https://github.com/MyoHub/myosuite
+https://github.com/MyoHub/myo_sim
+Apache License 2.0 (full license above). The MyoHand model credits the
+MoBL upper-extremity and 2nd-Hand models.
+https://simtk.org/projects/upexdyn/
+https://simtk.org/projects/hand_muscle
+https://github.com/MyoHub/myo_sim/blob/main/models/arm/README_hand.md
+
+RoboUI modifications include exporting seeded models for MuJoCo WebAssembly,
+separating and simplifying the visual meshes, drawing the tendon paths,
+adding two input layouts and contact readouts, and translating the CPU task
+metrics to JavaScript. Reference markers show the native goals in the same
+scene. All 24 configurations use the right MyoHand.

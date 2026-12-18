@@ -80,7 +80,7 @@ def build_hands(source, target):
         writer = csv.writer(f)
         writer.writerow(("suite", "task", "native_id", "protocol", "seed", "feedback", "wrist", "url", "url_zh", "robot"))
         for file in sorted((media / "benchmarks").glob("*.json.gz")):
-            if file.name.endswith("-visuals.json.gz") or file.name.startswith("robopianist-"):
+            if file.name.endswith("-visuals.json.gz") or file.name.startswith(("robopianist-", "myo-")):
                 continue
             cfg = json.loads(gzip.decompress(file.read_bytes()))
             suite, task = cfg["id"].split("-", 1)
@@ -126,6 +126,21 @@ def build_hands(source, target):
                     link = HAND_URL + "?" + urlencode(query)
                     writer.writerow(("robopianist", task, song["native"], "midi-frame-f1", cfg["seed"], mode,
                                      wrist, link + "&lang=en", link + "&lang=zh", "shadow-" + song["config"]))
+
+        myo = json.loads(gzip.decompress((piano / "myo-catalog.json.gz").read_bytes()))
+        assert (piano / "myo-visuals.json.gz").is_file()
+        assert (piano / "myo-excitation.json.gz").is_file()
+        for task, item in myo.items():
+            model = "myo-" + task
+            cfg = json.loads(gzip.decompress((piano / (model + ".json.gz")).read_bytes()))
+            assert cfg["model"] == model and (piano / (model + ".mjb.gz")).is_file()
+            assert all(cfg[key] == val for key, val in item.items())
+            for mode in (("vision", "touch") if item["contact"] else ("vision",)):
+                for wrist in ("synergy", "muscles"):
+                    query = {"suite": "myosuite", "task": task, "mode": mode, "wrist": wrist}
+                    link = HAND_URL + "?" + urlencode(query)
+                    writer.writerow(("myosuite", task, item["native"], "myosuite-frame-solved", item["seed"],
+                                     mode, wrist, link + "&lang=en", link + "&lang=zh", "myohand"))
 
         exam = json.loads((target / "benchmarks/exam/catalog.json").read_text())
         for entry in exam["entries"].values():

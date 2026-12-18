@@ -130,9 +130,18 @@ def check_hands(hand):
     assert {(r["task"], r["feedback"], r["wrist"]) for r in piano} == set(
         product(("twinkle", "c-major", "c-major-duet", "d-major", "d-major-duet", "chords",
                  "twinkle-rousseau", "nocturne", "twinkle-left", "twinkle-right"), FEEDBACK, ("piano", "sliders")))
+    myo = [r for r in pairings if r["suite"] == "myosuite"]
+    assert len(myo) == 68 and len({r["native_id"] for r in myo}) == 24
+    assert all(r["protocol"] == "myosuite-frame-solved" and r["robot"] == "myohand" for r in myo)
+    myo_tasks = {r["task"] for r in myo}
+    assert len(myo_tasks) == 24
+    assert {(r["task"], r["feedback"], r["wrist"]) for r in myo} == {
+        (key, mode, control) for key in myo_tasks for control in ("synergy", "muscles")
+        for mode in (("vision",) if key.startswith(("reach-", "pose-")) else FEEDBACK)
+    }
     check_exam(hand.path.parent, pairings)
     for suite, task in tasks:
-        if suite in ("dexhand", "robopianist"):
+        if suite in ("dexhand", "robopianist", "myosuite"):
             continue
         for mode in FEEDBACK:
             wrists = {r["wrist"] for r in pairings if (r["suite"], r["task"], r["feedback"]) == (suite, task, mode)}

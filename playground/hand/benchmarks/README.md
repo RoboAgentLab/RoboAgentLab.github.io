@@ -1,6 +1,6 @@
 # RoboUI hand environments
 
-The site serves precompiled models for MuJoCo 3.17.0 (Bench2Dex, Shadow Hand and Adroit) and 3.4.0 (DexJoCo). Run `node playground/hand/benchmarks/check.mjs` from the repository root with Node 22+ to compare WASM with recorded Python trajectories. No Python packages are needed to open the playground. Runtime data and license texts are under `web/blog/roboui/hand/`.
+The site serves precompiled models for MuJoCo 3.17.0 (Bench2Dex, MyoSuite, RoboPianist, Shadow Hand and Adroit) and 3.4.0 (DexJoCo). Run `node playground/hand/benchmarks/check.mjs` from the repository root with Node 22+ to compare WASM with recorded Python trajectories. No Python packages are needed to open the playground. Runtime data and license texts are under `web/blog/roboui/hand/`.
 
 ## Task boundaries
 
@@ -122,3 +122,51 @@ pose samples and all six final metrics with the Python environment.
 It also checks the two panels, ten configurations, both feedback modes,
 English and Chinese prompts, and physical press and release of each finger.
 These deterministic test actions are excluded from agent results.
+
+## MyoSuite
+
+The browser loads one seed-0 reset of each of 24 MyoSuite 3.1.0 tasks.
+KeyTurn, ObjHold, PenTwirl, Pose, Reach and Reorient use a right MyoHand
+with 23 joint coordinates and 39 muscle inputs. Randomized configurations
+keep the same sampled model and goal on every reset. The score belongs
+to this initial condition.
+
+Muscle groups assigns opposing normalized inputs to selected muscles.
+The individual editor can also set every one of the 39 inputs independently.
+Switching editors keeps the current vector. Apply advances the displayed
+number of control frames unless the environment stops earlier. MyoSuite’s
+sigmoid maps zero input to a small positive excitation. In the ten object
+tasks, the contact option reads the normal forces between the object
+and each digit. The other tasks expose vision only.
+
+Green frames track the native solved flag. A later frame can lose it.
+The JSON records the first hit, count, step rewards and both stop flags.
+A manual finish before a native stop or frame limit keeps the trace
+marked incomplete. Finger targets, the pose ghost and the direction
+arrows are visual guides. The reference object for alignment is drawn
+at the target center while the solver keeps its original position.
+
+Use a separate Python 3.11 environment to rebuild and replay the exports.
+Check that the loaded MuJoCo library and Python bindings both report 3.17.0.
+
+```sh
+TOOLS=playground/hand/benchmarks
+python -m pip install myosuite==3.1.0 myo-sim==0.2.5 mjviser==0.0.14 gymnasium==1.2.3 mujoco==3.17.0 numpy==2.4.6 scipy==1.17.1 fast-simplification==0.2.0
+python "$TOOLS/export_myo.py"
+node "$TOOLS/check-myo.mjs"
+python "$TOOLS/verify_myo.py" myo-*.json
+```
+
+The exporter checks the contact shapes, body properties and tendon paths
+before omitting visual meshes from the solver. It stores the reduced bone
+meshes separately and uses a shared excitation table for slider values.
+The tests compare a full seeded rollout and a shorter positive trajectory
+for each configuration. The latter use scripted actions at the same 0.01
+resolution as the sliders. The fixture directory stays outside the website.
+
+Solved, terminated and truncated must match on every frame. The absolute
+tolerance for the stress rollout is 0.0001 for pose and rewards, or 0.0005
+for KeyTurn where finger contact can amplify floating point differences.
+The positive checks use 0.0001 for all tasks. The optional force comparison
+when replaying a download allows 0.1 N. A reported difference needs review
+before using the browser trace as evidence of a native result.
