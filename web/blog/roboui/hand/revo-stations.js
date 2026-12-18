@@ -8,7 +8,7 @@ export const stationNames={
   open_stapler:['Open the stapler','开合订书机']
 }
 import {ink,bright,orange,steel,steelDark,aqua,disc,box,handle} from './revo-parts.js?v=8'
-import {objectNames,objectStation} from './revo-objects.js?v=8'
+import {objectNames,objectStation} from './revo-objects.js?v=27'
 function espresso(){
   const y=.138
   const moving=[...handle(ink),disc(0,0,.062,.013,.018,steel),
@@ -53,11 +53,13 @@ function stapler(){
   return {moving,fixed,rise:.046,pivot:[0,y,z],axis:[-1,0,0],range:[0,.76],
     damping:.045,mass:.079,com:[0,.036,-.026],inertia:[.00046,.00034,.00029]}
 }
-export function station(id){
+export const teamTasks=['arrange_condiments','set_table','pack_groceries','pan_to_stove']
+export function station(id,team=false){
+  if(team&&!teamTasks.includes(id))throw Error('Unsupported bimanual profile')
   switch(id){
     case 'coffee_handle_turn':return espresso()
     case 'open_stapler':return stapler()
-    default:return objectStation(id)
+    default:return objectStation(id,team)
   }
 }
 function body(list,material){
@@ -66,9 +68,9 @@ function body(list,material){
     '" quat="'+[Math.cos(rx/2)*Math.cos(rz/2),Math.sin(rx/2)*Math.cos(rz/2),
       Math.sin(rx/2)*Math.sin(rz/2),Math.cos(rx/2)*Math.sin(rz/2)].join(' ')+'" '+material+'/>').join('')
 }
-import {pairedRig} from './revo-bimanual.js?v=8'
-export function mechanism(cfg,id,center,surface){
-  const s=station(id)
+import {pairedRig} from './revo-bimanual.js?v=27'
+export function mechanism(cfg,id,center,surface,team=false){
+  const s=station(id,team)
   if(s.free?.kind==='pair'){
     cfg=pairedRig(cfg)
     center=[center[0],0,center[2]]
@@ -77,7 +79,8 @@ export function mechanism(cfg,id,center,surface){
   const joint=s.free?'<freejoint name="object"/>':'<joint name="axle" pos="'+s.pivot.join(' ')+'" type="hinge" axis="'+s.axis.join(' ')+
     '" range="'+s.range.join(' ')+'" damping="'+s.damping+'" frictionloss="'+(s.friction||0)+'" solreflimit=".004 1"/>'
   const extras=s.extra||[]
-  const points=[...origin,1,0,0,0],drag=Array(6).fill(0)
+  const loadCenter=team&&s.at?add(origin,s.at):origin
+  const points=[...loadCenter,1,0,0,0],drag=Array(6).fill(0)
   const aux=extras.map(({key,at,parts,mass,inertia,com=[0,0,0],slide,material})=>{
     const p=add(origin,at)
     if(slide){points.push(0);drag.push(slide.damping||0)}
@@ -88,7 +91,7 @@ export function mechanism(cfg,id,center,surface){
       '<inertial pos="'+com.join(' ')+'" mass="'+mass+'" diaginertia="'+inertia.join(' ')+'"/>'+
       body(parts,material==='grain'?surface.replace('condim="3"','condim="1" priority="2"'):material==='rubber'?surface.replace('condim="3"','condim="6"').replace('1 .001 .0001','1 .001 .0009'):surface)+'</body>'
   }).join('')
-  const parts='<body name="load" pos="'+pos+'">'+joint+
+  const parts='<body name="load" pos="'+loadCenter.join(' ')+'">'+joint+
     '<inertial pos="'+s.com.join(' ')+'" mass="'+s.mass+'" diaginertia="'+s.inertia.join(' ')+'"/>'+
     body(s.moving,surface)+'</body><body name="base" pos="'+pos+'">'+body(s.fixed,s.free?.kind==='pen'?surface.replace('condim="3"','condim="6"').replace('1 .001 .0001','1 .001 .0008'):surface)+'</body>'
   const a=cfg.xml.indexOf('<body name="blue_cup"'),b=cfg.xml.indexOf('</worldbody>',a)

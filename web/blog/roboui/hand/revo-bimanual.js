@@ -113,6 +113,7 @@ export function deliver(s,cfg,d,c,grip,v,w,center){
     supported&&=c.pairs.some(([a,k,f])=>((a===0&&k===j+2)||(a===j+2&&k===0))&&f>.001)
   }
   if(s.drift>22||tilt>16||s.height< -10){s.outcome='dropped';return}
+  const atRest=p.platform?c.nested&&!c.onDesk&&Math.abs(s.height-p.platform)<2:c.onDesk&&Math.abs(s.height)<2
   const both=grip&&c.leftLoad[0]>=.05&&c.leftLoad.slice(1).some(v=>v>=.05)
   const target=length(s.offset)<=19&&R[0]>Math.cos(8*RAD)
   const stable=tilt<5&&v<.016&&w<.2&&supported&&s.drift<12
@@ -124,11 +125,11 @@ export function deliver(s,cfg,d,c,grip,v,w,center){
     s.held=target&&stable?s.held+5:0
     if(s.held>=s.required)s.change('lower',200)
   }else if(s.phase==='lower'){
-    if(!target||(!both&&s.height>7)){s.lifted=false;s.change('grasp',150);return}
-    s.held=c.onDesk&&Math.abs(s.height)<2&&stable?s.held+5:0
-    if(s.held>=s.required)s.change('release',400)
+    if(!target||(!both&&s.height>(p.platform||0)+7)){s.lifted=false;s.change('grasp',150);return}
+    s.held=atRest&&stable?s.held+5:0
+    if(s.held>=s.required)s.change('release',p.platform?1000:400)
   }else if(s.phase==='release'){
-    s.held=target&&!c.touching&&c.onDesk&&stable&&Math.abs(s.height)<2?s.held+5:0
+    s.held=target&&!c.touching&&atRest&&stable?s.held+5:0
     if(s.held>=s.required)s.outcome='success'
   }
 }

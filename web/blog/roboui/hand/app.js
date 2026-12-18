@@ -1,13 +1,13 @@
-import { Dock,dockOption } from './dock.js?v=2'
+import { Dock,dockOption } from './dock.js?v=27'
 import { Wrist } from './wrist.js?v=8'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
-import { Studio } from './scene.js?v=14'
+import { Studio } from './scene.js?v=27'
 import { Editor } from './editor.js?v=9'
-import { GENTLE_LIMIT_N } from './contacts.js?v=14'
+import { GENTLE_LIMIT_N } from './contacts.js?v=27'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=20'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=27'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -17,7 +17,7 @@ const choose=(id,key,otherwise)=>{
   const value=params.get(key)
   $(id).value=Array.from($(id).options).some(o=>o.value===value)?value:otherwise
 }
-import {stationNames} from './revo-stations.js?v=8'
+import {stationNames,teamTasks} from './revo-stations.js?v=27'
 const adapted=params.get('suite')==='revobench'
 document.body.classList.toggle('adapted',adapted)
 if(adapted) {
@@ -183,6 +183,19 @@ function connectWrist() {
   wrist=new Driver({studio,settings,details,locked,toast,send,change,t,read:()=>state})
   if(adapted)dockOption(settings,id=>{
     if(locked())return
+    if(id==='dock-pair'||settings.team){
+      const reset=()=>{
+        $('dialog').close()
+        params.set('wrist',id)
+        start('hands')
+      }
+      if(state.steps&&!result){
+        $('wristUI').value=settings.team?'dock-pair':settings.wrist
+        dialog(t('切换操作方式？','Change hand setup?'),t('更换单手或双手布局会重新开始任务。','Changing the hand layout restarts this task.'),
+          [[t('重新开始','Restart'),reset],[t('取消','Cancel'),()=>$('dialog').close()]])
+      }else reset()
+      return
+    }
     settings.wrist=id
     change(id)
     connectWrist()
@@ -258,7 +271,7 @@ function updateProbe() {
 function record(action) {
   const {steps,ms,score,target,measured,offset,distance,touch}=state
   const entry={steps,ms,action,score,offset_mm:offset,rotation_deg:state.rotation,wrist_measured_mm:state.wrist_mm,
-    wrist_ui:settings.wrist,targets_deg:target,measured_deg:measured,span_mm:distance}
+    wrist_ui:settings.team?'dock-pair':settings.wrist,targets_deg:target,measured_deg:measured,span_mm:distance}
   if(state.left)entry.left={offset_mm:state.left.offset,rotation_deg:state.left.rotation,
     wrist_measured_mm:state.left.wrist_mm,targets_deg:state.left.target,measured_deg:state.left.measured}
   if(touch?.digitLoad)entry.digit_load_N=touch.digitLoad
@@ -293,7 +306,7 @@ function update(snapshot) {
       turn:t('逆时针旋转','Turn CCW'),lower:t('放回壶盖','Lower lid'),release:t('松手','Release'),withdraw:t('撤离 50 mm','Withdraw 50 mm')}
     if(adapted&&score.offset){
       const drill=settings.task==='power_drill',pipette=settings.task==='insert_pipette'
-      const pan=settings.task==='pan_to_stove'
+      const pan=settings.task==='pan_to_stove'&&!settings.team
       const pen=settings.task==='insert_pen'||pipette||drill||pan
       if(score.phase!=='grasp')$('objectZ').innerHTML=t('深度 ','Depth ')+'<b>'+format(score.depth)+'</b> mm'
       $('delta').hidden=false
@@ -302,7 +315,7 @@ function update(snapshot) {
       phase.align=t('移至筒口上方','Align above rim')
       phase.insert=t('插入并停稳','Insert and hold')
       phase.release=t('松手并等待','Release and settle')
-      if(['tray_carry','lift_carton','carry_dutch_oven'].includes(settings.task)){
+      if(['tray_carry','lift_carton','carry_dutch_oven'].includes(settings.task)||(settings.team&&settings.task==='pan_to_stove')){
         const left=state.touch?.leftLoad, count=a=>a.filter(v=>v>=.05).length
         $('objectZ').textContent=t('提起 ','Lift ')+format(Math.max(0,score.height))+' mm · '+format(score.angle)+'°'
         $('delta').textContent='ΔXY '+score.offset.map(Math.round).join(' ')+' mm'+(left?' · '+t('左','L')+count(left)+' '+t('右','R')+count(load):'')
@@ -322,6 +335,10 @@ function update(snapshot) {
         $('delta').textContent='ΔXYZ '+vec(score.offset)+' mm'
         const lift=stacking?60:cooking?110:45
         phase.grasp=t('提起 >','Lift >')+lift+' mm'
+        if(score.expectedHand){
+          const who={left:t('左手','Left'),right:t('右手','Right'),both:t('双手','Both')}[score.expectedHand]
+          $('objectZ').textContent=who+' · '+$('objectZ').textContent
+        }
         phase.carry=t('移至落点上方','Center above goal')
         phase.seat=stacking?t('降低至间隙 <37 mm','Lower to gap <37 mm'):cooking?t('降至碗底上方 46 mm 内','Lower to <46 mm'):settings.task==='pack_groceries'?t('降至篮底上方 46 mm 内','Lower to <46 mm'):t('轻放到圈内','Set down on ring')
         phase.release=t('松手并停稳','Release and settle')
@@ -447,7 +464,7 @@ function address(language=lang) {
   const uri=new URL('./',location.href)
   uri.search=new URLSearchParams({lang:language,robot:$('robot').value,task:$('task').value,mode:$('mode').value})
   if(adapted)uri.searchParams.set('suite','revobench')
-  if(desk&&settings.wrist)uri.searchParams.set('wrist',settings.wrist)
+  if(desk&&settings.wrist)uri.searchParams.set('wrist',settings.team?'dock-pair':settings.wrist)
   if(dual && !playing)uri.searchParams.set('time',String(Number(cursor.toFixed(5))))
   if(!dual && settings.mode==='touch')uri.searchParams.set('view',panel)
   return uri.href
@@ -520,7 +537,13 @@ async function start(change) {
   if(dual)$('mode').value='touch'
   settings={robot:model==='sharpa'?'sharpa':'revo',variant:model==='mx'?'MX':'MT',
     task:$('task').value,mode:$('mode').value,zh,wrist:params.get('wrist')||'jog'}
-  const reuse=idleRig&&!dual&&idleRig.robot===settings.robot&&
+  if(adapted)settings.canTeam=teamTasks.includes(settings.task)
+  if(settings.wrist==='dock-pair'){
+    settings.team=!!settings.canTeam
+    settings.wrist=adapted?'dock':'jog'
+    if(!settings.team)params.set('wrist',settings.wrist)
+  }
+  const reuse=idleRig&&!dual&&idleRig.robot===settings.robot&&!!idleRig.team===!!settings.team&&
     (adapted?idleRig.task===settings.task:(idleRig.task==='insert')===(settings.task==='insert'))
   if(!reuse)worker?.terminate()
   sessionId=crypto.randomUUID()
@@ -553,7 +576,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js?v=15',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=27',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return
@@ -675,10 +698,10 @@ function save() {
   if(dual)freeze(0)
   const meta={schema:'roboui.hands.v1',session_id:sessionId,simulator:'MuJoCo '+details.version,
     robot_id:$('robot').value,hand:handName(settings),case_url:address(),task:settings.task,feedback:settings.mode,lang,
-    ...(adapted?{suite:'revobench',protocol:'roboui-adaptation-v1',official:false}:{}),
-    wrist_ui:desk?settings.wrist:null,
+    ...(adapted?{suite:'revobench',protocol:settings.team?'roboui-bimanual-v1':'roboui-adaptation-v1',official:false}:{}),
+    wrist_ui:settings.team?'dock-pair':desk?settings.wrist:null,
     ...(adapted&&(settings.wrist==='dock'||settings.depthPicks.length)?{surface_picks:settings.depthPicks}:{}),
-    case_id:dual?null:[$('robot').value,settings.task,settings.mode].join('__'),
+    case_id:dual?null:[$('robot').value,settings.task,settings.mode,...(settings.team?['dock-pair']:[])].join('__'),
     goal:goal(settings),description:note(settings),wrench_axes:['Fx_N','Fy_N','Fz_N','Tx_Nmm','Ty_Nmm','Tz_Nmm'],
     digits:['thumb','index','middle','ring','little']}
   if(settings.mode==='touch') {

@@ -2,12 +2,12 @@ import {RAD,sub,length,world,mat,pos} from './math.js'
 import {ink,bright,orange,steel,steelDark,blue,red,gold,disc,box,tau,handle} from './revo-parts.js?v=8'
 
 import {drill,pipette,tiltCheck} from './revo-lab.js?v=8'
-import {pan,seatPan} from './revo-special.js?v=8'
+import {pan,seatPan} from './revo-special.js?v=27'
 import {hammer,drive} from './revo-hammer.js?v=8'
 import {cup,hang} from './revo-cup.js?v=8'
 import {pour,measurePour} from './revo-pour.js?v=8'
-import {multiNames,multiple,arrange} from './revo-multi.js?v=8'
-import {pairNames,carrier,deliver} from './revo-bimanual.js?v=8'
+import {multiNames,multiple,arrange} from './revo-multi.js?v=27'
+import {pairNames,carrier,deliver} from './revo-bimanual.js?v=27'
 export const objectNames={
   ...pairNames,
   ...multiNames,
@@ -61,14 +61,14 @@ function plug(double){
   return {moving,fixed,rise,mass:.056,com:[0,.006,-.026],inertia:[.000213,.000166,.000073],
     free:{kind:'slot',xs,z,tip,x:0,y,zGoal:h+z,r,a,depth:double?.032:.06}}
 }
-export function objectStation(id){
+export function objectStation(id,team=false){
   if(Object.hasOwn(pairNames,id))return carrier(id)
-  if(Object.hasOwn(multiNames,id))return multiple(id)
+  if(Object.hasOwn(multiNames,id))return multiple(id,team)
   if(id==='kettle_pour')return pour(true)
   if(id==='pour_can')return pour()
   if(id==='cup_hang')return cup()
   if(id==='hammer')return hammer()
-  if(id==='pan_to_stove')return pan()
+  if(id==='pan_to_stove')return pan(team)
   if(id==='power_drill')return drill()
   if(id==='insert_pipette')return pipette(vessel)
   if(id==='insert_pen')return marker()
@@ -88,6 +88,7 @@ export function checkObject(s,cfg,d,c,grip){
     s.outcome=s.bump>.1?'collision':'overload'
     return
   }
+  if(p.items)return arrange(s,cfg,d,c)
   if(p.kind==='pair')return deliver(s,cfg,d,c,grip,v,w,center)
   if(p.kind==='multi')return arrange(s,cfg,d,c)
   if(p.kind==='pour')return measurePour(s,cfg,d,c,grip,v,w,local)

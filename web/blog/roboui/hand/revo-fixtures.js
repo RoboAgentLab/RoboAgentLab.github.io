@@ -4,8 +4,8 @@
 import { RAD, add, length, mix, pos, scale, sub } from './math.js'
 
 import { rotatedFrame } from './mount.js?v=8'
-import {checkObject} from './revo-objects.js?v=8'
-import { stationNames, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=8'
+import {checkObject} from './revo-objects.js?v=27'
+import { stationNames, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=27'
 export const fixtureIds=['rotate_knob','lift_kettle_lid',...Object.keys(stationNames)]
 const fingers=['thumb','index','middle','ring','little']
 const center=[.475,-.17,.796]
@@ -49,10 +49,10 @@ function grasps(cfg) {
   }))
 }
 
-export function fixture(cfg,id) {
+export function fixture(cfg,id,team=false) {
   if(!fixtureIds.includes(id))return cfg
   if(cfg.pin||cfg.probes||cfg.bodies.at(-2)!=='blue_cup'||cfg.bodies.at(-1)!=='white_cup')throw Error('Wrong stand')
-  if(Object.hasOwn(stationNames,id))return mechanism({...cfg,grasps:grasps(cfg)},id,center,surface)
+  if(Object.hasOwn(stationNames,id))return mechanism({...cfg,grasps:grasps(cfg)},id,center,surface,team)
   const dial=id==='rotate_knob'
   const rise=dial ? .020 : .093
   const origin=add(center,[0,0,rise])

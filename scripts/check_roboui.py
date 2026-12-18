@@ -120,6 +120,17 @@ def check_hands(hand):
             ("dexjoco", "bimanual_unlock_ipad"), ("dexjoco", "click_mouse")} <= tasks
     assert sum(s == "dexjoco" for s, _ in tasks) == 11
     adapted = [r for r in pairings if r["suite"] == "revobench"]
+    coordinated = [r for r in adapted if r["wrist"] == "dock-pair"]
+    adapted = [r for r in adapted if r["wrist"] != "dock-pair"]
+    assert {(r["task"], r["robot"], r["feedback"]) for r in coordinated} == set(product(
+        ("arrange_condiments", "set_table", "pack_groceries", "pan_to_stove"), HANDS, FEEDBACK))
+    assert len(coordinated) == 24
+    for r in coordinated:
+        assert r["protocol"] == "roboui-bimanual-v1"
+        for key, lang in (("url", "en"), ("url_zh", "zh")):
+            assert parse_qs(urlsplit(r[key]).query) == {
+                "suite": ["revobench"], "robot": [r["robot"]], "task": [r["task"]],
+                "wrist": ["dock-pair"], "mode": [r["feedback"]], "lang": [lang]}
     assert all(r["protocol"] == "roboui-adaptation-v1" and parse_qs(urlsplit(r["url"]).query)["robot"] == [r["robot"]]
                for r in adapted)
     assert {(r["task"], r["robot"], r["feedback"], r["wrist"]) for r in adapted} == set(

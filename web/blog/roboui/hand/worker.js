@@ -1,14 +1,14 @@
 // Physics stays off the UI thread. One worker owns exactly one live session.
 import init from './media/mujoco.js'
-import { Rig } from './engine.js?v=14'
-import { fixture } from './revo-fixtures.js?v=8'
+import { Rig } from './engine.js?v=27'
+import { fixture } from './revo-fixtures.js?v=27'
 import { calibrate } from './dock-motion.js'
 import { mountViews } from './dock-views.js'
 import { asset } from './math.js'
 import { Sweep, projection } from './sweep.js'
 
 let simulation, details
-async function start({robot,variant,task,mode}) {
+async function start({robot,variant,task,mode,team=false}) {
   const revo=robot==='revo', probes=task==='probes'
   if ((!revo && robot!=='sharpa') || (!revo && probes)) throw Error('settings')
   const [mj, source, layout]=await Promise.all([
@@ -16,9 +16,9 @@ async function start({robot,variant,task,mode}) {
     asset(robot+(probes?'-probes':task==='insert'?'-peg':'-cups')+'.json.gz'),
     revo?asset('revo-layout.json.gz'):null
   ])
-  const cfg=fixture(source,task)
+  const cfg=fixture(source,task,team)
   const {palm, tips, bodies, order, joints, version, pin}=cfg
-  details={palm,tips,bodies,order,joints,version,pin,fixture:cfg.fixture,freeKind:cfg.free?.kind}
+  details={palm,tips,bodies,order,joints,version,pin,fixture:cfg.fixture,freeKind:cfg.free?.kind,team}
   if (probes) {
     simulation=new Sweep(mj,cfg,layout[variant])
     details.map=simulation.projection

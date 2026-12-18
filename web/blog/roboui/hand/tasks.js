@@ -1,5 +1,5 @@
 import { wristText } from './wrist-modes.js?v=9'
-import {stationNames} from './revo-stations.js?v=8'
+import {stationNames} from './revo-stations.js?v=27'
 const goals={
   tray_carry:[
     '双手将托盘平稳提起 75 mm 以上，放到标记区后松开，两份食物都要留在原位。',
@@ -121,8 +121,14 @@ export const phaseNames={
   mcp_side:['近节侧','Prox. side'],palm:['手掌','Palm'],release:['抬起','Release']
 }
 
-export function goal({task,zh}) {
-  return goals[task][zh?0:1]
+const pairedGoals={
+  arrange_condiments:['左手放盐瓶，右手放胡椒瓶，分别直立放稳。','Place the salt with the left hand, then the pepper with the right. Keep both upright.'],
+  set_table:['左手摆放马克杯，再用右手摆放高脚杯。','Place the mug with the left hand, then the wine glass with the right.'],
+  pan_to_stove:['双手提起平底锅，轻放在灶面中心后松开。','Lift the pan with both hands. Set it on the burner and release.'],
+  pack_groceries:['右手放饮料，双手放零食罐，右手放牛奶。三件都要在篮内放稳。','Pack the can with the right hand, the snack tin with both, then the milk with the right.']
+}
+export function goal({task,zh,team}) {
+  return (team?pairedGoals:goals)[task][zh?0:1]
 }
 
 export function handName({robot,variant}) {
@@ -181,6 +187,19 @@ export function controlText(settings,details) {
       if(task==='tray_carry')message.push(t('每份食物相对托盘的偏移须小于 12 mm。','Keep both portions within 12 mm of their starting points on the tray.'))
       if(mode==='touch'&&!dock)message.push(t('L 和 R 是左右手承力的手指数。指尖面板显示右手。','L and R count loaded digits on each hand. The fingertip panels show the right hand.'))
     }
+    if(settings.team){
+      message.push(t('选择左手、右手或双手。切换本身不移动手。双手以相同增量移动，保留先前的间距。每只指定的手都要用拇指和另一指夹稳。方向按俯视图，误差是物体减去目标的距离，单位为毫米。',
+        'Choose Left, Right or Both. Switching hands causes no motion. Both applies the same displacement to each wrist and preserves their spacing. Pinch with the thumb and another finger on each required hand. Read directions in the overhead view. Errors show object minus goal in mm.'))
+      if(task==='pan_to_stove')message.push(t('同时抓住两个把手。平稳提起至少 75 mm 后再移动，倾角保持在 5° 内。使锅底中心离灶心不超过 19 mm，慢慢放在高 24 mm 的灶面。接近时使用 1 mm 微调。看到松手提示后再松开，停稳 1 秒。',
+        'Use both handles. Lift at least 75 mm before moving across, with under 5° of tilt. Center the pan within 19 mm of the burner. The cooktop is 24 mm high. Lower slowly in 1 mm increments near contact. At Release, open both hands and wait one second.'))
+      else{
+        message.push(t('依次按指示的手取物，先提起超过 45 mm 并保持 0.15 秒。保持直立，看到松手提示后张手。每次放下后保持至少 1 秒，等下一件提示出现。XYZ 以两个抓取起点的中点为原点。',
+          'Follow the indicated hand for each item. Lift over 45 mm for 0.15 s before translating. Stay upright. Open only at Release. Allow one second to settle before the next item. XYZ is measured from the midpoint of the initial grip centers.'))
+        message.push(task==='pack_groceries'?t('张手从上方接近，勿碰到旁边的物品。初始左右握持中心的 Y 坐标分别是 +170 和 −170 mm。零食罐的两个握把离罐中心各 95 mm，先分别对齐，再用双手同步提放。篮内 X 和 Y 的误差各要小于 38 mm，放到离篮底不足 46 mm。换物前先竖直提起空手。',
+          'Approach from above with open hands. Left and right grip centers start at Y = +170 and −170 mm. The snack tin grips are 95 mm either side of its center along Y. Align each wrist separately, then use Both. Keep each placement error below 38 mm in X and Y. Lower to less than 46 mm above the basket floor. Raise open hands before switching items.'):
+          t('两只手起初分别对着物体，轻放至环心 16 mm 内，倾角小于 10°。','Each hand starts around its item. Place within 16 mm of the ring center with less than 10° of tilt.'))
+      }
+    }
     if(task==='kitchen'||task==='stack_blocks'){
       message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the starting grip reference.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持参考位置。')
       message.splice(2,0,t('XYZ 为当前物体相对参考位置的毫米坐标，Δ 是物体减目标。拇指与其他手指对握提稳 0.15 秒，水平对齐后再降低。到达松手提示时张开，垂直抬高空手，再移到下一件物体上方。',
@@ -190,7 +209,7 @@ export function controlText(settings,details) {
         t('先提起超过 60 mm，保持直立。对准下方积木中心 12 mm 内，垂直间隙降至 37 mm 以内再松开，避免撞到下层。等完全停稳再继续。',
         'Lift over 60 mm and stay upright. Align within 12 mm of the center below. Lower to a gap under 37 mm before releasing. Do not bump the supporting blocks. Let them settle before continuing.'))
     }
-    if(['pack_groceries','arrange_condiments','set_table'].includes(task)){
+    if(!settings.team&&['pack_groceries','arrange_condiments','set_table'].includes(task)){
       message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the starting grip center.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持中心。')
       message.splice(2,0,t('XYZ 为当前物体相对初始握持中心的坐标，Δ 为物体减目标的距离，单位为毫米。张手从上方接近。以拇指和另一指握住，提起超过 45 mm 并稳定 0.15 秒，再对准落点。松手后保持 0.35 秒，换物时先抬高空手，避免碰倒之前的物品。',
       'XYZ locates the active item relative to the starting grip center. Δ is item minus goal in mm. Approach open from above. Grip with opposing fingers, lift over 45 mm for 0.15 s, then center over the destination. After release, wait 0.35 s. Raise the open hand before moving to the next item. Keep previous items in place.'),
@@ -210,7 +229,7 @@ export function controlText(settings,details) {
         t('拇指和另一指握杯。ΔX、ΔY、ΔZ 是杯口中心减去橙色杆尖的偏差，单位为 mm。绕 X 轴负向倾斜杯口，先让杯口对准斜杆，偏角小于 10°。沿杆向前并略微向下套入。松手后撤离超过 45 mm，不碰支架。反复点保持 0.5 s，直到悬挂计时满 5 秒。',
           'Grip with the thumb and another finger. ΔX, ΔY and ΔZ measure cup mouth minus orange tip in mm. Roll toward negative Rx until the mouth faces the inclined branch within 10°. Align in front of the tip before sliding forward and slightly down. Release, move over 45 mm clear without touching the rack, then repeat Hold 0.5 s until the hanging timer reaches 5 s.'))
     }
-    if(task==='pan_to_stove'){
+    if(task==='pan_to_stove'&&!settings.team){
       message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the starting grip center.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持中心。')
       message.splice(2,0,t('用拇指和另一指握住侧柄。提稳 0.15 秒后移动。ΔX 和 ΔY 是锅底中心减去炉心，间隙是锅底相对灶面的高度，单位为 mm。将水平偏差调到 15 mm 以内，倾角保持小于 6°，在灶面上方至少 10 mm 对齐再下降。看到松手提示后张开。不要让手碰灶台或桌面。',
         'Grip the side handle with the thumb and another finger. Hold for 0.15 s after lifting. ΔX and ΔY show pan center minus burner center. Gap is pan bottom above stove in mm. Center within 15 mm with less than 6° of tilt and over 10 mm of clearance before lowering. Open only at Release. Keep your hand off the stove and the table.'))

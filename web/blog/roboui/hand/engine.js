@@ -1,6 +1,6 @@
 import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
-import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=14'
-import { FixtureScore, toolPath } from './revo-fixtures.js?v=9'
+import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=27'
+import { FixtureScore, toolPath } from './revo-fixtures.js?v=27'
 
 import { mountRevo, mountBounds, rotatedFrame } from './mount.js?v=8'
 const finite = Number.isFinite
@@ -32,7 +32,7 @@ export class Rig {
     cfg=mountRevo(cfg)
     this.cfg=cfg
     this.bounds=mountBounds(cfg.mount)
-    if(cfg.pair)this.bounds[1][1]=-this.bounds[1][0]
+    if(cfg.pair)this.bounds[1][1]=cfg.free?.team&&cfg.free.id==='pack_groceries'?220:-this.bounds[1][0]
     if(cfg.free?.roll)this.bounds[3]=[-cfg.free.roll,cfg.free.roll]
     this.revo=cfg.robot==='revo'
     this.m=compile(mj,cfg)
@@ -261,7 +261,7 @@ export class Rig {
       const {task,outcome,phase,height,angle,held,required,achieved}=score
       state.score={task,outcome,phase,height,angle,held,required,achieved}
       if(cfg.free)Object.assign(state.score,{offset:score.offset?.slice()||[0,0],depth:score.depth||0,clearance:score.clearance,aim:score.aim,travel:score.travel,
-        which:score.which,slot:score.slot,from:score.from,overall:score.overall,
+        which:score.which,expectedHand:score.expectedHand,slot:score.slot,from:score.from,overall:score.overall,
         drift:score.drift,collected:score.collected,steady:score.steady})
     }
     if (this.mode==='touch') {

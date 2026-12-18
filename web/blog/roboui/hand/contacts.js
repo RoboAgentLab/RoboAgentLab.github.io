@@ -33,6 +33,10 @@ export class Contacts {
     this.cfg=cfg
     this.wrench=new mj.DoubleBuffer(6)
     this.parts=Array.from(m.geom_bodyid,(b,g)=>part(b,g,cfg))
+    if(cfg.pair)this.left=Array.from(m.geom_bodyid,b=>{
+      const name=cfg.bodies[b].replace('_pinky_','_little_')
+      return digits.findIndex(x=>name.startsWith('left_'+x+'_'))
+    })
     this.pads=Array.from(m.geom_bodyid,b=>cfg.tips.indexOf(b))
     this.peak=[0,0,0,0,0]
   }
@@ -48,6 +52,7 @@ export class Contacts {
     if(cfg.free)this.fixtureLoad=this.bump=0
     const multi=cfg.item!==undefined&&cfg.item+2<cfg.bodies.length
     if(multi)this.pairs=[]
+    if(cfg.free?.team&&multi)this.landing=new Map()
     this.probeLoads=[0,0,0,0,0]
     this.onDesk=this.support=this.touching=this.nested=this.bottomed=false
     // Embind contact handles and the vector are borrowed views with JS wrappers.
@@ -66,16 +71,23 @@ export class Contacts {
         if(multi){
           // 0 = primary body, 1 = stand, 2+ = independently moving bodies.
           // Negative keys identify table, arm and individual fingers.
-          const which=(p,i)=>p===TABLE?-1:p===ROBOT?-2:p<OBJECT?-3-p:m.geom_bodyid[i]-cfg.item
+          const which=(p,i)=>p===TABLE?-1:p===ROBOT?
+            (cfg.free?.team&&this.left[i]>=0?-8-this.left[i]:-2):
+            p<OBJECT?-3-p:m.geom_bodyid[i]-cfg.item
           this.pairs.push([which(a,g),which(b,h),w[0]])
+          if(cfg.free?.team&&a===OBJECT&&b===RECEIVER){
+            const item=which(a,g)
+            const impact=(this.landing.get(item)||0)+w[0]
+            this.landing.set(item,impact)
+            this.fixtureLoad=Math.max(this.fixtureLoad,impact)
+          }
         }
-        if(cfg.pair&&!extra&&a===OBJECT&&b===ROBOT){
-          const name=cfg.bodies[m.geom_bodyid[h]].replace('_pinky_','_little_')
-          const digit=digits.findIndex(x=>name.startsWith('left_'+x+'_'))
+        if(cfg.pair&&(!extra||cfg.free.team)&&a===OBJECT&&b===ROBOT){
+          const digit=this.left[h]
           if(digit>=0)this.leftLoad[digit]+=w[0]
         }
         if(cfg.free&&!extra){
-          if(a===OBJECT&&b===RECEIVER)this.fixtureLoad+=w[0]
+          if(a===OBJECT&&b===RECEIVER&&!this.landing)this.fixtureLoad+=w[0]
           if(((a===RECEIVER||a===TABLE)&&b===ROBOT) || (a<OBJECT&&(b===RECEIVER||b===TABLE)))this.bump+=w[0]
         }
         if (probe>=0 && (a<OBJECT || b===ROBOT)) this.probeLoads[probe]+=w[0]
@@ -92,7 +104,7 @@ export class Contacts {
           this.patches[pad].push({p,f,load:w[0],depth:Math.max(0,-c.dist*1000)})
         }
         if(extra){
-          if(cfg.free.kind==='multi'&&a<OBJECT&&b===OBJECT)this.objectLoad[a]+=w[0]
+          if((cfg.free.kind==='multi'||cfg.free.team)&&a<OBJECT&&b===OBJECT)this.objectLoad[a]+=w[0]
           continue
         }
         if (a<OBJECT && b===OBJECT) {

@@ -30,12 +30,13 @@ export function dockOption(settings,switchUI,t){
     el.title='GraspDock'
   }
   el.add(new Option('GraspDock','dock'))
-  el.value=current
+  if(settings.canTeam)el.add(new Option(t('GraspDock · 双手','GraspDock · Two hands'),'dock-pair'))
+  el.value=settings.team?'dock-pair':current
   el.setAttribute('aria-label',t('控制界面','Control interface'))
   $('wrist').querySelector('label strong').textContent=t('界面','Interface')
   el.onchange=()=>{
     el.blur()
-    if(el.value==='dock'||settings.wrist==='dock')switchUI(el.value)
+    if(el.value==='dock'||el.value==='dock-pair'||settings.wrist==='dock')switchUI(el.value)
     else original.call(el)
   }
 }
@@ -60,7 +61,7 @@ export class Dock{
     $('wristInputs').replaceChildren()
     this.panel=add($('wristInputs'),'div','dockPanel')
     const row=add(this.panel,'div','dockBar')
-    this.hand='both'
+    this.hand=settings.team&&settings.task!=='pan_to_stove'?(settings.task==='pack_groceries'?'right':'left'):'both'
     if(this.pair){
       const select=add(row,'div','dockSegment dockSelect')
       select.setAttribute('role','group')

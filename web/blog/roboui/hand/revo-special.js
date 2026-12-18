@@ -6,8 +6,8 @@ const circle=(x,y,z,r,h,t,n,color,hit)=>Array.from({length:n},(_,i)=>{
   return box(x+r*Math.cos(a),y+r*Math.sin(a),z,t,2*(r+t*.5)*Math.tan(Math.PI/n),h,color,hit,0,a)
 })
 
-export function pan(){
-  const x=.181,y=.169,z=-.119,h=.024,center=.122,r=.077
+export function pan(paired=false){
+  const x=paired?.195:.181,y=paired?0:.169,z=-.119,h=.024,center=paired?0:.122,r=.077
   const moving=[...handle(steelDark),
     disc(0,0,-.062,.021,.022,ink),box(0,.03,-.073,.032,.081,.015,ink),
     box(0,.052,-.082,.032,.043,.027,steelDark),
@@ -20,6 +20,17 @@ export function pan(){
     ...circle(x,y,z+h+.0004,.073,.0007,.002,52,bright,false),
     ...circle(x,y,z+h+.0004,.045,.0007,.002,42,red,false),
     ...[-1,0,1].map(i=>disc(x+i*.024,y-.091,z+h+.0006,.005,.0008,i?bright:red,false))]
+  if(paired){
+    moving.splice(0,handle(steelDark).length+3)
+    for(const sign of [-1,1]){
+      const offset=.17*sign, color=sign>0?steelDark:ink
+      for(const piece of handle(color)){piece.p[1]+=offset;moving.push(piece)}
+      moving.push(disc(0,offset,-.063,.021,.026,color),
+        box(0,.123*sign,-.079,.031,.112,.015,color),box(0,.084*sign,-.084,.038,.02,.022,steel))
+    }
+    return {fixed,moving,rise:.058,mass:.154,com:[0,0,-.070],inertia:[.0026,.00055,.00256],
+      free:{kind:'pair',team:true,distance:x,platform:1000*h,lift:75,pivot:true,cargo:[]}}
+  }
   return {fixed,moving,rise:.058,mass:.069,com:[0,.068,-.063],inertia:[.000495,.00024,.000394],
     free:{kind:'pan',plate:[0,center,z],goal:[x,y,z+h],lift:50,pivot:true}}
 }
