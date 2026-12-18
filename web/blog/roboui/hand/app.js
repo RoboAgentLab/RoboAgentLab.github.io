@@ -1,12 +1,12 @@
 import { Wrist } from './wrist.js?v=8'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
-import { Studio } from './scene.js?v=11'
+import { Studio } from './scene.js?v=12'
 import { Editor } from './editor.js?v=9'
 import { GENTLE_LIMIT_N } from './contacts.js?v=13'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=16'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=17'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -16,7 +16,7 @@ const choose=(id,key,otherwise)=>{
   const value=params.get(key)
   $(id).value=Array.from($(id).options).some(o=>o.value===value)?value:otherwise
 }
-import {stationNames} from './revo-stations.js?v=6'
+import {stationNames} from './revo-stations.js?v=7'
 const adapted=params.get('suite')==='revobench'
 if(adapted) {
   $('task').replaceChildren()
@@ -282,14 +282,17 @@ function update(snapshot) {
       phase.insert=t('插入并停稳','Insert and hold')
       phase.release=t('松手并等待','Release and settle')
       if(score.which){
-        const label={can:t('易拉罐','Can'),milk:t('牛奶','Milk'),snacks:t('零食','Snacks'),mug:t('马克杯','Mug'),
+        const stacking=settings.task==='stack_blocks',cooking=settings.task==='kitchen'
+        const label={cube:t('方块','Cube'),cylinder:t('圆柱','Cylinder'),potato:t('土豆','Potato'),
+          meat1:t('肉块 1','Meat 1'),meat2:t('肉块 2','Meat 2'),can:t('易拉罐','Can'),milk:t('牛奶','Milk'),snacks:t('零食','Snacks'),mug:t('马克杯','Mug'),
           goblet:t('高脚杯','Goblet'),salt:t('盐','Salt'),pepper:t('胡椒','Pepper')}
         const vec=v=>v.map(Math.round).join(' ')
         $('objectZ').textContent=(score.slot+1)+'/'+score.overall.length+' '+label[score.which]+' · XYZ '+vec(score.from)
         $('delta').textContent='ΔXYZ '+vec(score.offset)+' mm'
-        phase.grasp=t('提起 >45 mm','Lift >45 mm')
+        const lift=stacking?60:cooking?110:45
+        phase.grasp=t('提起 >','Lift >')+lift+' mm'
         phase.carry=t('移至落点上方','Center above goal')
-        phase.seat=settings.task==='pack_groceries'?t('降至篮底上方 46 mm 内','Lower to <46 mm'):t('轻放到圈内','Set down on ring')
+        phase.seat=stacking?t('降低至间隙 <37 mm','Lower to gap <37 mm'):cooking?t('降至碗底上方 46 mm 内','Lower to <46 mm'):settings.task==='pack_groceries'?t('降至篮底上方 46 mm 内','Lower to <46 mm'):t('轻放到圈内','Set down on ring')
         phase.release=t('松手并停稳','Release and settle')
       }
       if(settings.task==='pour_can'||settings.task==='kettle_pour'){
@@ -518,7 +521,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js?v=11',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=12',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return

@@ -1,6 +1,14 @@
 import { wristText } from './wrist-modes.js?v=9'
-import {stationNames} from './revo-stations.js?v=6'
+import {stationNames} from './revo-stations.js?v=7'
 const goals={
+  stack_blocks:[
+    '把黄色方块放到橙色方块上，再叠上蓝色圆柱。两次松手后都需要保持稳定 0.7 秒。',
+    'Stack the yellow cube on the orange cube, then add the blue cylinder on top. Release and let the tower stand for 0.7 s at each level.'
+  ],
+  kitchen:[
+    '将土豆和两块肉从锅里依次移进碗里。每块都提起超过 110 mm，松手后确保三块都在碗内。',
+    'Move the potato and both meat pieces from the pan to the bowl, nearest first. Lift each over 110 mm and release in the bowl.'
+  ],
   pack_groceries:[
     '依次提起易拉罐、牛奶和零食罐，直立装入篮子的近、中、远三处。松手后都要稳定。',
     'Pack the can, milk and snack jar upright in the near, middle and far ends of the basket, in order. Release and settle all three.'
@@ -146,6 +154,15 @@ export function controlText(settings,details) {
   if(task==='rotate_knob'||task==='lift_kettle_lid'||Object.hasOwn(stationNames,task)){
     message[1]=t('RevoBench 任务改编。RoboUI 使用重建的装置和独立判分规则。抓握比例调节五指，0% 张开，100% 最紧。',
       'RevoBench adaptation with a reconstructed fixture and RoboUI scoring. Grip adjusts all five fingers, from open at 0% to tight at 100%.')
+    if(task==='kitchen'||task==='stack_blocks'){
+      message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the starting grip reference.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持参考位置。')
+      message.splice(2,0,t('XYZ 为当前物体相对参考位置的毫米坐标，Δ 是物体减目标。拇指与其他手指对握提稳 0.15 秒，水平对齐后再降低。到达松手提示时张开，垂直抬高空手，再移到下一件物体上方。',
+        'XYZ locates the active piece relative to the reference. Δ is piece minus goal in mm. Pinch with the thumb and an opposing finger, lift for 0.15 s and align before lowering. Open at the release cue. Raise the empty hand before crossing to the next piece.'),
+        task==='kitchen'?t('从锅上方靠近，不要碰到锅沿。碗里从近到远分三处，横纵各误差小于 38 mm，在底部上方 46 mm 内松手。每放好一件，松开静置至少 0.35 秒。',
+        'Approach from above and keep fingers clear of the rim. Use the near, middle and far ends of the bowl. Align within 38 mm per axis, lower to less than 46 mm above the floor and release. Allow 0.35 s to settle each time.'):
+        t('先提起超过 60 mm，保持直立。对准下方积木中心 12 mm 内，垂直间隙降至 37 mm 以内再松开，避免撞到下层。等完全停稳再继续。',
+        'Lift over 60 mm and stay upright. Align within 12 mm of the center below. Lower to a gap under 37 mm before releasing. Do not bump the supporting blocks. Let them settle before continuing.'))
+    }
     if(['pack_groceries','arrange_condiments','set_table'].includes(task)){
       message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the starting grip center.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持中心。')
       message.splice(2,0,t('XYZ 为当前物体相对初始握持中心的坐标，Δ 为物体减目标的距离，单位为毫米。张手从上方接近。以拇指和另一指握住，提起超过 45 mm 并稳定 0.15 秒，再对准落点。松手后保持 0.35 秒，换物时先抬高空手，避免碰倒之前的物品。',

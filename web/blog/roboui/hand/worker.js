@@ -1,7 +1,7 @@
 // Physics stays off the UI thread. One worker owns exactly one live session.
 import init from './media/mujoco.js'
-import { Rig } from './engine.js?v=11'
-import { fixture } from './revo-fixtures.js?v=6'
+import { Rig } from './engine.js?v=12'
+import { fixture } from './revo-fixtures.js?v=7'
 import { asset } from './math.js'
 import { Sweep, projection } from './sweep.js'
 

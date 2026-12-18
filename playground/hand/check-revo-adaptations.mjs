@@ -25,6 +25,22 @@ function insert(task,robot){
   return [grip(80),wait,...path,wait,grip(0),depart,...Array(6).fill(wait)]
 }
 function tilt(task,robot){
+  if(task==='kitchen')return [place(0,0,20),grip(80),wait,place(0,0,141),place(175,0,144),place(175,0,41),
+      wait,grip(0),wait,place(175,0,135),place(0,112,135),place(0,112,20),
+      grip(80),wait,place(0,112,145),place(175,112,143),place(175,112,41),wait,
+      grip(0),wait,place(175,112,146),place(12,224,139),place(0,224,134),place(0,224,20),
+      grip(80),place(5,224,139),place(170,224,139),place(170,224,141),place(170,224,41),wait,
+      grip(0),wait,wait]
+  if(task==='stack_blocks')return robot==='sharpa'?
+    [grip(45),wait,place(0,0,92),place(148,46,92),place(148,46,65),wait,
+      grip(0),place(148,46,142),wait,wait,place(33,160,133),place(0,160,130),
+      place(0,160,2),grip(80),wait,place(0,160,137),place(47,147,144),place(148,46,152),
+      place(148,46,132),wait,grip(0),place(148,46,203),wait,wait]:
+    [place(0,0,18),grip(70),wait,place(0,0,92),place(148,46,92),place(148,46,64),
+      wait,grip(0),place(148,46,142),wait,wait,place(33,160,133),
+      place(0,160,130),place(0,160,18),grip(70),wait,place(0,160,137),place(47,147,144),
+      place(148,46,152),place(148,46,130),wait,grip(0),place(148,46,203),wait,
+      wait]
   if(task==='pack_groceries'){
     return [grip(80),wait,wrist(83),place(175,-27,83),place(175,-27,44),wait,grip(0),wait,
       place(175,-27,149),place(12,120,136),place(12,120,0),grip(80),wait,
@@ -116,7 +132,7 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
         if(cfg.free.kind==='multi'){
           run.placed=r.score.overall.filter(Boolean).length
           assert.equal(run.placed,cfg.free.items.length)
-          assert.ok(r.score.held>=350&&run.high>45&&r.score.slot===run.placed-1)
+          assert.ok(r.score.held>=(task==='stack_blocks'?700:350)&&run.high>cfg.free.lift&&r.score.slot===run.placed-1)
         }else if(task==='pour_can'||task==='kettle_pour'){
           run.settled=r.score.steady
           assert.equal(r.score.rest.length,cfg.free.count)
@@ -179,7 +195,10 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
     reset()
     if(cfg.free?.kind==='multi'){
       const steps=tilt(task,robot)
-      for(const cmd of steps.slice(0,task==='pack_groceries'?8:9))move(cmd)
+      for(const cmd of steps){
+        if(r.score.slot===1)break
+        move(cmd)
+      }
       assert.equal(r.score.slot,1)
       assert.equal(r.finish().score,0)
       reset()

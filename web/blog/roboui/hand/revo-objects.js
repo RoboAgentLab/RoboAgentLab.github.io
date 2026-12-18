@@ -1,12 +1,12 @@
 import {RAD,sub,length,world,mat,pos} from './math.js'
-import {ink,bright,orange,steel,steelDark,blue,red,gold,disc,box,tau,handle} from './revo-parts.js?v=6'
+import {ink,bright,orange,steel,steelDark,blue,red,gold,disc,box,tau,handle} from './revo-parts.js?v=7'
 
-import {drill,pipette,tiltCheck} from './revo-lab.js?v=6'
-import {pan,seatPan} from './revo-special.js?v=6'
-import {hammer,drive} from './revo-hammer.js?v=6'
-import {cup,hang} from './revo-cup.js?v=6'
-import {pour,measurePour} from './revo-pour.js?v=6'
-import {multiNames,multiple,arrange} from './revo-multi.js?v=6'
+import {drill,pipette,tiltCheck} from './revo-lab.js?v=7'
+import {pan,seatPan} from './revo-special.js?v=7'
+import {hammer,drive} from './revo-hammer.js?v=7'
+import {cup,hang} from './revo-cup.js?v=7'
+import {pour,measurePour} from './revo-pour.js?v=7'
+import {multiNames,multiple,arrange} from './revo-multi.js?v=7'
 export const objectNames={
   ...multiNames,
   kettle_pour:['Pour from the kettle','水壶倾倒'],

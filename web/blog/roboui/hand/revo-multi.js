@@ -1,7 +1,12 @@
 import {RAD,mat,sub,pos,length} from './math.js'
-import {ink,bright,aqua,blue,gold,orange,red,steel,disc,box,tau} from './revo-parts.js?v=6'
+import {ink,bright,aqua,blue,gold,orange,red,steel,disc,box,tau} from './revo-parts.js?v=7'
+
+import {kitchen} from './revo-kitchen.js?v=7'
+import {stack,stackScore} from './revo-stack.js?v=7'
 
 const names={
+  kitchen:['From pot to bowl','食材分装'],
+  stack_blocks:['Stack the blocks','叠放积木'],
   pack_groceries:['Pack the groceries','购物装篮'],
   set_table:['Set the table','摆放杯具'],
   arrange_condiments:['Arrange salt and pepper','摆放调味瓶']
@@ -57,11 +62,13 @@ function mark(fixed,x,y,col){
   fixed.push(disc(x,y,-.0608,.05,.0004,col,false),disc(x,y,-.0605,.038,.0004,0xc1d6e1,false))
 }
 export function multiple(id){
+  if(id==='stack_blocks')return stack()
   const fixed=[],items=[]
   function body(key,parts,at,to,color){
     if(color)mark(fixed,...to,color)
-    items.push({key,parts,at,to,mass:.069,inertia:[.000101,.000101,.000047],com:[0,0,-.01]})
+    items.push({key,parts,at,to,mass:id==='kitchen'?.045:.069,inertia:id==='kitchen'?[.000059,.000059,.000025]:[.000101,.000101,.000047],com:[0,0,-.01]})
   }
+  if(id==='kitchen')kitchen(fixed,body)
   if(id==='pack_groceries'){
     basket(fixed)
     for(let i=0;i<3;i++)body(['can','milk','snacks'][i],groceries(i),[i?.012:0,.12*i,0],
@@ -77,9 +84,10 @@ export function multiple(id){
   }
   const [first,...extra]=items
   return {moving:first.parts,fixed,extra,rise:0,mass:first.mass,inertia:first.inertia,com:first.com,
-    free:{kind:'multi',id,pivot:true,lift:45,items:items.map(({key,to,at},i)=>({key,to,at,index:i?i+1:0}))}}
+    free:{kind:'multi',id,pivot:true,lift:id==='kitchen'?110:45,startLift:id==='kitchen'?60:0,items:items.map(({key,to,at},i)=>({key,to,at,index:i?i+1:0}))}}
 }
 export function arrange(s,cfg,d,c){
+  if(cfg.free.id==='stack_blocks')return stackScore(s,cfg,d,c)
   const {items,lift}=cfg.free
   s.depth=0
   s.slot??=0
@@ -100,7 +108,7 @@ export function arrange(s,cfg,d,c){
     const angle=Math.acos(Math.min(1,Math.max(-1,mat(d,b)[8])))/RAD
     const still=length(d.qvel.slice(a,a+3))<.015&&length(d.qvel.slice(a+3,a+6))<.18
     const touched=arm||loads.some(n=>n>0)
-    const bin=cfg.free.id==='pack_groceries'
+    const bin=cfg.free.id==='pack_groceries'||cfg.free.id==='kitchen'
     const aligned=(bin?Math.abs(delta[0])<.038&&Math.abs(delta[1])<.038:Math.hypot(delta[0],delta[1])<.016)&&angle<10
     const seated=aligned&&(bin?base:onDesk)&&Math.abs(delta[2])<.008
     const safe=seated&&!touched&&still
@@ -128,7 +136,7 @@ export function arrange(s,cfg,d,c){
     s.held=active.aligned&&active.delta[2]>.012?s.held+5:0
     if(s.held>=s.required)s.change('seat',100)
   }else{
-    const aboveBin=cfg.free.id==='pack_groceries'&&active.aligned&&active.delta[2]<.046&&active.delta[2]>0&&active.still
+    const aboveBin=['pack_groceries','kitchen'].includes(cfg.free.id)&&active.aligned&&active.delta[2]<.046&&active.delta[2]>0&&active.still
     s.held=(active.seated||aboveBin)?s.held+5:0
     if(s.held>=s.required)s.change('release',350)
   }

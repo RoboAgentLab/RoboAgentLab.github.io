@@ -1,6 +1,6 @@
 import { asset, clip, pos } from './math.js'
-import {stationNames} from './revo-stations.js?v=6'
-import { addFixture } from './revo-display.js?v=6'
+import {stationNames} from './revo-stations.js?v=7'
+import { addFixture } from './revo-display.js?v=7'
 
 const T=window.THREE
 export const colours=['#ce752d','#325dd7','#1e927d','#8b58be','#cb5487']

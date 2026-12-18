@@ -1,8 +1,8 @@
 import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
 import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=13'
-import { FixtureScore, toolPath } from './revo-fixtures.js?v=6'
+import { FixtureScore, toolPath } from './revo-fixtures.js?v=7'
 
-import { mountRevo, mountBounds, rotatedFrame } from './mount.js?v=6'
+import { mountRevo, mountBounds, rotatedFrame } from './mount.js?v=7'
 const finite = Number.isFinite
 const rounded = x => Math.round(x*1e4)/1e4
 
@@ -75,9 +75,11 @@ export class Rig {
     mj.mj_resetData(m,d)
     d.qpos.set(task==='pose'?cfg.pose:cfg.start)
     this.target=Array.from(d.qpos.subarray(0,m.nu))
-    if(cfg.rise) {
-      if(this.revo)this.target[2]+=cfg.rise
-      else this.target.splice(5,7,...this.ik(cfg.mount,this.rotation))
+    const startLift=cfg.free?.startLift||0
+    if(cfg.rise||startLift) {
+      this.offset[2]=startLift
+      if(this.revo)this.target[2]+=(cfg.rise||0)+startLift*.001
+      else this.target.splice(5,7,...this.ik(add(cfg.mount,[0,0,startLift*.001]),this.rotation))
       d.qpos.set(this.target)
     }
     mj.mj_forward(m,d)

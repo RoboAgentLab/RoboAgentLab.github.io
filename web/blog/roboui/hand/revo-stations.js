@@ -7,8 +7,8 @@ export const stationNames={
   coffee_handle_turn:['Turn the portafilter','旋转咖啡机手柄'],
   open_stapler:['Open the stapler','开合订书机']
 }
-import {ink,bright,orange,steel,steelDark,aqua,disc,box,handle} from './revo-parts.js?v=6'
-import {objectNames,objectStation} from './revo-objects.js?v=6'
+import {ink,bright,orange,steel,steelDark,aqua,disc,box,handle} from './revo-parts.js?v=7'
+import {objectNames,objectStation} from './revo-objects.js?v=7'
 function espresso(){
   const y=.138
   const moving=[...handle(ink),disc(0,0,.062,.013,.018,steel),

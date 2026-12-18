@@ -3,9 +3,9 @@
 // or success label is used by the controller or the judge.
 import { RAD, add, length, mix, pos, scale, sub } from './math.js'
 
-import { rotatedFrame } from './mount.js?v=6'
-import {checkObject} from './revo-objects.js?v=6'
-import { stationNames, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=6'
+import { rotatedFrame } from './mount.js?v=7'
+import {checkObject} from './revo-objects.js?v=7'
+import { stationNames, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=7'
 export const fixtureIds=['rotate_knob','lift_kettle_lid',...Object.keys(stationNames)]
 const fingers=['thumb','index','middle','ring','little']
 const center=[.475,-.17,.796]
