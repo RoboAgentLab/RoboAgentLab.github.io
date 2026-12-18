@@ -1,5 +1,5 @@
 import {RAD,mat,sub} from './math.js'
-import {ink,bright,steel,steelDark,red,disc,box,handle,tau} from './revo-parts.js?v=4'
+import {ink,bright,steel,steelDark,red,disc,box,handle,tau} from './revo-parts.js?v=5'
 
 const circle=(x,y,z,r,h,t,n,color,hit)=>Array.from({length:n},(_,i)=>{
   const a=i*tau/n

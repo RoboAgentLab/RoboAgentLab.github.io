@@ -1,6 +1,14 @@
 import { wristText } from './wrist-modes.js?v=9'
-import {stationNames} from './revo-stations.js?v=4'
+import {stationNames} from './revo-stations.js?v=5'
 const goals={
+  pour_can:[
+    '提起罐子超过 75 mm，向碗内倾倒。放回原位并松手，至少 52 / 64 颗在碗内静置 1 秒。',
+    'Lift the can over 75 mm. Pour into the bowl, return it upright and release. Settle at least 52 of 64 grains inside for 1 s.'
+  ],
+  kettle_pour:[
+    '提壶超过 75 mm，从壶嘴倒入杯中。放回原位并松手，至少 26 / 32 颗在杯内静置 1 秒。',
+    'Lift the kettle over 75 mm. Pour through the spout into the cup, return upright and release. Settle at least 26 of 32 grains for 1 s.'
+  ],
   cup_hang:[
     '提起杯子超过 70 mm，杯口朝向下层支杆，套入至少 50 mm。松手撤离，保持悬挂 5 秒。',
     'Lift the cup over 70 mm. Slide its mouth at least 50 mm over the lower branch. Release, withdraw and leave the cup hanging for 5 s.'
@@ -126,6 +134,11 @@ export function controlText(settings,details) {
   if(task==='rotate_knob'||task==='lift_kettle_lid'||Object.hasOwn(stationNames,task)){
     message[1]=t('RevoBench 任务改编。RoboUI 使用重建的装置和独立判分规则。抓握比例调节五指，0% 张开，100% 最紧。',
       'RevoBench adaptation with a reconstructed fixture and RoboUI scoring. Grip adjusts all five fingers, from open at 0% to tight at 100%.')
+    if(task==='pour_can'||task==='kettle_pour'){
+      message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the starting grip center.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持中心。')
+      message.splice(2,0,t('握住容器外壁。提稳 0.15 秒，负向调 Rx 让开口朝前并向下。ΔX、ΔY 是倾倒口减去接收容器中心的偏差，单位为 mm。先在上方对齐再继续倾倒，等颗粒落定。回程时偏差切换为容器相对原位的距离。扶正到 15° 以内，放到距原位 40 mm 以内。显示松手提示后张开，按保持推进计时。手不要接触颗粒。',
+        'Grip the body. Lift steadily for 0.15 s, then use negative Rx to tip the mouth forward and down. ΔX and ΔY show the lip minus target center in mm. Aim from above before tipping further. Let the grains land. On return, the offsets switch to the vessel relative to its home. Set it down within 40 mm and 15° of upright. Open at the release cue and use Hold to advance time. Keep fingers off the grains.'))
+    }
     if(task==='hammer'||task==='cup_hang'){
       message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the starting grip center.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持中心。')
       message.splice(2,0,task==='hammer'?

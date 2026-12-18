@@ -25,6 +25,15 @@ function insert(task,robot){
   return [grip(80),wait,...path,wait,grip(0),depart,...Array(6).fill(wait)]
 }
 function tilt(task,robot){
+  if(task==='pour_can'||task==='kettle_pour'){
+    const roll=(x,y,z,rx)=>({...place(x,y,z),deg:[rx,0,0]})
+    const approach=[place(42,12,85),place(140,61,108),roll(140,61,108,-45)]
+    const pour=task==='pour_can'?
+      [roll(140,61,108,-90),roll(137,109,104,-103),roll(134,128,107,-115)]:
+      [roll(140,61,108,-80),roll(140,106,108,-90),roll(140,112,110,-103),roll(140,121,118,-113)]
+    return [grip(80),wait,...approach,...pour,wait,wait,roll(140,61,108,-90),
+      ...approach.reverse(),wrist(18),wrist(0),wait,grip(0),wait,wait,wait]
+  }
   if(task==='hammer')return [grip(80),wait,place(40,0,110),place(90,0,180),
     place(141,2,180),place(141,2,86),place(141,2,165),wait]
   if(task==='cup_hang'){
@@ -92,7 +101,13 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
         if(s.score.achieved)break
       }
       if(cfg.free?.pivot){
-        if(task==='hammer'){
+        if(task==='pour_can'||task==='kettle_pour'){
+          run.settled=r.score.steady
+          assert.equal(r.score.rest.length,cfg.free.count)
+          assert.ok(r.score.initialChecked&&run.high>75&&run.settled>=cfg.free.count*.8)
+          assert.ok(Math.hypot(...r.score.offset)<=40&&r.score.angle<=15&&r.score.held>=1000)
+          assert.ok(!r.contact.touching&&r.contact.onDesk)
+        }else if(task==='hammer'){
           run.travel=r.score.travel
           run.speed=r.score.impact
           assert.ok(run.high>150&&run.travel>=68&&run.speed>=.065&&r.score.strike>=.8)
@@ -146,7 +161,17 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
     }
     const reset=()=>r.reset(task,'vision')
     reset()
-    if(task==='hammer'||task==='cup_hang'){
+    if(task==='pour_can'||task==='kettle_pour'){
+      for(const cmd of [grip(80),place(42,12,85),wait])move(cmd)
+      assert.equal(r.score.phase,'pour')
+      assert.equal(r.score.collected,0)
+      assert.equal(r.finish().score,0)
+      reset()
+      for(const cmd of [grip(80),place(42,12,85),grip(0),wait]){
+        if(r.score.outcome==='running')move(cmd)
+      }
+      assert.equal(r.finish().score,0)
+    }else if(task==='hammer'||task==='cup_hang'){
       const steps=tilt(task,robot),hammer=task==='hammer'
       for(const cmd of steps.slice(0,hammer?5:11))move(cmd)
       assert.equal(r.score.phase,hammer?'strike':'release')

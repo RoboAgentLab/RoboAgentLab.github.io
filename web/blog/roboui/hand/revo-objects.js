@@ -1,11 +1,14 @@
 import {RAD,sub,length,world,mat,pos} from './math.js'
-import {ink,bright,orange,steel,steelDark,blue,red,gold,disc,box,tau,handle} from './revo-parts.js?v=4'
+import {ink,bright,orange,steel,steelDark,blue,red,gold,disc,box,tau,handle} from './revo-parts.js?v=5'
 
-import {drill,pipette,tiltCheck} from './revo-lab.js?v=4'
-import {pan,seatPan} from './revo-special.js?v=4'
-import {hammer,drive} from './revo-hammer.js?v=4'
-import {cup,hang} from './revo-cup.js?v=4'
+import {drill,pipette,tiltCheck} from './revo-lab.js?v=5'
+import {pan,seatPan} from './revo-special.js?v=5'
+import {hammer,drive} from './revo-hammer.js?v=5'
+import {cup,hang} from './revo-cup.js?v=5'
+import {pour,measurePour} from './revo-pour.js?v=5'
 export const objectNames={
+  kettle_pour:['Pour from the kettle','水壶倾倒'],
+  pour_can:['Pour from a can','罐中倾倒'],
   cup_hang:['Hang the cup','挂杯'],
   hammer:['Drive in a nail','锤钉'],
   pan_to_stove:['Put the pan on the stove','平底锅上灶'],
@@ -55,6 +58,8 @@ function plug(double){
     free:{kind:'slot',xs,z,tip,x:0,y,zGoal:h+z,r,a,depth:double?.032:.06}}
 }
 export function objectStation(id){
+  if(id==='kettle_pour')return pour(true)
+  if(id==='pour_can')return pour()
   if(id==='cup_hang')return cup()
   if(id==='hammer')return hammer()
   if(id==='pan_to_stove')return pan()
@@ -77,6 +82,7 @@ export function checkObject(s,cfg,d,c,grip){
     s.outcome=s.bump>.1?'collision':'overload'
     return
   }
+  if(p.kind==='pour')return measurePour(s,cfg,d,c,grip,v,w,local)
   if(p.kind==='cup')return hang(s,cfg,d,c,grip,v,w)
   if(p.kind==='hammer')return drive(s,cfg,d,c,grip,v,w,local)
   if(p.kind==='pan')return seatPan(s,cfg,d,c,grip,v,w,local)

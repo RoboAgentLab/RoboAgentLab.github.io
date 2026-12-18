@@ -123,7 +123,7 @@ def check_hands(hand):
     assert all(r["protocol"] == "roboui-adaptation-v1" and parse_qs(urlsplit(r["url"]).query)["robot"] == [r["robot"]]
                for r in adapted)
     assert {(r["task"], r["robot"], r["feedback"], r["wrist"]) for r in adapted} == set(
-        product(("rotate_knob", "lift_kettle_lid", "coffee_handle_turn", "open_stapler", "insert_peg", "plug_charger", "insert_pen", "insert_pipette", "power_drill", "pan_to_stove", "hammer", "cup_hang"), HANDS, FEEDBACK, WRIST))
+        product(("rotate_knob", "lift_kettle_lid", "coffee_handle_turn", "open_stapler", "insert_peg", "plug_charger", "insert_pen", "insert_pipette", "power_drill", "pan_to_stove", "hammer", "cup_hang", "pour_can", "kettle_pour"), HANDS, FEEDBACK, WRIST))
     check_exam(hand.path.parent, pairings)
     for suite, task in tasks:
         if suite == "dexhand":
