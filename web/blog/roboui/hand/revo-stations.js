@@ -8,7 +8,7 @@ export const stationNames={
   open_stapler:['Open the stapler','开合订书机']
 }
 import {ink,bright,orange,steel,steelDark,aqua,disc,box,handle} from './revo-parts.js?v=8'
-import {objectNames,objectStation} from './revo-objects.js?v=27'
+import {objectNames,objectStation} from './revo-objects.js?v=28'
 function espresso(){
   const y=.138
   const moving=[...handle(ink),disc(0,0,.062,.013,.018,steel),
@@ -53,8 +53,25 @@ function stapler(){
   return {moving,fixed,rise:.046,pivot:[0,y,z],axis:[-1,0,0],range:[0,.76],
     damping:.045,mass:.079,com:[0,.036,-.026],inertia:[.00046,.00034,.00029]}
 }
+export const leftTasks=['rotate_knob','power_drill','insert_pipette','insert_peg','plug_charger']
 export const teamTasks=['arrange_condiments','set_table','pack_groceries','pan_to_stove']
-export function station(id,team=false){
+export function station(id,team=false,leftOnly=false){
+  if(leftOnly){
+    if(!leftTasks.includes(id)||team)throw Error('Unsupported left hand station')
+    // Reflect in the XZ plane. Collision primitives and visible meshes use
+    // the same transform. Angles about X and Z are axial, not polar.
+    const s=objectStation(id,false)
+    for(const g of [...s.moving,...s.fixed]){
+      g.p[1]*=-1
+      g.rx*=-1
+      g.rz*=-1
+    }
+    s.com[1]*=-1
+    if(s.free.kind!=='slot'){
+      for(const v of [s.free.axis,s.free.tip,s.free.goal])v[1]*=-1
+    }
+    return s
+  }
   if(team&&!teamTasks.includes(id))throw Error('Unsupported bimanual profile')
   switch(id){
     case 'coffee_handle_turn':return espresso()
@@ -68,9 +85,9 @@ function body(list,material){
     '" quat="'+[Math.cos(rx/2)*Math.cos(rz/2),Math.sin(rx/2)*Math.cos(rz/2),
       Math.sin(rx/2)*Math.sin(rz/2),Math.cos(rx/2)*Math.sin(rz/2)].join(' ')+'" '+material+'/>').join('')
 }
-import {pairedRig} from './revo-bimanual.js?v=27'
+import {pairedRig} from './revo-bimanual.js?v=28'
 export function mechanism(cfg,id,center,surface,team=false){
-  const s=station(id,team)
+  const s=station(id,team,cfg.leftOnly)
   if(s.free?.kind==='pair'){
     cfg=pairedRig(cfg)
     center=[center[0],0,center[2]]

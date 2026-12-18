@@ -1,5 +1,5 @@
 import { RAD, length, mat, pos, sub, local } from './math.js'
-import {mountRevo} from './mount.js?v=8'
+import {mountRevo} from './mount.js?v=28'
 import {ink,bright,orange,steel,steelDark,aqua,red,gold,disc,box,handle} from './revo-parts.js?v=8'
 
 export const pairNames={
@@ -12,7 +12,7 @@ const mirror=p=>[p[0],-p[1],p[2]]
 // Sharpa has two articulated arms. For the single-hand Revo export, reflect
 // the right model at build time. The extra stage has its own qpos, motors,
 // contacts and inertial tensors. The reflection is local X (world Y at rest).
-function reflectedRevo(source){
+function reflectedRevo(source,solo=false){
   const cfg=mountRevo(source), text=cfg.xml, start=text.indexOf('<body name="right_hand_base_link"')
   const stop=text.lastIndexOf('</body>',text.indexOf('<body name="blue_cup"'))+7
   const rename=s=>s.replaceAll('right_','left_').replaceAll('stage_','left_stage_')
@@ -29,11 +29,31 @@ function reflectedRevo(source){
   }))
   const meshes=(text.match(/<mesh name="right_[^>]*>/g)||[]).map(m=>rename(m).replace(/vertex="([^"]+)"/,(_,v)=>
     'vertex="'+flip(v,i=>i%3===0)+'"')).join('')
+  if(solo){
+    const xml=(text.slice(0,start)+left+text.slice(stop)).replace('</asset>',meshes+'</asset>').replace(motors,rename(motors))
+    return {...cfg,xml,bodies:cfg.bodies.map(rename)}
+  }
   const xml=(text.slice(0,stop)+left+text.slice(stop)).replace('</asset>',meshes+'</asset>').replace('</actuator>',rename(motors)+'</actuator>')
   const copy=a=>a.slice(0,27).concat(a.slice(0,27))
   const bodies=cfg.bodies.slice(0,-2).concat(cfg.bodies.slice(1,-2).map(rename),cfg.bodies.slice(-2))
   return {...cfg,xml,bodies,kp:copy(cfg.kp),ranges:copy(cfg.ranges),start:copy(cfg.start),
     damping:copy(cfg.damping),inertia:copy(cfg.inertia)}
+}
+// A one-hand station uses the left arm and contact links only. The D01-S
+// already includes both arms. Its right-only optical patch is not mirrored.
+export function leftRig(base,id){
+  const revo=base.robot==='revo',rename=s=>s.replace('right_','left_')
+  const cfg=revo?reflectedRevo(id==='power_drill'?{...base,free:{roll:110}}:base,true):{...base,start:base.start.slice()}
+  if(!revo){
+    if(cfg.kp.length!==66)throw Error('Arm mount mismatch')
+    cfg.start.splice(5,29,...base.start.slice(34,63))
+    cfg.start.splice(34,29,...base.start.slice(5,34))
+    cfg.order=base.order.map(j=>j+29)
+  }
+  const link=i=>cfg.bodies.indexOf(rename(base.bodies[i]))
+  const palm=link(base.palm),tips=base.tips.map(link)
+  if([palm,...tips].some(index=>index<1))throw Error('Left hand links missing')
+  return {...cfg,leftOnly:true,palm,tips,joints:base.joints.map(rename),mount:mirror(base.mount)}
 }
 export function pairedRig(base){
   const cfg=base.robot==='revo'?reflectedRevo(base):{...base,start:base.start.slice()}

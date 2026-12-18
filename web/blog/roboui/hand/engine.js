@@ -1,8 +1,8 @@
 import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
-import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=27'
-import { FixtureScore, toolPath } from './revo-fixtures.js?v=27'
+import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=28'
+import { FixtureScore, toolPath } from './revo-fixtures.js?v=28'
 
-import { mountRevo, mountBounds, rotatedFrame } from './mount.js?v=8'
+import { mountRevo, mountBounds, rotatedFrame } from './mount.js?v=28'
 const finite = Number.isFinite
 const rounded = x => Math.round(x*1e4)/1e4
 
@@ -31,7 +31,8 @@ export class Rig {
     this.mj=mj
     cfg=mountRevo(cfg)
     this.cfg=cfg
-    this.bounds=mountBounds(cfg.mount)
+    this.bounds=mountBounds(cfg.leftOnly?[cfg.mount[0],-cfg.mount[1],cfg.mount[2]]:cfg.mount)
+    if(cfg.leftOnly)this.bounds[1]=this.bounds[1].reverse().map(x=>-x)
     if(cfg.pair)this.bounds[1][1]=cfg.free?.team&&cfg.free.id==='pack_groceries'?220:-this.bounds[1][0]
     if(cfg.free?.roll)this.bounds[3]=[-cfg.free.roll,cfg.free.roll]
     this.revo=cfg.robot==='revo'
@@ -68,7 +69,7 @@ export class Rig {
     this.busy=this.closed=false
     this.offset=[0,0,0]
     this.rotation=[0,0,0]
-    if(this.revo) {
+    if(this.revo&&!cfg.leftOnly) {
       this.regions=this.layout[variant].right.regions.map(r=>({...r,bodyId:cfg.bodies.indexOf(r.body)}))
       this.diffuse=mode==='touch'?buildDiffusion(this.regions):null
       if(this.regions.some(r=>r.bodyId<0)) throw Error('Revo tactile link mismatch')
@@ -80,7 +81,7 @@ export class Rig {
     if(cfg.rise||startLift) {
       this.offset[2]=startLift
       if(this.revo)this.target[2]+=(cfg.rise||0)+startLift*.001
-      else this.target.splice(5,7,...this.ik(add(cfg.mount,[0,0,startLift*.001]),this.rotation))
+      else this.target.splice(cfg.leftOnly?34:5,7,...this.ik(add(cfg.mount,[0,0,startLift*.001]),this.rotation))
       if(cfg.pair){
         if(this.revo)this.target[29]=this.target[2]
         else this.target.splice(34,7,...this.ik(add(cfg.pair.mount,[0,0,cfg.rise+startLift*.001]),this.rotation,undefined,true))
@@ -101,8 +102,8 @@ export class Rig {
   }
   ik(target,rotation,seed,left=false) {
     const homeRotation=rotatedFrame(rotation)
-    const {m,mj,cfg,scratch:d}=this, bid=left?cfg.pair.palm:cfg.palm, first=left?34:5
-    if(left)for(const i of [0,1])homeRotation[i]=scale(homeRotation[i],-1)
+    const {m,mj,cfg,scratch:d}=this, bid=left?cfg.pair.palm:cfg.palm, first=left||cfg.leftOnly?34:5
+    if(left||cfg.leftOnly)for(const i of [0,1])homeRotation[i]=scale(homeRotation[i],-1)
     let q=seed||this.target.slice(first,first+7)
     for (let it=0;it<42;it++) {
       d.qpos.set(q,first)
@@ -150,7 +151,7 @@ export class Rig {
       const k=p<=50?0:p<=80?1:2
       const stops=[0,50,80,100]
       const g=mix(cfg.grasps[k],cfg.grasps[k+1],(p-stops[k])/(stops[k+1]-stops[k]))
-      const first=this.revo?6:12
+      const first=this.revo?6:cfg.leftOnly?41:12
       if(hand!=='left')goal.splice(first,g.length,...g)
       if(cfg.pair&&hand!=='right')goal.splice(first+span,g.length,...g)
     } else if((action.type==='move'||action.type==='wrist') && this.task!=='pose') {
@@ -191,7 +192,7 @@ export class Rig {
         goal=path.at(-1)
         pause=Math.max(350,pause)
       }else if(this.revo)goal.splice(0,6,...add(scale(offset,.001),[0,0,cfg.rise||0]),...scale(rotation,RAD).reverse())
-      else goal.splice(5,7,...this.ik(add(cfg.mount,scale(offset,.001)),rotation))
+      else goal.splice(cfg.leftOnly?34:5,7,...this.ik(add(cfg.mount,scale(offset,.001)),rotation))
     } else if(action.type==='wait') {
       steps=500; pause=0
     } else throw Error('action')
@@ -268,6 +269,7 @@ export class Rig {
       state.touch={force:c.force.slice(),nonTip:c.nonTip.slice(),peak:c.peak.slice(),axes:c.axes}
       if(cfg.pair)state.touch.leftLoad=c.leftLoad.slice()
       if(cfg.fixture)state.touch.digitLoad=c.objectLoad.slice()
+      if(cfg.leftOnly)return state // GraspDock uses measured contact only
       if(this.revo) {
         Object.assign(state.touch,this.diffuse(revoSamples(cfg,this.regions,d)))
         state.touch.patches=c.patches

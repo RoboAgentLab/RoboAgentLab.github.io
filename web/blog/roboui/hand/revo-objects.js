@@ -2,12 +2,12 @@ import {RAD,sub,length,world,mat,pos} from './math.js'
 import {ink,bright,orange,steel,steelDark,blue,red,gold,disc,box,tau,handle} from './revo-parts.js?v=8'
 
 import {drill,pipette,tiltCheck} from './revo-lab.js?v=8'
-import {pan,seatPan} from './revo-special.js?v=27'
+import {pan,seatPan} from './revo-special.js?v=28'
 import {hammer,drive} from './revo-hammer.js?v=8'
 import {cup,hang} from './revo-cup.js?v=8'
 import {pour,measurePour} from './revo-pour.js?v=8'
-import {multiNames,multiple,arrange} from './revo-multi.js?v=27'
-import {pairNames,carrier,deliver} from './revo-bimanual.js?v=27'
+import {multiNames,multiple,arrange} from './revo-multi.js?v=28'
+import {pairNames,carrier,deliver} from './revo-bimanual.js?v=28'
 export const objectNames={
   ...pairNames,
   ...multiNames,
@@ -97,10 +97,11 @@ export function checkObject(s,cfg,d,c,grip){
   if(p.kind==='pan')return seatPan(s,cfg,d,c,grip,v,w,local)
   if(p.pivot)return tiltCheck(s,cfg,d,c,grip,v,w,local)
   if(p.kind==='pen')return down(s,cfg,d,c,grip,v,w,local)
-  const tips=p.xs.map(x=>local([x,p.tip,p.z]))
-  const err=tips.map(([x,y,z],i)=>[x-p.xs[i]-p.x,y-p.y,z-p.zGoal])
+  const sign=cfg.leftOnly?-1:1
+  const tips=p.xs.map(x=>local([x,sign*p.tip,p.z]))
+  const err=tips.map(([x,y,z],i)=>[x-p.xs[i]-p.x,y-sign*p.y,z-p.zGoal])
   s.offset=[err[0][0]*1000,err[0][2]*1000]
-  s.depth=Math.min(...err.map(e=>e[1]))*1000
+  s.depth=Math.min(...err.map(e=>sign*e[1]))*1000
   s.angle=Math.acos(Math.min(1,Math.max(-1,mat(d,b)[4])))/RAD
   // The tip and the shaft at the mouth must both be inside each assigned opening.
   const R=mat(d,b), limit=p.a-p.r+.0008

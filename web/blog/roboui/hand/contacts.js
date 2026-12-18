@@ -14,7 +14,7 @@ function part(b, g, cfg) {
   }
   if (g === cfg.table) return TABLE
   const name = cfg.bodies[b].replace('_pinky_', '_little_')
-  const i = digits.findIndex(x => name.startsWith('right_'+x+'_'))
+  const i = digits.findIndex(x => name.startsWith((cfg.leftOnly?'left_':'right_')+x+'_'))
   return i < 0 ? ROBOT : i
 }
 

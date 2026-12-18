@@ -1,5 +1,5 @@
 import { wristText } from './wrist-modes.js?v=9'
-import {stationNames} from './revo-stations.js?v=27'
+import {stationNames} from './revo-stations.js?v=28'
 const goals={
   tray_carry:[
     '双手将托盘平稳提起 75 mm 以上，放到标记区后松开，两份食物都要留在原位。',
@@ -127,8 +127,10 @@ const pairedGoals={
   pan_to_stove:['双手提起平底锅，轻放在灶面中心后松开。','Lift the pan with both hands. Set it on the burner and release.'],
   pack_groceries:['右手放饮料，双手放零食罐，右手放牛奶。三件都要在篮内放稳。','Pack the can with the right hand, the snack tin with both, then the milk with the right.']
 }
-export function goal({task,zh,team}) {
-  return (team?pairedGoals:goals)[task][zh?0:1]
+export function goal({task,zh,team,leftOnly}) {
+  const text=(team?pairedGoals:goals)[task][zh?0:1]
+  if(!leftOnly)return text
+  return (zh?'左手 · ':'Left hand · ')+text.replaceAll('+Y','−Y')
 }
 
 export function handName({robot,variant}) {
@@ -276,6 +278,14 @@ export function controlText(settings,details) {
       'Grip drives the whole hand. The four sliders below adjust knuckles, fingertips, thumb opposition and thumb curl separately. Release to apply. Expand Individual joints for fine control. A dash marks a custom mix. Wait for Ready between commands. Time advances only on actions. Use Hold 0.5 s to settle.'))
     if(mode==='touch')message.push(t('物体接触力按手和手指显示。点「闭合至接触」会按选中比例逐次增加整手握力，每次都计入动作。选中的每只手都由拇指和另一指同时接触或达到 100% 时停止。出现接触不能保证夹稳。可点停止闭合取消后续动作。',
       'The contact table shows each finger’s simulated load on the object in N. Close to contact increases Grip by the chosen step until thumb and another digit on each selected hand register contact or Grip reaches 100%. Each increment counts. Stop closing cancels pending increments. Contact alone does not prove a stable grasp.'))
+    if(settings.leftOnly){
+      message.unshift(t('仅操作左手。俯视图的方向与坐标轴保持一致。','Control only the left hand. The top view stays in world coordinates.'))
+      if(settings.robot==='revo')message.push(t('Revo 左手由右手模型镜像得到。','The left Revo hand uses reflected right-hand geometry.'))
+      return message.map(line=>line
+        .replace('沿 Rx 正向旋转','沿 Rx 负向旋转').replace('Use positive Rx','Use negative Rx')
+        .replace('Rx 负向转动使钻头朝下','Rx 正向转动使钻头朝下').replace('Negative Rx turns the bit down','Positive Rx turns the bit down')
+        .replace('向 +Y 推进','向 −Y 推进').replace('moving along +Y','moving along −Y'))
+    }
     return message
   }
   if(mode==='touch'&&settings.robot==='revo')message.push(t(

@@ -1,14 +1,14 @@
 // Physics stays off the UI thread. One worker owns exactly one live session.
 import init from './media/mujoco.js'
-import { Rig } from './engine.js?v=27'
-import { fixture } from './revo-fixtures.js?v=27'
-import { calibrate } from './dock-motion.js'
-import { mountViews } from './dock-views.js'
+import { Rig } from './engine.js?v=28'
+import { fixture } from './revo-fixtures.js?v=28'
+import { calibrate } from './dock-motion.js?v=28'
+import { mountViews } from './dock-views.js?v=28'
 import { asset } from './math.js'
 import { Sweep, projection } from './sweep.js'
 
 let simulation, details
-async function start({robot,variant,task,mode,team=false}) {
+async function start({robot,variant,task,mode,team=false,leftOnly=false}) {
   const revo=robot==='revo', probes=task==='probes'
   if ((!revo && robot!=='sharpa') || (!revo && probes)) throw Error('settings')
   const [mj, source, layout]=await Promise.all([
@@ -16,9 +16,9 @@ async function start({robot,variant,task,mode,team=false}) {
     asset(robot+(probes?'-probes':task==='insert'?'-peg':'-cups')+'.json.gz'),
     revo?asset('revo-layout.json.gz'):null
   ])
-  const cfg=fixture(source,task,team)
+  const cfg=fixture(source,task,team,leftOnly)
   const {palm, tips, bodies, order, joints, version, pin}=cfg
-  details={palm,tips,bodies,order,joints,version,pin,fixture:cfg.fixture,freeKind:cfg.free?.kind,team}
+  details={palm,tips,bodies,order,joints,version,pin,fixture:cfg.fixture,freeKind:cfg.free?.kind,team,leftOnly}
   if (probes) {
     simulation=new Sweep(mj,cfg,layout[variant])
     details.map=simulation.projection
@@ -36,7 +36,7 @@ async function start({robot,variant,task,mode,team=false}) {
 // tasks. A new worker is created on a change of geometry or during motion.
 function reset({task,mode,variant}) {
   const {cfg,mj,m,revo,layout}=simulation
-  details.map=revo&&mode==='touch'?projection(mj,m,cfg,layout[variant])[1]:null
+  details.map=revo&&!cfg.leftOnly&&mode==='touch'?projection(mj,m,cfg,layout[variant])[1]:null
   const state=simulation.reset(task,mode,variant)
   if(cfg.fixture)details.dock={...calibrate(cfg),views:mountViews(state,cfg)}
   postMessage({type:'ready',details,state})

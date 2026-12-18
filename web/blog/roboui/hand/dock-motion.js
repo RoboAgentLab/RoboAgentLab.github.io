@@ -19,7 +19,7 @@ export function moveWrist(frame,rotate,index,step,bounds){
 }
 
 export function calibrate(cfg){
-  const start=cfg.robot==='sharpa'?12:6
+  const start=cfg.robot==='sharpa'?(cfg.leftOnly?41:12):6
   const stops=cfg.grasps.map(angles=>cfg.order.map(j=>angles[j-start]/RAD))
   if(![21,22].includes(cfg.order.length)||stops.length!==4||!stops.flat().every(Number.isFinite))
     throw Error('Invalid grasp calibration')

@@ -3,9 +3,10 @@
 // or success label is used by the controller or the judge.
 import { RAD, add, length, mix, pos, scale, sub } from './math.js'
 
-import { rotatedFrame } from './mount.js?v=8'
-import {checkObject} from './revo-objects.js?v=27'
-import { stationNames, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=27'
+import { rotatedFrame } from './mount.js?v=28'
+import {checkObject} from './revo-objects.js?v=28'
+import {leftRig} from './revo-bimanual.js?v=28'
+import { stationNames, leftTasks, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=28'
 export const fixtureIds=['rotate_knob','lift_kettle_lid',...Object.keys(stationNames)]
 const fingers=['thumb','index','middle','ring','little']
 const center=[.475,-.17,.796]
@@ -49,13 +50,17 @@ function grasps(cfg) {
   }))
 }
 
-export function fixture(cfg,id,team=false) {
+export function fixture(cfg,id,team=false,leftOnly=false) {
+  if(leftOnly&&(team||!leftTasks.includes(id)))throw Error('Unsupported left hand profile')
   if(!fixtureIds.includes(id))return cfg
   if(cfg.pin||cfg.probes||cfg.bodies.at(-2)!=='blue_cup'||cfg.bodies.at(-1)!=='white_cup')throw Error('Wrong stand')
-  if(Object.hasOwn(stationNames,id))return mechanism({...cfg,grasps:grasps(cfg)},id,center,surface,team)
+  const grip=grasps(cfg)
+  const anchor=leftOnly?[center[0],-center[1],center[2]]:center
+  if(leftOnly)cfg=leftRig(cfg,id)
+  if(Object.hasOwn(stationNames,id))return mechanism({...cfg,grasps:grip},id,anchor,surface,team)
   const dial=id==='rotate_knob'
   const rise=dial ? .020 : .093
-  const origin=add(center,[0,0,rise])
+  const origin=add(anchor,[0,0,rise])
   const joint=dial?'type="hinge" range="-.93 .93" stiffness=".026" damping=".004"':
     'type="slide" range="0 .105" damping="1.1" solreflimit=".004 1"'
   const moving=dial?'knob':'lid', fixed=dial?'panel':'kettle'
@@ -63,7 +68,7 @@ export function fixture(cfg,id,team=false) {
     '<joint name="spindle" axis="0 0 1" '+joint+'/>'+
     '<inertial pos="0 0 0" mass=".072" diaginertia=".000084 .000084 .000042"/>'+
     (dial?cylinder('handle','.033 .051'):cylinder('handle','.033 .060',-.006)+cylinder('cover','.073 .004',-.070))+'</body>'+
-    '<body name="'+fixed+'" pos=".475 -.17 .735">'+
+    '<body name="'+fixed+'" pos=".475 '+anchor[1]+' .735">'+
     (dial?cylinder('pedestal','.066 .003',.003)+cylinder('shaft','.015 .012',.018):cylinder('pot','.071 .04',.04)+hardware())+'</body>'
   const a=cfg.xml.indexOf('<body name="blue_cup"'), b=cfg.xml.indexOf('</worldbody>',a)
   if(a<0||b<a)throw Error('Fixture mount missing')
@@ -71,7 +76,7 @@ export function fixture(cfg,id,team=false) {
   const dofs=cfg.kp.length
   return {...cfg,xml,bodies:cfg.bodies.slice(0,-2).concat(moving,fixed),
     fixture:id,origin,rise,passive:1,mount:add(cfg.mount,[0,0,rise]),
-    start:cfg.start.slice(0,dofs).concat(0),grasps:grasps(cfg),
+    start:cfg.start.slice(0,dofs).concat(0),grasps:grip,
     inertia:cfg.inertia.slice(0,dofs).concat(0),
     damping:cfg.damping.slice(0,dofs).concat(dial ? .004 : 1.1),sdf:[]}
 }
@@ -101,8 +106,9 @@ export function toolPath(rig,offset,rotation,leftOffset=offset,leftRotation=rota
     const prev=path.at(-1), goal=prev.slice()
     if(hand!=='left'){
       if(revo)goal.splice(0,6,...add(scale(wrist,.001),[0,0,cfg.rise]),...scale(angles,RAD).reverse())
+      else if(cfg.leftOnly)goal.splice(34,7,...rig.ik(palm,angles,prev.slice(34,41)))
       else goal.splice(5,7,...rig.ik(palm,angles,prev.slice(5,12)))
-      for(let k=revo?3:5;k<(revo?6:12);k++)peak=Math.max(peak,Math.abs(goal[k]-prev[k]))
+      for(let k=revo?3:cfg.leftOnly?34:5;k<(revo?6:cfg.leftOnly?41:12);k++)peak=Math.max(peak,Math.abs(goal[k]-prev[k]))
     }
     if(cfg.pair&&hand!=='right'){
       const turns=mix(rig.leftRotation,leftRotation,i/count)

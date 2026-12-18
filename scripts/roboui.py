@@ -110,8 +110,11 @@ def build_hands(source, target):
                     controls = (*WRIST, "dock")
                     if task in {"arrange_condiments", "set_table", "pack_groceries", "pan_to_stove"}:
                         controls += ("dock-pair",)
+                    if task in {"rotate_knob", "power_drill", "insert_pipette", "insert_peg", "plug_charger"}:
+                        controls += ("dock-left",)
                     for wrist in controls:
-                        protocol = "roboui-bimanual-v1" if wrist == "dock-pair" else "roboui-adaptation-v1"
+                        protocol = {"dock-pair": "roboui-bimanual-v1", "dock-left": "roboui-left-v1"}.get(
+                            wrist, "roboui-adaptation-v1")
                         query = {"suite": "revobench", "robot": robot, "task": task, "mode": mode, "wrist": wrist}
                         link = HAND_URL + "?" + urlencode(query)
                         writer.writerow(("revobench", task, task, protocol, "", mode, wrist,

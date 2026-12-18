@@ -8,6 +8,7 @@ export function mountViews(frame,cfg){
     const relative=p=>local(frame,id,add(p,anchor))
     return {id,eye:relative([.012,.034*sign,.184]),at:relative([.145,-.045*sign,-.010]),up:relative([0,0,1])}
   }
+  if(cfg.leftOnly)return {solo:mount(cfg.palm,1)}
   return {right:mount(cfg.palm,-1),left:cfg.pair&&mount(cfg.pair.palm,1)}
 }
 
@@ -25,7 +26,7 @@ function cameraPose(key,c,studio) {
     const distance=Math.max(studio.width*.55/c.aspect,studio.height*.54)/Math.tan(c.fov*Math.PI/360)
     c.position.copy(studio.target)
     if(elev)c.position.z+=distance
-    else c.position.y-=distance
+    else c.position.y+=config.leftOnly?distance:-distance
     c.up.set(0,elev?1:0,elev?0:1)
     c.lookAt(studio.target)
   }else{
@@ -52,9 +53,9 @@ export class DockViews{
     this.ray=new T.Raycaster()
     const dual=!!studio.config.dock.views.left
     this.items=[['orbit',t('全景','Overview')],dual?['left',t('左腕','Left wrist')]:['side',t('侧面','Side')],
-      ['top',t('俯视','Top')],['right',t('右腕','Right wrist')]].map(([key,name])=>{
+      ['top',t('俯视','Top')],studio.config.leftOnly?['solo',t('左腕','Left wrist')]:['right',t('右腕','Right wrist')]].map(([key,name])=>{
       const main=key==='orbit'
-      const c=new T.PerspectiveCamera(main?31:key==='left'||key==='right'?54:41,1,.004,8)
+      const c=new T.PerspectiveCamera(main?31:key==='left'||key==='right'||key==='solo'?54:41,1,.004,8)
       const plate=el(this.wall,'div','dockTile '+key)
       el(plate,'span','dockTag',name)
       const zoom=el(plate,'button','dockZoom','⛶')

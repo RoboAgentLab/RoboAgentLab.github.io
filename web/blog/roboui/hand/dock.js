@@ -1,7 +1,7 @@
 import { clip } from './math.js'
 import { wristModes } from './wrist-modes.js?v=9'
-import { stepMM,stepDeg,stepGrip,moveWrist,mixCommand,readMix,contact,pinch } from './dock-motion.js'
-import { DockViews } from './dock-views.js'
+import { stepMM,stepDeg,stepGrip,moveWrist,mixCommand,readMix,contact,pinch } from './dock-motion.js?v=28'
+import { DockViews } from './dock-views.js?v=28'
 
 const $=key=>document.getElementById(key)
 const add=(base,tag,cls='',text='')=>{
@@ -21,6 +21,9 @@ const key=(base,cmd,text,fn)=>{
 const active=(b,value)=>b.setAttribute('aria-pressed',String(value))
 const each=(container,fn)=>Array.from(container.children).forEach(fn)
 
+export function wristId(settings){
+  return settings.team?'dock-pair':settings.leftOnly?'dock-left':settings.wrist
+}
 export function dockOption(settings,switchUI,t){
   const el=$('wristUI')
   const current=settings.wrist
@@ -31,12 +34,13 @@ export function dockOption(settings,switchUI,t){
   }
   el.add(new Option('GraspDock','dock'))
   if(settings.canTeam)el.add(new Option(t('GraspDock · 双手','GraspDock · Two hands'),'dock-pair'))
-  el.value=settings.team?'dock-pair':current
+  if(settings.canLeft)el.add(new Option(t('GraspDock · 左手','GraspDock · Left hand'),'dock-left'))
+  el.value=wristId(settings)
   el.setAttribute('aria-label',t('控制界面','Control interface'))
   $('wrist').querySelector('label strong').textContent=t('界面','Interface')
   el.onchange=()=>{
     el.blur()
-    if(el.value==='dock'||el.value==='dock-pair'||settings.wrist==='dock')switchUI(el.value)
+    if(el.value==='dock'||el.value==='dock-pair'||el.value==='dock-left'||settings.wrist==='dock')switchUI(el.value)
     else original.call(el)
   }
 }
@@ -76,7 +80,7 @@ export class Dock{
         })
         active(button,side===this.hand)
       }
-    }else add(row,'strong','',t('右手','Right hand'))
+    }else add(row,'strong','',settings.leftOnly?t('左手','Left hand'):t('右手','Right hand'))
     this.enable=key(row,'enable','',()=>this.unlock(!this.armed))
     this.enable.setAttribute('role','switch')
     this.body=add(this.panel,'fieldset','dockBody')
@@ -115,7 +119,7 @@ export class Dock{
       this.status=add(title,'output')
       const table=add(fields,'div','dockLoads')
       for(const name of t(['','拇指','食指','中指','无名指','小指'],['','Thumb','Index','Middle','Ring','Little']))add(table,'span','',name)
-      this.loads=(this.pair?['L','R']:['R']).map(id=>{
+      this.loads=(this.pair?['L','R']:[settings.leftOnly?'L':'R']).map(id=>{
         add(table,'b','',id)
         return Array.from({length:5},()=>add(table,'output'))
       })

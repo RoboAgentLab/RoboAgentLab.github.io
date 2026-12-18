@@ -1,6 +1,6 @@
 import { asset, clip, pos } from './math.js'
-import {stationNames} from './revo-stations.js?v=27'
-import { addFixture } from './revo-display.js?v=27'
+import {stationNames} from './revo-stations.js?v=28'
+import { addFixture } from './revo-display.js?v=28'
 
 const T=window.THREE
 export const colours=['#ce752d','#325dd7','#1e927d','#8b58be','#cb5487']
@@ -77,6 +77,12 @@ export class Studio {
       }
       if(name.includes('palm_led'))color='#8ddefd'
       const options={color,metalness:dark?.03:this.dual?.32:.23,roughness:dark?.74:this.dual?.32:.46}
+      if(!this.sharpa&&this.config.leftOnly&&name.startsWith('left_')){
+        const p=s.p.map((x,i)=>i%3?x:-x)
+        const t=s.t.map((index,i)=>s.t[i-i%3+2-i%3])
+        this.attach(mesh({...s,p,t},1e-5,options),s.id)
+        continue
+      }
       this.attach(mesh(s,1e-5,options),s.id)
       if(!this.sharpa&&this.config.freeKind==='pair'&&name.startsWith('right_')){
         const id=bodies.indexOf(name.replace('right_','left_'))
@@ -217,6 +223,7 @@ export class Studio {
       }
     }
     ;[this.yaw,this.pitch,this.height,this.width]=presets[i]||presets[0]
+    if(this.config.leftOnly)this.yaw=Math.PI-this.yaw
     this.render()
   }
   update(state) {
@@ -275,6 +282,7 @@ export class Studio {
       }
       else if(this.config.fixture)this.target.set(.454,-.18,this.config.fixture==='rotate_knob'?.82:.866)
       else this.target.set(this.config.pin?.45:.464,-.109,.807)
+      if(this.config.leftOnly)this.target.y*=-1
     }
     if(this.wall)return this.wall.draw()
     const {camera,pitch:p,yaw:a}=this
