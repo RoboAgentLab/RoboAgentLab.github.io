@@ -17442,5 +17442,34 @@
         "url": "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench"
       }
     ]
+  },
+  {
+    "id": "chen2026peargo",
+    "short_name": "PEAR-Go",
+    "title": "PEAR-Go: Learning to Use Robots Efficiently",
+    "authors": [
+      "Zigeng Chen",
+      "Zhenxiong Tan",
+      "Ruonan Yu",
+      "Xinchao Wang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.29072",
+    "source_type": "Paper",
+    "code_url": "https://github.com/czg1225/PEAR-Go",
+    "categories": [
+      "O1 / A1 Code"
+    ],
+    "scope_note": "Like PEAR, the model maps two RGB views and measured arm state to an end-effector pose delta for a fixed controller. Atomic-task RL, a thinking allowance reward, and action-aware context dropping reduce training or inference cost; evaluated in simulation. This is a separate paper using the PEAR interface.",
+    "companion_links": [
+      {
+        "label": "Model weights",
+        "url": "https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO"
+      },
+      {
+        "label": "LIBERO-Atomic dataset",
+        "url": "https://huggingface.co/datasets/Zigeng/LIBERO-Atomic"
+      }
+    ]
   }
 ]
