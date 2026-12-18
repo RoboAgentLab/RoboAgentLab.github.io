@@ -1,13 +1,15 @@
+import { decks } from './dex-controls.js'
+import { DexPanel,deckOptions } from './dex-panel.js'
 import { asset } from '../math.js'
 import { Editor } from '../editor.js?v=9'
 import { Wrist } from '../wrist.js?v=8'
 import { selectView,wireViews } from '../panels.js'
 import { JointWrist } from './joint-wrist.js'
 import { suites,goalText } from './catalog.js?v=8'
-import { rangeDegrees } from './engine.js?v=8'
-import { TaskScene } from './scene.js?v=8'
+import { rangeDegrees } from './engine.js?v=9'
+import { TaskScene } from './scene.js?v=9'
 import { Readings,scorer,button,node } from './readings.js?v=8'
-import { description,guide } from './prompts.js?v=8'
+import { description,guide } from './prompts.js?v=9'
 
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search)
@@ -115,8 +117,16 @@ function setupWrist() {
   details.bounds=cfg.hands[side()].bounds
   if(dual&&settings.side===2)details.bounds=details.bounds.map(([a,b],i)=>
     [Math.max(a,cfg.hands[0].bounds[i][0]),Math.min(b,cfg.hands[0].bounds[i][1])])
-  const Driver=details.bounds?Wrist:JointWrist
-  wrist=new Driver({t,studio,settings,details,cfg,locked,toast,send,change:address})
+  const Driver=dex&&decks.includes(settings.wrist)?DexPanel:details.bounds?Wrist:JointWrist
+  const context={t,studio,settings,details,cfg,locked,toast,send,change:address,read:()=>frame}
+  wrist=new Driver(context)
+  if(dex)deckOptions(context,value=>{
+    if(locked())return
+    settings.wrist=value
+    setupWrist()
+    studio.size()
+    rendered(true)
+  })
   address()
 }
 function rig() {
@@ -183,7 +193,7 @@ function rig() {
     hold.textContent=t('保持目标','Hold target')
     address()
   }
-  $('pause').onclick=()=>send({type:'hold'})
+  $('pause').onclick=()=>wrist instanceof DexPanel?wrist.press(' '):send({type:'hold'})
   $('still').hidden=$('export').hidden=true
 }
 function header() {
@@ -204,7 +214,11 @@ function header() {
     const names=t(['左手','右手','双手联动'],['Left','Right','Linked'])
     cases('robot',sides[settings.side],sides.map((v,i)=>[v,(dex?'Allegro':'Revo 3')+' · '+names[i]])).onchange=()=>{
       settings.side=sides.indexOf($('robot').value)
-      if(ready){setupWrist();rendered(true)}
+      if(ready){
+        if(wrist instanceof DexPanel)wrist.side(settings.side)
+        else setupWrist()
+        rendered(true)
+      }
     }
   } else {
     settings.side=0
@@ -287,7 +301,7 @@ async function start() {
   $('cases').textContent=t('套件清单','Suites CSV')
   studio=new TaskScene($('stage'),settings,cfg)
   const loaded=studio.load()
-  worker=new Worker(new URL('./worker.js?v=8',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.js?v=9',import.meta.url),{type:'module'})
   worker.onerror=fail
   worker.onmessage=async({data})=>{
     try {

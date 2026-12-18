@@ -42,6 +42,14 @@ The six single-arm and five dual-arm tasks start from episode 0 of the `rand_obj
 
 The interface exposes joint angles in degrees and wrist targets in mm and degrees relative to the initial frame. The controller interpolates each target for the first 65% of the selected duration and holds it for the rest. The logged native actions contain the absolute mocap position in metres, quaternion in wxyz order and 16 finger targets in radians per arm, right before left. The touch panel displays simulated contacts in the distal link frame. Same-hand contacts are omitted. These observations are optional GUI feedback.
 
+### Alternate controls
+
+The [Dex RUA](https://github.com/Liang-ZX/SkyDive-RUA-DexJoCo) layout uses world or tool coordinates, a four-camera view, finger trims and grasp presets. The [RUA Cockpit](https://github.com/FBddcz/Embodied-RUA-Skydive) layout uses one hand at a time and measured wrist positions. Take control and Enable are local to the tab. Both panels send bounded actions to the same browser worker. They use target interpolation for a chosen number of simulator steps per command. The browser does not reproduce asynchronous server timing or connect to hardware.
+
+Use `wrist=dexrua` or `wrist=cockpit` with `suite=dexjoco`. Changing the interface in an open trial preserves the physics state and step count. Switching to another task starts a new trial. Exported actions record the active panel. A trial that switches panels should be evaluated separately from a single-interface trial.
+
+Run `node playground/hand/benchmarks/check-decks.mjs` to exercise the task controls, hand selection, coordinate transforms, actuator order, camera mounts and localized prompts. The script tests interface behavior and does not assign task scores.
+
 ### Rebuild the browser kernel
 
 Use CMake 3.29.6, Ninja, Git and Emscripten 4.0.20 in an initialized emsdk shell.

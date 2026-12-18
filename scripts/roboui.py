@@ -94,6 +94,8 @@ def build_hands(source, target):
                         assert (file.parent / geom["texture"]).is_file()
             protocol = "web-adaptation" if suite == "bench2dex" else "fixed-reset-first-success"
             modes = WRIST if cfg["hands"][0].get("bounds") else ("sliders", "jog", "keys", "drag", "pose", "path")
+            if suite == "dexjoco":
+                modes = (*modes, "dexrua", "cockpit")
             for mode in FEEDBACK:
                 for wrist in modes:
                     query = {"suite": suite, "task": task, "mode": mode, "wrist": wrist}

@@ -1,6 +1,6 @@
 import init from '../media/mujoco.js'
 import { asset } from '../math.js'
-import { loadModel, Session } from './engine.js?v=8'
+import { loadModel, Session } from './engine.js?v=9'
 
 let session,active=false
 async function boot(cfg,tactile) {

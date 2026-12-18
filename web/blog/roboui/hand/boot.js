@@ -29,7 +29,7 @@ async function launch(){
     document.head.append(css)
     await import('./benchmarks/exam/app.js')
   }
-  else if(bench)await import('./benchmarks/app.js?v=9')
+  else if(bench)await import('./benchmarks/app.js?v=10')
   else await import('./app.js?v=18')
 }
 

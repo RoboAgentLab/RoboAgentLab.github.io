@@ -22,6 +22,46 @@ function orientation(deg,initial) {
   return q
 }
 
+const unit=q=>q.map(x=>x/Math.hypot(...q))
+const conjugate=([w,x,y,z])=>[w,-x,-y,-z]
+function fromMatrix(m) {
+  // Largest component first, including wrists close to a half turn.
+  const t=[m[0]+m[4]+m[8],m[0]-m[4]-m[8],m[4]-m[0]-m[8],m[8]-m[0]-m[4]]
+  const k=t.indexOf(Math.max(...t))
+  const x=m[7]-m[5], y=m[2]-m[6], z=m[3]-m[1]
+  const a=m[1]+m[3], b=m[2]+m[6], c=m[5]+m[7], s=1+t[k]
+  return unit([[s,x,y,z],[x,s,a,b],[y,a,s,c],[z,b,c,s]][k])
+}
+function angles([w,x,y,z]) {
+  const p=clip(2*(w*y-x*z),-1,1)
+  if(Math.abs(p)>1-1e-12)return [0,Math.sign(p)*90,Math.atan2(2*(w*z-x*y),1-2*(x*x+z*z))/RAD]
+  return [Math.atan2(2*(w*x+y*z),1-2*(x*x+y*y)),Math.asin(p),
+    Math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))].map(r=>r/RAD)
+}
+function blend(a,b,t) {
+  const dot=b.reduce((sum,x,j)=>sum+x*a[j],0)
+  if(dot<0)b=b.map(x=>-x)
+  if(Math.abs(dot)>.9999)return unit(mix(a,b,t))
+  const theta=Math.acos(Math.abs(dot))
+  return a.map((x,j)=>(x*Math.sin((1-t)*theta)+b[j]*Math.sin(t*theta))/Math.sin(theta))
+}
+
+export function shiftWrist(hand,state,axis,value,local,measured) {
+  const mm=measured?state.wrist_mm.slice():state.offset.slice()
+  let q=measured?fromMatrix(state.flange):orientation(state.rotation,hand.quat)
+  if(axis<3){
+    let dir=[0,0,0,0]
+    dir[axis+1]=value
+    if(local)dir=multiply(multiply(q,dir),conjugate(q))
+    for(let i=0;i<3;i++)mm[i]+=dir[i+1]
+  }else{
+    const d=[Math.cos(value*RAD/2),0,0,0]
+    d[axis-2]=Math.sin(value*RAD/2)
+    q=local?multiply(q,d):multiply(d,q)
+  }
+  return [...mm,...angles(unit(multiply(q,conjugate(hand.quat))))]
+}
+
 // Native order is right, left. Left actuator ids are not in qpos order.
 // Both the offline replay and GUI controls enter the simulator here.
 export function advance(cfg,mj,d,judge,v) {
@@ -77,6 +117,7 @@ export class DexHand {
     const senses=tactile?this.sense():[]
     return this.hands.map(({target,joints,mount,site},side)=>({
       target:target.slice(6),measured:joints.map(i=>degrees(this.d.qpos[i])),
+      flange:Array.from(this.d.site_xmat.subarray(9*site,9*site+9)),
       touch:senses[side],offset:target.slice(0,3),rotation:target.slice(3,6),
       wrist_mm:mount.map((x,i)=>(this.d.site_xpos[3*site+i]-x)*1000)
     }))
@@ -85,8 +126,14 @@ export class DexHand {
     const {type,deg,mm,steps,side}=action
     if(!Number.isInteger(steps)||steps<1||steps>this.cfg.budget)throw Error('steps')
     if(!(this.hands.length===2?[0,1,2]:[0]).includes(side))throw Error('hand')
+    if(type==='deck'&&(!Array.isArray(action.targets)||action.targets.length!==this.hands.length))throw Error('targets')
     const targets=this.hands.map((h,i)=>{
       if((side!==i&&side!==2)||type==='hold')return h.target
+      if(type==='deck') {
+        const q=action.targets[i]
+        validate(q,[...h.bounds,...h.ranges])
+        return q.slice()
+      }
       if(type==='wrist') {
         validate(mm,h.bounds.slice(0,3))
         validate(deg,h.bounds.slice(3))
@@ -96,6 +143,7 @@ export class DexHand {
       validate(deg,h.ranges)
       return [...h.target.slice(0,6),...deg]
     })
+    this.spherical=type==='deck'
     this.initial=this.hands.map(h=>h.target)
     this.hands.forEach((h,i)=>h.target=targets[i])
     this.duration=steps
@@ -106,8 +154,11 @@ export class DexHand {
     const t=smooth(Math.min(1,(i+1)/Math.ceil(this.duration*.65)))
     for(const [index,h] of this.hands.entries()) {
       const target=mix(this.initial[index],h.target,t)
+      // Respect the shortest angular path when a jog crosses the Euler seam.
+      const rotation=this.spherical?blend(orientation(this.initial[index].slice(3,6),h.quat),
+        orientation(h.target.slice(3,6),h.quat),t):orientation(target.slice(3,6),h.quat)
       const values=[...h.mount.map((p,j)=>p+target[j]*.001),
-        ...orientation(target.slice(3,6),h.quat),...h.nativeOrder.map(j=>target[j+6]*RAD)]
+        ...rotation,...h.nativeOrder.map(j=>target[j+6]*RAD)]
       values.forEach((x,j)=>action[23*h.slot+j]=x)
     }
     this.lastAction=action

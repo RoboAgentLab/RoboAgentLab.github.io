@@ -193,6 +193,11 @@ export class TaskScene extends Studio {
     this.render()
   }
   render() {
+    if(this.ready&&!this.gone&&this.deck){
+      this.deck.draw()
+      if(this.dex?.showLens)this.dex.inset(this.renderer)
+      return
+    }
     super.render()
     if(this.ready&&!this.gone)this.dex?.inset(this.renderer)
   }
@@ -201,6 +206,7 @@ export class TaskScene extends Studio {
     super.dispose()
   }
   update(state) {
+    if(this.deck)this.deck.frame=state
     const cfg=this.config
     for(const {object,id} of this.entries) {
       if(id===cfg.phantom) {

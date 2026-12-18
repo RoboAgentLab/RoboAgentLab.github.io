@@ -1,0 +1,122 @@
+/* Two alternative DexJoCo control layouts, scoped to the active panel. */
+/* Keep the size query outside the fieldset when the camera grid changes
+   columns. An inline-size container inside it can collapse on a deck swap. */
+.dexjoco #motion{container-type:normal}
+.dexjoco #workspace{container:motion / inline-size}
+.deck{--fg:#20232a;--dim:#555e68;--panel:white;--key-bg:#f3f4f6;--active:#141519;--selected:white;
+  --key-border:#e8ebef;--keycap:#e5e8ee;--hint:#08766c;--row:clamp(26px,3.48dvh,39px);
+  background:var(--panel);color:var(--fg)}
+.dexrua{--fg:#eff5f9;--dim:#a9baca;--panel:#161d26;--key-bg:#232e3b;--active:#163c3b;--selected:#83f1d9;
+  --key-border:#334354;--keycap:#121c27;--hint:#5ee9c8;--row:clamp(24px,3.55dvh,38px);background:#0b1016}
+.deck #top{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,26.5vw,425px);
+  gap:14px;align-items:stretch}
+.deck #main{max-width:1800px;padding:11px 15px}
+.deck #bodyCard,.deck #joints,.deck #top #view #live,.deck #vector,.deck #offset,.deck #camera,.deck #leftSide,.deck #rightSide{display:none}
+.deck #command,.deck #view{background:var(--panel);border:1px solid var(--key-border);border-radius:11px;min-width:0}
+.deck #command{padding:10px 13px;width:100%;flex:1;color:var(--fg)}
+.deck #view{display:flex;flex-direction:column;min-height:0;background:transparent;border:0;gap:6px}
+.deck #top #view #stage{min-height:300px;flex:1;cursor:default;pointer-events:none;border-radius:10px;overflow:hidden;
+  background:radial-gradient(ellipse at center,#fefefe,#ebedf0)}
+.deck .wallTags{position:absolute;inset:0;pointer-events:none;z-index:1}
+.deck .wallTags span{position:absolute;border-radius:5px;letter-spacing:.01em;padding:4px 8px;font-weight:620;font-size:12px;
+  color:#f7fcff;background:#111a25dc;white-space:pre}
+.deck .deckBottom,.deck .deckTrace,.deck .deckLine,.deck .deckForces{display:flex;gap:8px;align-items:center}
+.deck .deckHand,.deck .deckTrace{min-width:0;border-radius:9px;background:var(--panel);border:1px solid var(--key-border);padding:9px 12px;flex:1}
+.deck .deckLine{font-size:12px;white-space:nowrap;color:var(--dim);flex-wrap:wrap}
+.deck .deckHand.selected{border-color:var(--hint)}
+.dexrua .deckHand.selected{background:#153b3a}
+.deck .deckLine b{color:var(--fg);font-size:13px}
+.deck .deckHand.selected b{color:var(--hint)}
+.deck .deckLine span:last-child{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--fg)}
+.deck .deckForces{margin-top:6px;display:grid;grid-template-columns:repeat(4,1fr);font:11px/1.4 system-ui;color:var(--dim)}
+.deck .deckForces span{min-width:0;white-space:nowrap;padding-bottom:5px;
+  background:linear-gradient(to right,var(--hint) var(--force),var(--key-border) 0) left bottom/100% 3px no-repeat}
+.deck .deckTrace{width:100%;padding:7px 11px;flex:none;min-height:37px;color:var(--dim);justify-content:space-between}
+.deck #view #progress.dexReport{position:static;min-width:0;max-width:none;box-shadow:none;white-space:pre-line;
+  color:var(--fg);border:none;background:transparent;padding:0;line-height:1.35}
+.deck .deckTrace output{font:11px ui-monospace,monospace;white-space:pre;overflow:hidden;text-overflow:ellipsis;color:var(--hint)}
+.deck #motion{padding:0;border:0;margin:0}
+.deck #wrist{flex-wrap:wrap;margin:0;gap:5px}
+.deck #wristUI{flex:1;margin-left:auto;width:auto;min-width:96px;max-width:186px}
+.deck #wristInputs{display:block;flex:0 0 100%;width:100%}
+.deck #motion #wristInputs button span{color:inherit;font-size:12px}
+.deck #motion #wristInputs .deckTitle button span{font-size:11px}
+.deck #motion #wristInputs output,.deck #motion #wristInputs .deckRow>span{color:var(--fg)}
+.deck #wristInputs .deckPad{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.deck .deckTitle{font-weight:660;display:flex;justify-content:space-between;align-items:center;min-height:16px;margin-top:4px}
+.deck #wristInputs .deckTitle>span{font-size:11px;color:var(--dim);font-weight:550}
+.deck .deckRow{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:5px;align-items:center}
+.deck #motion :is(select,button){background:var(--key-bg);color:var(--fg);font-size:12px;border:1px solid var(--key-border);
+  border-radius:6px;height:var(--row);padding:1px 6px;gap:5px;max-width:100%}
+.deck #motion button:enabled:hover{border-color:var(--hint);box-shadow:inset 0 0 0 1px var(--hint)}
+.deck #motion button[aria-pressed=true]{color:var(--selected);background:var(--active);border-color:var(--hint)}
+.deck #motion .deckTitle button{height:22px;font-size:11px}
+.deck #motion kbd{font:650 10.5px/1.2 ui-monospace,monospace;min-width:17px;background:var(--keycap);color:inherit;border-radius:4px;padding:2px 4px}
+.deck #motion .deckRow button[aria-pressed=true] kbd{background:#0003}
+.deck #motion #durationRow{margin-top:9px;padding-top:8px;border-top:1px solid var(--key-border);gap:5px;flex-wrap:wrap}
+.deck #durationRow .push,.dexrua #durationRow #pause{display:none}
+.deck #durationRow #nativeSteps{flex:1;width:auto;min-width:128px}
+.deck #wristInputs details{padding-top:3px}
+.deck #wristInputs summary{cursor:pointer;color:var(--dim);font-weight:600}
+.deck #wristInputs details[open]{max-height:min(28dvh,240px);overflow:auto}
+.deck #wristInputs details[open] .deckRow{margin-top:3px}
+.deck #wristInputs details[open] summary{position:sticky;background:var(--panel);top:0;padding:5px 0;z-index:1}
+.deck #view #progress.ok{color:var(--hint)}
+.deck #view #progress.fail{color:#c63c3c}
+.dexrua #view #progress.fail{color:#ff9392}
+.cockpit #motion [data-command=claim]:enabled,.cockpit #motion [data-command=enable]:enabled{background:#18191b;color:#fff}
+.cockpit #motion [data-command=release]{height:20px;font-size:11px;border:0;background:transparent;justify-content:flex-end}
+.cockpit #motion button[aria-pressed=true]{border-color:#191919}
+.cockpit #motion .deckRow:has(kbd) button{flex-direction:row-reverse;justify-content:space-between;padding:0 12px}
+.cockpit #motion .deckRow kbd{background:transparent;color:var(--dim)}
+.cockpit #wristInputs .deckPad{gap:6px}
+.cockpit .deckTitle{margin-top:8px}
+.dexrua #main footer,.dexrua #main footer a{color:var(--dim)}
+@media(min-width:881px){
+  .deck #top{height:calc(100dvh - 134px);min-height:520px}
+  .deck.dexrua{--row:clamp(22px,calc((100dvh - 377px)/17),38px)}
+  .deck.cockpit{--row:clamp(23px,calc((100dvh - 331px)/17),38px)}
+  .deck #workspace{min-height:0;overflow-y:auto;scrollbar-width:thin}
+  .deck #command{align-content:center}
+}
+@media(max-height:925px) and (min-width:881px){
+  .deck{--row:clamp(23px,3.4dvh,30px)}
+  .deck #wristInputs .deckPad{gap:3px}
+  .deck .deckTitle{margin-top:1px}
+  .deck #command{padding:7px 10px}
+}
+@media(min-width:1011px){
+  .deck #top{height:auto}
+}
+@media(max-height:780px) and (min-width:881px){
+  .deck #wristInputs .deckPad{gap:2px}
+  .deck #motion #durationRow{margin-top:4px;padding-top:4px}
+  .deck #wristInputs .deckTitle{min-height:14px}
+  .deck #command{padding:6px 9px}
+}
+@media(max-width:1080px){
+  .deck .deckLine,.deck .deckForces{font-size:10px;gap:4px}
+  .deck .deckHand{padding:7px}
+  .deck .deckForces span{white-space:normal}
+  .deck .wallTags span{font-size:10px}
+}
+@media(max-width:880px){
+  .deck #top{grid-template-columns:minmax(0,1fr);gap:10px}
+  .deck #top #view #stage{min-height:clamp(260px,68vw,515px);flex:none}
+  .deck #main{padding:9px}
+  .deck .deckBottom{gap:4px}
+  .deck .deckLine span:last-child{margin:0;font-size:10px}
+  .deck .deckForces{grid-template-columns:repeat(2,1fr)}
+  .deck .wallTags span{font-size:10px;padding:3px 4px}
+  .deck .deckTrace output{max-width:35vw}
+  .deck #motion .deckRow button{gap:3px;padding-inline:3px}
+  .deck .deckHand{overflow:hidden}
+  .deck{--row:34px}
+}
+@media(max-width:880px) and (min-height:630px){
+  .deck #view{position:sticky;top:0;align-self:start;z-index:3;background:var(--panel);
+    box-shadow:0 5px 0 var(--panel);border-radius:0 0 10px 10px}
+  .deck #top #view #stage{min-height:clamp(184px,min(68vw,30dvh),420px)}
+  .deck #command :is(select,button,summary){scroll-margin-top:calc(30dvh + 170px)}
+  .deck #wristInputs details[open] :is(summary,button){scroll-margin-top:28px}
+}

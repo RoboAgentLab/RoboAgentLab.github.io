@@ -9,7 +9,33 @@ export function description(cfg,t) {
     'Original MuJoCo model, fixed reset with seed '+cfg.seed+' and original success conditions. Stops on first success. RoboUI supplies rendering and GUI controls. One run is not a benchmark score.')
   return [cfg.native,goalText(cfg,t),original].join('\n\n')
 }
+function panelPrompt(cfg,settings,t) {
+  const rua=settings.wrist==='dexrua', dual=cfg.hands.length>1
+  const who=dual?t(['左手','右手','双手'][settings.side],['Left','Right','Both'][settings.side]):t('右手','Right')
+  return [
+    t('你是 Skydive。只用当前 RoboUI 仿真页面显示的按钮和快捷键。不要用代码、开发者工具或隐藏状态，不要更改判分、重置、换场景或换界面。',
+      'You are Skydive. Operate the visible simulation using only this tab’s buttons and shortcuts. No code, developer tools, hidden state, scoring changes, resets or switching tasks or UI.'),
+    'DexJoCo · '+cfg.native+' · Franka / Allegro · '+(rua?'Dex RUA':'RUA Cockpit')+' · '+who,
+    goalText(cfg,t),
+    rua?t('四个视口依次是全景、俯视、'+(dual?'左腕和右腕。':cfg.native==='click_mouse'?'侧面和腕部。':'正面和腕部。')+'H 切换指尖特写。'+(dual?'1 / 2 / 3 分别选左、右或双手。双手会从各自目标增量移动。':'')+
+        '4 / 5 / 6 分别选 10 / 30 / 100 mm，旋转步长为 5° / 15° / 30°。M 切换世界与工具坐标系。先看 M 当前显示。世界坐标下俯视图向上为 +X，向右为 −Y。S/W 为 −X/+X，D/A 为 −Y/+Y，Q/E 为降/升。J/L、K/I、U/O 绕 X、Y、Z 负/正转。',
+      'The four views show overview, overhead, '+(dual?'left wrist and right wrist. ':cfg.native==='click_mouse'?'side and wrist. ':'front and wrist. ')+'H toggles fingertip views. '+(dual?'1 / 2 / 3 select left, right or both. Linked jogs are relative to each hand’s own target. ':'')+
+        '4 / 5 / 6 choose 10 / 30 / 100 mm and 5° / 15° / 30°. M switches World and Tool frame. Read the active frame. In World, up on the overhead view means +X, right means −Y. S/W = −X/+X, D/A = −Y/+Y, Q/E = down/up. J/L, K/I and U/O turn negative/positive about X, Y and Z.'):
+      t('点「取得控制权」，再点「开始操控」。'+(dual?'选左手或右手，另一手保持目标。':'')+'对照外部和腕部相机。先选 2、10 或 40 mm。A/D、S/W、Q/E 分别沿世界坐标 X、Y、Z 负向/正向点动，手腕从实测位姿出发。Rx、Ry、Rz 按钮每次旋转 5°。',
+      'Click Take control and then Enable. '+(dual?'Select Left or Right. The other hand holds its targets. ':'')+'Check the external and wrist cameras. Choose 2, 10 or 40 mm. A/D, S/W and Q/E move −/+ along world X, Y and Z from the measured flange pose. The Rx, Ry and Rz buttons rotate by 5°.'),
+    rua?t('7/8/9/0 选择捏合、三指、包握、钩握并从 35% 开始。Z 松开、X 收紧、Y 全开。C/V/B/N 选食指、中指、无名指、拇指。F/G 伸直或弯曲选中手指，R/T 微调指根。到位后用保持让机械臂跟上。',
+      '7 / 8 / 9 / 0 choose Pinch, Tripod, Wrap or Hook starting at 35%. Z loosens, X curls, Y fully opens. Select index, middle, ring or thumb with C / V / B / N, extend or flex with F/G and trim the base with R/T. Use Hold to let the arm settle.'):
+      t('F/G 张开或收拢整手。每指的 ±5° 按钮同时调节该指第 1–3 关节。展开独立关节区可微调各关节和拇指对掌。手型预设不会自动对准物体。',
+        'F/G open or close the hand. Per-finger ±5° changes joints 1–3 together. Expand Individual joints to trim any joint, including thumb opposition. Fixed poses do not align the hand with the object.'),
+    settings.mode==='touch'?t('下方的指端读数是模拟接触力（N）。同时检查物体是否真的随手移动。','Read simulated fingertip loads in N below the cameras. Check that the object actually moves with the hand.'):t('仅视觉。观察指尖相对目标的位置。','Vision only. Check the fingertips against the target.'),
+    cfg.ref.lens?t('点「镜头」检查取景窗。','Click Lens to check framing.'):null,
+    t('XYZ 是实测法兰位置（mm）。上限 '+cfg.budget+' 步，当前每次操作 '+settings.steps+' 步，每步 20 ms。指令间暂停，等「就绪」再操作。结束时点「结束并验收」，使用仿真器判定。',
+      'XYZ shows the measured flange position in mm. Budget '+cfg.budget+' steps. Each command currently runs '+settings.steps+' steps at 20 ms per step. Time pauses between commands. Wait for Ready. Use Finish to score the attempt. Accept only the simulator’s verdict.')
+  ].filter(Boolean).join('\n\n')
+}
+
 export function guide(cfg,settings,details,t) {
+  if(cfg.family==='dexjoco'&&['dexrua','cockpit'].includes(settings.wrist))return panelPrompt(cfg,settings,t)
   const {mode,view,wrist,side}=settings
   const piano=cfg.family==='piano', xy=!!details.bounds
   const role=cfg.hands.length>1?t(['左手','右手','双手联动'][side],['left','right','linked hands'][side]):''

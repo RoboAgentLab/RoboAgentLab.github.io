@@ -1,5 +1,5 @@
 import { clip, digits, inv, mat, RAD, smooth } from '../math.js'
-import { DexHand } from './dex.js'
+import { DexHand } from './dex.js?v=2'
 import { adroit, shadow, Melody } from './judge.js'
 
 const round=x=>Math.round(x*1e4)/1e4

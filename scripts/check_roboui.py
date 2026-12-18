@@ -133,6 +133,8 @@ def check_hands(hand):
             assert {"jog", "keys", "drag", "pose", "sliders", "path"} <= wrists
             if suite in ("bench2dex", "dexjoco"):
                 assert {"gizmo", "point"} <= wrists
+            if suite == "dexjoco":
+                assert {"dexrua", "cockpit"} <= wrists
     print(f"Verified {len(rows)} hand cases, {len(desk)} tabletop wrist combinations, two probe modes, {len(tasks)} suite tasks and {len(pairings)} pairings")
     return pairings
 

@@ -5083,7 +5083,15 @@ benchmarks/licenses.txt for source and runtime notices.
 RevoBench tasks · RoboUI adaptation
 Task descriptions · https://huggingface.co/datasets/BrainCoTech/RevoTac_OXT/tree/46dcfaa7c2509546b508fdd4d13c98378955e7b9
 Dial checks · https://huggingface.co/datasets/DavidLXu/RevoBench-Refactor/blob/e44e15a700a21f77dcac6121a98c7defb537dc3a/meta/acceptance/rotate_knob/physical_report.json
-RoboUI reconstructs two single-hand fixtures and checks their motion with
-local rules. The browser uses independent object models and right-hand
-controllers. The reference episodes are not packaged with the simulator.
+RoboUI reconstructs 19 single-hand and three two-hand tasks with local
+object models and scoring rules. The two-hand tasks start near the grasp.
+They share wrist and grip commands and resolve contacts separately for
+each hand. The reference episodes are not packaged with the simulator.
 Results here do not count toward an official RevoBench score.
+
+DexJoCo interface references
+Dex RUA · https://github.com/Liang-ZX/SkyDive-RUA-DexJoCo/tree/90fdd5dcdc00e394a3f0e95d71402a12739349ee
+RUA Cockpit · https://github.com/FBddcz/Embodied-RUA-Skydive/tree/ba043a36bbddef157c205bffe87d62a10837cbc6
+RoboUI implements these layouts and commands in the browser. Both control
+the same local simulation. Each command advances a bounded number of
+steps. Cockpit controls apply only to the current tab.
