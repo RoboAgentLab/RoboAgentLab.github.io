@@ -1,0 +1,103 @@
+/* Hand controls use the same frame and solver as the standard wrist editors. */
+.graspdock{
+  --slate:#18212c;--soft:#a8bacb;--mint:#5de2bf;--edge:#313e50;
+  --h:clamp(27px,3.9dvh,43px);--space:clamp(4px,.83dvh,11px);
+  background:#0c1119;color:#eff5f9
+}
+.graspdock #toolbar{background:#121c25}
+.graspdock #main{max-width:1840px;padding:12px 14px}
+.graspdock #top{display:grid;grid-template-columns:minmax(0,1fr) clamp(348px,27vw,444px);gap:12px}
+.graspdock #top #bodyCard,.graspdock #joints,.graspdock #vector,.graspdock #camera,
+.graspdock #mini,.graspdock #motion #wrist+.bar,.graspdock #offset,.graspdock #top #view #live{display:none}
+.graspdock #workspace{min-width:0}
+.graspdock #view{display:flex;flex-direction:column;gap:8px;min-height:0;background:transparent;border:none}
+body.graspdock #top #view #stage{border-radius:11px;min-height:265px;flex:1}
+.graspdock #stage .dockWall{position:absolute;inset:0;pointer-events:none}
+.graspdock .dockTile{position:absolute;border-radius:9px;overflow:hidden;box-shadow:inset 0 0 0 1px #4553678a}
+.graspdock .dockTile:not(.orbit){pointer-events:auto;cursor:crosshair;touch-action:manipulation}
+.graspdock .dockZoom,.graspdock .dockTag,.graspdock .dockDepth:not(:empty){
+  position:absolute;top:7px;left:7px;font-size:12px;font-weight:580;line-height:1;
+  border-radius:6px;border:1px solid #fff2;color:#f8faff;background:#111d2ee6;padding:6px 8px}
+.graspdock .dockDepth:not(:empty){top:auto;bottom:6px;font-variant-numeric:tabular-nums;color:var(--mint)}
+.graspdock .dockZoom{pointer-events:auto;font-size:18px;right:7px;left:auto;padding:3px 6px;cursor:zoom-in}
+.graspdock .dockZoom[aria-pressed=true]{cursor:zoom-out}
+.graspdock .dockZoom:hover,.graspdock .dockZoom[aria-pressed=true]{background:#16534b;color:white}
+.graspdock .dockPoint{pointer-events:none;position:absolute;transform:translate(-50%,-50%);line-height:1;
+  font-size:21px;color:#fff;text-shadow:#102c2c 0 1px 3px,#040609 0 -1px 3px}
+.graspdock .dockFoot{display:flex;gap:8px;align-items:center;padding:8px 14px;
+  background:var(--slate);border:1px solid var(--edge);border-radius:9px;color:white}
+.graspdock #view .dockFoot #progress{position:static;margin:0;flex:1;inset:auto;max-width:none;
+  transform:none;background:transparent;color:var(--soft);font-size:12px;padding:0;border:0;box-shadow:none}
+.graspdock #progress :is(b,#hold){color:#f6fafc}
+.graspdock #progress .meter{background:#ffffff20}
+.graspdock #progress #fill{background:var(--mint)}
+.graspdock .dockFoot button{background:#5a2837;border-color:#9d5368;color:white}
+.graspdock #command{position:relative;display:flex;flex-direction:column;background:#151c26;border:1px solid var(--edge);
+  flex:1;max-height:100%;overflow:auto;min-width:0;padding:clamp(9px,1.5dvh,18px) 14px;color:white}
+.graspdock #motion{width:100%;container-type:normal;margin:0;border:0;padding:0}
+.graspdock #wrist{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space)}
+.graspdock #wristInputs{grid-column:1/-1;display:block;min-width:0}
+.graspdock #motion :is(button,select){color:#f2f6fa;background:#222e3d;border:1px solid #38485b;
+  font-size:12px;line-height:1.18;font-weight:560;min-width:0;height:var(--h);border-radius:6px;
+  font-variant-numeric:tabular-nums;padding:2px 6px}
+.graspdock #motion #wristUI{width:100%;max-width:none}
+.graspdock #motion button:enabled:hover{color:white;border-color:#7491a5;background:#2b3b4e}
+.graspdock #motion :is(button[aria-pressed=true],button[aria-checked=true],button[aria-checked=false]){
+  border-color:#4b9f90;background:#133a37;color:var(--mint)}
+.graspdock #motion button[aria-checked=false]{background:var(--mint);color:#092a22}
+.graspdock #motion button:disabled{opacity:.64}
+.graspdock .dockPanel,.graspdock .dockBody{display:grid;gap:var(--space);margin:0;padding:0;min-width:0;border:0}
+.graspdock .dockBar,.graspdock .dockSegment{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.graspdock #motion .dockBar strong{display:block;font-size:13px}
+.graspdock #motion .dockBar button{height:calc(var(--h) - 2px);padding-inline:7px}
+.graspdock #motion .dockSegment button{padding-inline:5px;font-size:11px}
+.graspdock .dockBreak{border-top:1px solid var(--edge);margin-top:3px;padding-top:calc(4px + var(--space))}
+.graspdock .dockPad,.graspdock .dockAxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.graspdock #motion .dockPad button{display:flex;align-items:center;justify-content:center;gap:6px}
+.graspdock #motion .dockPad span{font-size:12px}
+.graspdock .dockPad kbd{font-size:10px;opacity:.8}
+.graspdock .dockAxes output{font:600 12px/1.4 ui-monospace,monospace;text-align:center;background:#0c141e;border-radius:6px;padding:4px 0;color:#9ec5ff}
+.graspdock .dockAxes output:nth-child(2){color:var(--mint)}
+.graspdock .dockAxes output:last-child{color:#ffbc89}
+.graspdock .dockMix{display:grid;align-items:center;grid-template-columns:74px 27px minmax(26px,1fr) 27px 34px;gap:5px}
+.graspdock #motion .dockMix button{padding:0;height:calc(var(--h) - 3px);font-size:16px}
+.graspdock #motion .dockMix label{font-size:12px;min-width:0;color:#e7eef7}
+.graspdock .dockMix input{width:100%;padding:0;accent-color:var(--mint)}
+.graspdock .dockMix.master input{accent-color:#82b9fc}
+.graspdock #motion .dockMix.master label{color:#9cc9ff;font-weight:700}
+.graspdock .dockMix output,.graspdock .dockLoads output,.graspdock .dockBar output{
+  color:var(--soft);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.graspdock .dockButtons{display:flex;gap:5px}
+.graspdock #motion .dockButtons button{flex:1 0 auto}
+.graspdock .dockLoads{margin-top:4px;display:grid;grid-template-columns:13px repeat(5,minmax(0,1fr));gap:3px}
+.graspdock .dockLoads :is(b,span,output){text-align:center;font-size:11px}
+.graspdock .dockLoads span,.graspdock #main footer a{color:var(--soft)}
+.graspdock .dockLoads output{font-size:12px;font-weight:600;background:#0f1720;padding:3px 0;border-radius:4px}
+.graspdock .dockLoads .loaded,.graspdock .dockBar output{color:var(--mint)}
+.graspdock .dockExtra summary{cursor:pointer;position:sticky;top:0;background:#151c26;padding-block:5px}
+.graspdock .dockExtra[open]{max-height:min(24dvh,210px);overflow:auto}
+.graspdock .dockExtra .dockMix{margin-top:4px}
+@media(max-height:790px) and (min-width:911px){
+  .graspdock{--space:4px;--h:27px}
+  .graspdock #main{padding:8px 11px}
+  .graspdock .dockBreak{padding-top:6px;margin-top:2px}
+}
+@media(max-width:910px){
+  .graspdock #top{grid-template-columns:minmax(0,1fr);gap:9px}
+  .graspdock #main{padding:8px}
+  .graspdock #view{min-height:0;height:auto;align-self:start;z-index:2;background:#0c1119;gap:5px}
+  body.graspdock #top #view #stage{min-height:clamp(240px,min(80vw,38dvh),473px);flex:none}
+  .graspdock .dockTag,.graspdock .dockDepth:not(:empty){font-size:10px;padding:4px;top:4px;left:4px}
+  .graspdock .dockDepth:not(:empty){top:auto;bottom:4px}
+  .graspdock .dockZoom{font-size:14px;top:3px;right:4px;padding:3px}
+  .graspdock #command{overflow:visible;max-height:none;padding:11px}
+}
+@media(max-width:910px) and (min-height:640px){
+  .graspdock #view{position:sticky;top:0}
+  .graspdock #command :is(button,input,select){scroll-margin-top:calc(38dvh + 112px)}
+}
+@media(max-width:365px){
+  .graspdock #motion .dockSegment button{padding-inline:2px}
+  .graspdock .dockMix{grid-template-columns:61px 23px minmax(18px,1fr) 23px 31px;gap:3px}
+  .graspdock #motion .dockMix label{font-size:11px}
+}

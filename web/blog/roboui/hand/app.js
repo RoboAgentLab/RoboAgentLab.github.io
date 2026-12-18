@@ -1,12 +1,13 @@
+import { Dock,dockOption } from './dock.js'
 import { Wrist } from './wrist.js?v=8'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
-import { Studio } from './scene.js?v=13'
+import { Studio } from './scene.js?v=14'
 import { Editor } from './editor.js?v=9'
 import { GENTLE_LIMIT_N } from './contacts.js?v=14'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=18'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=19'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -18,6 +19,7 @@ const choose=(id,key,otherwise)=>{
 }
 import {stationNames} from './revo-stations.js?v=8'
 const adapted=params.get('suite')==='revobench'
+document.body.classList.toggle('adapted',adapted)
 if(adapted) {
   $('task').replaceChildren()
   for(const [id,en,cn] of [['rotate_knob','Turn the knob','五指转动旋钮'],['lift_kettle_lid','Lift the kettle lid','提放壶盖'],...Object.entries(stationNames).map(([id,pair])=>[id,...pair])]){
@@ -170,6 +172,24 @@ function send(action) {
   syncToolbar()
   worker.postMessage({type:'act',action})
 }
+function connectWrist() {
+  wrist?.dispose()
+  const change=id=>{
+    params.set('wrist',id)
+    $('source').textContent=note(settings)
+    updateLink()
+  }
+  const Driver=adapted&&settings.wrist==='dock'?Dock:Wrist
+  wrist=new Driver({studio,settings,details,locked,toast,send,change,t,read:()=>state})
+  if(adapted)dockOption(settings,id=>{
+    if(locked())return
+    settings.wrist=id
+    change(id)
+    connectWrist()
+    studio.size()
+    wrist.sync(state,true)
+  },t)
+}
 function buildControls() {
   const canSense=settings.mode==='touch'
   $('liveMap').hidden=!canSense||settings.robot==='sharpa'
@@ -184,9 +204,7 @@ function buildControls() {
   }
   editor=new Editor(details,settings,send,invalid,locked)
   tab(params.get('view'))
-  if(desk)wrist=new Wrist({studio,settings,details,locked,toast,send,
-    change:id=>{params.set('wrist',id);updateLink()}
-  })
+  if(desk)connectWrist()
   $('grips').replaceChildren()
   for(const percent of [0,50,80,100])
     makeButton(percent+'%',()=>send({type:'grip',percent}),$('grips')).value=percent
@@ -504,6 +522,7 @@ async function start(change) {
     (adapted?idleRig.task===settings.task:(idleRig.task==='insert')===(settings.task==='insert'))
   if(!reuse)worker?.terminate()
   sessionId=crypto.randomUUID()
+  if(adapted)settings.depthPicks=[]
   // Remove the previous episode's readouts before entering vision-only mode.
   for(const key of ['liveSensors','leftSide','rightSide','forces'])$(key).replaceChildren()
   for(const key of ['leftMap','rightMap','liveMap']) {
@@ -532,7 +551,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js?v=13',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=14',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return
@@ -599,6 +618,7 @@ async function start(change) {
 }
 
 function dialog(title,text,options=[],editable=false) {
+  if(wrist instanceof Dock)wrist.cancel()
   const d=$('dialog'),body=$('content')
   $('title').textContent=title
   body.textContent=''
@@ -655,6 +675,7 @@ function save() {
     robot_id:$('robot').value,hand:handName(settings),case_url:address(),task:settings.task,feedback:settings.mode,lang,
     ...(adapted?{suite:'revobench',protocol:'roboui-adaptation-v1',official:false}:{}),
     wrist_ui:desk?settings.wrist:null,
+    ...(adapted&&(settings.wrist==='dock'||settings.depthPicks.length)?{surface_picks:settings.depthPicks}:{}),
     case_id:dual?null:[$('robot').value,settings.task,settings.mode].join('__'),
     goal:goal(settings),description:note(settings),wrench_axes:['Fx_N','Fy_N','Fz_N','Tx_Nmm','Ty_Nmm','Tz_Nmm'],
     digits:['thumb','index','middle','ring','little']}
@@ -701,6 +722,7 @@ $('play').onclick=()=>playing?freeze(0):setPlaying(true)
 $('reset').onclick=$('retry').onclick=()=>{params.delete('time');params.set('view',panel);start()}
 $('finish').onclick=()=>{
   if(!ready||working||dual||result)return
+  if(wrist instanceof Dock)wrist.cancel()
   working=true
   syncToolbar()
   worker.postMessage({type:'finish'})

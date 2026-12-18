@@ -129,7 +129,10 @@ export function handName({robot,variant}) {
   return robot==='revo'?'Revo 3 '+variant:'Sharpa D01-S · W01'
 }
 
-export function note({robot,mode,zh,variant,task}) {
+export function note({robot,mode,zh,variant,task,wrist}) {
+  if(wrist==='dock')return mode==='touch'?
+    (zh?'物体接触力来自 MuJoCo。点选距离从相机量到可见表面。':'MuJoCo contact loads. Distances run from the camera to the visible surface.'):
+    (zh?'隐藏接触力。可在相机画面里点选测距。':'Contact loads hidden. Click a camera view to measure surface distance.')
   if(mode==='vision') return zh?'仅显示视觉反馈，评分条件保持一致。':'Vision only. Scoring rules are unchanged.'
   if(robot==='sharpa')return zh?'MuJoCo 指尖触觉阵列与接触力，速度取接触区域的峰值。':'MuJoCo fingertip arrays and contact wrenches. Slip is the peak speed on the contact patch.'
   const n=variant==='MT'?519:387
@@ -160,6 +163,8 @@ export function controlText(settings,details) {
     t('曲线下方可整组输入角度。依次填写食指、中指、无名指、小指、拇指，每指从 J0 开始，合计 '+details.joints.length+' 项。用空格或逗号分隔，点「同步执行」。',
       'Below the curve, All joints takes '+details.joints.length+' angles in degrees. Enter index, middle, ring, little, then thumb, starting each at J0. Separate with spaces or commas and choose Apply.')
   ]
+  const dock=settings.wrist==='dock'&&!!details.fixture
+  if(dock)message.length=0
   if(!pose) message.unshift(wristText(settings,details.bounds),t(
     '高度和目标偏差以毫米显示。偏差为物体中心减去目标中心。抓握比例控制手型，0% 回到初始手型，100% 收紧。保持当前腕部控制方式。',
     'Heights and errors are in mm. Errors equal object minus destination. Grip controls the hand shape from the start at 0% to tight at 100%. Keep the selected wrist control.'))
@@ -171,7 +176,7 @@ export function controlText(settings,details) {
       message.splice(2,0,t('双手同步，手指目标左右镜像，腕部控制共同的抓握中点。双手都要用拇指与其他手指对握。提稳 0.15 秒，再移到目标中心 19 mm 内停稳 0.2 秒，倾角低于 5°。ΔXY 是物体中心减目标中心。保持抓握直到放稳，松手静置 0.4 秒。',
         'Grip and joint controls mirror both hands. Wrist controls move the shared midpoint. Use the thumb and another digit on each hand. Steady the lift for 0.15 s. Align within 19 mm for 0.2 s with less than 5° tilt. ΔXY is object minus goal. Keep holding until resting on the table, then release for 0.4 s.'))
       if(task==='tray_carry')message.push(t('每份食物相对托盘的偏移须小于 12 mm。','Keep both portions within 12 mm of their starting points on the tray.'))
-      if(mode==='touch')message.push(t('L 和 R 是左右手承力的手指数。指尖面板显示右手。','L and R count loaded digits on each hand. The fingertip panels show the right hand.'))
+      if(mode==='touch'&&!dock)message.push(t('L 和 R 是左右手承力的手指数。指尖面板显示右手。','L and R count loaded digits on each hand. The fingertip panels show the right hand.'))
     }
     if(task==='kitchen'||task==='stack_blocks'){
       message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the starting grip reference.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持参考位置。')
@@ -239,6 +244,17 @@ export function controlText(settings,details) {
       message.splice(2,0,t('该任务以旋钮轴为工具中心。Rz 正方向为逆时针。控制值是手的目标，读数是旋钮的实测角。松开后不要用手带回原位。',
         'The wrist tool center starts on the dial axis. Positive Rz is counterclockwise. You command the hand. The dial readout shows the measured angle. Let go without turning it back.'))
     }
+  }
+  if(dock){
+    message[0]=t('GraspDock · 点「开启控制」。上方全景可拖动和缩放，下面的相机可点选可见表面测距（mm），有可能点到手本身。双击清除。⛶ 切换放大。俯视图 +X 向右、+Y 向上、+Z 升高。',
+      'GraspDock · Select Enable control. Drag and zoom the overview. Click a visible surface in a lower view for its camera distance in mm. Double-click to clear. You may hit the hand itself. Use ⛶ to enlarge a view. In Top, +X is right, +Y up and +Z lifts.')
+    message.push(t('平移与旋转分别选步长。U/I/O 为 +Z/+X/−Z，J/K/L 为 +Y/−X/−Y。按住 Shift 时，上排变为 −Rx/−Ry/+Rx，下排为 +Rz/+Ry/−Rz。按钮跟随面板上选中的模式。目标相对起始位姿。',
+      'Move and Rotate have separate steps. U/I/O move +Z/+X/−Z and J/K/L move +Y/−X/−Y. With Shift, the top row turns −Rx/−Ry/+Rx and the bottom row +Rz/+Ry/−Rz. The on-screen buttons follow the selected mode. Targets are relative to the initial pose.'))
+    message.push(t('整手滑杆控制全部手指。下方四个滑杆独立调整指根、指尖、拇指对掌、拇指弯曲。松开执行。可展开独立关节，横线表示手型来自混合调节。等待就绪再动。仿真按动作推进，用「保持 0.5 s」推进时间。',
+      'Grip drives the whole hand. The four sliders below adjust knuckles, fingertips, thumb opposition and thumb curl separately. Release to apply. Expand Individual joints for fine control. A dash marks a custom mix. Wait for Ready between commands. Time advances only on actions. Use Hold 0.5 s to settle.'))
+    if(mode==='touch')message.push(t('物体接触力按手和手指显示。点「闭合至接触」会按选中比例逐次增加整手握力，每次都计入动作。每只手都由拇指和另一指同时接触或达到 100% 时停止。出现接触不能保证夹稳。可点停止闭合取消后续动作。',
+      'The contact table shows each finger’s simulated load on the object in N. Close to contact increases Grip by the chosen step until thumb and another digit on each hand register contact or Grip reaches 100%. Each increment counts. Stop closing cancels pending increments. Contact alone does not prove a stable grasp.'))
+    return message
   }
   if(mode==='touch'&&settings.robot==='revo')message.push(t(
     '点掌面图查看原始编号和局部响应。指尖压深按接触重叠和局部弹簧估算，图像上限 4 mm。阵列颜色反映归一化响应。',

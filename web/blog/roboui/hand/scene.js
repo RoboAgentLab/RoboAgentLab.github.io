@@ -220,6 +220,7 @@ export class Studio {
     this.render()
   }
   update(state) {
+    this.frame=state
     if(!this.ready) {
       this.ready=true
       const p=pos(state,this.config.palm)
@@ -275,6 +276,7 @@ export class Studio {
       else if(this.config.fixture)this.target.set(.454,-.18,this.config.fixture==='rotate_knob'?.82:.866)
       else this.target.set(this.config.pin?.45:.464,-.109,.807)
     }
+    if(this.wall)return this.wall.draw()
     const {camera,pitch:p,yaw:a}=this
     const dist=Math.max(this.height,this.width/camera.aspect)*this.zoom*.5/Math.tan(camera.fov*Math.PI/360)
     const c=Math.cos(p)

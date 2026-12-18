@@ -2,6 +2,8 @@
 import init from './media/mujoco.js'
 import { Rig } from './engine.js?v=13'
 import { fixture } from './revo-fixtures.js?v=8'
+import { calibrate } from './dock-motion.js'
+import { mountViews } from './dock-views.js'
 import { asset } from './math.js'
 import { Sweep, projection } from './sweep.js'
 
@@ -35,7 +37,9 @@ async function start({robot,variant,task,mode}) {
 function reset({task,mode,variant}) {
   const {cfg,mj,m,revo,layout}=simulation
   details.map=revo&&mode==='touch'?projection(mj,m,cfg,layout[variant])[1]:null
-  postMessage({type:'ready',details,state:simulation.reset(task,mode,variant)})
+  const state=simulation.reset(task,mode,variant)
+  if(cfg.fixture)details.dock={...calibrate(cfg),views:mountViews(state,cfg)}
+  postMessage({type:'ready',details,state})
 }
 
 function fail(error,fatal=true) {
