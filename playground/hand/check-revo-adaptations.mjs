@@ -25,6 +25,14 @@ function insert(task,robot){
   return [grip(80),wait,...path,wait,grip(0),depart,...Array(6).fill(wait)]
 }
 function tilt(task,robot){
+  if(task==='hammer')return [grip(80),wait,place(40,0,110),place(90,0,180),
+    place(141,2,180),place(141,2,86),place(141,2,165),wait]
+  if(task==='cup_hang'){
+    const tip=(x,y,z,rx=-102)=>({...place(x,y,z),deg:[rx,0,0]})
+    return [grip(80),wait,place(42,12,80),place(140,61,108),tip(140,61,108,-45),tip(140,61,108,-90),
+      tip(140,61,108),tip(143,110,98),tip(143,165,86),tip(143,181,80),
+      wait,grip(0),tip(82,171,80),...Array(13).fill(wait)]
+  }
   if(task==='pan_to_stove')return [grip(80),wait,wrist(85),place(85,26,85),place(181,47,85),
     place(181,47,32),place(181,47,24),wait,grip(0),place(144,16,45),wait]
   const pipette=task==='insert_pipette',sharpa=robot==='sharpa'
@@ -84,7 +92,17 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
         if(s.score.achieved)break
       }
       if(cfg.free?.pivot){
-        if(task==='pan_to_stove'){
+        if(task==='hammer'){
+          run.travel=r.score.travel
+          run.speed=r.score.impact
+          assert.ok(run.high>150&&run.travel>=68&&run.speed>=.065&&r.score.strike>=.8)
+          assert.ok(r.score.depth< -45&&r.score.held>=250&&!r.contact.onDesk)
+        }else if(task==='cup_hang'){
+          run.depth=r.score.depth
+          run.support=r.score.support
+          assert.ok(run.high>70&&run.depth>34&&run.support>.1&&r.score.held>=5000&&r.score.drift<=20)
+          assert.ok(!r.contact.touching&&!r.contact.onDesk&&r.score.clearance>45)
+        }else if(task==='pan_to_stove'){
           run.offset=r.score.offset
           assert.ok(run.high>50 && Math.hypot(...run.offset)<15 && r.score.angle<6)
           assert.ok(!r.contact.touching&&!r.contact.onDesk&&r.contact.nested)
@@ -99,7 +117,7 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
           assert.ok(Math.hypot(x,y)<=9 && Math.abs(gap-50)<=7 && angle<=6)
           assert.ok(r.contact.onDesk&&!r.contact.touching&&r.score.clearance>50)
         }
-        assert.ok(r.score.bump<=.1&&r.score.held>=300)
+        assert.ok(r.score.bump<=.1&&r.score.held>=r.score.required)
       }else if(cfg.free){
         run.depth=r.score.depth
         run.max_load=r.score.load
@@ -128,7 +146,20 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
     }
     const reset=()=>r.reset(task,'vision')
     reset()
-    if(task==='pan_to_stove'){
+    if(task==='hammer'||task==='cup_hang'){
+      const steps=tilt(task,robot),hammer=task==='hammer'
+      for(const cmd of steps.slice(0,hammer?5:11))move(cmd)
+      assert.equal(r.score.phase,hammer?'strike':'release')
+      assert.equal(r.finish().score,0)
+      reset()
+      for(const cmd of steps.slice(0,hammer?6:16))move(cmd)
+      assert.equal(r.finish().score,0) // no follow-through lift or insufficient dwell
+      reset()
+      for(const cmd of [...steps.slice(0,4),grip(0),wait]){
+        if(r.score.outcome==='running')move(cmd)
+      }
+      assert.equal(r.finish().score,0) // prematurely released
+    }else if(task==='pan_to_stove'){
       const steps=tilt(task,robot)
       for(const cmd of steps.slice(0,8))move(cmd)
       assert.equal(r.score.phase,'release')

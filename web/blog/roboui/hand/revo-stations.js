@@ -7,8 +7,8 @@ export const stationNames={
   coffee_handle_turn:['Turn the portafilter','旋转咖啡机手柄'],
   open_stapler:['Open the stapler','开合订书机']
 }
-import {ink,bright,orange,steel,steelDark,aqua,disc,box,handle} from './revo-parts.js?v=3'
-import {objectNames,objectStation} from './revo-objects.js?v=3'
+import {ink,bright,orange,steel,steelDark,aqua,disc,box,handle} from './revo-parts.js?v=4'
+import {objectNames,objectStation} from './revo-objects.js?v=4'
 function espresso(){
   const y=.138
   const moving=[...handle(ink),disc(0,0,.062,.013,.018,steel),
@@ -71,17 +71,30 @@ export function mechanism(cfg,id,center,surface){
   const origin=add(center,[0,0,s.rise]), pos=origin.join(' ')
   const joint=s.free?'<freejoint name="object"/>':'<joint name="axle" pos="'+s.pivot.join(' ')+'" type="hinge" axis="'+s.axis.join(' ')+
     '" range="'+s.range.join(' ')+'" damping="'+s.damping+'" frictionloss="'+(s.friction||0)+'" solreflimit=".004 1"/>'
+  const extras=s.extra||[]
+  const points=[...origin,1,0,0,0],drag=Array(6).fill(0)
+  const aux=extras.map(({key,at,parts,mass,inertia,com=[0,0,0],slide,material})=>{
+    const p=add(origin,at)
+    if(slide){points.push(0);drag.push(slide.damping||0)}
+    else{points.push(...p,1,0,0,0);drag.push(...Array(6).fill(0))}
+    return '<body name="'+key+'" pos="'+p.join(' ')+'">'+
+      (slide?'<joint type="slide" axis="0 0 -1" range="0 '+slide.max+'" frictionloss="'+slide.friction+
+        '" solreffriction=".002 1" solimpfriction=".9999 .9999 .001" solreflimit=".004 1" />':'<freejoint/>')+
+      '<inertial pos="'+com.join(' ')+'" mass="'+mass+'" diaginertia="'+inertia.join(' ')+'"/>'+
+      body(parts,material==='rubber'?surface.replace('condim="3"','condim="6"').replace('1 .001 .0001','1 .001 .0009'):surface)+'</body>'
+  }).join('')
   const parts='<body name="load" pos="'+pos+'">'+joint+
     '<inertial pos="'+s.com.join(' ')+'" mass="'+s.mass+'" diaginertia="'+s.inertia.join(' ')+'"/>'+
     body(s.moving,surface)+'</body><body name="base" pos="'+pos+'">'+body(s.fixed,s.free?.kind==='pen'?surface.replace('condim="3"','condim="6"').replace('1 .001 .0001','1 .001 .0008'):surface)+'</body>'
   const a=cfg.xml.indexOf('<body name="blue_cup"'),b=cfg.xml.indexOf('</worldbody>',a)
   if(a<0||b<a)throw Error('Fixture mount missing')
-  const xml=cfg.xml.slice(0,a)+parts+cfg.xml.slice(b)
+  const xml=cfg.xml.slice(0,a)+parts+aux+cfg.xml.slice(b)
   const n=cfg.kp.length
-  if(s.free)return {...cfg,xml,bodies:cfg.bodies.slice(0,-2).concat('load','base'),fixture:id,origin,
-    rise:s.rise,free:s.free,passive:7,mount:add(cfg.mount,[0,0,s.rise]),
-    start:cfg.start.slice(0,n).concat(origin,[1,0,0,0]),inertia:cfg.inertia.slice(0,n).concat(Array(6).fill(0)),
-    damping:cfg.damping.slice(0,n).concat(Array(6).fill(0)),sdf:[]}
+  if(s.free)return {...cfg,xml,item:cfg.bodies.length-2,
+    bodies:cfg.bodies.slice(0,-2).concat('load','base',extras.map(e=>e.key)),fixture:id,origin,
+    rise:s.rise,free:s.free,passive:points.length,mount:add(cfg.mount,[0,0,s.rise]),
+    start:cfg.start.slice(0,n).concat(points),inertia:cfg.inertia.slice(0,n).concat(drag.map(()=>0)),
+    damping:cfg.damping.slice(0,n).concat(drag),sdf:[]}
   return {...cfg,xml,bodies:cfg.bodies.slice(0,-2).concat('load','base'),fixture:id,origin,
     rise:s.rise,pivot:add(origin,s.pivot),axis:s.axis,passive:1,mount:add(cfg.mount,[0,0,s.rise]),
     start:cfg.start.slice(0,n).concat(0),inertia:cfg.inertia.slice(0,n).concat(0),

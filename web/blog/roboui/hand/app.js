@@ -1,12 +1,12 @@
 import { Wrist } from './wrist.js?v=8'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
-import { Studio } from './scene.js?v=8'
+import { Studio } from './scene.js?v=9'
 import { Editor } from './editor.js?v=9'
-import { GENTLE_LIMIT_N } from './contacts.js?v=11'
+import { GENTLE_LIMIT_N } from './contacts.js?v=12'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=13'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=14'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -16,7 +16,7 @@ const choose=(id,key,otherwise)=>{
   const value=params.get(key)
   $(id).value=Array.from($(id).options).some(o=>o.value===value)?value:otherwise
 }
-import {stationNames} from './revo-stations.js?v=3'
+import {stationNames} from './revo-stations.js?v=4'
 const adapted=params.get('suite')==='revobench'
 if(adapted) {
   $('task').replaceChildren()
@@ -125,6 +125,7 @@ function syncToolbar() {
   $('phase').classList.toggle('end',!success&&(!!result||terminal()))
   $('phase').textContent=result?result.score+' / 100':
     working?t('执行中','Moving'):success?t('已达标','Goal met'):
+    state?.score?.outcome==='miss'?t('敲击偏离','Missed strike'):
     state?.score?.outcome==='collision'?t('碰撞','Collision'):
     state?.score?.outcome==='tool_hit'?t('碰到装置','Tool hit stand'):
     state?.score?.outcome==='overload'?t('过载','Overload'):
@@ -279,6 +280,25 @@ function update(snapshot) {
       phase.align=t('移至筒口上方','Align above rim')
       phase.insert=t('插入并停稳','Insert and hold')
       phase.release=t('松手并等待','Release and settle')
+      if(settings.task==='hammer'){
+        $('delta').textContent='ΔX '+format(score.offset[0])+'  ΔY '+format(score.offset[1])+' mm'
+        if(score.phase!=='grasp')$('objectZ').textContent=t('钉入 ','Driven ')+format(score.travel||0)+' / 70 mm · '+t('间隙 ','Gap ')+format(-score.depth)+' mm'
+        phase.grasp=t('举锤 >150 mm','Lift >150 mm')
+        phase.strike=t('对准并下击','Aim and strike')
+        phase.raise=t('抬起 >45 mm','Raise >45 mm')
+      }
+      if(settings.task==='cup_hang'){
+        const [x,y,z]=score.offset
+        $('delta').textContent=score.phase==='release'?t('架偏移 ','Rack drift ')+format(score.drift||0)+' mm':
+          'ΔX '+format(x)+'  ΔY '+format(y)+'  ΔZ '+format(z||0)+' mm'
+        if(score.phase!=='grasp')$('objectZ').textContent=score.phase==='release'?
+          t('撤离 ','Clear ')+format(score.clearance)+' mm · '+(score.held/1000).toFixed(2)+' / 5 s':
+          t('深度 ','Depth ')+format(score.depth)+' mm · '+t('偏角 ','Off axis ')+format(score.angle)+'°'
+        phase.grasp=t('提杯 >70 mm','Lift >70 mm')
+        phase.align=t('杯口朝架尖','Align with tip')
+        phase.insert=t('挂入 ≥50 mm','Slide on ≥50 mm')
+        phase.release=t('松手撤离并等 5 秒','Release, clear, wait 5 s')
+      }
       if(pan){
         if(score.phase!=='grasp')$('objectZ').textContent=t('间隙 ','Gap ')+format(-score.depth)+' mm · '+format(score.angle)+'°'
         phase.grasp=t('提起 >50 mm','Lift >50 mm')
@@ -474,7 +494,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js?v=8',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=9',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return
@@ -558,6 +578,7 @@ function dialog(title,text,options=[],editable=false) {
 }
 function showResult() {
   dialog(result.score?t('任务成功 · 100 / 100','Goal met · 100 / 100'):
+    result.outcome==='miss'?t('钉子在正确敲击前发生了移动 · 0 / 100','Nail moved before a valid strike · 0 / 100'):
     result.outcome==='collision'?t('手或机械臂碰到装置或桌面 · 0 / 100','Hand or arm hit the stand or table · 0 / 100'):
     result.outcome==='tool_hit'?t('工具碰到装置 · 0 / 100','Tool touched the stand or board · 0 / 100'):
     result.outcome==='overload'?t('接触力超过 20 N · 0 / 100','Tool contact exceeded 20 N · 0 / 100'):

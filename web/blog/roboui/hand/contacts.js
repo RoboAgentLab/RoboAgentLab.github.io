@@ -8,8 +8,9 @@ function part(b, g, cfg) {
   if (cfg.probes) {
     if (b>=cfg.bodies.length) return OBJECT
   } else {
-    if (b===cfg.bodies.length-2) return OBJECT
-    if (b===cfg.bodies.length-1) return RECEIVER
+    const first=cfg.item??cfg.bodies.length-2
+    if (b===first||b>first+1) return OBJECT
+    if (b===first+1) return RECEIVER
   }
   if (g === cfg.table) return TABLE
   const name = cfg.bodies[b].replace('_pinky_', '_little_')
@@ -44,6 +45,8 @@ export class Contacts {
     this.fingers=new Set()
     if(cfg.fixture)this.objectLoad=[0,0,0,0,0]
     if(cfg.free)this.fixtureLoad=this.bump=0
+    const multi=cfg.item!==undefined&&cfg.item+2<cfg.bodies.length
+    if(multi)this.pairs=[]
     this.probeLoads=[0,0,0,0,0]
     this.onDesk=this.support=this.touching=this.nested=this.bottomed=false
     // Embind contact handles and the vector are borrowed views with JS wrappers.
@@ -54,11 +57,18 @@ export class Contacts {
         let g=c.geom1, h=c.geom2, a=this.parts[g], b=this.parts[h], sign=-1
         if (a>b) { [a,b]=[b,a]; [g,h]=[h,g]; sign=1 }
         const probe=Math.max(m.geom_bodyid[g],m.geom_bodyid[h])-cfg.bodies.length
-        if (b<OBJECT || (a>RECEIVER && !(cfg.free&&a===TABLE&&b===ROBOT))) continue
+        if (a>RECEIVER && !(cfg.free&&a===TABLE&&b===ROBOT) || b<OBJECT) continue
         mj.mj_contactForce(m,d,i,this.wrench)
         const w=this.wrench.GetView()
         if (w[0]<1e-4) continue
-        if(cfg.free){
+        const extra=multi&&(m.geom_bodyid[g]>cfg.item+1||m.geom_bodyid[h]>cfg.item+1)
+        if(multi){
+          // 0 = primary body, 1 = stand, 2+ = independently moving bodies.
+          // Negative keys identify table, arm and individual fingers.
+          const which=(p,i)=>p===TABLE?-1:p===ROBOT?-2:p<OBJECT?-3-p:m.geom_bodyid[i]-cfg.item
+          this.pairs.push([which(a,g),which(b,h),w[0]])
+        }
+        if(cfg.free&&!extra){
           if(a===OBJECT&&b===RECEIVER)this.fixtureLoad+=w[0]
           if(((a===RECEIVER||a===TABLE)&&b===ROBOT) || (a<OBJECT&&(b===RECEIVER||b===TABLE)))this.bump+=w[0]
         }
@@ -75,6 +85,7 @@ export class Contacts {
           this.axes[pad]=add(this.axes[pad], [...f,...scale(torque,1000)])
           this.patches[pad].push({p,f,load:w[0],depth:Math.max(0,-c.dist*1000)})
         }
+        if(extra)continue
         if (a<OBJECT && b===OBJECT) {
           this.fingers.add(a)
           if(cfg.fixture)this.objectLoad[a]+=w[0]

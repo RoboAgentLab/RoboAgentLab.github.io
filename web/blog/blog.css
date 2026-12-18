@@ -95,6 +95,14 @@ html:lang(zh) .story p,html:lang(zh) .lead p { max-width:24em;line-height:1.75 }
 .prose :is(b,strong) { color:var(--ink);font-weight:650 }
 .prose p a { color:var(--accent);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px }
 .prose p a:hover { color:var(--ink) }
+.revo-tasks { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:8px;margin:0 0 1.5em }
+.revo-tasks a { display:flex;align-items:center;justify-content:space-between;gap:6px;padding:13px 15px;border:1px solid var(--seam);border-radius:10px;background:var(--paper);color:var(--accent);font-size:16px;font-weight:600;line-height:1.32;text-decoration:none }
+.revo-tasks a::after { content:'↗';font-weight:400 }
+.revo-tasks a:hover,.revo-tasks a:focus-visible { background:var(--mist);border-color:var(--accent) }
+@media (max-width:515px) {
+  .revo-tasks { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .revo-tasks a { font-size:14px;padding:10px;min-height:44px }
+}
 .prose li::marker { color:var(--accent);font-weight:700 }
 .article .try { max-width:1040px;margin:55px auto 40px }
 .journal:lang(zh) .prose { line-height:1.94 }

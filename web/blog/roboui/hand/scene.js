@@ -1,6 +1,6 @@
 import { asset, clip, pos } from './math.js'
-import {stationNames} from './revo-stations.js?v=3'
-import { addFixture } from './revo-display.js?v=3'
+import {stationNames} from './revo-stations.js?v=4'
+import { addFixture } from './revo-display.js?v=4'
 
 const T=window.THREE
 export const colours=['#ce752d','#325dd7','#1e927d','#8b58be','#cb5487']
@@ -178,7 +178,11 @@ export class Studio {
         presets[0]=[.9,.57,tall?.425:.35,tall?.55:.46]
         presets[1]=[0,1.56,.44,.5]
         presets[2]=[1.48,.19,.42,.535]
-        if(this.config.fixture==='pan_to_stove'){
+        if(this.config.fixture==='hammer'||this.config.fixture==='cup_hang'){
+          presets[0]=this.config.fixture==='cup_hang'?[.92,.65,.54,.692]:[1.05,.60,.47,.59]
+          presets[1]=[0,1.56,.49,.59]
+          presets[2]=[1.53,.15,.49,.58]
+        }else if(this.config.fixture==='pan_to_stove'){
           presets[0]=[1.1,.75,.47,.586]
           presets[1]=[0,1.56,.47,.56]
           presets[2]=[1.51,.14,.42,.57]
@@ -238,7 +242,9 @@ export class Studio {
       if (this.viewIndex===3) this.target.set(this.sharpa?.28:.49,-.06,this.sharpa?.87:.76)
       else if(Object.hasOwn(stationNames,this.config.fixture)){
         const horizontal=['insert_peg','plug_charger'].includes(this.config.fixture)
-        if(this.config.fixture==='pan_to_stove')this.target.set(.552,-.071,.815)
+        if(this.config.fixture==='hammer')this.target.set(.547,-.093,.827)
+        else if(this.config.fixture==='cup_hang')this.target.set(.539,-.046,.86)
+        else if(this.config.fixture==='pan_to_stove')this.target.set(.552,-.071,.815)
         else if(this.config.fixture==='power_drill')this.target.set(.538,-.092,.871)
         else if(this.config.fixture==='insert_pipette')this.target.set(.478,-.096,.888)
         else this.target.set(.464,horizontal?-.063:-.113,this.config.fixture==='coffee_handle_turn'?.898:.86)

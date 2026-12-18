@@ -1,5 +1,5 @@
 import {RAD,add,scale,rot,mat,length,sub} from './math.js'
-import {ink,bright,steel,steelDark,aqua,blue,red,disc,box,handle} from './revo-parts.js?v=3'
+import {ink,bright,steel,steelDark,aqua,blue,red,disc,box,handle} from './revo-parts.js?v=4'
 
 export function pipette(vessel){
   // Angled barrel, its two shoulders resting on the fork of a lab stand.

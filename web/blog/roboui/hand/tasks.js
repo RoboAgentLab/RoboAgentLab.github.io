@@ -1,6 +1,14 @@
 import { wristText } from './wrist-modes.js?v=9'
-import {stationNames} from './revo-stations.js?v=3'
+import {stationNames} from './revo-stations.js?v=4'
 const goals={
+  cup_hang:[
+    '提起杯子超过 70 mm，杯口朝向下层支杆，套入至少 50 mm。松手撤离，保持悬挂 5 秒。',
+    'Lift the cup over 70 mm. Slide its mouth at least 50 mm over the lower branch. Release, withdraw and leave the cup hanging for 5 s.'
+  ],
+  hammer:[
+    '举锤超过 150 mm，锤面正对钉帽，向下敲入 70 mm。抬离钉帽超过 45 mm 并停稳。',
+    'Lift the hammer over 150 mm. Center the face over the nail and strike down to drive it 70 mm. Raise the face over 45 mm and hold.'
+  ],
   pan_to_stove:[
     '握住侧柄提起锅超过 50 mm。移至灶台正中，平放并松手，保持 0.35 秒。',
     'Lift the pan over 50 mm by the side handle. Center it above the burner, set it down flat, release and wait 0.35 s.'
@@ -118,6 +126,14 @@ export function controlText(settings,details) {
   if(task==='rotate_knob'||task==='lift_kettle_lid'||Object.hasOwn(stationNames,task)){
     message[1]=t('RevoBench 任务改编。RoboUI 使用重建的装置和独立判分规则。抓握比例调节五指，0% 张开，100% 最紧。',
       'RevoBench adaptation with a reconstructed fixture and RoboUI scoring. Grip adjusts all five fingers, from open at 0% to tight at 100%.')
+    if(task==='hammer'||task==='cup_hang'){
+      message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the starting grip center.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持中心。')
+      message.splice(2,0,task==='hammer'?
+        t('拇指与另一指握紧，保持锤面水平。先举过钉子再横移。ΔX、ΔY 是锤面中心减去钉帽中心，间隙是锤面到钉帽的垂直距离，单位为 mm。对准后单次只沿 Z 轴向下至少 25 mm 以加快下击，每次确认实际钉入进度。锤头抬起后停稳 0.25 秒。手不能碰到木板、钉子或桌面。',
+          'Grip with the thumb and another finger. Keep level. Clear the nail before moving across. ΔX and ΔY measure face center minus nail center in mm. Gap is face height above the nail head. For a faster strike, command only a vertical downstroke of at least 25 mm. Check the driven distance. Hold still for 0.25 s after raising. Keep the hand clear of the block, nail and table.'):
+        t('拇指和另一指握杯。ΔX、ΔY、ΔZ 是杯口中心减去橙色杆尖的偏差，单位为 mm。绕 X 轴负向倾斜杯口，先让杯口对准斜杆，偏角小于 10°。沿杆向前并略微向下套入。松手后撤离超过 45 mm，不碰支架。反复点保持 0.5 s，直到悬挂计时满 5 秒。',
+          'Grip with the thumb and another finger. ΔX, ΔY and ΔZ measure cup mouth minus orange tip in mm. Roll toward negative Rx until the mouth faces the inclined branch within 10°. Align in front of the tip before sliding forward and slightly down. Release, move over 45 mm clear without touching the rack, then repeat Hold 0.5 s until the hanging timer reaches 5 s.'))
+    }
     if(task==='pan_to_stove'){
       message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the starting grip center.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持中心。')
       message.splice(2,0,t('用拇指和另一指握住侧柄。提稳 0.15 秒后移动。ΔX 和 ΔY 是锅底中心减去炉心，间隙是锅底相对灶面的高度，单位为 mm。将水平偏差调到 15 mm 以内，倾角保持小于 6°，在灶面上方至少 10 mm 对齐再下降。看到松手提示后张开。不要让手碰灶台或桌面。',

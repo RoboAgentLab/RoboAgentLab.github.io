@@ -1,9 +1,13 @@
 import {RAD,sub,length,world,mat,pos} from './math.js'
-import {ink,bright,orange,steel,steelDark,blue,red,gold,disc,box,tau,handle} from './revo-parts.js?v=3'
+import {ink,bright,orange,steel,steelDark,blue,red,gold,disc,box,tau,handle} from './revo-parts.js?v=4'
 
-import {drill,pipette,tiltCheck} from './revo-lab.js?v=3'
-import {pan,seatPan} from './revo-special.js?v=3'
+import {drill,pipette,tiltCheck} from './revo-lab.js?v=4'
+import {pan,seatPan} from './revo-special.js?v=4'
+import {hammer,drive} from './revo-hammer.js?v=4'
+import {cup,hang} from './revo-cup.js?v=4'
 export const objectNames={
+  cup_hang:['Hang the cup','挂杯'],
+  hammer:['Drive in a nail','锤钉'],
   pan_to_stove:['Put the pan on the stove','平底锅上灶'],
   power_drill:['Aim the power drill','电钻悬停对准'],
   insert_pipette:['Insert the pipette','插入移液管'],
@@ -51,6 +55,8 @@ function plug(double){
     free:{kind:'slot',xs,z,tip,x:0,y,zGoal:h+z,r,a,depth:double?.032:.06}}
 }
 export function objectStation(id){
+  if(id==='cup_hang')return cup()
+  if(id==='hammer')return hammer()
   if(id==='pan_to_stove')return pan()
   if(id==='power_drill')return drill()
   if(id==='insert_pipette')return pipette(vessel)
@@ -59,7 +65,7 @@ export function objectStation(id){
   throw Error('Unknown station')
 }
 export function checkObject(s,cfg,d,c,grip){
-  const b=cfg.bodies.length-2, p=cfg.free, k=cfg.kp.length
+  const b=cfg.item, p=cfg.free, k=cfg.kp.length
   const v=length(d.qvel.slice(k,k+3)),w=length(d.qvel.slice(k+3,k+6))
   const local=q=>sub(world(d,b,q),cfg.origin)
   const center=sub(pos(d,b),cfg.origin)
@@ -71,6 +77,8 @@ export function checkObject(s,cfg,d,c,grip){
     s.outcome=s.bump>.1?'collision':'overload'
     return
   }
+  if(p.kind==='cup')return hang(s,cfg,d,c,grip,v,w)
+  if(p.kind==='hammer')return drive(s,cfg,d,c,grip,v,w,local)
   if(p.kind==='pan')return seatPan(s,cfg,d,c,grip,v,w,local)
   if(p.pivot)return tiltCheck(s,cfg,d,c,grip,v,w,local)
   if(p.kind==='pen')return down(s,cfg,d,c,grip,v,w,local)
@@ -120,7 +128,7 @@ function marker(){
     free:{kind:'pen',tip:[0,0,tip],goal:[x,y,tip+h+.006],r,depth:.048}}
 }
 function down(s,cfg,d,c,grip,v,w,local){
-  const b=cfg.bodies.length-2,p=cfg.free
+  const b=cfg.item,p=cfg.free
   const [x,y,z]=sub(local(p.tip),p.goal)
   s.offset=[x*1000,y*1000]
   s.depth=-z*1000
