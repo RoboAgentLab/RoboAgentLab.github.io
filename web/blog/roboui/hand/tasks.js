@@ -173,8 +173,11 @@ export function controlText(settings,details) {
       'RevoBench adaptation with a reconstructed fixture and RoboUI scoring. Grip adjusts all five fingers, from open at 0% to tight at 100%.')
     if(['tray_carry','lift_carton','carry_dutch_oven'].includes(task)){
       message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the shared grip midpoint.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是双手抓握中点。')
-      message.splice(2,0,t('双手同步，手指目标左右镜像，腕部控制共同的抓握中点。双手都要用拇指与其他手指对握。提稳 0.15 秒，再移到目标中心 19 mm 内停稳 0.2 秒，倾角低于 5°。ΔXY 是物体中心减目标中心。保持抓握直到放稳，松手静置 0.4 秒。',
-        'Grip and joint controls mirror both hands. Wrist controls move the shared midpoint. Use the thumb and another digit on each hand. Steady the lift for 0.15 s. Align within 19 mm for 0.2 s with less than 5° tilt. ΔXY is object minus goal. Keep holding until resting on the table, then release for 0.4 s.'))
+      const pairHelp=dock?t('默认选「双手」。选「左手」或「右手」可单独微调手腕和手指，切换本身不会移动机械臂。切回「双手」会保留腕部差值。整手滑杆同时设定两手握力，各指滑杆只改对应的关节。',
+        'Both is selected at the start. Select Left or Right to trim just that wrist and hand. Switching has no motion. Both moves the wrists together while keeping their offsets. Grip sets both hands to one percentage. Finger controls affect only their own joints. '):
+        t('双手同步，手指目标左右镜像，腕部控制共同的抓握中点。','Grip and joint controls mirror both hands. Wrist controls move the shared midpoint. ')
+      message.splice(2,0,pairHelp+t('双手都要用拇指与其他手指对握。提稳 0.15 秒，再移到目标中心 19 mm 内停稳 0.2 秒，倾角低于 5°。ΔXY 是物体中心减目标中心。保持抓握直到放稳，松手静置 0.4 秒。',
+        'Use the thumb and another digit on each hand. Steady the lift for 0.15 s. Align within 19 mm for 0.2 s with less than 5° tilt. ΔXY is object minus goal. Keep holding until resting on the table, then release for 0.4 s.'))
       if(task==='tray_carry')message.push(t('每份食物相对托盘的偏移须小于 12 mm。','Keep both portions within 12 mm of their starting points on the tray.'))
       if(mode==='touch'&&!dock)message.push(t('L 和 R 是左右手承力的手指数。指尖面板显示右手。','L and R count loaded digits on each hand. The fingertip panels show the right hand.'))
     }
@@ -252,8 +255,8 @@ export function controlText(settings,details) {
       'Move and Rotate have separate steps. U/I/O move +Z/+X/−Z and J/K/L move +Y/−X/−Y. With Shift, the top row turns −Rx/−Ry/+Rx and the bottom row +Rz/+Ry/−Rz. The on-screen buttons follow the selected mode. Targets are relative to the initial pose.'))
     message.push(t('整手滑杆控制全部手指。下方四个滑杆独立调整指根、指尖、拇指对掌、拇指弯曲。松开执行。可展开独立关节，横线表示手型来自混合调节。等待就绪再动。仿真按动作推进，用「保持 0.5 s」推进时间。',
       'Grip drives the whole hand. The four sliders below adjust knuckles, fingertips, thumb opposition and thumb curl separately. Release to apply. Expand Individual joints for fine control. A dash marks a custom mix. Wait for Ready between commands. Time advances only on actions. Use Hold 0.5 s to settle.'))
-    if(mode==='touch')message.push(t('物体接触力按手和手指显示。点「闭合至接触」会按选中比例逐次增加整手握力，每次都计入动作。每只手都由拇指和另一指同时接触或达到 100% 时停止。出现接触不能保证夹稳。可点停止闭合取消后续动作。',
-      'The contact table shows each finger’s simulated load on the object in N. Close to contact increases Grip by the chosen step until thumb and another digit on each hand register contact or Grip reaches 100%. Each increment counts. Stop closing cancels pending increments. Contact alone does not prove a stable grasp.'))
+    if(mode==='touch')message.push(t('物体接触力按手和手指显示。点「闭合至接触」会按选中比例逐次增加整手握力，每次都计入动作。选中的每只手都由拇指和另一指同时接触或达到 100% 时停止。出现接触不能保证夹稳。可点停止闭合取消后续动作。',
+      'The contact table shows each finger’s simulated load on the object in N. Close to contact increases Grip by the chosen step until thumb and another digit on each selected hand register contact or Grip reaches 100%. Each increment counts. Stop closing cancels pending increments. Contact alone does not prove a stable grasp.'))
     return message
   }
   if(mode==='touch'&&settings.robot==='revo')message.push(t(

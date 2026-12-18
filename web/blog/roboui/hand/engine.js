@@ -1,6 +1,6 @@
 import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
 import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=14'
-import { FixtureScore, toolPath } from './revo-fixtures.js?v=8'
+import { FixtureScore, toolPath } from './revo-fixtures.js?v=9'
 
 import { mountRevo, mountBounds, rotatedFrame } from './mount.js?v=8'
 const finite = Number.isFinite
@@ -87,6 +87,8 @@ export class Rig {
       }
       d.qpos.set(this.target)
     }
+    this.leftOffset=this.offset.slice()
+    this.leftRotation=this.rotation.slice()
     mj.mj_forward(m,d)
     for(let s=0;s<150;s++) this.step(this.target,this.target,1)
     mj.mj_forward(m,d)
@@ -125,37 +127,60 @@ export class Rig {
     if(this.busy || this.closed || this.score.outcome!=='running') throw Error('closed')
     const {cfg,ranges}=this
     let path=null, steps=450, pause=150, offset=this.offset, rotation=this.rotation, goal=this.target.slice()
-    if(action.type==='angles') {
-      const v=action.deg
+    const hand=action.hand??'both'
+    if(action.hand!==undefined&&(!cfg.pair||!['both','left','right'].includes(hand)||
+       !['angles','grip','move','wrist'].includes(action.type)))throw Error('hand')
+    if(action.leftDeg!==undefined&&(!cfg.pair||hand!=='both'||action.type!=='angles'))throw Error('hand')
+    let {leftOffset,leftRotation}=this
+    const span=this.revo?27:29
+    const writeAngles=(v,shift)=>{
       if(!Array.isArray(v) || v.length!==ranges.length) throw Error('vector')
       cfg.order.forEach((id,i)=>{
         const [lo,hi]=ranges[i]
         if(!finite(v[i]) || v[i]<lo-1e-6 || v[i]>hi+1e-6) throw Error('range')
-        goal[id]=clip(v[i]*RAD,...cfg.ranges[id])
+        goal[id+shift]=clip(v[i]*RAD,...cfg.ranges[id])
       })
+    }
+    if(action.type==='angles') {
+      if(hand!=='left')writeAngles(action.deg,0)
+      if(cfg.pair&&hand!=='right')writeAngles(action.leftDeg===undefined?action.deg:action.leftDeg,span)
     } else if(action.type==='grip' && this.task!=='pose') {
       const p=action.percent
       if(!finite(p)||p<0||p>100) throw Error('range')
       const k=p<=50?0:p<=80?1:2
       const stops=[0,50,80,100]
       const g=mix(cfg.grasps[k],cfg.grasps[k+1],(p-stops[k])/(stops[k+1]-stops[k]))
-      for(let i=0;i<g.length;i++) goal[i+(this.revo?6:12)]=g[i]
+      const first=this.revo?6:12
+      if(hand!=='left')goal.splice(first,g.length,...g)
+      if(cfg.pair&&hand!=='right')goal.splice(first+span,g.length,...g)
     } else if((action.type==='move'||action.type==='wrist') && this.task!=='pose') {
       const mm=action.mm, abs=action.type==='wrist'
       if(!Array.isArray(mm)||mm.length!==3||!mm.every(finite)) throw Error('range')
       if(!abs&&!(length(mm)>0&&length(mm)<=40))throw Error('range')
-      offset=abs?mm.slice():add(this.offset,mm)
+      const from=hand==='left'?this.leftOffset:this.offset
+      const start=hand==='left'?this.leftRotation:this.rotation
+      offset=abs?mm.slice():add(from,mm)
+      rotation=start
       if(abs) {
         if(!Array.isArray(action.deg)||action.deg.length!==3||!action.deg.every(finite))throw Error('range')
         rotation=action.deg.slice()
       }
       if([...offset,...rotation].some((x,i)=>x<this.bounds[i][0]||x>this.bounds[i][1]))throw Error('reach')
-      const dist=Math.max(length(sub(offset,this.offset)),2*length(sub(rotation,this.rotation)))
+      const turn=length(sub(rotation,start))
+      const dist=Math.max(length(sub(offset,from)),2*turn)
+      if(cfg.pair&&hand!=='right'){
+        // Both applies a common delta after a unilateral trim. Keep the
+        // previous separation, including any difference in wrist angles.
+        leftOffset=hand==='left'?offset:add(offset,sub(this.leftOffset,this.offset))
+        leftRotation=hand==='left'?rotation:add(rotation,sub(this.leftRotation,this.rotation))
+        if([...leftOffset,...leftRotation].some((x,i)=>x<this.bounds[i][0]||x>this.bounds[i][1]))throw Error('reach')
+        if(hand==='left'){offset=this.offset;rotation=this.rotation}
+      }
       if(dist<1e-8)throw Error('unchanged')
       steps=dist<=20?225:Math.max(350,Math.ceil(dist/40*70)*5)
-      pause=!this.revo&&abs&&length(sub(rotation,this.rotation))>.1?350:dist<=20?125:150
+      pause=!this.revo&&abs&&turn>.1?350:dist<=20?125:150
       if(cfg.fixture==='rotate_knob'||cfg.pivot||cfg.free?.pivot){
-        const plan=toolPath(this,offset,rotation)
+        const plan=toolPath(this,offset,rotation,leftOffset,leftRotation,hand)
         path=plan.path
         steps=Math.max(steps,plan.ticks)
         // Shorter smooth downstroke only for an explicitly commanded vertical hit.
@@ -170,10 +195,8 @@ export class Rig {
     } else if(action.type==='wait') {
       steps=500; pause=0
     } else throw Error('action')
-    if(cfg.pair&&(action.type==='grip'||action.type==='angles')){
-      if(this.revo)goal.splice(33,21,...goal.slice(6,27))
-      else goal.splice(41,22,...goal.slice(12,34))
-    }
+    this.leftOffset=leftOffset
+    this.leftRotation=leftRotation
     this.busy=true
     this.action=action
     this.path=path
@@ -224,6 +247,14 @@ export class Rig {
       ms:this.ms,steps:this.steps,busy:this.busy,offset:this.offset,rotation:this.rotation,
       wrist_mm:sub(Array.from(pos(d,cfg.palm)),cfg.mount).map(v=>rounded(v*1000)),
       score:{...score,achieved:score.achieved}
+    }
+    if(cfg.pair){
+      const span=this.revo?27:29
+      const mount=add(cfg.pair.mount,[0,0,cfg.rise])
+      state.left={offset:this.leftOffset,rotation:this.leftRotation,
+        wrist_mm:sub(Array.from(pos(d,cfg.pair.palm)),mount).map(v=>rounded(v*1000)),
+        target:cfg.order.map((id,i)=>clip(rounded(this.target[id+span]/RAD),...this.ranges[i])),
+        measured:cfg.order.map(id=>rounded(d.qpos[id+span]/RAD))}
     }
     // Publish goal progress, keeping contact history and the hidden judge out of vision frames.
     if(cfg.fixture) {

@@ -33,7 +33,7 @@ async function launch(){
     await import('./benchmarks/exam/app.js')
   }
   else if(bench)await import('./benchmarks/app.js?v=10')
-  else await import('./app.js?v=19')
+  else await import('./app.js?v=20')
 }
 
 // A failed module import is cached for this document. Reload the selected

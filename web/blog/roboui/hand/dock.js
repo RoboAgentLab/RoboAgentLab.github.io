@@ -1,6 +1,6 @@
 import { clip } from './math.js'
 import { wristModes } from './wrist-modes.js?v=9'
-import { stepMM,stepDeg,stepGrip,moveWrist,mixCommand,readMix,contact } from './dock-motion.js'
+import { stepMM,stepDeg,stepGrip,moveWrist,mixCommand,readMix,contact,pinch } from './dock-motion.js'
 import { DockViews } from './dock-views.js'
 
 const $=key=>document.getElementById(key)
@@ -60,7 +60,22 @@ export class Dock{
     $('wristInputs').replaceChildren()
     this.panel=add($('wristInputs'),'div','dockPanel')
     const row=add(this.panel,'div','dockBar')
-    add(row,'strong','',this.pair?t('双手联动','Linked hands'):t('右手','Right hand'))
+    this.hand='both'
+    if(this.pair){
+      const select=add(row,'div','dockSegment dockSelect')
+      select.setAttribute('role','group')
+      select.setAttribute('aria-label',t('控制哪只手','Controlled hand'))
+      for(const [side,label] of [['left',t('左手','Left')],['both',t('双手','Both')],['right',t('右手','Right')]]){
+        const button=key(select,'hand-'+side,label,()=>{
+          if(this.locked())return
+          this.cancel()
+          this.hand=side
+          each(select,b=>active(b,b===button))
+          this.sync(this.read(),true)
+        })
+        active(button,side===this.hand)
+      }
+    }else add(row,'strong','',t('右手','Right hand'))
     this.enable=key(row,'enable','',()=>this.unlock(!this.armed))
     this.enable.setAttribute('role','switch')
     this.body=add(this.panel,'fieldset','dockBody')
@@ -114,7 +129,7 @@ export class Dock{
         const i=index++
         const [lo,hi]=details.ranges[i]
         const s=this.slider(extra,'joint-'+i,joints[k]+' '+j,lo,hi,v=>{
-          const deg=this.read().target.slice()
+          const deg=this.current().target.slice()
           deg[i]=v
           this.act({type:'angles',deg,via:'dock',joint:i})
         },true)
@@ -193,35 +208,65 @@ export class Dock{
     each(this.stride,(b,i)=>active(b,a[i]===this.steps[index]))
     if(this.read())this.position(this.read())
   }
+  current(){
+    const s=this.read()
+    return this.hand==='left'?s.left:s
+  }
+  pinched(touch){
+    if(this.hand==='both')return contact(touch)
+    return pinch(this.hand==='left'?touch?.leftLoad:touch?.digitLoad)
+  }
+  dispatch(action){
+    if(this.hand!=='both'&&action.type!=='wait')action.hand=this.hand
+    if(this.pair&&this.hand==='both'&&action.type==='angles'){
+      // A linked joint or synergy edit must preserve the other adjustments
+      // of each hand, even after a single-hand command.
+      const left=this.read().left
+      if(action.joint!==undefined){
+        action.leftDeg=left.target.slice()
+        action.leftDeg[action.joint]=action.deg[action.joint]
+      }else action.leftDeg=mixCommand(left,this.details,action.group,action.percent).deg
+    }
+    this.send(action)
+  }
   jog(i){
-    try{this.act(moveWrist(this.read(),this.rotate,i,this.steps[Number(this.rotate)],this.details.bounds))}
+    try{this.act(moveWrist(this.current(),this.rotate,i,this.steps[Number(this.rotate)],this.details.bounds))}
     catch(err){if(err.message!=='reach')throw err;this.toast(this.t('已到边界，请减小步长。','At the limit. Use a smaller step.'))}
   }
   adjust(group,p){
     const percent=clip(Math.round(p),0,100)
-    this.act(group<0?{type:'grip',percent,via:'dock'}:mixCommand(this.read(),this.details,group,percent))
+    this.act(group<0?{type:'grip',percent,via:'dock'}:mixCommand(this.current(),this.details,group,percent))
   }
   act(action){
     if(!this.armed||this.locked())return
     this.cancel()
-    this.send(action)
+    this.dispatch(action)
   }
   closeStep(first=false){
     const s=this.read()
-    if(!this.armed||document.hidden||!s.touch||this.locked()||contact(s.touch)){
+    if(!this.armed||document.hidden||!s.touch||this.locked()||this.pinched(s.touch)){
       this.cancel()
       return
     }
-    if(first)this.percent=Math.max(...readMix(s,this.details).map(x=>x.percent))
+    if(first){
+      const hands=this.pair&&this.hand==='both'?[s,s.left]:[this.current()]
+      this.percent=Math.max(...hands.flatMap(h=>readMix(h,this.details).map(x=>x.percent)))
+    }
     if(this.percent>=100){this.cancel();return}
     this.run=true
     this.percent=Math.min(100,this.percent+this.gripStep)
     this.cancelClose.hidden=false
-    this.send({type:'grip',percent:this.percent,via:'dock',control:'close-to-contact'})
+    this.dispatch({type:'grip',percent:this.percent,via:'dock',control:'close-to-contact'})
   }
   position(frame){
-    const a=this.rotate?frame.rotation:frame.offset
-    each(this.xyz,(el,i)=>el.textContent=(this.rotate?'R':'')+'XYZ'[i]+' '+Number(a[i].toFixed(1))+(this.rotate?'°':' mm'))
+    const field=this.rotate?'rotation':'offset'
+    const a=(this.hand==='left'?frame.left:frame)[field]
+    const left=this.hand==='both'&&frame.left?.[field]
+    each(this.xyz,(el,i)=>{
+      const value=Number(a[i].toFixed(1))
+      const text=left&&Math.abs(left[i]-a[i])>.01?'L'+Number(left[i].toFixed(1))+' R'+value:value
+      el.textContent=(this.rotate?'R':'')+'XYZ'[i]+' '+text+(this.rotate?'°':' mm')
+    })
   }
   sync(frame,final){
     this.position(frame)
@@ -232,14 +277,18 @@ export class Dock{
         o.textContent=force.toFixed(2)
         o.classList.toggle('loaded',force>=.05)
       }))
-      this.status.textContent=contact(frame.touch)?this.t('拇指与手指接触物体','Thumb + finger'):''
+      this.status.textContent=this.pinched(frame.touch)?this.t('拇指与手指接触物体','Thumb + finger'):''
     }
     if(!final)return
-    const mix=readMix(frame,this.details)
+    const view=this.hand==='left'?frame.left:frame
+    const second=this.hand==='both'&&frame.left
+    const mix=readMix(view,this.details)
     const p=mix.reduce((a,u)=>a+u.percent,0)/4
-    this.sliders[0](p,mix.some(u=>u.manual||u.percent!==p))
-    mix.forEach(({percent,manual},i)=>this.sliders[i+1](percent,manual))
-    this.fine.forEach((set,i)=>set(frame.target[i]))
+    const split=i=>second&&Math.abs(second.target[i]-view.target[i])>.001
+    this.sliders[0](p,mix.some(u=>u.manual||u.percent!==p)||view.target.some((_,i)=>split(i)))
+    mix.forEach(({percent,manual},i)=>this.sliders[i+1](percent,manual||
+      this.details.dock.group.some((g,j)=>i===g&&split(j))))
+    this.fine.forEach((set,i)=>set(view.target[i],split(i)))
     if(this.run){
       this.timer=setTimeout(()=>{if(this.run)this.closeStep()},130)
     }

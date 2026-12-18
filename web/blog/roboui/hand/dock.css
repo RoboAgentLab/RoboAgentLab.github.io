@@ -57,6 +57,8 @@ body.graspdock #top #view #stage{border-radius:11px;min-height:265px;flex:1}
 .graspdock #motion .dockPad span{font-size:12px}
 .graspdock .dockPad kbd{font-size:10px;opacity:.8}
 .graspdock .dockAxes output{font:600 12px/1.4 ui-monospace,monospace;text-align:center;background:#0c141e;border-radius:6px;padding:4px 0;color:#9ec5ff}
+.graspdock .dockAxes output{overflow-wrap:anywhere}
+.graspdock #motion .dockSelect button{min-width:44px}
 .graspdock .dockAxes output:nth-child(2){color:var(--mint)}
 .graspdock .dockAxes output:last-child{color:#ffbc89}
 .graspdock .dockMix{display:grid;align-items:center;grid-template-columns:74px 27px minmax(26px,1fr) 27px 34px;gap:5px}

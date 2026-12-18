@@ -78,10 +78,12 @@ export function fixture(cfg,id) {
 
 // A dial uses a fixed tool centre. Turning the tool moves the palm in an
 // arc. Its orientation is an input, never read back from the dial joint.
-export function toolPath(rig,offset,rotation) {
+export function toolPath(rig,offset,rotation,leftOffset=offset,leftRotation=rotation,hand='both') {
   const {cfg,bounds,revo}=rig
   const count=Math.max(1,Math.ceil(length(sub(rotation,rig.rotation))),
-    Math.ceil(length(sub(offset,rig.offset))/4))
+    Math.ceil(length(sub(offset,rig.offset))/4),
+    cfg.pair?Math.ceil(length(sub(leftRotation,rig.leftRotation))):0,
+    cfg.pair?Math.ceil(length(sub(leftOffset,rig.leftOffset))/4):0)
   const path=[rig.target]
   let peak=0
   for(let i=1;i<=count;i++){
@@ -97,19 +99,22 @@ export function toolPath(rig,offset,rotation) {
     const wrist=sub(palm,cfg.mount).map(x=>1000*x)
     if(wrist.some((x,k)=>x<bounds[k][0]-1e-6||x>bounds[k][1]+1e-6))throw Error('reach')
     const prev=path.at(-1), goal=prev.slice()
-    if(revo)goal.splice(0,6,...add(scale(wrist,.001),[0,0,cfg.rise]),...scale(angles,RAD).reverse())
-    else goal.splice(5,7,...rig.ik(palm,angles,prev.slice(5,12)))
-    for(let k=revo?3:5;k<(revo?6:12);k++)peak=Math.max(peak,Math.abs(goal[k]-prev[k]))
-    if(cfg.pair){
-      // One commanded midpoint and orientation, two independently solved wrists.
-      const [ey,ez,ex]=rotatedFrame(angles)
-      const left=add(add(cfg.origin,scale(mm,.001)),add(scale(ex,x),add(scale(ey,-y),scale(ez,z))))
+    if(hand!=='left'){
+      if(revo)goal.splice(0,6,...add(scale(wrist,.001),[0,0,cfg.rise]),...scale(angles,RAD).reverse())
+      else goal.splice(5,7,...rig.ik(palm,angles,prev.slice(5,12)))
+      for(let k=revo?3:5;k<(revo?6:12);k++)peak=Math.max(peak,Math.abs(goal[k]-prev[k]))
+    }
+    if(cfg.pair&&hand!=='right'){
+      const turns=mix(rig.leftRotation,leftRotation,i/count)
+      const travel=mix(rig.leftOffset,leftOffset,i/count)
+      const [ey,ez,ex]=rotatedFrame(turns)
+      const left=add(add(cfg.origin,scale(travel,.001)),add(scale(ex,x),add(scale(ey,-y),scale(ez,z))))
       const delta=sub(left,cfg.pair.mount)
       if(Math.abs(delta[1]*1000)>bounds[1][1]+1e-6||[0,2].some(k=>
         1000*(delta[k]-(k===2?cfg.rise:0))<bounds[k][0]-1e-6||
         1000*(delta[k]-(k===2?cfg.rise:0))>bounds[k][1]+1e-6))throw Error('reach')
-      if(revo)goal.splice(27,6,...delta,...scale(angles,RAD).reverse())
-      else goal.splice(34,7,...rig.ik(left,angles,prev.slice(34,41),true))
+      if(revo)goal.splice(27,6,...delta,...scale(turns,RAD).reverse())
+      else goal.splice(34,7,...rig.ik(left,turns,prev.slice(34,41),true))
       for(let k=revo?30:34;k<(revo?33:41);k++)peak=Math.max(peak,Math.abs(goal[k]-prev[k]))
     }
     path.push(goal)

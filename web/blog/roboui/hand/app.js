@@ -1,4 +1,4 @@
-import { Dock,dockOption } from './dock.js'
+import { Dock,dockOption } from './dock.js?v=2'
 import { Wrist } from './wrist.js?v=8'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
@@ -7,7 +7,7 @@ import { Editor } from './editor.js?v=9'
 import { GENTLE_LIMIT_N } from './contacts.js?v=14'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=19'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=20'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -259,6 +259,8 @@ function record(action) {
   const {steps,ms,score,target,measured,offset,distance,touch}=state
   const entry={steps,ms,action,score,offset_mm:offset,rotation_deg:state.rotation,wrist_measured_mm:state.wrist_mm,
     wrist_ui:settings.wrist,targets_deg:target,measured_deg:measured,span_mm:distance}
+  if(state.left)entry.left={offset_mm:state.left.offset,rotation_deg:state.left.rotation,
+    wrist_measured_mm:state.left.wrist_mm,targets_deg:state.left.target,measured_deg:state.left.measured}
   if(touch?.digitLoad)entry.digit_load_N=touch.digitLoad
   if(touch?.leftLoad)entry.left_digit_load_N=touch.leftLoad
   if(touch) Object.assign(entry,{force_N:touch.force,non_tip_N:touch.nonTip,peak_N:touch.peak,wrench:touch.axes})
@@ -551,7 +553,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js?v=14',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=15',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return

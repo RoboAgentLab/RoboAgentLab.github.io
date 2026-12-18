@@ -5099,7 +5099,7 @@ steps. Cockpit controls apply only to the current tab.
 RevoBench interface reference
 GraspDock · https://github.com/jinjjm/graspdock/tree/f264629315c8eb7d4c5140773959ef3445143990
 The independent browser implementation uses Sharpa W01 and Revo 3 grasp
-calibrations, linked wrist targets for two-hand tasks and stepped MuJoCo
+calibrations, independent or linked targets for both arms and stepped MuJoCo
 commands. The original project uses a different robot and hand.
 
 RoboPianist · Shadow Hand
