@@ -6,9 +6,10 @@ async function launch(){
   for(const [key,{name}] of Object.entries(suites))picker.add(new Option(name,key))
   const adapted='revobench'
   picker.add(new Option('RevoBench · adapted',adapted))
+  picker.add(new Option('DexHand · EFE','dexhand'))
   const current=query.get('suite')
   const bench=Object.hasOwn(suites,current)
-  picker.value=bench||current===adapted?current:'lab'
+  picker.value=bench||current===adapted||current==='dexhand'?current:'lab'
   picker.onchange=()=>{
     const keep=new URLSearchParams(location.search)
     const dest=new URLSearchParams()
@@ -21,7 +22,14 @@ async function launch(){
     }
     location.search=dest
   }
-  if(bench)await import('./benchmarks/app.js?v=9')
+  if(current==='dexhand'){
+    const css=document.createElement('link')
+    css.rel='stylesheet'
+    css.href='benchmarks/exam/style.css'
+    document.head.append(css)
+    await import('./benchmarks/exam/app.js')
+  }
+  else if(bench)await import('./benchmarks/app.js?v=9')
   else await import('./app.js?v=10')
 }
 

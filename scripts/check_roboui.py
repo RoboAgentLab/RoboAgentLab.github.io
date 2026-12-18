@@ -1,5 +1,7 @@
 """Check a built Pages artifact without needing a model, GPU or server."""
 import csv
+import gzip
+import hashlib
 import json
 import re
 from html.parser import HTMLParser
@@ -42,13 +44,50 @@ class Page(HTMLParser):
             self.select = None
 
 
+def check_exam(root, pairings):
+    index = json.loads((root / "benchmarks/exam/catalog.json").read_text())
+    media = root / "media/benchmarks/exam"
+    tasks = {entry["task"] for entry in index["entries"].values()}
+    assert len(tasks) == 30 and sum(entry["fixed"] for entry in index["entries"].values()) == 12
+    assert set(index["entries"]) == {t + "-" + h for t, h in product(tasks, ("sharpa", "wuji"))}
+    cases = [r for r in pairings if r["suite"] == "dexhand"]
+    assert len(cases) == 240
+    assert {(r["task"], r["robot"], r["feedback"], r["wrist"]) for r in cases} == set(
+        product(tasks, ("sharpa", "wuji"), FEEDBACK, ("keys", "sliders")))
+    for row in cases:
+        assert row["protocol"] == "efe-i00-web" and not row["seed"]
+        for col, lang in (("url", "en"), ("url_zh", "zh")):
+            assert parse_qs(urlsplit(row[col]).query) == dict(suite=["dexhand"], robot=[row["robot"]],
+                task=[row["task"]], mode=[row["feedback"]], wrist=[row["wrist"]], lang=[lang])
+    expected = {index["kernel"], index["binding"]}
+    for key, entry in index["entries"].items():
+        assert key == entry["id"]
+        expected.update([entry["reset"], *entry["model"], *entry["render"]])
+    assert expected == set(index["assets"]) == {f.name for f in media.glob("*.gz")}
+    for key, (digest, size, packed) in index["assets"].items():
+        data = (media / key).read_bytes()
+        assert len(data) == packed, key
+        raw = gzip.decompress(data)
+        assert len(raw) == size and hashlib.sha256(raw).hexdigest() == digest, key
+    for folder, hashes in (("art", index["art"]), ("py", json.loads((media / "py/hashes.json").read_text()))):
+        for name, digest in hashes.items():
+            assert hashlib.sha256((media / folder / name).read_bytes()).hexdigest() == digest, name
+    assert index["source"] in (media / "credits.txt").read_text()
+    assert (media / "py/python_stdlib.zip").is_file()
+
+
 def check_hands(hand):
     assert {"task", "robot", "mode", "preview", "copy", "finish", "stage", "curve", "maps"} <= hand.ids
     assert hand.pickers == {"robot": set(HANDS), "task": set(EXERCISES) | {"probes"}, "mode": set(FEEDBACK)}
-    for file in [*hand.path.parent.glob("*.js"), *(hand.path.parent / "benchmarks").glob("*.js")]:
+    for file in [*hand.path.parent.glob("*.js"), *(hand.path.parent / "benchmarks").rglob("*.js")]:
+        if file.name == "mj.js" and file.parent.name == "exam":
+            continue
         script = file.read_text(encoding="utf-8")
         for path in re.findall(r"(?:from |new URL\()['\"]([.][^'\"]+)['\"]", script):
             target = file.parent / urlsplit(path).path
+            if path.endswith(("/exam/py/", "/exam/art/")):
+                assert target.is_dir(), path
+                continue
             if path.endswith("/"):
                 target /= "index.html"
             assert target.is_file(), path
@@ -85,7 +124,10 @@ def check_hands(hand):
                for r in adapted)
     assert {(r["task"], r["robot"], r["feedback"], r["wrist"]) for r in adapted} == set(
         product(("rotate_knob", "lift_kettle_lid"), HANDS, FEEDBACK, WRIST))
+    check_exam(hand.path.parent, pairings)
     for suite, task in tasks:
+        if suite == "dexhand":
+            continue
         for mode in FEEDBACK:
             wrists = {r["wrist"] for r in pairings if (r["suite"], r["task"], r["feedback"]) == (suite, task, mode)}
             assert {"jog", "keys", "drag", "pose", "sliders", "path"} <= wrists

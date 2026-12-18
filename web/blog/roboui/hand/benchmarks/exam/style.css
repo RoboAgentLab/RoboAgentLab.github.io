@@ -1,0 +1,135 @@
+body.exam {
+  --rack:#161f29; --switch:#253242; --act:#64ead1; --muted:#a0b0c3;
+  background:#0c1219; color:#e9eff3; min-height:100svh;
+}
+.exam #toolbar{background:#111c25}
+.exam #toolbar .primary{padding-block:8px;min-height:50px;gap:14px}
+.exam #toolbar .context{background:#1c2b36;padding-block:6px;min-height:34px}
+.exam #toolbar select{background:#1f303e;height:32px}
+.exam .pickers{gap:9px}
+.exam #task{max-width:clamp(122px,13vw,225px)}
+.exam #toolbar #goal{overflow:hidden;text-overflow:ellipsis;display:block;white-space:nowrap;min-width:0}
+.exam #toolbar .context a{flex:none}
+.exam #load b{color:#f5fbff}
+.exam #load{color:#bacddd;text-align:center;padding-inline:16px}
+.exam #load .spinner{border-color:#405c72;border-top-color:var(--act)}
+.exam #loadInfo{max-width:90vw;overflow-wrap:anywhere}
+.exam #main{padding:10px 14px 5px;max-width:2000px}
+.exam #ex-board{display:grid;grid-template-columns:minmax(0,1fr) clamp(318px,26.5vw,416px);gap:12px;height:calc(100dvh - 134px);min-height:531px}
+.exam #ex-viewport{min-width:0;min-height:0;display:flex;flex-direction:column;gap:7px;position:relative}
+.exam #ex-cameras{flex:1;position:relative;min-height:0;border-radius:11px;overflow:hidden;background:#0c1219}
+.exam #ex-cameras canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.exam #ex-cameras canvas:active{cursor:grabbing}
+.exam #main button,.exam #main select,.exam #main input[type=number],.exam #retry{
+  background:var(--switch);color:#eff5fa;line-height:1.1;font-size:12px;font-weight:550;
+  padding:4px 5px;min-height:0;gap:5px;border:1px solid #ffffff10;border-radius:6px
+}
+.exam #main button:hover:enabled,.exam #main select:hover{background:#34465b;border-color:#6f849d}
+.exam #main button.sel,.exam #main button.sel:enabled:hover,.exam #main #apply:enabled{
+  background:#193f40;color:#8bfde3;border-color:#52d4bd
+}
+.exam #main button:focus-visible,.exam #main select:focus-visible{outline:2px solid var(--act);outline-offset:1px}
+.exam #main #ex-cameras .ex-cam{position:absolute;letter-spacing:.01em;background:#101b29ed;box-shadow:0 1px 6px #0001;padding:7px 11px;z-index:1}
+.exam #ex-pad,.exam #ex-feedback section,.exam #ex-bottom{
+  border:1px solid #ffffff17;background:var(--rack);border-radius:12px;padding:10px 12px;min-width:0
+}
+.exam #ex-pad{display:flex;flex-direction:column;gap:clamp(3px,.5vh,6px);min-height:0;overflow:auto;scrollbar-color:#526573 #1e2b38}
+.exam .ex-tabs,.exam .ex-set,.exam .ex-bottom,.exam #ex-feedback{display:grid;gap:5px;min-width:0}
+.exam .ex-tabs,.exam .columns-2,.exam .ex-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}
+.exam .ex-tabs{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);margin-bottom:1px}
+.exam #ex-pad select{min-height:28px;color:var(--act)}
+.exam .columns-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.exam .columns-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.exam #main .columns-5 button{font-size:11px;gap:3px;padding-inline:1px}
+.exam #ex-pad h3,.exam #ex-feedback section>div:first-child{
+  line-height:1.25;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin:clamp(1px,.54vh,7px) 0 clamp(3px,.5vh,7px)
+}
+.exam #ex-pad h3 small,.exam #ex-pad h3 small b,.exam #ex-feedback span{font-weight:500;font-size:11px;color:var(--muted)}
+.exam #main #ex-pad h3 button{background:transparent;padding:0 3px;font-size:11px;border:0;color:var(--muted)}
+.exam #ex-pad section{display:flex;flex-direction:column;justify-content:end}
+.exam #ex-pad section:has(.ex-set){flex:1 0 auto}
+.exam #ex-pad section .ex-set,.exam #ex-pad>.ex-set,.exam .ex-bottom{flex:1;min-height:clamp(23px,3.45vh,35px);max-height:46px}
+.exam #ex-pad .ex-lock{color:#a5e3d9;padding:9px 2px;font-size:12px;border-bottom:1px solid #ffffff18}
+.exam #main kbd{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;background:#101921;color:#d3e2f6;padding:2px 4px;font:600 10px ui-monospace,monospace;border-radius:3px}
+.exam #main .sel kbd{color:var(--act)}
+.exam .ex-bottom{margin-top:auto}
+.exam #ex-feedback{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px}
+.exam #ex-feedback section{padding:8px 12px 9px}
+.exam #ex-feedback section.current{border-color:#4dbaa7;background:#153437}
+.exam #ex-feedback section.current b{color:var(--act)}
+.exam #ex-feedback section>div:first-child{margin:0 0 6px}
+.exam .ex-force{display:flex;gap:8px;color:var(--muted);font-size:11px}
+.exam .ex-force>div{display:grid;flex:1;gap:1px;font-variant-numeric:tabular-nums}
+.exam .ex-force .hit{color:#ffdf97}
+.exam .ex-force output{color:#e0ebf7;font:11px/1.3 ui-monospace,monospace}
+.exam .ex-force i{margin-top:2px;height:3px;display:block;background:linear-gradient(to right,#ffcd77 var(--pct),#ffffff25 var(--pct));border-radius:5px}
+.exam #ex-bottom{padding:5px 9px;display:flex;align-items:center;gap:7px}
+.exam #ex-bottom output{flex:1;text-align:right;font:12px ui-monospace,monospace;color:var(--act);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exam #ex-data{font-size:11px;color:var(--muted)}
+.exam #verdict{position:absolute;z-index:3;bottom:139px;left:50%;transform:translateX(-50%);width:max-content;
+  max-width:94%;font-size:14px;font-weight:630;background:#3f3025f5;color:#ffdbb8;padding:12px 22px;box-shadow:0 4px 14px #0003;border-radius:12px}
+.exam #verdict.passed{background:#06392ff0;color:var(--act)}
+.exam #joint-groups{display:grid;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.exam #main #joint-groups button{padding:7px 2px}
+.exam #targets{flex:6;display:flex;flex-direction:column;justify-content:space-evenly;gap:4px;min-height:0}
+.exam #targets div{display:grid;grid-template-columns:1fr 84px;gap:4px;align-items:center;font-size:11px}
+.exam #targets .changed{color:var(--act)}
+.exam #targets input[type=range]{height:17px;width:100%;grid-column:1/-1;accent-color:var(--act)}
+.exam #targets input[type=number]{text-align:right;font-family:ui-monospace,monospace}
+.exam footer{padding:5px 4px 0;font-size:11px;color:#9fb0c2}
+.exam dialog button,.exam dialog textarea{color:#0e2538}
+.exam #toast{background:#0a202af2;color:var(--act)}
+@media (max-width:1480px){
+ .exam .pickers label>span{display:none}
+ .exam #toolbar .primary{gap:10px;padding-inline:13px}
+}
+@media (max-width:1160px){
+ .exam #mode{max-width:102px}
+ .exam #toolbar #copy,.exam #toolbar #finish,.exam #toolbar #export{padding-inline:8px}
+ .exam .pickers{gap:5px}
+ .exam #toolbar #back{font-size:16px}
+}
+@media (max-height:850px){
+ .exam #ex-pad{gap:3px;padding:7px 10px}
+ .exam #ex-pad h3{margin:2px 0 3px}
+ .exam #ex-pad section .ex-set,.exam #ex-pad>.ex-set,.exam .ex-bottom{min-height:22px}
+ .exam #ex-pad section:has(.ex-set){flex:1 0 auto}
+ .exam #main #ex-pad button{padding-block:2px}
+ .exam #main #ex-pad h3 button{padding-block:0}
+ .exam #ex-pad .ex-lock{padding-block:4px}
+ .exam #main{padding-top:8px}
+}
+@media (max-height:720px){
+ .exam #ex-pad h3{margin:0 0 2px}
+ .exam #ex-pad{gap:2px}
+ .exam #main #ex-pad button{font-size:11px}
+ .exam #main #ex-pad button kbd{height:14px;font-size:10px}
+ .exam #ex-board{height:calc(100dvh - 119px);min-height:492px}
+}
+@media (max-width:1010px){
+ .exam #toolbar .primary{flex-wrap:wrap;gap:7px}
+ .exam #ex-board{height:calc(100dvh - 174px);gap:7px;grid-template-columns:minmax(0,1fr) 303px}
+ .exam #main{padding-inline:8px}
+ .exam #ex-feedback{grid-auto-flow:row}
+ .exam #ex-feedback section{padding:6px 9px}
+ .exam #ex-data{display:none}
+}
+@media (max-width:760px){
+ .exam #toolbar .primary{padding:9px}
+ .exam #toolbar .context{padding-inline:10px}
+ .exam #toolbar #goal{order:5;flex-basis:100%;font-size:12px;white-space:normal;line-height:1.35;min-height:30px;height:auto;padding:4px 0}
+ .exam #ex-board{display:flex;flex-direction:column;height:auto;min-height:0}
+ .exam #ex-cameras{min-height:clamp(250px,68vw,435px)}
+ .exam #ex-feedback{grid-auto-flow:row}
+ .exam #ex-pad{overflow:visible;gap:5px;padding:10px}
+ .exam #main #ex-pad button{min-height:34px;font-size:13px}
+ .exam #ex-pad h3{margin:4px 0}
+ .exam #main #ex-pad h3 button{min-height:20px}
+ .exam #ex-pad section .ex-set,.exam #ex-pad>.ex-set,.exam .ex-bottom{min-height:34px;flex:auto}
+ .exam #ex-board .ex-tabs select{min-height:36px}
+ .exam #main #ex-cameras .ex-cam{font-size:10px;padding:5px 8px}
+ .exam #ex-data{display:none}
+ .exam #task,.exam #mode{width:100%;max-width:none}
+ .exam #verdict{bottom:auto;top:190px;font-size:12px;padding:10px 12px}
+}

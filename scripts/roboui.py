@@ -111,6 +111,17 @@ def build_hands(source, target):
                         writer.writerow(("revobench", task, task, "roboui-adaptation-v1", "", mode, wrist,
                                          link + "&lang=en", link + "&lang=zh", robot))
 
+        exam = json.loads((target / "benchmarks/exam/catalog.json").read_text())
+        for entry in exam["entries"].values():
+            task, robot = entry["task"], entry["hand"]
+            native = "dexhand-" + task.replace("_", "-") + "-i00-privileged"
+            for mode in FEEDBACK:
+                for wrist in ("keys", "sliders"):
+                    query = {"suite": "dexhand", "robot": robot, "task": task, "mode": mode, "wrist": wrist}
+                    link = HAND_URL + "?" + urlencode(query)
+                    writer.writerow(("dexhand", task, native, "efe-i00-web", "", mode, wrist,
+                                     link + "&lang=en", link + "&lang=zh", robot))
+
 
 def selection(items, default):
     groups = {}
