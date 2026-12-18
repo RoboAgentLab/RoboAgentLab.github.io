@@ -17471,5 +17471,101 @@
         "url": "https://huggingface.co/datasets/Zigeng/LIBERO-Atomic"
       }
     ]
+  },
+  {
+    "id": "chen2026physhow",
+    "short_name": "PhysHow",
+    "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+    "authors": [
+      "Jieneng Chen",
+      "Ruihong Shen",
+      "Chengxin Qian",
+      "Evans Han",
+      "Haowen Zhou",
+      "Sean Wu",
+      "Joshua B. Tenenbaum",
+      "Zhanpeng He",
+      "James Zou",
+      "Jiajun Wu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.17324",
+    "arxiv_id": "2612.17324",
+    "source_type": "Paper",
+    "project_url": "https://physhow.github.io/",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "scope_note": "A coding agent converts written procedures into executable simulation scenes, interactions, and goals, then repairs them using stability checks and idle-negative versus expert-positive tests. The public PhysHow-Studio release contains 200 environments; the paper reports 500.",
+    "code_url": "https://github.com/PhysHow/PhysHow",
+    "companion_links": [
+      {
+        "label": "PhysHow-Studio dataset",
+        "url": "https://huggingface.co/datasets/PhysHow/PhysHow-Studio"
+      }
+    ]
+  },
+  {
+    "id": "chen2026arcagi3d",
+    "short_name": "ARC-AGI-3D",
+    "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+    "authors": [
+      "Haoyuan Chen",
+      "Shuo Liang",
+      "Hexin Wang",
+      "Yixing Ma",
+      "Zhongjie Lao",
+      "Hongzhan Lin",
+      "Enqiao Lu",
+      "Guangyang Wu",
+      "Zeyu Liang",
+      "Meng Luo",
+      "Jinchang Zhang",
+      "Yanlin Li",
+      "Jixian Liu",
+      "Run Liu",
+      "Bolong Feng",
+      "Yi Zhang",
+      "Chongbin Yu",
+      "Wangbo Zhao",
+      "Lei Wang",
+      "Jun Cheng",
+      "Pengfei Zhou"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.28817",
+    "arxiv_id": "2612.28817",
+    "source_type": "Paper",
+    "project_url": "https://www.cardinal-agi.com/benchmark/arc-agi-3d",
+    "categories": [
+      "Infrastructure / Evaluation"
+    ],
+    "scope_note": "Evaluation benchmark: 48 tasks pair standard and abstract instructions under matched initial states and simulator success predicates. The High-Level track measures agents via navigation and semantic interaction; the Native track reports privileged-state reference replay, not autonomous visuomotor results."
+  },
+  {
+    "id": "nie2026aoe",
+    "short_name": "AOE",
+    "title": "Act, Observe, Evolve: Dynamics-Grounded Real2Sim2Real for Adaptive Deformable Manipulation",
+    "authors": [
+      "Jingchen Nie",
+      "Ningyue Wang",
+      "Rongjin Zheng",
+      "Guangqi Jiang",
+      "Yuxuan Xu",
+      "Kunqi Xu",
+      "Mengdi Xu",
+      "Mingyu Ding",
+      "Xueyan Zou"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.28265",
+    "arxiv_id": "2612.28265",
+    "source_type": "Paper",
+    "project_url": "https://tsingqingyun.github.io/AOE-Act-Observe-Evolve/",
+    "categories": [
+      "Self-Evolver / Programs and Skills",
+      "Infrastructure / Environment Generation"
+    ],
+    "scope_note": "Between episodes, an agent branches from matched simulated states to test alternatives, then revises skills and GaP transitions. Real interaction replay guides deformable asset refinement. The policy graph is frozen during deployment; 36/52 to 44/52 is the combined model and policy update."
   }
 ]
