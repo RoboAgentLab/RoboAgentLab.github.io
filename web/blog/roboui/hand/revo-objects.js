@@ -1,7 +1,12 @@
 import {RAD,sub,length,world,mat,pos} from './math.js'
-import {ink,bright,orange,steel,steelDark,blue,red,gold,disc,box,tau,handle} from './revo-parts.js'
+import {ink,bright,orange,steel,steelDark,blue,red,gold,disc,box,tau,handle} from './revo-parts.js?v=3'
 
+import {drill,pipette,tiltCheck} from './revo-lab.js?v=3'
+import {pan,seatPan} from './revo-special.js?v=3'
 export const objectNames={
+  pan_to_stove:['Put the pan on the stove','平底锅上灶'],
+  power_drill:['Aim the power drill','电钻悬停对准'],
+  insert_pipette:['Insert the pipette','插入移液管'],
   insert_pen:['Put the pen in its holder','笔插入笔筒'],
   insert_peg:['Insert the peg','插入圆销'],
   plug_charger:['Plug in the charger','插入充电器']
@@ -46,6 +51,9 @@ function plug(double){
     free:{kind:'slot',xs,z,tip,x:0,y,zGoal:h+z,r,a,depth:double?.032:.06}}
 }
 export function objectStation(id){
+  if(id==='pan_to_stove')return pan()
+  if(id==='power_drill')return drill()
+  if(id==='insert_pipette')return pipette(vessel)
   if(id==='insert_pen')return marker()
   if(id==='insert_peg'||id==='plug_charger')return plug(id==='plug_charger')
   throw Error('Unknown station')
@@ -63,6 +71,8 @@ export function checkObject(s,cfg,d,c,grip){
     s.outcome=s.bump>.1?'collision':'overload'
     return
   }
+  if(p.kind==='pan')return seatPan(s,cfg,d,c,grip,v,w,local)
+  if(p.pivot)return tiltCheck(s,cfg,d,c,grip,v,w,local)
   if(p.kind==='pen')return down(s,cfg,d,c,grip,v,w,local)
   const tips=p.xs.map(x=>local([x,p.tip,p.z]))
   const err=tips.map(([x,y,z],i)=>[x-p.xs[i]-p.x,y-p.y,z-p.zGoal])

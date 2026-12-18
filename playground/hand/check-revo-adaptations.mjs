@@ -24,6 +24,20 @@ function insert(task,robot){
   const depart=task==='insert_pen'?place(10,90,20):place(-4,y-10,z+10)
   return [grip(80),wait,...path,wait,grip(0),depart,...Array(6).fill(wait)]
 }
+function tilt(task,robot){
+  if(task==='pan_to_stove')return [grip(80),wait,wrist(85),place(85,26,85),place(181,47,85),
+    place(181,47,32),place(181,47,24),wait,grip(0),place(144,16,45),wait]
+  const pipette=task==='insert_pipette',sharpa=robot==='sharpa'
+  const x=pipette?(sharpa?4:10):(sharpa?155:137)
+  const roll=(x,y,z,rx)=>({...place(x,y,z),deg:[rx,0,0]})
+  if(pipette){
+    const y=sharpa?117:123
+    return [grip(80),wait,wrist(90),roll(0,0,90,25),roll(x,60,90,25),roll(x,y,90,25),roll(x,y,21,25),wait]
+  }
+  const approach=[place(70,20,70),place(x,70,90),roll(x,75,85,-50)]
+  return [grip(80),wait,...approach,roll(x,sharpa?78:74,105,-90),wait,...approach.reverse(),
+    wrist(12),wrist(0),wait,grip(0),place(-45,-30,0),wait,wait]
+}
 const done=[]
 let prompts=0
 for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
@@ -54,12 +68,12 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
       for(const zh of [false,true])for(const ui of ['jog','keys','drag','gizmo','point','path','pose','sliders']){
         const prompt=promptText({task,robot,zh,mode,variant,wrist:ui},
           {joints:cfg.joints,ranges:r.ranges,bounds:r.bounds})
-        assert.ok(prompt.includes('RevoBench')&&prompt.includes(cfg.free?Math.round(cfg.free.depth*1000)+' mm':hinge?(stapler?'23°':'30°'):dial?'35°':'60 mm')&&!prompt.includes('undefined'))
+        assert.ok(prompt.includes('RevoBench')&&prompt.includes(cfg.free?Math.round(cfg.free.lift??cfg.free.depth*1000)+' mm':hinge?(stapler?'23°':'30°'):dial?'35°':'60 mm')&&!prompt.includes('undefined'))
         prompts++
       }
       const run={task,robot,variant,mode,peak:0,high:0}
       r.reset(task,mode,variant)
-      const steps=cfg.free?insert(task,robot):hinge?[grip(80),wait,turn,wait,wrist(0),wait]:dial?[grip(80),wait,wrist(0,yaw),wait,grip(0),wrist(90,yaw),wait]:
+      const steps=cfg.free?.pivot?tilt(task,robot):cfg.free?insert(task,robot):hinge?[grip(80),wait,turn,wait,wrist(0),wait]:dial?[grip(80),wait,wrist(0,yaw),wait,grip(0),wrist(90,yaw),wait]:
         [grip(80),wrist(80),wait,wrist(0),wait,grip(0),wait]
       for(const step of steps){
         const s=move(step,run)
@@ -69,7 +83,24 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
         assert.ok(r.d.qpos.every(Number.isFinite))
         if(s.score.achieved)break
       }
-      if(cfg.free){
+      if(cfg.free?.pivot){
+        if(task==='pan_to_stove'){
+          run.offset=r.score.offset
+          assert.ok(run.high>50 && Math.hypot(...run.offset)<15 && r.score.angle<6)
+          assert.ok(!r.contact.touching&&!r.contact.onDesk&&r.contact.nested)
+        }else if(task==='insert_pipette'){
+          run.depth=r.score.depth
+          run.angle=r.score.angle
+          assert.ok(Math.abs(run.depth-50)<=5 && run.angle<6 && Math.hypot(...r.score.offset)<8)
+          assert.ok(r.contact.objectLoad.slice(0,3).every(f=>f>=.05)&&!r.contact.nested)
+        }else{
+          run.aim=r.score.aim
+          const [x,y,gap,angle]=run.aim
+          assert.ok(Math.hypot(x,y)<=9 && Math.abs(gap-50)<=7 && angle<=6)
+          assert.ok(r.contact.onDesk&&!r.contact.touching&&r.score.clearance>50)
+        }
+        assert.ok(r.score.bump<=.1&&r.score.held>=300)
+      }else if(cfg.free){
         run.depth=r.score.depth
         run.max_load=r.score.load
         assert.ok(r.score.depth>=cfg.free.depth*1000 && !r.contact.touching && r.contact.nested)
@@ -97,7 +128,43 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
     }
     const reset=()=>r.reset(task,'vision')
     reset()
-    if(cfg.free){
+    if(task==='pan_to_stove'){
+      const steps=tilt(task,robot)
+      for(const cmd of steps.slice(0,8))move(cmd)
+      assert.equal(r.score.phase,'release')
+      assert.equal(r.finish().score,0) // hand still holding
+      reset()
+      for(const cmd of [...steps.slice(0,3),wrist(0),grip(0),wait])move(cmd)
+      assert.equal(r.finish().score,0) // left on original table
+      reset()
+      for(const cmd of [...steps.slice(0,5),grip(0),wait]){
+        if(r.score.outcome==='running')move(cmd)
+      }
+      assert.equal(r.finish().score,0) // dropped from above
+    }else if(cfg.free?.pivot){
+      const steps=tilt(task,robot),pipette=task==='insert_pipette'
+      const start=steps.slice(0,pipette?6:7)
+      const check=commands=>{
+        reset()
+        for(const command of commands){
+          if(r.score.outcome!=='running')break
+          move(command)
+        }
+        assert.equal(r.finish().score,0)
+      }
+      check(start)
+      assert.equal(r.score.phase,pipette?'insert':'restore')
+      check([...start,grip(0),wait]) // loses the grip before finishing
+      check([...start.slice(0,pipette?6:5),{...steps[pipette?6:5],mm:[...steps[pipette?6:5].mm.slice(0,2),pipette?42:128]},wait]) // wrong height
+      check([wrist(85),wait]) // moves an empty hand
+      if(!pipette){
+        check([...start,{...steps[5],mm:[...steps[5].mm.slice(0,2),40]}])
+        assert.ok(r.score.load>.1)
+        assert.equal(r.score.outcome,r.score.load>20?'overload':'tool_hit')
+        check(steps.slice(0,13))
+        assert.equal(r.score.phase,'release')
+      }
+    }else if(cfg.free){
       const steps=insert(task,robot)
       const j=steps.findIndex(a=>a.percent===0)
       for (const command of steps.slice(0,j))move(command)

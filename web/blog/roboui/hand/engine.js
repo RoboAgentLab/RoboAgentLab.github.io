@@ -1,8 +1,8 @@
 import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
 import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=11'
-import { FixtureScore, toolPath } from './revo-fixtures.js?v=2'
+import { FixtureScore, toolPath } from './revo-fixtures.js?v=3'
 
-import { mountRevo, mountBounds, rotatedFrame } from './mount.js'
+import { mountRevo, mountBounds, rotatedFrame } from './mount.js?v=3'
 const finite = Number.isFinite
 const rounded = x => Math.round(x*1e4)/1e4
 
@@ -32,6 +32,7 @@ export class Rig {
     cfg=mountRevo(cfg)
     this.cfg=cfg
     this.bounds=mountBounds(cfg.mount)
+    if(cfg.free?.roll)this.bounds[3]=[-cfg.free.roll,cfg.free.roll]
     this.revo=cfg.robot==='revo'
     this.m=compile(mj,cfg)
     const m=this.m
@@ -145,7 +146,7 @@ export class Rig {
       if(dist<1e-8)throw Error('unchanged')
       steps=dist<=20?225:Math.max(350,Math.ceil(dist/40*70)*5)
       pause=!this.revo&&abs&&length(sub(rotation,this.rotation))>.1?350:dist<=20?125:150
-      if(cfg.fixture==='rotate_knob'||cfg.pivot){
+      if(cfg.fixture==='rotate_knob'||cfg.pivot||cfg.free?.pivot){
         const plan=toolPath(this,offset,rotation)
         path=plan.path
         steps=Math.max(steps,plan.ticks)
@@ -211,7 +212,7 @@ export class Rig {
     if(cfg.fixture) {
       const {task,outcome,phase,height,angle,held,required,achieved}=score
       state.score={task,outcome,phase,height,angle,held,required,achieved}
-      if(cfg.free)Object.assign(state.score,{offset:score.offset?.slice()||[0,0],depth:score.depth||0})
+      if(cfg.free)Object.assign(state.score,{offset:score.offset?.slice()||[0,0],depth:score.depth||0,clearance:score.clearance,aim:score.aim})
     }
     if (this.mode==='touch') {
       state.touch={force:c.force.slice(),nonTip:c.nonTip.slice(),peak:c.peak.slice(),axes:c.axes}

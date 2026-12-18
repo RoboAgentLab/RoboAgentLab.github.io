@@ -1,12 +1,12 @@
 import { Wrist } from './wrist.js?v=8'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
-import { Studio } from './scene.js?v=7'
+import { Studio } from './scene.js?v=8'
 import { Editor } from './editor.js?v=9'
 import { GENTLE_LIMIT_N } from './contacts.js?v=11'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=12'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=13'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -16,7 +16,7 @@ const choose=(id,key,otherwise)=>{
   const value=params.get(key)
   $(id).value=Array.from($(id).options).some(o=>o.value===value)?value:otherwise
 }
-import {stationNames} from './revo-stations.js?v=2'
+import {stationNames} from './revo-stations.js?v=3'
 const adapted=params.get('suite')==='revobench'
 if(adapted) {
   $('task').replaceChildren()
@@ -126,6 +126,7 @@ function syncToolbar() {
   $('phase').textContent=result?result.score+' / 100':
     working?t('执行中','Moving'):success?t('已达标','Goal met'):
     state?.score?.outcome==='collision'?t('碰撞','Collision'):
+    state?.score?.outcome==='tool_hit'?t('碰到装置','Tool hit stand'):
     state?.score?.outcome==='overload'?t('过载','Overload'):
     terminal()?t('物体掉落','Dropped'):t('就绪','Ready')
   $('steps').textContent=state.steps+t(' 次动作',state.steps===1?' action':' actions')+' · '+elapsed(state.ms)
@@ -268,7 +269,9 @@ function update(snapshot) {
       close:t('轻轻合上','Close gently'),return:t('回到 0°','Return to 0°'),
       turn:t('逆时针旋转','Turn CCW'),lower:t('放回壶盖','Lower lid'),release:t('松手','Release'),withdraw:t('撤离 50 mm','Withdraw 50 mm')}
     if(adapted&&score.offset){
-      const pen=settings.task==='insert_pen'
+      const drill=settings.task==='power_drill',pipette=settings.task==='insert_pipette'
+      const pan=settings.task==='pan_to_stove'
+      const pen=settings.task==='insert_pen'||pipette||drill||pan
       if(score.phase!=='grasp')$('objectZ').innerHTML=t('深度 ','Depth ')+'<b>'+format(score.depth)+'</b> mm'
       $('delta').hidden=false
       $('delta').textContent='ΔX '+format(score.offset[0])+(pen?'  ΔY ':'  ΔZ ')+format(score.offset[1])+' mm'
@@ -276,6 +279,25 @@ function update(snapshot) {
       phase.align=t('移至筒口上方','Align above rim')
       phase.insert=t('插入并停稳','Insert and hold')
       phase.release=t('松手并等待','Release and settle')
+      if(pan){
+        if(score.phase!=='grasp')$('objectZ').textContent=t('间隙 ','Gap ')+format(-score.depth)+' mm · '+format(score.angle)+'°'
+        phase.grasp=t('提起 >50 mm','Lift >50 mm')
+        phase.carry=t('对准炉心','Center over stove')
+        phase.seat=t('轻放锅底','Set down gently')
+      }
+      if(pipette||drill){
+        if(score.phase!=='grasp'){
+          const restoring=drill&&['restore','release'].includes(score.phase)
+          const label=restoring?t('高度 ','Lift '):drill?t('间距 ','Gap '):t('深度 ','Depth ')
+          const value=restoring?score.height:drill?-score.depth:score.depth
+          $('objectZ').textContent=label+format(value)+' mm · '+format(score.angle)+'°'
+        }
+        phase.grasp=drill?t('提起 >45 mm','Lift >45 mm'):t('三指提起 >35 mm','Lift >35 mm')
+        phase.tilt=t('扶正至 <6°','Tilt to <6°')
+        phase.aim=t('悬停 50 mm','Hover at 50 mm')
+        phase.restore=t('立回原处','Set upright at home')
+        phase.release=t('松手并撤离 >50 mm','Release and withdraw >50 mm')
+      }
     }
     $('hold').textContent=adapted?(score.achieved?t('完成','Done'):phase[score.phase]):
       t('稳定 ','Stable ')+(score.held/1000).toFixed(2)+' / '+score.required/1000+' s'
@@ -452,7 +474,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js?v=7',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=8',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return
@@ -537,6 +559,7 @@ function dialog(title,text,options=[],editable=false) {
 function showResult() {
   dialog(result.score?t('任务成功 · 100 / 100','Goal met · 100 / 100'):
     result.outcome==='collision'?t('手或机械臂碰到装置或桌面 · 0 / 100','Hand or arm hit the stand or table · 0 / 100'):
+    result.outcome==='tool_hit'?t('工具碰到装置 · 0 / 100','Tool touched the stand or board · 0 / 100'):
     result.outcome==='overload'?t('接触力超过 20 N · 0 / 100','Tool contact exceeded 20 N · 0 / 100'):
     result.outcome==='dropped'?t('物体掉落 · 0 / 100','Object dropped · 0 / 100'):t('未达标 · 0 / 100','Goal missed · 0 / 100'),
     [handName(settings)+' · '+$('task').selectedOptions[0].textContent,goal(settings),

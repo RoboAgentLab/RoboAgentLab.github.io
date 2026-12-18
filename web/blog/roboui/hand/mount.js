@@ -5,7 +5,7 @@ import { RAD } from './math.js'
 // MuJoCo composes hinges in body order, giving world Rz(yaw) Ry(pitch) Rx(roll).
 export function mountRevo(cfg) {
   if(cfg.robot!=='revo'||cfg.probes)return cfg
-  const joints=[['yaw','0 1 0',135],['pitch','1 0 0',55],['roll','0 0 1',55]]
+  const joints=[['yaw','0 1 0',135],['pitch','1 0 0',55],['roll','0 0 1',cfg.free?.roll||55]]
   const afterZ=(tag,items)=>cfg.xml.match(tag)?.[0]+items.join('')
   const jointTag=/<joint [^>]*name="stage_z"[^>]*\/>/
   const motorTag=/<motor [^>]*joint="stage_z"[^>]*\/>/

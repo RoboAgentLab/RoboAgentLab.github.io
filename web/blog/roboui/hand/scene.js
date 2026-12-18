@@ -1,6 +1,6 @@
 import { asset, clip, pos } from './math.js'
-import {stationNames} from './revo-stations.js?v=2'
-import { addFixture } from './revo-display.js?v=2'
+import {stationNames} from './revo-stations.js?v=3'
+import { addFixture } from './revo-display.js?v=3'
 
 const T=window.THREE
 export const colours=['#ce752d','#325dd7','#1e927d','#8b58be','#cb5487']
@@ -178,6 +178,18 @@ export class Studio {
         presets[0]=[.9,.57,tall?.425:.35,tall?.55:.46]
         presets[1]=[0,1.56,.44,.5]
         presets[2]=[1.48,.19,.42,.535]
+        if(this.config.fixture==='pan_to_stove'){
+          presets[0]=[1.1,.75,.47,.586]
+          presets[1]=[0,1.56,.47,.56]
+          presets[2]=[1.51,.14,.42,.57]
+        }else if(this.config.fixture==='power_drill'){
+          presets[0]=[.72,.56,.47,.59]
+          presets[1]=[0,1.56,.47,.56]
+          presets[2]=[1.51,.14,.49,.57]
+        }else if(this.config.fixture==='insert_pipette'){
+          presets[0]=[1.18,.39,.434,.47]
+          presets[2]=[1.56,.14,.43,.49]
+        }
       }
     }
     ;[this.yaw,this.pitch,this.height,this.width]=presets[i]||presets[0]
@@ -226,7 +238,10 @@ export class Studio {
       if (this.viewIndex===3) this.target.set(this.sharpa?.28:.49,-.06,this.sharpa?.87:.76)
       else if(Object.hasOwn(stationNames,this.config.fixture)){
         const horizontal=['insert_peg','plug_charger'].includes(this.config.fixture)
-        this.target.set(.464,horizontal?-.063:-.113,this.config.fixture==='coffee_handle_turn'?.898:.86)
+        if(this.config.fixture==='pan_to_stove')this.target.set(.552,-.071,.815)
+        else if(this.config.fixture==='power_drill')this.target.set(.538,-.092,.871)
+        else if(this.config.fixture==='insert_pipette')this.target.set(.478,-.096,.888)
+        else this.target.set(.464,horizontal?-.063:-.113,this.config.fixture==='coffee_handle_turn'?.898:.86)
       }
       else if(this.config.fixture)this.target.set(.454,-.18,this.config.fixture==='rotate_knob'?.82:.866)
       else this.target.set(this.config.pin?.45:.464,-.109,.807)

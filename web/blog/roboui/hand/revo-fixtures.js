@@ -3,8 +3,9 @@
 // or success label is used by the controller or the judge.
 import { RAD, add, length, mix, pos, scale, sub } from './math.js'
 
-import {checkObject} from './revo-objects.js'
-import { stationNames, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=2'
+import { rotatedFrame } from './mount.js?v=3'
+import {checkObject} from './revo-objects.js?v=3'
+import { stationNames, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=3'
 export const fixtureIds=['rotate_knob','lift_kettle_lid',...Object.keys(stationNames)]
 const fingers=['thumb','index','middle','ring','little']
 const center=[.475,-.17,.796]
@@ -87,7 +88,12 @@ export function toolPath(rig,offset,rotation) {
     const angles=mix(rig.rotation,rotation,i/count)
     const mm=mix(rig.offset,offset,i/count),yaw=angles[2]*RAD
     const [x,y,z]=sub(cfg.mount,cfg.origin), c=Math.cos(yaw), s=Math.sin(yaw)
-    const palm=add(cfg.pivot?arcCenter(cfg,angles):add(cfg.origin,[c*x-s*y,s*x+c*y,z]),scale(mm,.001))
+    let base=cfg.pivot?arcCenter(cfg,angles):add(cfg.origin,[c*x-s*y,s*x+c*y,z])
+    if(cfg.free?.pivot){
+      const [ey,ez,ex]=rotatedFrame(angles)
+      base=add(cfg.origin,add(scale(ex,x),add(scale(ey,y),scale(ez,z))))
+    }
+    const palm=add(base,scale(mm,.001))
     const wrist=sub(palm,cfg.mount).map(x=>1000*x)
     if(wrist.some((x,k)=>x<bounds[k][0]-1e-6||x>bounds[k][1]+1e-6))throw Error('reach')
     const prev=path.at(-1), goal=prev.slice()

@@ -1,6 +1,18 @@
 import { wristText } from './wrist-modes.js?v=9'
-import {stationNames} from './revo-stations.js?v=2'
+import {stationNames} from './revo-stations.js?v=3'
 const goals={
+  pan_to_stove:[
+    '握住侧柄提起锅超过 50 mm。移至灶台正中，平放并松手，保持 0.35 秒。',
+    'Lift the pan over 50 mm by the side handle. Center it above the burner, set it down flat, release and wait 0.35 s.'
+  ],
+  insert_pipette:[
+    '三指提起移液管，扶正管尖并对准。插入 50 mm（±5 mm），保持握稳 0.3 秒，不要碰管壁。',
+    'Lift with three fingers. Point the tip down, center it and insert 50 mm (±5 mm). Hold for 0.3 s without touching the tube.'
+  ],
+  power_drill:[
+    '电钻朝下对准红点，在板上方 50 mm（±7 mm）悬停 0.3 秒。立回原处，松手并撤离。',
+    'Aim down at the red dot. Hover 50 mm (±7 mm) above the board for 0.3 s. Return the drill upright, release and withdraw.'
+  ],
   insert_peg:[
     '提起圆销，对准孔口，沿 +Y 插入至少 60 mm。松手后稳定 0.3 秒。',
     'Lift the peg. Align the tip and insert at least 60 mm along +Y. Release and let it settle for 0.3 s.'
@@ -106,6 +118,21 @@ export function controlText(settings,details) {
   if(task==='rotate_knob'||task==='lift_kettle_lid'||Object.hasOwn(stationNames,task)){
     message[1]=t('RevoBench 任务改编。RoboUI 使用重建的装置和独立判分规则。抓握比例调节五指，0% 张开，100% 最紧。',
       'RevoBench adaptation with a reconstructed fixture and RoboUI scoring. Grip adjusts all five fingers, from open at 0% to tight at 100%.')
+    if(task==='pan_to_stove'){
+      message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the starting grip center.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持中心。')
+      message.splice(2,0,t('用拇指和另一指握住侧柄。提稳 0.15 秒后移动。ΔX 和 ΔY 是锅底中心减去炉心，间隙是锅底相对灶面的高度，单位为 mm。将水平偏差调到 15 mm 以内，倾角保持小于 6°，在灶面上方至少 10 mm 对齐再下降。看到松手提示后张开。不要让手碰灶台或桌面。',
+        'Grip the side handle with the thumb and another finger. Hold for 0.15 s after lifting. ΔX and ΔY show pan center minus burner center. Gap is pan bottom above stove in mm. Center within 15 mm with less than 6° of tilt and over 10 mm of clearance before lowering. Open only at Release. Keep your hand off the stove and the table.'))
+    }
+    if(task==='power_drill'||task==='insert_pipette'){
+      message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the initial grip center.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是初始握持中心。')
+      message.splice(2,0,task==='power_drill'?
+        t('用拇指配合另一指提起超过 45 mm，握稳 0.15 秒。Rx 负向转动使钻头朝下。钻尖到红点的水平偏差不能超过 9 mm，偏离竖直向下不超过 6°。不能碰板。对准后，偏差改为相对起点。直立放回起点 15 mm 内，看到松手提示后松开，腕部离开起点超过 50 mm 并等待 0.3 秒。',
+          'Lift over 45 mm with the thumb and another finger. Hold for 0.15 s. Negative Rx turns the bit down. Bring the tip within 9 mm horizontally and 6° of straight down. Never touch the board. After aiming, offsets refer to the start. Set the drill upright within 15 mm of home. At Release, open and move the wrist over 50 mm from home. Wait 0.3 s.'):
+        t('用拇指、食指和中指提起超过 35 mm，握稳 0.15 秒。沿 Rx 正向旋转，在筒口上方保持管尖偏离竖直向下小于 6°，再将管尖水平偏差调到 8 mm 以内。看到插入提示后下降，深度从筒口向下量。全程保持抓握。',
+          'Lift over 35 mm for 0.15 s with thumb, index and middle fingers. Use positive Rx to bring the tip within 6° of straight down above the rim, then center it within 8 mm. Lower when Insert appears. Depth is measured down from the rim. Keep holding.'),
+        t('腕部绕初始把手中心旋转。ΔX 和 ΔY 是实测位置减去目标，单位为 mm。手和机械臂不要碰装置或桌面。',
+          'Wrist rotation pivots about the initial grip center. ΔX and ΔY are measured position minus target in mm. Keep your hand and arm clear of the stand and table.'))
+    }
     if(['insert_peg','plug_charger','insert_pen'].includes(task)){
       message.splice(2,0,task==='insert_pen'?
         t('用拇指和另一指握住笔，提起超过 65 mm。先在筒口上方对齐 ΔX 和 ΔY，再竖直下降。笔尖低于筒口时深度为正，单位是 mm。',
