@@ -4,18 +4,25 @@ const picker=document.getElementById('suite')
 async function launch(){
   const {suites}=await import('./benchmarks/catalog.js?v=8')
   for(const [key,{name}] of Object.entries(suites))picker.add(new Option(name,key))
+  const adapted='revobench'
+  picker.add(new Option('RevoBench · adapted',adapted))
   const current=query.get('suite')
   const bench=Object.hasOwn(suites,current)
-  picker.value=bench?current:'lab'
+  picker.value=bench||current===adapted?current:'lab'
   picker.onchange=()=>{
     const keep=new URLSearchParams(location.search)
     const dest=new URLSearchParams()
     for(const key of ['lang','wrist','view','mode'])if(keep.has(key))dest.set(key,keep.get(key))
     if(picker.value!=='lab')dest.set('suite',picker.value)
+    if(!Object.hasOwn(suites,picker.value)){
+      const robot=keep.get('robot')
+      if(['revo','mx','sharpa'].includes(robot))dest.set('robot',robot)
+      else if(picker.value===adapted)dest.set('robot','sharpa')
+    }
     location.search=dest
   }
   if(bench)await import('./benchmarks/app.js?v=9')
-  else await import('./app.js?v=9')
+  else await import('./app.js?v=10')
 }
 
 // A failed module import is cached for this document. Reload the selected

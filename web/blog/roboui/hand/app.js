@@ -1,12 +1,12 @@
 import { Wrist } from './wrist.js?v=8'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
-import { Studio } from './scene.js?v=4'
+import { Studio } from './scene.js?v=5'
 import { Editor } from './editor.js?v=9'
-import { GENTLE_LIMIT_N } from './contacts.js?v=9'
+import { GENTLE_LIMIT_N } from './contacts.js?v=10'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=8'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=10'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -16,9 +16,18 @@ const choose=(id,key,otherwise)=>{
   const value=params.get(key)
   $(id).value=Array.from($(id).options).some(o=>o.value===value)?value:otherwise
 }
-choose('robot','robot','revo')
+const adapted=params.get('suite')==='revobench'
+if(adapted) {
+  $('task').replaceChildren()
+  for(const [id,en,cn] of [['rotate_knob','Turn the knob','五指转动旋钮'],['lift_kettle_lid','Lift the kettle lid','提放壶盖']]){
+    const option=new Option(en,id)
+    option.dataset.zh=cn
+    $('task').add(option)
+  }
+}
+choose('robot','robot',adapted?'sharpa':'revo')
 if ($('robot').value==='revo'&&params.get('variant')==='MX') $('robot').value='mx'
-choose('task','task','lift')
+choose('task','task',adapted?'rotate_knob':'lift')
 choose('mode','mode','touch')
 const words=[...document.querySelectorAll('[data-zh]')].map(el=>[el,el.textContent])
 function translate() {
@@ -226,6 +235,7 @@ function record(action) {
   const {steps,ms,score,target,measured,offset,distance,touch}=state
   const entry={steps,ms,action,score,offset_mm:offset,rotation_deg:state.rotation,wrist_measured_mm:state.wrist_mm,
     wrist_ui:settings.wrist,targets_deg:target,measured_deg:measured,span_mm:distance}
+  if(touch?.digitLoad)entry.digit_load_N=touch.digitLoad
   if(touch) Object.assign(entry,{force_N:touch.force,non_tip_N:touch.nonTip,peak_N:touch.peak,wrench:touch.axes})
   historyLog.push(entry)
 }
@@ -237,11 +247,21 @@ function update(snapshot) {
   const {score,busy}=state
   if(!desk) $('dist').textContent=format(state.distance)
   else {
-    $('objectZ').innerHTML=t('提起 ','Lift ')+'<b>'+format(Math.max(0,score.height))+'</b> mm'
+    const dial=settings.task==='rotate_knob'
+    $('objectZ').innerHTML=dial?t('旋钮 ','Dial ')+'<b>'+format(score.angle)+'°</b> / 35°':
+      t('提起 ','Lift ')+'<b>'+format(Math.max(0,score.height))+'</b> mm'
     const show=['nest','insert'].includes(settings.task)
-    $('delta').hidden=!show
+    const load=adapted&&state.touch?.digitLoad
+    $('delta').hidden=!show&&!load
+    if(load) {
+      $('delta').textContent=t('接触手指 ','Loaded digits ')+load.filter(f=>f>=.05).length+' / 5'
+      $('delta').title=t('各指与物体接触力，拇指到小指（N）','Object contact per digit, thumb to little finger (N)')+' · '+load.map(x=>x.toFixed(2)).join(' / ')
+    } else $('delta').removeAttribute('title')
     if(show) $('delta').innerHTML='ΔX <b>'+format(score.offset[0])+'</b>  ΔY <b>'+format(score.offset[1])+'</b>'
-    $('hold').textContent=t('稳定 ','Stable ')+(score.held/1000).toFixed(2)+' / '+score.required/1000+' s'
+    const phase={grasp:dial?t('五指抓握','Grip with five fingers'):t('提起 60 mm','Lift 60 mm'),
+      turn:t('逆时针旋转','Turn CCW'),lower:t('放回壶盖','Lower lid'),release:t('松手','Release'),withdraw:t('撤离 50 mm','Withdraw 50 mm')}
+    $('hold').textContent=adapted?(score.achieved?t('完成','Done'):phase[score.phase]):
+      t('稳定 ','Stable ')+(score.held/1000).toFixed(2)+' / '+score.required/1000+' s'
     $('fill').style.transform='scaleX('+Math.min(1,score.held/score.required)+')'
   }
   if(!busy) {
@@ -309,6 +329,7 @@ function animate(now) {
 function address(language=lang) {
   const uri=new URL('./',location.href)
   uri.search=new URLSearchParams({lang:language,robot:$('robot').value,task:$('task').value,mode:$('mode').value})
+  if(adapted)uri.searchParams.set('suite','revobench')
   if(desk&&settings.wrist)uri.searchParams.set('wrist',settings.wrist)
   if(dual && !playing)uri.searchParams.set('time',String(Number(cursor.toFixed(5))))
   if(!dual && settings.mode==='touch')uri.searchParams.set('view',panel)
@@ -383,7 +404,7 @@ async function start(change) {
   settings={robot:model==='sharpa'?'sharpa':'revo',variant:model==='mx'?'MX':'MT',
     task:$('task').value,mode:$('mode').value,zh,wrist:params.get('wrist')||'jog'}
   const reuse=idleRig&&!dual&&idleRig.robot===settings.robot&&
-    (idleRig.task==='insert')===(settings.task==='insert')
+    (adapted?idleRig.task===settings.task:(idleRig.task==='insert')===(settings.task==='insert'))
   if(!reuse)worker?.terminate()
   sessionId=crypto.randomUUID()
   // Remove the previous episode's readouts before entering vision-only mode.
@@ -414,7 +435,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js?v=4',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=5',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return
@@ -501,7 +522,8 @@ function showResult() {
     result.outcome==='dropped'?t('物体掉落 · 0 / 100','Object dropped · 0 / 100'):t('未达标 · 0 / 100','Goal missed · 0 / 100'),
     [handName(settings)+' · '+$('task').selectedOptions[0].textContent,goal(settings),
       $('steps').textContent+' · '+(desk?$('objectZ').textContent:t('指距 ','Span ')+format(state.distance)+' mm'),
-      t('成绩由本页练习规则判定。','Scored by the rules of this browser exercise.')].join('\n\n'),
+      adapted?t('RevoBench 换手改编 · 由 RoboUI 本地规则判定。','RevoBench adaptation · scored by RoboUI.'):
+        t('成绩由本页练习规则判定。','Scored by the rules of this browser exercise.')].join('\n\n'),
     [[t('再试一次','Try again'),()=>{$('dialog').close();start()}],[t('下载 JSON','Save JSON'),save]])
 }
 function showGuide() {
@@ -529,6 +551,7 @@ function save() {
   if(dual)freeze(0)
   const meta={schema:'roboui.hands.v1',session_id:sessionId,simulator:'MuJoCo '+details.version,
     robot_id:$('robot').value,hand:handName(settings),case_url:address(),task:settings.task,feedback:settings.mode,lang,
+    ...(adapted?{suite:'revobench',protocol:'roboui-adaptation-v1',official:false}:{}),
     wrist_ui:desk?settings.wrist:null,
     case_id:dual?null:[$('robot').value,settings.task,settings.mode].join('__'),
     goal:goal(settings),description:note(settings),wrench_axes:['Fx_N','Fy_N','Fz_N','Tx_Nmm','Ty_Nmm','Tz_Nmm'],

@@ -1,6 +1,7 @@
 // Physics stays off the UI thread. One worker owns exactly one live session.
 import init from './media/mujoco.js'
-import { Rig } from './engine.js?v=4'
+import { Rig } from './engine.js?v=5'
+import { fixture } from './revo-fixtures.js'
 import { asset } from './math.js'
 import { Sweep, projection } from './sweep.js'
 
@@ -8,20 +9,21 @@ let simulation, details
 async function start({robot,variant,task,mode}) {
   const revo=robot==='revo', probes=task==='probes'
   if ((!revo && robot!=='sharpa') || (!revo && probes)) throw Error('settings')
-  const [mj, cfg, layout]=await Promise.all([
+  const [mj, source, layout]=await Promise.all([
     asset('mujoco.wasm.gz').then(wasmBinary=>init({wasmBinary})),
     asset(robot+(probes?'-probes':task==='insert'?'-peg':'-cups')+'.json.gz'),
     revo?asset('revo-layout.json.gz'):null
   ])
+  const cfg=fixture(source,task)
   const {palm, tips, bodies, order, joints, version, pin}=cfg
-  details={palm,tips,bodies,order,joints,version,pin}
+  details={palm,tips,bodies,order,joints,version,pin,fixture:cfg.fixture}
   if (probes) {
     simulation=new Sweep(mj,cfg,layout[variant])
     details.map=simulation.projection
     postMessage({type:'ready',details,state:simulation.frame(0)})
   } else {
     simulation=new Rig(mj,cfg,layout)
-    details.mount=cfg.mount
+    details.mount=task==='rotate_knob'?cfg.origin:cfg.mount
     details.bounds=simulation.bounds
     details.ranges=simulation.ranges
     reset({task,mode,variant})

@@ -78,7 +78,7 @@ def build_hands(source, target):
 
     with (target / "benchmarks.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(("suite", "task", "native_id", "protocol", "seed", "feedback", "wrist", "url", "url_zh"))
+        writer.writerow(("suite", "task", "native_id", "protocol", "seed", "feedback", "wrist", "url", "url_zh", "robot"))
         for file in sorted((media / "benchmarks").glob("*.json.gz")):
             if file.name.endswith("-visuals.json.gz"):
                 continue
@@ -99,7 +99,17 @@ def build_hands(source, target):
                     query = {"suite": suite, "task": task, "mode": mode, "wrist": wrist}
                     link = HAND_URL + "?" + urlencode(query)
                     writer.writerow((suite, task, cfg["native"], protocol, cfg.get("seed", ""), mode, wrist,
-                                     link + "&lang=en", link + "&lang=zh"))
+                                     link + "&lang=en", link + "&lang=zh",
+                                     {"adroit": "adroit", "shadow": "shadow", "dexjoco": "panda-allegro",
+                                      "bench2dex": "revo-dual"}[suite]))
+        for robot in HANDS:
+            for task in ("rotate_knob", "lift_kettle_lid"):
+                for mode in FEEDBACK:
+                    for wrist in WRIST:
+                        query = {"suite": "revobench", "robot": robot, "task": task, "mode": mode, "wrist": wrist}
+                        link = HAND_URL + "?" + urlencode(query)
+                        writer.writerow(("revobench", task, task, "roboui-adaptation-v1", "", mode, wrist,
+                                         link + "&lang=en", link + "&lang=zh", robot))
 
 
 def selection(items, default):

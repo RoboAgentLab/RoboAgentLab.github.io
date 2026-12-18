@@ -1,0 +1,92 @@
+// Render the moving and stationary bodies separately. Decorative grooves,
+// ticks and enamel follow body transforms and never feed back into MuJoCo.
+import {fittings,kettlePoint} from './revo-fixtures.js'
+const T=window.THREE
+const tau=2*Math.PI
+export function addFixture(studio) {
+  const {bodies,fixture}=studio.config
+  const dial=fixture==='rotate_knob'
+  const rotating=new T.Group(),base=new T.Group()
+  function shape(group,geometry,color,x,y,z,metal=.18,rough=.44){
+    const part=new T.Mesh(geometry,new T.MeshStandardMaterial({color,metalness:metal,roughness:rough}))
+    part.position.set(x,y,z)
+    part.castShadow=part.receiveShadow=true
+    group.add(part)
+    return part
+  }
+  function drum(group,r,h,z,color,metal,rough){
+    const item=shape(group,new T.CylinderGeometry(r,r,h,80),color,0,0,z,metal,rough)
+    item.rotation.x=Math.PI/2
+    return item
+  }
+  function ring(group,r,s,z,color) {
+    return shape(group,new T.TorusGeometry(r,s,10,80),color,0,0,z,.44)
+  }
+  function tick(group,r,len,width,z,a,color){
+    const pt=shape(group,new T.BoxGeometry(len,width,.00044),color,r*Math.cos(a),r*Math.sin(a),z,.08)
+    pt.rotation.z=a
+  }
+  const graphite=0x243041,chrome=0xbecbd1,sun=0xffac2c,light=0xf1f8ff,teal=0x147181
+  const h=dial ? .102 : .120,top=dial ? .051 : .054,mid=top-h/2
+  drum(rotating,.03285,h-.002,mid,graphite)
+  ring(rotating,.0316,.0013,top-.0014,graphite)
+  ring(rotating,.0316,.0013,top-h+.0014,graphite)
+  for(let k=0;k<72;k++){
+    const a=k*tau/72
+    const rib=shape(rotating,new T.BoxGeometry(.0005,.001,h-.011),
+      k%3?0x354453:0x46576a,.0328*Math.cos(a),.0328*Math.sin(a),mid)
+    rib.rotation.z=a
+  }
+  drum(rotating,.0316,.0016,top-.0008,dial?0x206aae:graphite)
+  if(dial){
+    drum(base,.066,.006,.003,0x253548)
+    drum(base,.015,.024,.018,chrome,.54)
+    ring(base,.064,.0008,.006,chrome)
+    const zero=-tau/4, goal=zero+35*tau/360
+    for(let k=-8;k<=12;k++) {
+      const target=k===7
+      tick(base,.054,k%2&&!target?.006:.011,target?.003:.00125,.0062,zero+k*tau/72,target?sun:light)
+    }
+    const arc=shape(base,new T.RingGeometry(.046,.048,48,1,zero,goal-zero),sun,0,0,.0062)
+    arc.castShadow=false
+    tick(rotating,.020,.022,.003,top+.00025,zero,sun)
+    ring(rotating,.008,.0006,top,chrome)
+    drum(rotating,.0074,.0003,top+.00016,graphite)
+    for(let k=0;k<3;k++)tick(rotating,.017,.023,.001,top+.00023,tau*k/3+.29,0x2875b5)
+  }else{
+    drum(base,.071,.08,.04,teal,.39,.31)
+    const along=new T.Vector3(0,1,0)
+    fittings.forEach(([r,z,x,h,a,b],i)=>{
+      const p=new T.Vector3(...kettlePoint(r,z)),q=new T.Vector3(...kettlePoint(x,h))
+      const axis=q.clone().sub(p).normalize(),mid=p.clone().lerp(q,.5)
+      const pipe=shape(base,new T.CylinderGeometry(b,a,p.distanceTo(q),32),
+        i<2?teal:graphite,...mid.toArray(),i<2?.34:.12,.38)
+      pipe.quaternion.setFromUnitVectors(along,axis)
+      if(i===1) {
+        const rim=shape(base,new T.CylinderGeometry(b+.001,b+.001,.005,32),chrome,...q.toArray(),.51)
+        rim.quaternion.copy(pipe.quaternion)
+        const hole=shape(base,new T.CylinderGeometry(b-.001,b-.001,.001,32),0x162836,
+          ...q.addScaledVector(axis,.00225).toArray())
+        hole.quaternion.copy(pipe.quaternion)
+      } else if(i!==4)shape(base,new T.SphereGeometry(b,20,12),i===0?teal:graphite,...q.toArray())
+    })
+    drum(base,.0714,.008,.005,graphite)
+    ring(base,.0704,.0011,.077,chrome)
+    ring(base,.0698,.0014,.012,0x114957)
+    drum(base,.062,.00045,.08,0x182832)
+    drum(rotating,.073,.008,-.070,teal,.38,.29)
+    ring(rotating,.0715,.0016,-.067,chrome)
+    ring(rotating,.035,.0012,-.066,chrome)
+    drum(rotating,.028,.00024,top+.00013,chrome,.4,.34)
+    ring(rotating,.024,.0006,top+.0003,graphite)
+    for(let i=0;i<3;i++) {
+      const a=i*.13+.2
+      const vent=shape(rotating,new T.CylinderGeometry(.002,.002,.0004,18),graphite,.051*Math.cos(a),.051*Math.sin(a),-.0658)
+      vent.rotation.x=Math.PI/2
+    }
+  }
+  for(const [i,group] of [rotating,base].entries()){
+    group.matrixAutoUpdate=false
+    studio.attach(group,bodies.length-2+i)
+  }
+}

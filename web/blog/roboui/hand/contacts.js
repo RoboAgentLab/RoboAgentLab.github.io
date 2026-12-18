@@ -42,6 +42,7 @@ export class Contacts {
     this.axes=digits.map(()=>[0,0,0,0,0,0])
     this.patches=digits.map(()=>[])
     this.fingers=new Set()
+    if(cfg.fixture)this.objectLoad=[0,0,0,0,0]
     this.probeLoads=[0,0,0,0,0]
     this.onDesk=this.support=this.touching=this.nested=this.bottomed=false
     // Embind contact handles and the vector are borrowed views with JS wrappers.
@@ -69,7 +70,10 @@ export class Contacts {
           this.axes[pad]=add(this.axes[pad], [...f,...scale(torque,1000)])
           this.patches[pad].push({p,f,load:w[0],depth:Math.max(0,-c.dist*1000)})
         }
-        if (a<OBJECT && b===OBJECT) this.fingers.add(a)
+        if (a<OBJECT && b===OBJECT) {
+          this.fingers.add(a)
+          if(cfg.fixture)this.objectLoad[a]+=w[0]
+        }
         if ((a===OBJECT||a===RECEIVER) && b===ROBOT ||
             a<OBJECT && (b===OBJECT||b===RECEIVER)) this.touching=true
         if (a===OBJECT && b===TABLE) this.onDesk=true

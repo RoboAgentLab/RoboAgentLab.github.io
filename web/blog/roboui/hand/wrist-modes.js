@@ -21,7 +21,7 @@ export const wristModes = {
     'Click for wrist XY, then use ± on X, Y, Z for position or Rx, Ry, Rz for rotation. Add each full pose to the queue. Undo removes the last. Run follows saved points only, checking reach at each step. Esc stops after the current segment.'],
   pose: ['位姿','Pose','InSpatio',
     '按 X Y Z Rx Ry Rz 输入相对初始位姿的绝对目标，前三个数为毫米，后三个为度。可整行粘贴。检查预览后点执行或按 Enter。Esc 还原输入。',
-    'Type or paste a complete target relative to home in X Y Z Rx Ry Rz order (mm then degrees). Review and press Execute or Enter. Esc restores the inputs.'],
+    'Type or paste a complete target relative to home in X Y Z Rx Ry Rz order (mm then degrees). Review and press Apply or Enter. Esc restores the inputs.'],
   sliders: ['滑杆','Sliders','Strands',
     '在平移和旋转间切换，三条滑杆设置相对于初始位姿的绝对目标。松手执行，方向键可微调。',
     'Switch between Move and Rotate. Three sliders set absolute targets relative to home. Release to apply. Use arrow keys for fine adjustment.']

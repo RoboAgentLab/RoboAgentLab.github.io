@@ -80,6 +80,11 @@ def check_hands(hand):
     assert {("bench2dex", "79"), ("shadow", "reach"), ("adroit", "door"),
             ("dexjoco", "bimanual_unlock_ipad"), ("dexjoco", "click_mouse")} <= tasks
     assert sum(s == "dexjoco" for s, _ in tasks) == 11
+    adapted = [r for r in pairings if r["suite"] == "revobench"]
+    assert all(r["protocol"] == "roboui-adaptation-v1" and parse_qs(urlsplit(r["url"]).query)["robot"] == [r["robot"]]
+               for r in adapted)
+    assert {(r["task"], r["robot"], r["feedback"], r["wrist"]) for r in adapted} == set(
+        product(("rotate_knob", "lift_kettle_lid"), HANDS, FEEDBACK, WRIST))
     for suite, task in tasks:
         for mode in FEEDBACK:
             wrists = {r["wrist"] for r in pairings if (r["suite"], r["task"], r["feedback"]) == (suite, task, mode)}
@@ -176,7 +181,7 @@ def check(site):
             if path == hand.path and url.query:
                 params = parse_qs(url.query)
                 if "suite" in params:
-                    fields = {"suite": "suite", "task": "task", "mode": "feedback", "wrist": "wrist"}
+                    fields = {"suite": "suite", "task": "task", "mode": "feedback", "wrist": "wrist", "robot": "robot"}
                     assert any(all(key not in params or row[col] == params[key][0] for key, col in fields.items())
                                for row in pairings), link
                     continue

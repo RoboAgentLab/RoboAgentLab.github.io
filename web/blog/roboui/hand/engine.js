@@ -1,5 +1,6 @@
 import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
-import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=4'
+import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=10'
+import { FixtureScore, toolPath } from './revo-fixtures.js'
 
 import { mountRevo, mountBounds, rotatedFrame } from './mount.js'
 const finite = Number.isFinite
@@ -17,7 +18,7 @@ function compile(mj, cfg) {
       el.delete()
     }
     const m=mj.mj_compile(spec)
-    if(m.nu!==cfg.kp.length || m.nbody!==cfg.bodies.length || m.nq!==m.nu+14 ||
+    if(m.nu!==cfg.kp.length || m.nbody!==cfg.bodies.length || m.nq!==m.nu+(cfg.passive??14) ||
        m.nsensor!==(cfg.robot==='revo'?0:5)) throw Error('Robot model mismatch')
     m.dof_armature.set(cfg.inertia)
     m.dof_damping.set(cfg.damping)
@@ -52,14 +53,15 @@ export class Rig {
     this.m.delete()
   }
   reset(task, mode='touch', variant='MT') {
-    if (!['pose','lift','gentle','nest','insert'].includes(task) ||
+    if ((this.cfg.fixture ? task!==this.cfg.fixture : !['pose','lift','gentle','nest','insert'].includes(task)) ||
         this.cfg.pin!==(task==='insert') || !['vision','touch'].includes(mode) ||
         !['MT','MX'].includes(variant)) throw Error('settings')
     const {mj,m,d,cfg}=this
     this.task=task
     this.mode=mode
     this.variant=variant
-    this.score=new Score(task)
+    this.score=cfg.fixture?new FixtureScore(task):new Score(task)
+    this.path=null
     this.steps=this.ms=0
     this.busy=this.closed=false
     this.offset=[0,0,0]
@@ -72,6 +74,11 @@ export class Rig {
     mj.mj_resetData(m,d)
     d.qpos.set(task==='pose'?cfg.pose:cfg.start)
     this.target=Array.from(d.qpos.subarray(0,m.nu))
+    if(cfg.rise) {
+      if(this.revo)this.target[2]+=cfg.rise
+      else this.target.splice(5,7,...this.ik(cfg.mount,this.rotation))
+      d.qpos.set(this.target)
+    }
     mj.mj_forward(m,d)
     for(let s=0;s<150;s++) this.step(this.target,this.target,1)
     mj.mj_forward(m,d)
@@ -82,10 +89,10 @@ export class Rig {
     this.score.held=0
     return this.frame()
   }
-  ik(target,rotation) {
+  ik(target,rotation,seed) {
     const homeRotation=rotatedFrame(rotation)
     const {m,mj,cfg,scratch:d}=this, bid=cfg.palm
-    let q=this.target.slice(5,12)
+    let q=seed||this.target.slice(5,12)
     for (let it=0;it<42;it++) {
       d.qpos.set(q,5)
       mj.mj_kinematics(m,d)
@@ -108,7 +115,7 @@ export class Rig {
   plan(action) {
     if(this.busy || this.closed || this.score.outcome!=='running') throw Error('closed')
     const {cfg,ranges}=this
-    let steps=450, pause=150, offset=this.offset, rotation=this.rotation, goal=this.target.slice()
+    let path=null, steps=450, pause=150, offset=this.offset, rotation=this.rotation, goal=this.target.slice()
     if(action.type==='angles') {
       const v=action.deg
       if(!Array.isArray(v) || v.length!==ranges.length) throw Error('vector')
@@ -138,13 +145,20 @@ export class Rig {
       if(dist<1e-8)throw Error('unchanged')
       steps=dist<=20?225:Math.max(350,Math.ceil(dist/40*70)*5)
       pause=!this.revo&&abs&&length(sub(rotation,this.rotation))>.1?350:dist<=20?125:150
-      if(this.revo)goal.splice(0,6,...scale(offset,.001),...scale(rotation,RAD).reverse())
+      if(cfg.fixture==='rotate_knob'){
+        const plan=toolPath(this,offset,rotation)
+        path=plan.path
+        steps=Math.max(steps,plan.ticks)
+        goal=path.at(-1)
+        pause=Math.max(350,pause)
+      }else if(this.revo)goal.splice(0,6,...add(scale(offset,.001),[0,0,cfg.rise||0]),...scale(rotation,RAD).reverse())
       else goal.splice(5,7,...this.ik(add(cfg.mount,scale(offset,.001)),rotation))
     } else if(action.type==='wait') {
       steps=500; pause=0
     } else throw Error('action')
     this.busy=true
     this.action=action
+    this.path=path
     this.prev=this.target
     this.target=goal
     this.offset=offset
@@ -164,7 +178,11 @@ export class Rig {
     if(!this.busy) throw Error('idle')
     const stop=Math.min(this.duration,this.tick+count)
     while(this.tick<stop) {
-      this.step(this.prev,this.target,smooth(Math.min(++this.tick/this.motion,1)))
+      const t=smooth(Math.min(++this.tick/this.motion,1))
+      if(this.path) {
+        const x=t*(this.path.length-1), j=Math.min(this.path.length-2,Math.floor(x))
+        this.step(this.path[j],this.path[j+1],x-j)
+      } else this.step(this.prev,this.target,t)
       if(++this.ms%5===0) {
         this.mj.mj_forward(this.m,this.d)
         if(Math.abs(1000*this.d.time-150-this.ms)>.05 || !this.d.qpos.every(finite)) throw Error('unstable')
@@ -189,8 +207,14 @@ export class Rig {
       wrist_mm:sub(Array.from(pos(d,cfg.palm)),cfg.mount).map(v=>rounded(v*1000)),
       score:{...score,achieved:score.achieved}
     }
+    // Publish goal progress, keeping contact history and the hidden judge out of vision frames.
+    if(cfg.fixture) {
+      const {task,outcome,phase,height,angle,held,required,achieved}=score
+      state.score={task,outcome,phase,height,angle,held,required,achieved}
+    }
     if (this.mode==='touch') {
       state.touch={force:c.force.slice(),nonTip:c.nonTip.slice(),peak:c.peak.slice(),axes:c.axes}
+      if(cfg.fixture)state.touch.digitLoad=c.objectLoad.slice()
       if(this.revo) {
         Object.assign(state.touch,this.diffuse(revoSamples(cfg,this.regions,d)))
         state.touch.patches=c.patches

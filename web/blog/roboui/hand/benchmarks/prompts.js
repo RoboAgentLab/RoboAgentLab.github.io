@@ -1,4 +1,4 @@
-import { wristText } from '../wrist-modes.js?v=8'
+import { wristText } from '../wrist-modes.js?v=9'
 import { nativeGuide } from './joint-wrist.js'
 import { goalText,suites } from './catalog.js'
 

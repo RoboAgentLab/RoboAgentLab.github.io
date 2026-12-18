@@ -1,4 +1,4 @@
-import { wristModes } from './wrist-modes.js?v=8'
+import { wristModes } from './wrist-modes.js?v=9'
 import { clip } from './math.js'
 import { WristOverlay } from './wrist-overlay.js'
 

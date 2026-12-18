@@ -1,4 +1,4 @@
-import { wristText } from './wrist-modes.js?v=8'
+import { wristText } from './wrist-modes.js?v=9'
 const goals={
   pose:[
     '食指与拇指指腹中心距保持在 25–35 mm，静止 0.3 秒。',
@@ -19,6 +19,14 @@ const goals={
   insert:[
     '提起圆销至少 60 mm，竖直插到孔底，松手后稳定 0.5 秒。',
     'Raise the peg by at least 60 mm, seat it upright at the bottom of the socket, release and let it settle for 0.5 s.'
+  ],
+  rotate_knob:[
+    '五指握住旋钮，逆时针转至 35°（±2°）并稳定 0.2 秒。松手，让旋钮自行回零，手撤离至少 50 mm。',
+    'Grip the dial with all five fingers. Turn counterclockwise to 35° (±2°) and hold for 0.2 s. Release, let the spring return the dial to zero and withdraw at least 50 mm.'
+  ],
+  lift_kettle_lid:[
+    '用拇指和另一根手指提起壶盖至少 60 mm，稳定 0.15 秒。控制壶盖落回壶口，静置 0.25 秒。',
+    'Lift the guided lid at least 60 mm with the thumb and another finger. Hold for 0.15 s, lower it under control and leave it seated for 0.25 s.'
   ],
   probes:[
     '双手各 5 个半径 4 mm 的探针沿指尖、指节、指侧和手掌往返扫过。',
@@ -74,6 +82,15 @@ export function controlText(settings,details) {
   if(!pose) message.unshift(wristText(settings,details.bounds),t(
     '高度和目标偏差以毫米显示。偏差为物体中心减去目标中心。抓握比例控制手型，0% 回到初始手型，100% 收紧。保持当前腕部控制方式。',
     'Heights and errors are in mm. Errors equal object minus destination. Grip controls the hand shape from the start at 0% to tight at 100%. Keep the selected wrist control.'))
+  if(task==='rotate_knob'||task==='lift_kettle_lid'){
+    message[1]=t('RevoBench 任务改编。RoboUI 使用重建的装置和独立判分规则。抓握比例调节五指，0% 张开，100% 最紧。',
+      'RevoBench adaptation with a reconstructed fixture and RoboUI scoring. Grip adjusts all five fingers, from open at 0% to tight at 100%.')
+    if(task==='rotate_knob'){
+      message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the tool center.')
+      message.splice(2,0,t('该任务以旋钮轴为工具中心。Rz 正方向为逆时针。控制值是手的目标，读数是旋钮的实测角。松开后不要用手带回原位。',
+        'The wrist tool center starts on the dial axis. Positive Rz is counterclockwise. You command the hand. The dial readout shows the measured angle. Let go without turning it back.'))
+    }
+  }
   if(mode==='touch'&&settings.robot==='revo')message.push(t(
     '点掌面图查看原始编号和局部响应。指尖压深按接触重叠和局部弹簧估算，图像上限 4 mm。阵列颜色反映归一化响应。',
     'Select the hand map for sample IDs and regional readings. Estimated indentation uses contact overlap and local spring compression, displayed up to 4 mm. Color denotes normalized response.'))

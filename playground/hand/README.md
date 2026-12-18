@@ -80,3 +80,14 @@ ASSETS="$cache/assets-v2" BRAIN="$cache/brainco-description" REVO="$cache/RevoSi
 ```
 
 For the runtime, use the unmodified `mujoco.js` and `gzip -n -9 -c mujoco.wasm` from `@mujoco/mujoco@3.17.0`. Compare output files to [hashes.json](hashes.json). Mesh simplification, image codecs and compression can vary across systems. Review any changes, update the corresponding digests and notices, then repeat the build and physics checks.
+
+## RevoBench task adaptations
+
+[Spring dial](https://roboagentlab.github.io/blog/roboui/hand/?suite=revobench&robot=sharpa&task=rotate_knob&mode=touch&wrist=pose&lang=en) · [Guided kettle lid](https://roboagentlab.github.io/blog/roboui/hand/?suite=revobench&robot=sharpa&task=lift_kettle_lid&mode=vision&wrist=jog&lang=en) · [Reference tasks](https://huggingface.co/datasets/BrainCoTech/RevoTac_OXT) · [Dial evidence](https://huggingface.co/datasets/DavidLXu/RevoBench-Refactor/blob/main/meta/acceptance/rotate_knob/physical_report.json)
+
+These web exercises preserve two task goals. Both start with an open right hand aligned beside the handle. A Sharpa W01 on a position-controlled arm and a Revo 3 on a moving mount share the object models and goal checks. MT and MX are two sensor configurations with the same Revo geometry. Each model has its own grip calibration. All eight wrist controls command the hand only. A passive MuJoCo joint governs each object. Touch mode reports contact load summed over finger links separately from fingertip readings. Scores use the local, fixed-start RoboUI protocol and cannot be pooled with official benchmark scores.
+
+* The dial uses a tool center on the spindle. All five digits must carry at least 0.05 N for 150 ms. Each must maintain contact over at least 80% of sampled turning steps. Hold 35° ± 2° for 200 ms, release near the target and let the spring settle with at least 50 mm of clearance. Turning back by hand fails the release check.
+* Raise the guided lid by at least 60 mm using the thumb and another finger. Hold it nearly still for 150 ms, lower it in contact and reseat it for 250 ms. Dropping it from height clears progress.
+
+Run `node playground/hand/check-revo-adaptations.mjs` to replay positive controls, challenge the judge with invalid maneuvers and validate the per-interface prompts. These scripted checks do not measure agent success.

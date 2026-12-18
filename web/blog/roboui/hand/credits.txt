@@ -5079,3 +5079,11 @@ Visual meshes are reduced, with separate lighting, materials, labels and
 cameras. Simulated fingertip loads and local forces are computed from
 contacts. Models and data are used under the upstream terms. See
 benchmarks/licenses.txt for source and runtime notices.
+
+RevoBench tasks · RoboUI adaptation
+Task descriptions · https://huggingface.co/datasets/BrainCoTech/RevoTac_OXT/tree/46dcfaa7c2509546b508fdd4d13c98378955e7b9
+Dial checks · https://huggingface.co/datasets/DavidLXu/RevoBench-Refactor/blob/e44e15a700a21f77dcac6121a98c7defb537dc3a/meta/acceptance/rotate_knob/physical_report.json
+RoboUI reconstructs two single-hand fixtures and checks their motion with
+local rules. The browser uses independent object models and right-hand
+controllers. The reference episodes are not packaged with the simulator.
+Results here do not count toward an official RevoBench score.

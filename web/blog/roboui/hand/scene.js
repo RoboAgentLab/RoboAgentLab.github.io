@@ -1,4 +1,5 @@
 import { asset, clip, pos } from './math.js'
+import { addFixture } from './revo-display.js'
 
 const T=window.THREE
 export const colours=['#ce752d','#325dd7','#1e927d','#8b58be','#cb5487']
@@ -57,7 +58,7 @@ export class Studio {
   }
   async load() {
     const [shapes,objects]=await Promise.all([
-      asset((this.sharpa?'sharpa':'revo')+'-meshes.json.gz'),this.desk?asset('objects.json.gz'):null
+      asset((this.sharpa?'sharpa':'revo')+'-meshes.json.gz'),this.desk&&!this.config.fixture?asset('objects.json.gz'):null
     ])
     if(this.gone) return
     const {tips,bodies}=this.config
@@ -93,7 +94,8 @@ export class Studio {
       this.line.frustumCulled=false
       this.scene.add(this.line)
     } else {
-      const names=this.config.pin?['peg','hole_block']:['blue','white']
+      if(this.config.fixture)addFixture(this)
+      const names=this.config.fixture?[]:this.config.pin?['peg','hole_block']:['blue','white']
       const loader=new T.TextureLoader()
       await Promise.all(names.map(async(name,i)=>{
         const map=await loader.loadAsync(new URL('media/'+name+'.webp',import.meta.url).href)
@@ -166,6 +168,11 @@ export class Studio {
       ? [[.58,.58,.36,.5],[0,1.55,.365,.39],[-.05,.17,.33,.39],[1.19,.36,1.14,1.13]]
       : this.dual ? [[0,.05,.38,.6],[-.46,.34,.47,.66]]
       : [[-.56,.19,.3,.31],[0,0,.295,.32],[1.5,.05,.3,.23]]
+    if(this.config.fixture){
+      presets[0]=[1.10,.82,.318,.405]
+      presets[1]=[0,1.56,.30,.39]
+      presets[2]=[-.12,.14,.338,.40]
+    }
     ;[this.yaw,this.pitch,this.height,this.width]=presets[i]||presets[0]
     this.render()
   }
@@ -210,6 +217,7 @@ export class Studio {
     if(!this.ready||this.gone)return
     if(this.desk&&!this.customCamera) {
       if (this.viewIndex===3) this.target.set(this.sharpa?.28:.49,-.06,this.sharpa?.87:.76)
+      else if(this.config.fixture)this.target.set(.454,-.18,this.config.fixture==='rotate_knob'?.82:.866)
       else this.target.set(this.config.pin?.45:.464,-.109,.807)
     }
     const {camera,pitch:p,yaw:a}=this
