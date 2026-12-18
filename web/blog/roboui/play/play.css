@@ -22,7 +22,7 @@ button svg, a svg {fill:none;stroke:currentColor;width:18px;height:18px;stroke-w
 .pickers {gap:10px;flex:1;min-width:0}
 .pickers label {display:flex;align-items:center;gap:6px;min-width:0}
 .pickers label>span {white-space:nowrap;font-size:12px;color:#bdd1cc;font-weight:500}
-.pickers label:has(#task) {flex:1;max-width:300px}
+.pickers .task-choice {flex:1;max-width:300px}
 select {min-width:0;width:100%;font-weight:520;height:36px;background:#233b38;color:#fff;border:1px solid #ffffff29;border-radius:9px;padding:0 8px;text-overflow:ellipsis}
 select:hover:enabled {background:#2d4844}
 select option,select optgroup {color:var(--ink);background:white}
@@ -94,7 +94,7 @@ textarea {resize:vertical;background:white;border:1px solid #c8d6d2;padding:15px
   .brand strong {display:inline}
   .tools {grid-column:2;grid-row:1;justify-content:flex-end}
   .pickers {grid-column:1/-1;grid-row:2}
-  .pickers label:has(#task) {max-width:none}
+  .pickers .task-choice {max-width:none}
   select {height:32px}
 }
 @media(max-width:590px){
@@ -133,7 +133,7 @@ textarea {resize:vertical;background:white;border:1px solid #c8d6d2;padding:15px
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.loading-icon {animation:none}}
 
 .pickers .suite{max-width:196px;flex:0 1 178px}
-.pickers label:has(#task){min-width:100px;flex:1 1 225px}
+.pickers .task-choice{min-width:100px;flex:1 1 225px}
 .pickers label:has(#panel){min-width:113px}
 @media(max-width:1320px){.pickers label>span{display:none}}
 @media(max-width:1015px) and (min-width:911px){
@@ -142,8 +142,26 @@ textarea {resize:vertical;background:white;border:1px solid #c8d6d2;padding:15px
 }
 @media(max-width:600px){
   .pickers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1.1fr)}
-  .pickers .suite,.pickers label:has(#task),.pickers label:has(#panel){max-width:none;width:auto;min-width:0}
+  .pickers .suite,.pickers .task-choice,.pickers label:has(#panel){max-width:none;width:auto;min-width:0}
   .pickers:has(#hand:not([hidden])){grid-template-columns:1fr 1.08fr 1.05fr 57px}
   .pickers #hand{width:auto}
   .pickers select{padding-inline:3px;font-size:12px}
 }
+
+.pickers .task-choice{min-width:0;display:flex;align-items:center}
+.task-choice>label{margin-right:6px}
+#find-task{width:33px;padding:0;flex:none;background:#233b38;color:#d5e6e2;border:1px solid #ffffff29;border-right:none;border-radius:9px 0 0 9px;min-height:0;align-self:stretch}
+#find-task:hover:enabled{background:#35534e}
+#task{border-radius:0 9px 9px 0;padding-left:6px}
+.task-query{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:9px;margin:16px 0 9px}
+.task-query input,.task-query select{background:white;min-width:0;min-height:42px;border:1px solid #bacac5;color:var(--ink);border-radius:10px;padding:0 10px;font:inherit;font-size:14px}
+.task-query input:focus{outline:2px solid var(--green);outline-offset:1px}
+.task-summary{font-size:12px;color:#5f7770;font-variant-numeric:tabular-nums}
+.task-results{margin:8px -5px -18px;max-height:49dvh;overflow-y:auto;overscroll-behavior:contain;padding:5px;scrollbar-gutter:stable}
+.task-match{display:block;text-align:left;width:100%;padding:11px 10px;white-space:normal;border-radius:8px;background:none;line-height:1.4;font-size:14px;overflow-wrap:anywhere}
+.task-match small{display:block;color:#54736b;font-weight:500;letter-spacing:.015em;margin-bottom:4px}
+.task-match[aria-current]{background:#e0f1e9}
+.task-match:focus-visible{outline-offset:-2px}
+.more-tasks{margin:12px auto;display:flex}
+@media(max-width:1320px){.task-choice>label{display:none}}
+@media(max-width:600px){#find-task{width:28px}.task-query{grid-template-columns:minmax(0,1fr)}.task-query input{font-size:16px}.task-results{max-height:42dvh}}

@@ -98,13 +98,15 @@ instructions](../scripts/roboui_qa/README.md#composuite).
 
 ## Fixed LIBERO scenes
 
-The suite picker keeps [LIBERO-CF](https://github.com/yuffish/VLA-CF), [LIBERO-10-R](https://github.com/NVlabs/Libero-10-r) and [LIBERO-Occ](https://github.com/litsh/Libero-Occ) separate from base LIBERO. The definition digest omits the language field so paraphrases of one goal in one layout share an entry. CF and Occ use the first supplied reset. 10-R uses a seeded environment reset and checks object-to-object contact where the task requires it.
+The suite picker keeps [LIBERO-CF](https://github.com/yuffish/VLA-CF), [LIBERO-10-R](https://github.com/NVlabs/Libero-10-r) and [LIBERO-Occ](https://github.com/litsh/Libero-Occ) separate from base LIBERO. The definition digest omits the language field so paraphrases of one goal in one layout share an entry. [LIBERO-X](https://github.com/meituan/LIBERO-X) includes four levels of scene variations. [LIBERO-OOD](https://github.com/QuanyiLi/pi0-text-latent/tree/587a6cbf64f16c7b87fa5805dc0ed934192239a4/third_party/modified_libero) and [RoboHarness SOMA](https://github.com/LZY-1021/RoboHarness/tree/28a94deba23f1777295cf5176a4ab30269f478d7/libero-modified) retain their own layouts, instructions and predicates. SOMA uses the modified task definitions with a LIBERO-PRO backend and the additional red bowl object. These are fixed-start manipulation exercises. They do not reproduce a full agent harness, a suite's reset distribution or its published scores.
+
+CF, Occ, X and SOMA share one upstream initial state per task across all interfaces. A nonzero `resetIndex` identifies an alternate published starting state when an earlier one failed validation. Older CF and Occ entries without this field use index zero. Seeded OOD and 10-R scenes use the environment reset. 10-R checks object-to-object contact where the task requires it. The supported set requires an initially false goal, a stable idle scene, and matching native and browser controls and predicates. The positive and negative predicate fixtures are separate from the action traces. They do not demonstrate that a policy can solve the task.
 
 To refresh these suites from paired native and WebAssembly fixtures, run the following from the repository root. The fixture folder contains the upstream traces and offline positive and negative goal tests. Only the model, initial controller state, predicate configuration and display resources ship to the browser.
 
 ```sh
-python scripts/export_roboui_variants.py "$FIXTURES" --works libero-cf libero-10-r libero-occ
-node scripts/check_roboui_libero.mjs "$FIXTURES" --suites lcf l10r locc
+python scripts/export_roboui_variants.py "$FIXTURES" --works libero-cf libero-10-r libero-occ libero-x libero-ood libero-roboharness
+node scripts/check_roboui_libero.mjs "$FIXTURES" --suites lcf l10r locc lx lood soma
 ```
 
 ### Gym Low Cost Robot

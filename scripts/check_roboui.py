@@ -103,7 +103,8 @@ def check(site):
     single = {t["id"] for t in catalog["tasks"] if "native" in t}
     variants = {
         "lpro": ("LIBERO-PRO", 285), "boss": ("BOSS", 99), "lgap": ("LangGap", 52),
-        "lcf": ("LIBERO-CF", 27), "l10r": ("LIBERO-10-R", 41), "locc": ("LIBERO-Occ", 37),
+        "lx": ("LIBERO-X", 2538), "soma": ("RoboHarness · SOMA", 4), "lood": ("LIBERO-OOD", 30),
+        "lcf": ("LIBERO-CF", 29), "l10r": ("LIBERO-10-R", 41), "locc": ("LIBERO-Occ", 37),
     }
     extras = sum(n for _, n in variants.values())
     lowcost = [t for t in catalog["tasks"] if t.get("family") == "lowcost"]
@@ -132,6 +133,11 @@ def check(site):
             assert re.fullmatch(r"[a-f0-9]{64}", sha) and sha not in seen
             assert task["id"] == variant + "-" + sha[:14] and task["suite"] == name
             assert task["ordinal"] == i and task["subset"] and task["objective"]["en"]
+            if variant in ("lx", "soma", "lcf", "locc"):
+                reset = task.get("resetIndex", 0 if variant in ("lcf", "locc") else None)
+                assert type(reset) is int and 0 <= reset < (10 if variant == "lx" else 50)
+            elif variant == "lood":
+                assert task["seed"] == 0 and "resetIndex" not in task
             seen.add(sha)
     assert len(seen) == extras and len(libero) == len(original) + extras
     assert all(t.get("rotation") and t["successMode"] == "terminal" for t in libero)

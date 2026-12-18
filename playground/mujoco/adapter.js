@@ -149,6 +149,7 @@ function timelineDriver(){
       if(point.first)stats.moves++;
       stats.steps++;
       record.actions.push(action);
+      if(cfg.family==='hil')(record.penalties??=[]).push(sim.penalty);
     },
     finish(plan,stopped){
       if(sim.firstHit)lastMessage=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');

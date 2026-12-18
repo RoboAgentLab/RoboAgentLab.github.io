@@ -7,9 +7,9 @@
   <meta name="description" content="Operate Sawyer, Fetch or Franka arms with RoboUI in your browser. Choose a task, try different controls and copy a tailored Skydive prompt.">
   <meta property="og:image" content="https://roboagentlab.github.io/blog/roboui/sort.png">
   <link rel="icon" href="../../../assets/logo.png">
-  <link rel="stylesheet" href="play.css?v=4">
+  <link rel="stylesheet" href="play.css?v=5">
   <title>RoboUI Playground · RoboAgentLab</title>
-  <script type="module" src="play.js?v=20"></script>
+  <script type="module" src="play.js?v=21"></script>
 </head>
 <body>
 <header id="toolbar">
@@ -20,7 +20,11 @@
     </a>
     <div class="pickers">
       <label class="suite"><span data-zh="环境">Suite</span><select id="suite" aria-label="Suite" disabled></select></label>
-      <label><span data-zh="任务">Task</span><select id="task" aria-label="Task" disabled><option>Loading…</option></select></label>
+      <div class="task-choice">
+        <label for="task"><span data-zh="任务">Task</span></label>
+        <button type="button" id="find-task" title="Find a task" aria-label="Find a task" aria-haspopup="dialog" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+        <select id="task" aria-label="Task" disabled><option>Loading…</option></select>
+      </div>
       <label><span>RoboUI</span><select id="panel" aria-label="RoboUI" disabled></select></label>
       <label id="hand" hidden><span data-zh="操作臂">Arm</span><select id="side" aria-label="Arm" disabled>
         <option value="left" data-zh="左臂">Left</option><option value="right" data-zh="右臂">Right</option>

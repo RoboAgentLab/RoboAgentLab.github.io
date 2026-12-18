@@ -23,6 +23,8 @@ VARIANTS = {
     "libero-10-r": ("l10r", "LIBERO-10-R"),
     "libero-occ": ("locc", "LIBERO-Occ"),
     "libero-x": ("lx", "LIBERO-X"),
+    "libero-ood": ("lood", "LIBERO-OOD"),
+    "libero-roboharness": ("soma", "RoboHarness · SOMA"),
 }
 ORIGINAL = ("libero-pro", "boss", "langgap")
 
@@ -54,7 +56,7 @@ def verified(path, uid):
     first = path/"initial"/(uid+".json")
     patched = first.is_file()
     q = read(path/("patched" if patched else "wasm")/(uid+".json"))
-    diagnostic = patched or row.get("init") == 0
+    diagnostic = patched or type(row.get("init")) is int
     if not (q.get("ok") and q["id"] == uid and q["steps"] == 24 and
             q["motion"] and q["clean"] and q["positive"] and q["negative"] and
             (not diagnostic or q.get("extraOK") and q.get("diagnosticSteps") == 3)):
@@ -97,7 +99,10 @@ def run(source, out, works=ORIGINAL):
         if variant not in selected:
             continue
         path = source/work
-        pool = sorted((path/"results").glob("*.json"),key=lambda p:read(p)["key"])
+        # Extending a suite must not renumber tasks people have already tested.
+        previous = {t["id"]:t["ordinal"] for t in manifest["tasks"] if t.get("variant") == variant}
+        pool = sorted((path/"results").glob("*.json"),
+                      key=lambda p:(previous.get(p.stem, len(previous)+1), read(p)["key"]))
         if not pool:
             raise ValueError(f"Missing {work} results.")
         for no,item in enumerate(pool,1):
@@ -119,7 +124,18 @@ def run(source, out, works=ORIGINAL):
             cfg = json.loads(raw["reset.json"])
             if cfg != x["cfg"] or cfg["seed"] != meta["seed"] or not cfg["rules"]:
                 raise ValueError(uid)
-            if cfg.get("cachedOSC") and row.get("init") != 0:
+            if variant in ("lx", "soma") or (variant in ("lcf", "locc") and row.get("init") != 0):
+                # A single fixed upstream state per definition, common to every UI.
+                idx = row["init"]
+                if (type(idx) is not int or not 0 <= idx < (10 if variant == "lx" else 50) or row["seed"] != cfg["seed"]
+                        or cfg.get("resetIndex", 0) != idx or meta.get("resetIndex", 0) != idx):
+                    raise ValueError("Unverified reset " + uid)
+                cfg["resetIndex"] = meta["resetIndex"] = idx
+            elif variant == "lood":
+                if (row["init"] != "reset" or cfg["seed"] != row["seed"] or cfg.get("cachedOSC")
+                        or "resetIndex" in cfg or "resetIndex" in meta):
+                    raise ValueError("Expected seeded reset " + uid)
+            elif cfg.get("cachedOSC") and row.get("init") != 0:
                 raise ValueError("Controller cache without reference state "+uid)
             cfg["suite"] = label
             if cached:

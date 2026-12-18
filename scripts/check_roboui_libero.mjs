@@ -12,7 +12,7 @@ const text=path=>JSON.parse(readFileSync(path,'utf8'));
 const delta=(a,b)=>a.reduce((d,v,i)=>Math.max(d,Math.abs(v-b[i])),0);
 if(!key||key==='--variants'||key==='--suites'){
   const variants=!!key;
-  const works={lpro:'libero-pro',boss:'boss',lgap:'langgap',lcf:'libero-cf',l10r:'libero-10-r',locc:'libero-occ',lx:'libero-x'};
+  const works={lpro:'libero-pro',boss:'boss',lgap:'langgap',lcf:'libero-cf',l10r:'libero-10-r',locc:'libero-occ',lx:'libero-x',soma:'libero-roboharness',lood:'libero-ood'};
   const subset=key==='--suites'?process.argv.slice(4):key?['lpro','boss','lgap']:[undefined];
   const tasks=text(new URL('../playground/mujoco/packs/index.json',import.meta.url)).tasks.filter(t=>t.family==='lib'&&subset.includes(t.variant));
   assert.ok(subset.length && subset.every(s=>tasks.some(t=>t.variant===s)));
@@ -31,7 +31,7 @@ if(!key||key==='--variants'||key==='--suites'){
   const files=new Map(pack('lib'));
   for(const part of meta.assets)for(const [k,v] of pack(part))files.set(k,v);
   const s=installModel(mj,files,pack(key));
-  for(const name of ['id','suite','native','sourceVersion','seed'])assert.equal(s.cfg[name],meta[name],key+' '+name);
+  for(const name of ['id','suite','native','sourceVersion','seed','resetIndex'])assert.equal(s.cfg[name],meta[name],key+' '+name);
   const out={id:key,tcp:0,q:0,arm:0,u:0,steps:0,checks:0};
   function check(r,where){
     const v=s.evaluate();
@@ -60,8 +60,8 @@ if(!key||key==='--variants'||key==='--suites'){
   }
   s.reset();
   assert.ok(!s.evaluate().success&&!s.firstHit);
-  if(s.cfg.cachedOSC || ['lcf','locc','lx'].includes(meta.variant)){
-    assert.ok(['lgap','lcf','locc','lx'].includes(meta.variant));
+  if(s.cfg.cachedOSC || ['lcf','locc','lx','soma'].includes(meta.variant)){
+    assert.ok(['lgap','lcf','locc','lx','soma'].includes(meta.variant));
     const extra=text(join(meta.variant==='lgap'?join(dir,'..','initial'):dir,key+'.diag.json'));
     assert.equal(extra.length,3);
     for(const r of extra){

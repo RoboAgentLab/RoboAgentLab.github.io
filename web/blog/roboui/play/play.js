@@ -1,4 +1,4 @@
-import catalog from './catalog.js?v=20';
+import catalog from './catalog.js?v=21';
 import {controls} from './controls.js?v=5';
 
 const $=id=>document.getElementById(id);
@@ -79,10 +79,10 @@ function applyLocale(){
     document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=el.dataset.zh);
     $('language').textContent='EN';$('back').href='../?lang=zh';
     $('language').title='Switch to English';
-    $('inspect').title='预览 Skydive 提示词';$('more').title='结果与选项';
+    $('find-task').title='查找任务';$('inspect').title='预览 Skydive 提示词';$('more').title='结果与选项';
     $('back').title='返回文章';
   }
-  for(const id of ['more','inspect','back','language'])$(id).setAttribute('aria-label',$(id).title);
+  for(const id of ['more','inspect','back','language','find-task'])$(id).setAttribute('aria-label',$(id).title);
   $('reset').setAttribute('aria-label',tr('Reset','重置'));
   for(const [id,[name]] of Object.entries(suites))$('suite').append(new Option(name,id));
   refreshTasks();
@@ -95,6 +95,99 @@ function refreshPanels(){
   $('panel').value=ui;
   $('side').value=hand;
 }
+function taskNumber(t){
+  return t.ordinal?String(t.ordinal).padStart(t.variant==='lx'?4:3,'0'):'';
+}
+// The native select remains available for browsing one suite. Build the
+// cross-suite search only on demand, without loading a second simulator.
+let library;
+function findTask(){
+  if(holding||loading)return;
+  const current=suiteOf(selected);
+  const normalize=x=>x.toLowerCase().replace(/[-_.:/\s]+/g,' ').trim();
+  library??=tasks.map(t=>{
+    const suite=suiteOf(t.id), name=suites[suite][0];
+    const key=normalize([t.id,t.native,name,t.subset,taskNumber(t),t.en,t.zh,t.robot,
+      t.objective?.en,t.objective?.zh].filter(Boolean).join(' '));
+    return {t,suite,name,key};
+  });
+  openDialog('RoboUI',tr('Find a task','查找任务'));
+  const line=document.createElement('div'),field=document.createElement('input');
+  const scope=document.createElement('select');
+  const box=document.createElement('div'),info=document.createElement('div');
+  line.className='task-query';
+  field.type='search';
+  field.placeholder=tr('Name, ID or goal','名称、编号或目标');
+  field.setAttribute('aria-label',field.placeholder);
+  field.autocomplete='off';field.spellcheck=false;
+  scope.setAttribute('aria-label',tr('Filter by suite','选择任务集'));
+  scope.add(new Option(tr('All suites','全部环境'),''));
+  for(const [id,[label]] of Object.entries(suites))scope.add(new Option(label,id));
+  line.append(field,scope);
+  box.className='task-results';
+  info.className='task-summary';info.setAttribute('role','status');
+  $('body').append(line,info,box);
+  let matches=[],visible=0;
+  function choose(id){
+    if(id===selected){closeDialog();return}
+    confirmChange('start',id);
+  }
+  function page(){
+    const first=visible,stop=Math.min(matches.length,visible+50);
+    const prev=box.querySelector('.more-tasks');
+    prev?.remove();
+    const frag=document.createDocumentFragment();
+    for(;visible<stop;visible++){
+      const {t,name}=matches[visible];
+      const item=document.createElement('button'),hint=document.createElement('small');
+      const title=document.createElement('span');
+      item.className='task-match';
+      item.dataset.key=t.id;
+      if(t.id===selected)item.setAttribute('aria-current','true');
+      hint.textContent=[name,taskNumber(t),t.id].filter(Boolean).join(' · ');
+      title.textContent=t.goal||t.title;
+      item.title=t.native||t.id;
+      item.append(hint,title);
+      item.onclick=()=>choose(t.id);
+      frag.append(item);
+    }
+    if(visible<matches.length){
+      const more=document.createElement('button');
+      more.className='more-tasks';more.textContent=tr('More results','更多结果');
+      more.onclick=page;frag.append(more);
+    }
+    box.append(frag);
+    if(prev)box.querySelectorAll('.task-match')[first]?.focus();
+  }
+  function draw(){
+    const q=normalize(field.value), words=q.split(' ').filter(Boolean);
+    const score=({t,suite})=>{
+      if(q&&(normalize(t.id)===q||t.native&&normalize(t.native)===q))return 0;
+      if(q&&taskNumber(t)===q)return suite===current?1:2;
+      return suite===current?3:4;
+    };
+    matches=library.filter(x=>(!scope.value||x.suite===scope.value)&&words.every(w=>x.key.includes(w)))
+      .sort((a,b)=>score(a)-score(b));
+    const total=matches.length;
+    info.textContent=total?total.toLocaleString(zh?'zh-CN':'en-US')+tr(total===1?' task':' tasks',' 个任务'):tr('No matching tasks','没有匹配的任务');
+    visible=0;box.replaceChildren();page();box.scrollTop=0;
+  }
+  field.oninput=draw;scope.onchange=draw;
+  field.onkeydown=e=>{
+    if(e.isComposing||!matches.length)return;
+    if(e.key==='Enter'){e.preventDefault();choose(matches[0].t.id)}
+    if(e.key==='ArrowDown'){e.preventDefault();box.querySelector('.task-match')?.focus()}
+  };
+  box.onkeydown=e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      if(e.key==='ArrowDown')e.target.nextElementSibling?.focus();
+      else (e.target.previousElementSibling||field).focus();
+    }
+  };
+  draw();field.focus();
+}
+
 function refreshTasks(){
   const groups={};
   const suite=suiteOf(selected);
@@ -102,7 +195,7 @@ function refreshTasks(){
   for(const t of tasks){
     if(suiteOf(t.id)!==suite)continue;
     if(t.variant){
-      (groups[t.suite+' · '+t.subset]??=[]).push([t.id,String(t.ordinal).padStart(3,'0')+' · '+t.goal]);
+      (groups[t.suite+' · '+t.subset]??=[]).push([t.id,taskNumber(t)+' · '+t.goal]);
       continue;
     }
     if(t.family==='compo'){
@@ -138,6 +231,7 @@ function refresh(){
     $(id).disabled=blocked || (ended&&!['suite','task','reset','language','finish'].includes(id));
   }
   if(failure){$('suite').disabled=false;$('task').disabled=false;$('panel').disabled=!status}
+  $('find-task').disabled=$('task').disabled;
   $('task').value=selected;
   $('panel').value=ui;
   $('hand').hidden=single(selected)||!!findPanel(ui).embedded;
@@ -560,7 +654,9 @@ function promptText(){
   const p=findPanel(ui);
   const intro=tr('Operate only the simulated robot in this RoboAgentLab tab using the visible '+p.name+' UI.',
     '仅在当前 RoboAgentLab 网页内，通过可见的 '+p.name+' 界面操作仿真机器人。');
-  const handInfo=single(selected)?taskOpt(selected).robot+' · '+tr('Fixed layout, seed ','固定布局，种子 ')+taskOpt(selected).seed:p.embedded?'':tr('The top Arm selector currently targets the '+hand+' hand. You can change hands when needed.',
+  const resetIndex=taskOpt(selected).resetIndex;
+  const preset=Number.isInteger(resetIndex)?tr(' · reset index ',' · 初态序号 ')+resetIndex:'';
+  const handInfo=single(selected)?taskOpt(selected).robot+' · '+tr('Fixed layout, seed ','固定布局，种子 ')+taskOpt(selected).seed+preset:p.embedded?'':tr('The top Arm selector currently targets the '+hand+' hand. You can change hands when needed.',
     '顶部操作臂当前为'+(hand==='left'?'左臂':'右臂')+'，需要时可以切换。');
   return [intro,(single(selected)?status.suite:'robo-panda')+' · '+status.title+' ('+selected+')',status.goal,handInfo,instructions(p),
     tr('Use only screenshots and visible mouse or keyboard controls. Keep this task and interface. Do not reset, reload, edit the scene, run code or use any API. When available, use small motions and close-up views to check alignment. Wait for feedback after each action. If blocked, report what you see.',
@@ -636,6 +732,7 @@ function options(){
 }
 $('dismiss').onclick=closeDialog;
 $('suite').onchange=e=>confirmChange('start',suites[e.target.value][1]);
+$('find-task').onclick=findTask;
 $('task').onchange=e=>confirmChange('start',e.target.value);
 $('panel').onchange=e=>change('switch',e.target.value);
 $('side').onchange=e=>change('switch',ui,selected,e.target.value);

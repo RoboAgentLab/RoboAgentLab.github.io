@@ -115,7 +115,8 @@ def selection(items, default):
             if row.get("variant"):
                 label = suite + " · " + row["subset"]
                 key = (label, label)
-                en, zh = (f'{row["ordinal"]:03d} · ' + row["objective"][lang] for lang in ("en", "zh"))
+                width = 4 if row["variant"] == "lx" else 3
+                en, zh = (f'{row["ordinal"]:0{width}d} · ' + row["objective"][lang] for lang in ("en", "zh"))
             elif row.get("family") == "lib":
                 _, suite_id, number = row["id"].split("-")
                 label = "LIBERO-" + suite_id.title()
