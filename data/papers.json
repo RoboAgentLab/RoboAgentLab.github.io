@@ -17668,5 +17668,26 @@
         "url": "https://allenai.github.io/ToyBlocks/"
       }
     ]
+  },
+  {
+    "id": "hexafuture2026skyrua",
+    "short_name": "SkyRUA",
+    "title": "SkyRUA: Turn a Computer-Use Agent into a Robot-Use Agent",
+    "authors": [
+      "HexaFuture"
+    ],
+    "year": 2026,
+    "url": "https://github.com/HexaFuture/SkyRUA",
+    "source_type": "Repository",
+    "categories": [
+      "O2 / A3"
+    ],
+    "scope_note": "A computer-use agent reads camera views through a browser, uses the supplied pixel-to-world geometry interface, and synthesizes Python over the robot API. The public Skydive demonstration runs two RoboDojo episodes side by side; simulation waits between code executions. The same repository documents physical-arm backends, but the demonstrated episodes are simulation only.",
+    "companion_links": [
+      {
+        "label": "Related harness: HexaShell",
+        "url": "https://github.com/HexaFuture/HexaShell"
+      }
+    ]
   }
 ]
