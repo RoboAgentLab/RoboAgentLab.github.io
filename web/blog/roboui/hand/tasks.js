@@ -1,5 +1,5 @@
 import { wristText } from './wrist-modes.js?v=9'
-import {stationNames} from './revo-stations.js?v=33'
+import {stationNames} from './revo-stations.js?v=34'
 const goals={
   tray_carry:[
     '双手将托盘平稳提起 75 mm 以上，放到标记区后松开，两份食物都要留在原位。',
@@ -104,6 +104,10 @@ const goals={
   rotate_knob:[
     '五指握住旋钮，逆时针转至 35°（±2°）并稳定 0.2 秒。松手，让旋钮自行回零，手撤离至少 50 mm。',
     'Grip the dial with all five fingers. Turn counterclockwise to 35° (±2°) and hold for 0.2 s. Release, let the spring return the dial to zero and withdraw at least 50 mm.'
+  ],
+  install_dimm_power_on:[
+    '用双手提起内存条，装入插槽。松手后用右手食指按电源键，再松开，等风扇转稳。',
+    'Install the RAM module with both hands. Release it, press the power button with your right index finger and lift off. Let the fan spin up.'
   ],
   type_text:[
     '用两手的食指敲出 Sharpa，大写 S 要同时按住 Shift，最后松开所有键。',
@@ -333,6 +337,12 @@ export function controlText(settings,details) {
       'Grip drives the whole hand. The four sliders below adjust knuckles, fingertips, thumb opposition and thumb curl separately. Release to apply. Expand Individual joints for fine control. A dash marks a custom mix. Wait for Ready between commands. Time advances only on actions. Use Hold 0.5 s to settle.'))
     if(mode==='touch')message.push(t('物体接触力按手和手指显示。点「闭合至接触」会按选中比例逐次增加整手握力，每次都计入动作。选中的每只手都由拇指和另一指同时接触或达到 100% 时停止。出现接触不能保证夹稳。可点停止闭合取消后续动作。',
       'The contact table shows each finger’s simulated load on the object in N. Close to contact increases Grip by the chosen step until thumb and another digit on each selected hand register contact or Grip reaches 100%. Each increment counts. Stop closing cancels pending increments. Contact alone does not prove a stable grasp.'))
+  }
+  if(task==='install_dimm_power_on'){
+    message[1]=t('RevoBench 任务改编，由 RoboUI 判分。默认双手联动。两手在内存条两端，用拇指和食指同时捏紧，再提起越过支架。保持手腕角度，沿 +X 平移。ΔXYZ 是内存条中心减插槽目标位置，单位毫米。',
+      'RevoBench adaptation scored by RoboUI. Start in Both. Pinch each end between thumb and index, then lift clear of the stand. Keep both wrists level and move along +X. ΔXYZ is the module center minus the seated target in millimeters.')
+    message.splice(2,0,t('两端横向误差小于 1.9 mm，高度误差小于 1.2 mm，中心沿插槽误差小于 1.6 mm，倾角小于 3.5°。压到底再松手，静置 0.5 秒。先把双腕抬到 +60 mm 以上，再切换为右手。向 −Y 移到橙色开关上方，用食指尖下压至少 3.4 mm，松开后等待。',
+      'Keep both ends within 1.9 mm across the slot and 1.2 mm in height, the center within 1.6 mm along the slot and tilt below 3.5°. Press down before opening. Let go for 0.5 s. Clear the switch by raising both wrists above +60 mm. Select Right. Move toward −Y to the orange switch. Press it at least 3.4 mm with the index fingertip, lift off and wait.'))
   }
   if(task==='type_text'||task==='dj_turntable'){
     message[1]=t('RevoBench 任务改编，由 RoboUI 判分。选单手控制，另一只手保持当前目标。两只食指已伸出，无需抓握。腕部位移都相对于各自的起点。先横移至正上方，再下压，松开后再横移。',

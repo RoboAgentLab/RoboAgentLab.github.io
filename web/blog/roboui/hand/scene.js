@@ -1,6 +1,6 @@
 import { asset, clip, pos } from './math.js'
-import {stationNames} from './revo-stations.js?v=33'
-import { addFixture } from './revo-display.js?v=33'
+import {stationNames} from './revo-stations.js?v=34'
+import { addFixture } from './revo-display.js?v=34'
 
 const T=window.THREE
 export const colours=['#ce752d','#325dd7','#1e927d','#8b58be','#cb5487']
@@ -194,7 +194,8 @@ export class Studio {
         presets[2]=[1.48,.19,.42,.535]
         if(this.config.wrists){
           const dj=this.config.fixture==='dj_turntable'
-          presets[0]=dj?[-1.57,1.17,.445,.70]:[-1.57,1.23,.34,.55]
+          const dimm=this.config.fixture==='install_dimm_power_on'
+          presets[0]=dimm?[-1.57,1.02,.515,.68]:dj?[-1.57,1.17,.445,.70]:[-1.57,1.23,.34,.55]
           presets[1]=[0,1.56,.68,.58]
           presets[2]=[1.57,.26,.39,.65]
         }else if(this.config.freeKind==='pair'){
@@ -275,7 +276,7 @@ export class Studio {
       if (this.viewIndex===3) this.target.set(this.sharpa?.28:.49,-.06,this.sharpa?.87:.76)
       else if(Object.hasOwn(stationNames,this.config.fixture)){
         const horizontal=['insert_peg','plug_charger'].includes(this.config.fixture)
-        if(this.config.wrists)this.target.set(.494,this.config.fixture==='dj_turntable'?.04:0,.797)
+        if(this.config.wrists)this.target.set(this.config.fixture==='install_dimm_power_on'?.505:.494,this.config.fixture==='dj_turntable'?.04:0,this.config.fixture==='install_dimm_power_on'?.875:.797)
         else if(this.config.freeKind==='pair')this.target.set(.523,0,.843)
         else if(this.config.freeKind==='multi')this.target.set(.551,-.061,.831)
         else if(['pour_can','kettle_pour'].includes(this.config.fixture))this.target.set(.529,-.077,.834)

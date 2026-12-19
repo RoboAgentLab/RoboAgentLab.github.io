@@ -1,4 +1,4 @@
-import {cameraPose} from './dock-views.js?v=33'
+import {cameraPose} from './dock-views.js?v=34'
 import {scale,sub} from './math.js'
 
 export function node(parent,tag,cls='',text=''){

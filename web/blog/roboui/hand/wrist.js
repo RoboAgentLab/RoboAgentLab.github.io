@@ -55,12 +55,15 @@ export class Wrist {
       this.change(value)
     })
     if(details.wrists){
-      this.hand='right'
+      const paired=details.fixture==='install_dimm_power_on'
+      this.hand=paired?'both':'right'
       const picker=this.chooser=document.createElement('select')
       picker.id='wristHand'
       picker.setAttribute('aria-label',this.t('操作手','Active hand'))
       select.after(picker)
-      box(picker,[['right',this.t('右手','Right')],['left',this.t('左手','Left')]],this.hand,id=>{
+      const choices=[['right',this.t('右手','Right')],['left',this.t('左手','Left')]]
+      if(paired)choices.unshift(['both',this.t('双手','Both')])
+      box(picker,choices,this.hand,id=>{
         if(this.locked()){picker.value=this.hand;return}
         this.cancel()
         this.hand=id

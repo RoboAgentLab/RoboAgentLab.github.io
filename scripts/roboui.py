@@ -105,7 +105,7 @@ def build_hands(source, target):
                                      {"adroit": "adroit", "shadow": "shadow", "dexjoco": "panda-allegro",
                                       "bench2dex": "revo-dual"}[suite]))
         for robot in HANDS:
-            for task in ("rotate_knob", "lift_kettle_lid", "lift_pot_lid", "double_dice_reorient", "type_text", "dj_turntable", "coffee_handle_turn", "open_stapler", "insert_peg", "plug_charger", "insert_pen", "insert_pipette", "power_drill", "pan_to_stove", "hammer", "cup_hang", "pour_can", "kettle_pour", "set_table", "arrange_condiments", "pack_groceries", "kitchen", "stack_blocks", "tray_carry", "lift_carton", "carry_dutch_oven"):
+            for task in ("rotate_knob", "lift_kettle_lid", "lift_pot_lid", "double_dice_reorient", "type_text", "dj_turntable", "install_dimm_power_on", "coffee_handle_turn", "open_stapler", "insert_peg", "plug_charger", "insert_pen", "insert_pipette", "power_drill", "pan_to_stove", "hammer", "cup_hang", "pour_can", "kettle_pour", "set_table", "arrange_condiments", "pack_groceries", "kitchen", "stack_blocks", "tray_carry", "lift_carton", "carry_dutch_oven"):
                 for mode in FEEDBACK:
                     controls = (*WRIST, "dock", "tacdive", "direct")
                     if task in {"arrange_condiments", "set_table", "pack_groceries", "pan_to_stove"}:

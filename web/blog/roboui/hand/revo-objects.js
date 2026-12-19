@@ -7,11 +7,13 @@ import {hammer,drive} from './revo-hammer.js?v=8'
 import {cup,hang} from './revo-cup.js?v=8'
 import {pour,measurePour} from './revo-pour.js?v=8'
 import {multiNames,multiple,arrange} from './revo-multi.js?v=28'
-import {panel,isPanel} from './revo-panel.js?v=33'
+import {desktop} from './revo-desktop.js?v=34'
+import {panel,isPanel} from './revo-panel.js?v=34'
 import {dice,checkDice} from './revo-dice.js?v=32'
 import {pairNames,carrier,deliver} from './revo-bimanual.js?v=28'
 export const objectNames={
   ...pairNames,
+  install_dimm_power_on:['Install RAM and power on','装内存条并开机'],
   type_text:['Type on a keyboard','用键盘打字'],
   dj_turntable:['Scratch and drum','搓碟与打鼓'],
   double_dice_reorient:['Turn two dice','双手翻骰子'],
@@ -67,6 +69,7 @@ function plug(double){
     free:{kind:'slot',xs,z,tip,x:0,y,zGoal:h+z,r,a,depth:double?.032:.06}}
 }
 export function objectStation(id,team=false){
+  if(id==='install_dimm_power_on')return desktop()
   if(isPanel(id))return panel(id)
   if(id==='double_dice_reorient')return dice()
   if(Object.hasOwn(pairNames,id))return carrier(id)

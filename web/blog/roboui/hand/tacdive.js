@@ -2,8 +2,8 @@
 // existing simulation worker, time budget, contact model and fixture judge.
 import {sub,clip} from './math.js'
 import {readMix,pinch} from './dock-motion.js?v=28'
-import {Cameras,node,button} from './tacdive-views.js?v=33'
-import {nudge,delta,targetPose,readPose,command,hover,nextClosure} from './tacdive-motion.js?v=33'
+import {Cameras,node,button} from './tacdive-views.js?v=34'
+import {nudge,delta,targetPose,readPose,command,hover,nextClosure} from './tacdive-motion.js?v=34'
 
 const $=id=>document.getElementById(id)
 const fmt=v=>Number(v.toFixed(2))

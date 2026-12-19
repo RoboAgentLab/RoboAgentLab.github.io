@@ -1,7 +1,7 @@
 import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
-import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=33'
-import {panelPath,panelPose} from './revo-panel.js?v=33'
-import { FixtureScore, toolPath } from './revo-fixtures.js?v=33'
+import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=34'
+import {panelPath,panelPose} from './revo-panel.js?v=34'
+import { FixtureScore, toolPath } from './revo-fixtures.js?v=34'
 
 import { mountRevo, mountBounds, rotatedFrame } from './mount.js?v=28'
 const finite = Number.isFinite
@@ -36,7 +36,7 @@ export class Rig {
     if(cfg.leftOnly)this.bounds[1]=this.bounds[1].reverse().map(x=>-x)
     if(cfg.pair)this.bounds[1][1]=cfg.free?.team&&cfg.free.id==='pack_groceries'?220:-this.bounds[1][0]
     if(cfg.free?.roll)this.bounds[3]=[-cfg.free.roll,cfg.free.roll]
-    if(cfg.free?.panel)this.bounds=cfg.bounds.map(a=>a.slice())
+    if(cfg.wrists)this.bounds=cfg.bounds.map(a=>a.slice())
     this.revo=cfg.robot==='revo'
     this.m=compile(mj,cfg)
     const m=this.m
@@ -80,7 +80,7 @@ export class Rig {
     d.qpos.set(task==='pose'?cfg.pose:cfg.start)
     this.target=Array.from(d.qpos.subarray(0,m.nu))
     const startLift=cfg.free?.startLift||0
-    if(cfg.free?.panel){
+    if(cfg.wrists){
       this.target=panelPose(this,this.target,this.offset,this.rotation,false)
       this.target=panelPose(this,this.target,this.offset,this.rotation,true)
       d.qpos.set(this.target)
@@ -187,8 +187,8 @@ export class Rig {
       if(dist<1e-8)throw Error('unchanged')
       steps=dist<=20?225:Math.max(350,Math.ceil(dist/40*70)*5)
       pause=!this.revo&&abs&&turn>.1?350:dist<=20?125:150
-      if(cfg.fixture==='rotate_knob'||cfg.pivot||cfg.free?.pivot||cfg.free?.panel){
-        const plan=(cfg.free?.panel?panelPath:toolPath)(this,offset,rotation,leftOffset,leftRotation,hand)
+      if(cfg.fixture==='rotate_knob'||cfg.pivot||cfg.free?.pivot||cfg.wrists){
+        const plan=(cfg.wrists?panelPath:toolPath)(this,offset,rotation,leftOffset,leftRotation,hand)
         path=plan.path
         steps=Math.max(steps,plan.ticks)
         // Shorter smooth downstroke only for an explicitly commanded vertical hit.
@@ -221,6 +221,11 @@ export class Rig {
     const {cfg,d,mj,m}=this
     const ctrl=d.ctrl,bias=d.qfrc_bias,q=d.qpos,kp=cfg.kp
     for(let k=0;k<kp.length;k++) ctrl[k]=bias[k]+kp[k]*(start[k]+(end[k]-start[k])*t-q[k])
+    if(cfg.free?.desktop){
+      const i=kp.length+7
+      const speed=38*Math.min(1,(this.score.powerMs||0)/800)
+      d.qfrc_applied[i]=.00048*(speed-d.qvel[i])
+    }
     mj.mj_step(m,d)
   }
   advance(count) {
@@ -269,6 +274,7 @@ export class Rig {
       const {task,outcome,phase,height,angle,held,required,achieved}=score
       state.score={task,outcome,phase,height,angle,held,required,achieved}
       if(cfg.free?.panel)Object.assign(state.score,{text:score.text,modifier:score.modifier,beats:score.beats})
+      if(cfg.free?.desktop)state.score.speed=score.speed
       if(cfg.free?.dice)state.score.tilt=score.tilt.slice()
       if(cfg.free)Object.assign(state.score,{offset:score.offset?.slice()||[0,0],depth:score.depth||0,clearance:score.clearance,aim:score.aim,travel:score.travel,
         which:score.which,expectedHand:score.expectedHand,slot:score.slot,from:score.from,overall:score.overall,

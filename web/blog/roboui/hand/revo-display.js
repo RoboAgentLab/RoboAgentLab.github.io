@@ -1,8 +1,8 @@
 // Render the moving and stationary bodies separately. Decorative grooves,
 // ticks and enamel follow body transforms and never feed back into MuJoCo.
 import {potLoops} from './revo-pot.js?v=31'
-import {fittings,kettlePoint} from './revo-fixtures.js?v=33'
-import {stationNames,station} from './revo-stations.js?v=33'
+import {fittings,kettlePoint} from './revo-fixtures.js?v=34'
+import {stationNames,station} from './revo-stations.js?v=34'
 const T=window.THREE
 const tau=2*Math.PI
 function legend(group,p,size,label,ink){

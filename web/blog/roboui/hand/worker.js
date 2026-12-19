@@ -1,10 +1,10 @@
 // Physics stays off the UI thread. One worker owns exactly one live session.
 import init from './media/mujoco.js'
-import { Rig } from './engine.js?v=33'
-import { fixture } from './revo-fixtures.js?v=33'
+import { Rig } from './engine.js?v=34'
+import { fixture } from './revo-fixtures.js?v=34'
 import { calibrate } from './dock-motion.js?v=28'
-import { mountViews } from './dock-views.js?v=33'
-import {geometry} from './tacdive-motion.js?v=33'
+import { mountViews } from './dock-views.js?v=34'
+import {geometry} from './tacdive-motion.js?v=34'
 import { asset } from './math.js'
 import { Sweep, projection } from './sweep.js'
 

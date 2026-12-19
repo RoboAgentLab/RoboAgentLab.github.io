@@ -138,7 +138,7 @@ def check_hands(hand):
     assert all(r["protocol"] == "roboui-adaptation-v1" and parse_qs(urlsplit(r["url"]).query)["robot"] == [r["robot"]]
                for r in adapted)
     assert {(r["task"], r["robot"], r["feedback"], r["wrist"]) for r in adapted} == set(
-        product(("rotate_knob", "lift_kettle_lid", "lift_pot_lid", "double_dice_reorient", "type_text", "dj_turntable", "coffee_handle_turn", "open_stapler", "insert_peg", "plug_charger", "insert_pen", "insert_pipette", "power_drill", "pan_to_stove", "hammer", "cup_hang", "pour_can", "kettle_pour", "set_table", "arrange_condiments", "pack_groceries", "kitchen", "stack_blocks", "tray_carry", "lift_carton", "carry_dutch_oven"), HANDS, FEEDBACK, (*WRIST, "dock", "tacdive", "direct")))
+        product(("rotate_knob", "lift_kettle_lid", "lift_pot_lid", "double_dice_reorient", "type_text", "dj_turntable", "install_dimm_power_on", "coffee_handle_turn", "open_stapler", "insert_peg", "plug_charger", "insert_pen", "insert_pipette", "power_drill", "pan_to_stove", "hammer", "cup_hang", "pour_can", "kettle_pour", "set_table", "arrange_condiments", "pack_groceries", "kitchen", "stack_blocks", "tray_carry", "lift_carton", "carry_dutch_oven"), HANDS, FEEDBACK, (*WRIST, "dock", "tacdive", "direct")))
     piano = [r for r in pairings if r["suite"] == "robopianist"]
     assert len(piano) == 40 and len({r["native_id"] for r in piano}) == 10
     assert all(r["protocol"] == "midi-frame-f1" for r in piano)

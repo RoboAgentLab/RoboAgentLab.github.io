@@ -47,6 +47,7 @@ export class Contacts {
   read(d) {
     const {mj,m,cfg}=this
     const dice=cfg.free?.dice?[0,1].map(()=>[0,1,2].map(()=>[0,0,0])):null
+    if(cfg.free?.desktop)this.powerForce=0
     const deck=cfg.fixture==='dj_turntable'?Array.from({length:5},()=>[0,0,0]):null
     const lid=cfg.fixture==='lift_pot_lid'?digits.map(()=>[0,0,0]):null
     this.force=[0,0,0,0,0]
@@ -75,6 +76,7 @@ export class Contacts {
         const w=this.wrench.GetView()
         if (w[0]<1e-4) continue
         const extra=multi&&(m.geom_bodyid[g]>cfg.item+1||m.geom_bodyid[h]>cfg.item+1)
+        if(cfg.free?.desktop&&m.geom_bodyid[h]===cfg.item+2&&(this.pads[g]===1||cfg.bodies[m.geom_bodyid[g]]==='right_index_DP'))this.powerForce+=w[0]
         if(deck){
           const k=m.geom_bodyid[h]-cfg.item-1
           if(m.geom_bodyid[g]===cfg.item&&this.leftPads[h]===1)

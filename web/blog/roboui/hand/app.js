@@ -1,16 +1,16 @@
-import { Dock,dockOption,wristId } from './dock.js?v=33'
-import { DirectControl } from './direct.js?v=33'
-import { TacDive } from './tacdive.js?v=33'
-import {pattern,targetText} from './revo-panel.js?v=33'
-import { Wrist } from './wrist.js?v=33'
+import { Dock,dockOption,wristId } from './dock.js?v=34'
+import { DirectControl } from './direct.js?v=34'
+import { TacDive } from './tacdive.js?v=34'
+import {pattern,targetText} from './revo-panel.js?v=34'
+import { Wrist } from './wrist.js?v=34'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
-import { Studio } from './scene.js?v=33'
+import { Studio } from './scene.js?v=34'
 import { Editor } from './editor.js?v=9'
-import { GENTLE_LIMIT_N } from './contacts.js?v=33'
+import { GENTLE_LIMIT_N } from './contacts.js?v=34'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=33'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=34'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -20,7 +20,7 @@ const choose=(id,key,otherwise)=>{
   const value=params.get(key)
   $(id).value=Array.from($(id).options).some(o=>o.value===value)?value:otherwise
 }
-import {stationNames,teamTasks,leftTasks} from './revo-stations.js?v=33'
+import {stationNames,teamTasks,leftTasks} from './revo-stations.js?v=34'
 const adapted=params.get('suite')==='revobench'
 document.body.classList.toggle('adapted',adapted)
 if(adapted) {
@@ -346,6 +346,16 @@ function update(snapshot) {
           stroke===3?t('敲击 ','Strike ')+pattern[beat]:stroke===1?t('顺时针搓碟','Scratch CW'):
           stroke===2?t('逆时针搓碟','Scratch CCW'):t('来回搓碟','Scratch both ways')
       }
+    }else if(settings.task==='install_dimm_power_on'){
+      const power=score.phase==='power'||score.phase==='fan'
+      $('delta').hidden=false
+      $('delta').textContent=power?t('风扇 ','Fan ')+format(score.speed)+' rad/s':
+        'ΔXYZ '+score.offset.map(format).join(' ')+' mm'
+      $('objectZ').textContent=power?t('按键行程 ','Switch ')+format(score.travel)+' mm':
+        'DIMM · '+format(score.angle)+'°'
+      Object.assign(phase,{lift:t('两端夹住并提起','Pinch both ends and lift'),seat:t('竖直插到底','Press straight into socket'),
+        unload:t('松手，等 0.5 秒','Release and wait 0.5 s'),power:t('右食指按电源键','Press with right index'),
+        fan:t('松开，等待风扇转稳','Release and let fan spin up')})
     }else if(settings.task==='double_dice_reorient'){
       const [l,r]=score.tilt.map(format)
       $('objectZ').textContent=t('左 2','L 2')+' · '+l+'°   '+t('右 5','R 5')+' · '+r+'°'
@@ -638,7 +648,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js?v=33',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=34',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return

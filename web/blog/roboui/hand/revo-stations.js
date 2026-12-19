@@ -8,7 +8,7 @@ export const stationNames={
   open_stapler:['Open the stapler','开合订书机']
 }
 import {ink,bright,orange,steel,steelDark,aqua,disc,box,handle} from './revo-parts.js?v=8'
-import {objectNames,objectStation} from './revo-objects.js?v=33'
+import {objectNames,objectStation} from './revo-objects.js?v=34'
 function espresso(){
   const y=.138
   const moving=[...handle(ink),disc(0,0,.062,.013,.018,steel),
@@ -85,13 +85,14 @@ function body(list,material){
     '" quat="'+[Math.cos(rx/2)*Math.cos(rz/2),Math.sin(rx/2)*Math.cos(rz/2),
       Math.sin(rx/2)*Math.sin(rz/2),Math.cos(rx/2)*Math.sin(rz/2)].join(' ')+'" '+material+'/>').join('')
 }
-import {panelConfig} from './revo-panel.js?v=33'
+import {deskConfig} from './revo-desktop.js?v=34'
+import {panelConfig} from './revo-panel.js?v=34'
 const springKey=slide=>'<joint type="slide" axis="0 0 -1" range="0 '+slide.max+'" stiffness="'+slide.spring+'" springref="-.0006" solreflimit=".003 1" frictionloss="'+slide.friction+'"/>'
 import {pairedRig} from './revo-bimanual.js?v=28'
 export function mechanism(cfg,id,center,surface,team=false){
   const s=station(id,team,cfg.leftOnly)
   if(s.free?.kind==='pair'){
-    cfg=pairedRig(s.free.dice||s.free.panel?{...cfg,free:s.free}:cfg)
+    cfg=pairedRig(s.free.dice||s.free.panel||s.free.desktop?{...cfg,free:s.free}:cfg)
     center=[center[0],0,center[2]]
   }
   if(s.free?.panel)center=[.501,0,center[2]]
@@ -101,13 +102,13 @@ export function mechanism(cfg,id,center,surface,team=false){
   const extras=s.extra||[]
   const loadCenter=(team||s.free?.dice||s.free?.panel)&&s.at?add(origin,s.at):origin
   const points=s.free?.panel?[0]:[...loadCenter,1,0,0,0],drag=s.free?.panel?[s.slide?.damping||s.damping]:Array(6).fill(0)
-  const payloadSurface=s.free?.dice?surface.replace('condim="3"','condim="6" priority="1"').replace('1 .001 .0001','1.25 .006 .0015'):surface
-  const aux=extras.map(({key,at,parts,mass,inertia,com=[0,0,0],slide,material})=>{
+  const payloadSurface=s.free?.dice||s.free?.desktop?surface.replace('condim="3"','condim="6" priority="1"').replace('1 .001 .0001','1.25 .006 .0015'):surface
+  const aux=extras.map(({key,at,parts,mass,inertia,com=[0,0,0],slide,material,hinge})=>{
     const p=add(origin,at)
-    if(slide){points.push(0);drag.push(slide.damping||0)}
+    if(slide||hinge){points.push(0);drag.push(slide?.damping||0)}
     else{points.push(...p,1,0,0,0);drag.push(...(material==='grain'?[.003,.003,.003,0,0,0]:Array(6).fill(0)))}
     return '<body name="'+key+'" pos="'+p.join(' ')+'">'+
-      (slide?.spring?springKey(slide):slide?'<joint type="slide" axis="0 0 -1" range="0 '+slide.max+'" frictionloss="'+slide.friction+
+      (hinge?'<joint type="hinge" axis="0 0 1" limited="false"/>':slide?.spring?springKey(slide):slide?'<joint type="slide" axis="0 0 -1" range="0 '+slide.max+'" frictionloss="'+slide.friction+
         '" solreffriction=".002 1" solimpfriction=".9999 .9999 .001" solreflimit=".004 1" />':'<freejoint/>')+
       '<inertial pos="'+com.join(' ')+'" mass="'+mass+'" diaginertia="'+inertia.join(' ')+'"/>'+
       body(parts,material==='grain'?surface.replace('condim="3"','condim="1" priority="2"'):material==='rubber'?surface.replace('condim="3"','condim="6"').replace('1 .001 .0001','1 .001 .0009'):payloadSurface)+'</body>'
@@ -125,7 +126,7 @@ export function mechanism(cfg,id,center,surface,team=false){
     rise:s.rise,free:s.free,passive:points.length,mount:add(cfg.mount,[0,0,s.rise]),
     start:cfg.start.slice(0,n).concat(points),inertia:cfg.inertia.slice(0,n).concat(drag.map(()=>0)),
     damping:cfg.damping.slice(0,n).concat(drag),sdf:[]}
-    return s.free.panel?panelConfig(out):out
+    return s.free.desktop?deskConfig(out):s.free.panel?panelConfig(out):out
   }
   return {...cfg,xml,bodies:cfg.bodies.slice(0,-2).concat('load','base'),fixture:id,origin,
     rise:s.rise,pivot:add(origin,s.pivot),axis:s.axis,passive:1,mount:add(cfg.mount,[0,0,s.rise]),

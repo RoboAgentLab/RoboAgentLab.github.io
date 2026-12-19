@@ -5088,8 +5088,10 @@ Twenty-two tasks follow the reference episodes. For the pot lid and two
 free dice, see the Pot and Dice skills in appliances.py and dice.py.
 The mechanical keyboard and DJ deck follow typing_task.py and turntable.py.
 The target word is Sharpa. Each scratch adds a minimum travel check.
+The free RAM module, switch, and cooling fan follow desktop.py and power.py
+with a horizontal layout, a vertical switch and a torque-driven fan.
 The MuJoCo models and checks are local reconstructions.
-Six scenes always use both hands.
+Seven scenes always use both hands.
 Four more have optional two-hand layouts and five have left-hand layouts.
 Each hand has separate contacts. No reference episode, upstream policy or
 Isaac Sim scene is bundled in these reconstructions.

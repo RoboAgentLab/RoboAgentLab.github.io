@@ -4,12 +4,13 @@
 import { RAD, add, length, mix, pos, scale, sub } from './math.js'
 
 import { rotatedFrame } from './mount.js?v=28'
-import {checkPanel} from './revo-panel.js?v=33'
+import {checkDesk} from './revo-desktop.js?v=34'
+import {checkPanel} from './revo-panel.js?v=34'
 import {diceGrasps} from './revo-dice.js?v=32'
 import {checkPot,potParts} from './revo-pot.js?v=31'
-import {checkObject} from './revo-objects.js?v=33'
+import {checkObject} from './revo-objects.js?v=34'
 import {leftRig} from './revo-bimanual.js?v=28'
-import { stationNames, leftTasks, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=33'
+import { stationNames, leftTasks, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=34'
 export const fixtureIds=['rotate_knob','lift_kettle_lid','lift_pot_lid',...Object.keys(stationNames)]
 const fingers=['thumb','index','middle','ring','little']
 const center=[.475,-.17,.796]
@@ -164,6 +165,7 @@ export class FixtureScore {
     const contact=stable[0]&&stable.slice(1).some(Boolean)
     const loaded=stable.every(Boolean)
     this.peak=Math.max(this.peak,...force)
+    if(cfg.free?.desktop)return checkDesk(this,cfg,d,c)
     if(cfg.free?.panel)return checkPanel(this,cfg,d,c)
     if(cfg.free)return checkObject(this,cfg,d,c,contact)
     if(cfg.pivot)return checkHinge(this,cfg,d,c,contact)

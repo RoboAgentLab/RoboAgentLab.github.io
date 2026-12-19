@@ -17,6 +17,11 @@ const wrist=(z,yaw=0)=>({type:'wrist',mm:[0,0,z],deg:[0,0,yaw]})
 const grip=percent=>({type:'grip',percent})
 const wait={type:'wait'}
 const place=(x,y,z)=>({...wrist(z),mm:[x,y,z]})
+function install(){
+  const right=(x,y,z)=>({...place(x,y,z),hand:'right'})
+  return [grip(100),place(0,0,24),place(84,0,24),place(84,0,-46),grip(0),place(84,0,66),
+    right(84,-136,66),right(0,-136,66),right(0,-136,0),right(0,-136,-19),right(0,-136,66),wait]
+}
 function insert(task,robot){
   const z=robot==='sharpa'?60:56,y=task==='insert_peg'?115:78
   const path=task==='insert_pen'?
@@ -116,6 +121,7 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
   // accumulates MuJoCo mesh allocations until the wasm32 ceiling is hit.
   const mj=await init({wasmBinary})
   const cfg=fixture(read(robot+'-cups'),task)
+  const desktop=task==='install_dimm_power_on'
   const panel=isPanel(task)
   const dice=task==='double_dice_reorient'
   const dial=task==='rotate_knob',pot=task==='lift_pot_lid',stapler=task==='open_stapler',hinge=!!cfg.pivot
@@ -144,12 +150,12 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
       for(const zh of [false,true])for(const ui of ['jog','keys','drag','gizmo','point','path','pose','sliders']){
         const prompt=promptText({task,robot,zh,mode,variant,wrist:ui},
           {joints:cfg.joints,ranges:r.ranges,bounds:r.bounds})
-        assert.ok(prompt.includes('RevoBench')&&prompt.includes(panel?'2 mm':dice?'28 mm':cfg.free?Math.round(cfg.free.lift??cfg.free.depth*1000)+' mm':hinge?(stapler?'23°':'30°'):dial?'35°':pot?'45 mm':'60 mm')&&!prompt.includes('undefined'))
+        assert.ok(prompt.includes('RevoBench')&&prompt.includes(desktop?'3.4 mm':panel?'2 mm':dice?'28 mm':cfg.free?Math.round(cfg.free.lift??cfg.free.depth*1000)+' mm':hinge?(stapler?'23°':'30°'):dial?'35°':pot?'45 mm':'60 mm')&&!prompt.includes('undefined'))
         prompts++
       }
       const run={task,robot,variant,mode,peak:0,high:0}
       r.reset(task,mode,variant)
-      const steps=panel?panelTrial(task):dice?[grip(80),wrist(64),{...wrist(64),deg:[-90,0,0]},wait]:pot?[grip(80),wait,wrist(53),wait,wrist(0),wait,grip(0),wait,wait]:cfg.free?.pivot?tilt(task,robot):cfg.free?insert(task,robot):hinge?[grip(80),wait,turn,wait,wrist(0),wait]:dial?[grip(80),wait,wrist(0,yaw),wait,grip(0),wrist(90,yaw),wait]:
+      const steps=desktop?install():panel?panelTrial(task):dice?[grip(80),wrist(64),{...wrist(64),deg:[-90,0,0]},wait]:pot?[grip(80),wait,wrist(53),wait,wrist(0),wait,grip(0),wait,wait]:cfg.free?.pivot?tilt(task,robot):cfg.free?insert(task,robot):hinge?[grip(80),wait,turn,wait,wrist(0),wait]:dial?[grip(80),wait,wrist(0,yaw),wait,grip(0),wrist(90,yaw),wait]:
         [grip(80),wrist(80),wait,wrist(0),wait,grip(0),wait]
       for(const step of steps){
         const s=move(step,run)
@@ -158,6 +164,11 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
         if(s.touch) assert.deepEqual(s.touch.digitLoad,r.contact.objectLoad)
         if(cfg.pair&&s.touch)assert.deepEqual(s.touch.leftLoad,r.contact.leftLoad)
         assert.ok(r.d.qpos.every(Number.isFinite))
+        if(desktop){
+          assert.ok(!('keyForce' in s.score||'pinch' in s.score))
+          if(steps.indexOf(step)<9)assert.ok(s.score.travel<1 && !r.score.powered)
+          run.switch=Math.max(run.switch||0,s.score.travel)
+        }
         if(panel){
           for(const key of ['keysHeld','pads','signs','travelBySign','padForce','vinylForce'])
             assert.equal(key in s.score,false)
@@ -169,7 +180,11 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
         }
         if(s.score.achieved)break
       }
-      if(panel){
+      if(desktop){
+        assert.ok(r.score.seated&&r.score.lifted&&r.score.locked&&r.score.powered)
+        assert.ok(run.switch>=3.4&&r.score.speed>32.3&&r.score.travel<1&&r.score.held>=500)
+        run.speed=r.score.speed
+      }else if(panel){
         if(task==='type_text'){
           assert.equal(r.score.text,targetText)
           assert.ok(r.score.keysHeld.every(x=>!x))
@@ -256,7 +271,18 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
     }
     const reset=()=>r.reset(task,'vision')
     reset()
-    if(panel){
+    if(desktop){
+      const seq=install()
+      for(const cmds of [
+        seq.slice(0,6), // the DIMM alone does not power on the computer
+        seq.slice(0,10).concat([wait,wait,wait]), // hold rather than release the button
+        seq.slice(6), // press the switch without seating the memory
+      ]){
+        reset()
+        for(const cmd of cmds) move(cmd)
+        assert.equal(r.finish().score,0)
+      }
+    }else if(panel){
       const seq=panelTrial(task)
       const reject=(moves,reason)=>{
         reset()
