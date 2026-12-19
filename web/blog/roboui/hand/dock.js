@@ -27,11 +27,11 @@ export function wristId(settings){
 export function dockOption(settings,switchUI,t){
   const el=$('wristUI')
   const current=settings.wrist
-  const custom=id=>/^(?:dock|tacdive|direct)(?:-left|-pair)?$/.test(id)
+  const custom=id=>/^(?:dock|tacdive|direct|workbench)(?:-left|-pair)?$/.test(id)
   const original=custom(current)?null:el.onchange
   if(!original){
     el.replaceChildren(...Object.entries(wristModes).map(([id,v])=>new Option(v[settings.zh?0:1],id)))
-    el.title=current==='direct'?'RevoBench Direct Control':current==='tacdive'?'TacDive':'GraspDock'
+    el.title=current==='workbench'?'Hand Console':current==='direct'?'RevoBench Direct Control':current==='tacdive'?'TacDive':'GraspDock'
   }
   el.add(new Option('GraspDock','dock'))
   if(settings.canTeam)el.add(new Option(t('GraspDock · 双手','GraspDock · Two hands'),'dock-pair'))
@@ -42,6 +42,9 @@ export function dockOption(settings,switchUI,t){
   el.add(new Option('RevoBench Direct Control','direct'))
   if(settings.canTeam)el.add(new Option(t('RevoBench Direct · 双手','RevoBench Direct · Two hands'),'direct-pair'))
   if(settings.canLeft)el.add(new Option(t('RevoBench Direct · 左手','RevoBench Direct · Left hand'),'direct-left'))
+  el.add(new Option('Hand Console','workbench'))
+  if(settings.canTeam)el.add(new Option(t('Hand Console · 双手','Hand Console · Two hands'),'workbench-pair'))
+  if(settings.canLeft)el.add(new Option(t('Hand Console · 左手','Hand Console · Left hand'),'workbench-left'))
   el.value=wristId(settings)
   el.setAttribute('aria-label',t('控制界面','Control interface'))
   $('wrist').querySelector('label strong').textContent=t('界面','Interface')

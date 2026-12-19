@@ -1,4 +1,5 @@
-import { Dock,dockOption,wristId } from './dock.js?v=34'
+import { Dock,dockOption,wristId } from './dock.js?v=35'
+import { HandConsole } from './hand-console.js?v=35'
 import { DirectControl } from './direct.js?v=34'
 import { TacDive } from './tacdive.js?v=34'
 import {pattern,targetText} from './revo-panel.js?v=34'
@@ -10,7 +11,7 @@ import { Editor } from './editor.js?v=9'
 import { GENTLE_LIMIT_N } from './contacts.js?v=34'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=34'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=35'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -121,6 +122,7 @@ function syncToolbar() {
     $('command').disabled=!ready
     wrist.toolbar(locked())
   }else $('command').disabled=locked()
+  if(wrist instanceof HandConsole)wrist.toolbar()
   document.body.classList.toggle('busy',working)
   document.body.classList.toggle('ended',!!result||terminal())
   $('goal').disabled=$('help').disabled=!ready
@@ -190,7 +192,7 @@ function connectWrist() {
     $('source').textContent=note(settings)
     updateLink()
   }
-  const Driver=adapted&&settings.wrist==='direct'?DirectControl:adapted&&settings.wrist==='tacdive'?TacDive:adapted&&settings.wrist==='dock'?Dock:Wrist
+  const Driver=adapted&&settings.wrist==='workbench'?HandConsole:adapted&&settings.wrist==='direct'?DirectControl:adapted&&settings.wrist==='tacdive'?TacDive:adapted&&settings.wrist==='dock'?Dock:Wrist
   const onHand=()=>{
     const active=wrist.hand==='left'?state.left:state
     wrist.sync(state,true)
@@ -607,7 +609,7 @@ async function start(change) {
     settings.canTeam=teamTasks.includes(settings.task)
     settings.canLeft=leftTasks.includes(settings.task)
   }
-  const handSetup=/^(dock|tacdive|direct)-(left|pair)$/.exec(settings.wrist)
+  const handSetup=/^(dock|tacdive|direct|workbench)-(left|pair)$/.exec(settings.wrist)
   if(handSetup){
     settings.leftOnly=!!settings.canLeft&&handSetup[2]==='left'
     settings.team=!!settings.canTeam&&handSetup[2]==='pair'
@@ -648,7 +650,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js?v=34',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=35',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return
@@ -715,7 +717,7 @@ async function start(change) {
 }
 
 function dialog(title,text,options=[],editable=false) {
-  if(wrist instanceof Dock||wrist instanceof DirectControl||wrist instanceof TacDive)wrist.cancel()
+  if(wrist instanceof HandConsole||wrist instanceof Dock||wrist instanceof DirectControl||wrist instanceof TacDive)wrist.cancel()
   const d=$('dialog'),body=$('content')
   $('title').textContent=title
   body.textContent=''
@@ -776,7 +778,7 @@ function save() {
     wrist_ui:desk?wristId(settings):null,
     ...(settings.leftOnly?{active_hand:'left'}:{}),
     ...(adapted&&(settings.wrist==='dock'||settings.wrist==='tacdive'||settings.depthPicks.length)?{surface_picks:settings.depthPicks}:{}),
-    case_id:dual?null:[$('robot').value,settings.task,settings.mode,...(settings.team||settings.leftOnly||adapted&&['tacdive','direct'].includes(settings.wrist)?[wristId(settings)]:[])].join('__'),
+    case_id:dual?null:[$('robot').value,settings.task,settings.mode,...(settings.team||settings.leftOnly||adapted&&['tacdive','direct','workbench'].includes(settings.wrist)?[wristId(settings)]:[])].join('__'),
     goal:goal(settings),description:note(settings),wrench_axes:['Fx_N','Fy_N','Fz_N','Tx_Nmm','Ty_Nmm','Tz_Nmm'],
     digits:['thumb','index','middle','ring','little']}
   if(settings.mode==='touch') {
@@ -824,7 +826,7 @@ $('play').onclick=()=>playing?freeze(0):setPlaying(true)
 $('reset').onclick=$('retry').onclick=()=>{params.delete('time');params.set('view',panel);start()}
 $('finish').onclick=()=>{
   if(!ready||working||dual||result)return
-  if(wrist instanceof Dock||wrist instanceof DirectControl||wrist instanceof TacDive)wrist.cancel()
+  if(wrist instanceof HandConsole||wrist instanceof Dock||wrist instanceof DirectControl||wrist instanceof TacDive)wrist.cancel()
   working=true
   syncToolbar()
   worker.postMessage({type:'finish'})

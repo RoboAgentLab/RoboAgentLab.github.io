@@ -1,0 +1,163 @@
+/* Four cameras and a local joint editor, keeping the live scene in its own panel. */
+body.handConsole{
+  --hc:#121b2c;--ink:#e8effb;--edge:#29394f;--line:#304057;--sky:#7cb4ff;
+  --active:#204faf;--soft:#b6c6dc;--mint:#4ce2ce;--space:clamp(4px,.7dvh,10px);
+  --h:clamp(24px,3.5dvh,38px);background:#090e18;color:var(--ink)
+}
+.handConsole #main{padding:8px;max-width:none;margin:auto}
+body.handConsole #toolbar{background:#131d2f;border-color:var(--edge)}
+body.handConsole #top{height:calc(100dvh - var(--hc-toolbar,103px) - 40px);min-height:511px;
+  grid-template-columns:clamp(178px,18vw,328px) minmax(0,1fr) clamp(389px,33vw,630px);
+  align-items:stretch;gap:8px}
+body.handConsole #top #view,body.handConsole #top #workspace,.handConsole .hcTools,
+body.handConsole #top #command{min-width:0;min-height:0;height:auto;max-height:100%;align-self:stretch}
+body.handConsole #top #view{background:#0a111c;gap:4px;position:relative;top:auto;z-index:auto}
+body.handConsole #top #view #stage{height:auto;min-height:0;flex:1;background:#0b111e;border-radius:6px}
+.handConsole .dockTile{border-radius:4px}
+.handConsole .dockTile:not(.orbit){cursor:default}
+.handConsole .dockTag{color:#d2e4ff;background:#090f1cd9;font-size:11px}
+.handConsole .hcProgress{border-radius:5px;background:var(--hc);padding:6px 9px}
+body.handConsole #top #command,.handConsole .hcTools{
+  display:flex;flex-direction:column;background:var(--hc);border:1px solid var(--edge);
+  border-radius:7px;gap:var(--space);color:var(--ink);font-size:13px;overflow:auto;padding:clamp(6px,.65vw,12px)
+}
+body.handConsole #top #command{height:100%}
+.handConsole :is(#wrist,.hcTools,.hcEditor) strong{font-size:13px;color:var(--ink);letter-spacing:0;font-weight:650}
+.handConsole .hcTitle,.handConsole .hcHeader,.handConsole .hcTabs,.handConsole .hcGroup,
+.handConsole .hcSteps,.handConsole .hcFeed,.handConsole .hcGrip,.handConsole .hcCamera{
+  display:flex;align-items:center;gap:4px;min-width:0}
+.handConsole .hcTitle,.handConsole .hcHeader,.handConsole .hcTabs,.handConsole .hcGrip{justify-content:space-between}
+.handConsole .hcTitle{margin-bottom:3px}
+.handConsole .hcTitle span,.handConsole .hcFeed small,.handConsole .hcLoad span,.hcEditor small,.hcApply span{
+  font-size:11px;color:var(--soft)}
+body.handConsole #top #motion,body.handConsole #top #wrist,body.handConsole #top #wristInputs{
+  flex:1;min-height:0;height:100%}
+body.handConsole #top #wrist{grid-template-rows:auto minmax(0,1fr);align-items:center}
+body.handConsole #top #wristInputs{overflow:visible}
+.handConsole .hcPanel{display:flex;flex-direction:column;gap:var(--space);height:100%;min-height:472px}
+.handConsole :is(.hcPanel,.hcEditor,.hcTools) :is(button,input),body.handConsole #motion #wrist :is(button,select,input){
+  min-width:0;min-height:0;height:var(--h);border-radius:5px;background:#182338;border:1px solid var(--line);
+  color:var(--ink);font:500 clamp(11px,.89vw,15px)/1.12 system-ui,sans-serif;letter-spacing:0;padding:2px 6px}
+.handConsole :is(.hcPanel,.hcEditor,.hcTools,#motion #wrist) input[type=number]{
+  color:white;text-align:center;background:#0b121f;font-variant-numeric:tabular-nums;
+  appearance:textfield;padding:1px 2px;width:44px}
+.handConsole input[type=number]::-webkit-inner-spin-button{appearance:none}
+.handConsole :is(.hcPanel,.hcEditor,.hcTools) button:hover:enabled,
+body.handConsole #motion #wrist button:hover:enabled{background:#253e69;border-color:var(--sky);color:white}
+.handConsole :is(.hcPanel,.hcEditor,.hcTools) button:is([aria-pressed=true],[data-console=wait],[data-console=commit]),
+body.handConsole #motion #wrist button:is([aria-pressed=true],[data-console=apply]){
+  background:var(--active);border-color:#4379db;color:white}
+body.handConsole #motion #wrist button[data-console=edit]{color:var(--mint);border-color:#1a645e;background:#123032}
+.handConsole .hcRun{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:5px;padding-bottom:9px;border-bottom:1px solid var(--edge)}
+.handConsole .hcRun [data-console=finish]{color:#f4978c}
+.handConsole .hcGoal{white-space:pre-line;background:#0b111e;border:1px solid var(--edge);padding:.7em;margin:0;
+  font-size:clamp(12px,1.03vw,17px);font-weight:420;line-height:1.5;color:#d8e6fa;overflow-wrap:anywhere;
+  border-radius:6px;flex:1;overflow:auto;min-height:8em}
+.handConsole .hcLoad{display:grid;grid-template-columns:1fr repeat(var(--columns),minmax(40px,1fr));
+  gap:5px;align-items:center;font-variant-numeric:tabular-nums;font-size:12px}
+.handConsole .hcLoad>*{text-align:right}
+.handConsole .hcLoad>:not(output):nth-child(n+4){text-align:left}
+.handConsole .hcActive{color:var(--mint)}
+.handConsole .hcHeader{padding-top:var(--space);border-top:1px solid var(--edge)}
+.handConsole .hcHeader strong{margin-right:auto}
+.handConsole .hcSteps{gap:8px}
+.handConsole .hcGroup{flex:1;gap:2px}
+.handConsole .hcGroup span{color:var(--soft);font-size:11px}
+body.handConsole #motion #wrist .hcGroup button{flex:1;padding:0}
+body.handConsole #motion #wrist .hcGroup input{width:38px}
+.handConsole .hcJogs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.handConsole .hcJogs kbd{margin-left:5px;color:#b4ceff;font:600 .95em ui-monospace,monospace}
+.handConsole .hcTiles{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;align-content:start}
+body.handConsole #motion #wrist .hcTiles button{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:1px 1px 3px;gap:1px;overflow:hidden;height:auto;font-size:clamp(9px,.73vw,13px);line-height:1.1}
+.handConsole .hcTiles canvas{display:block;flex:none;width:100%;height:clamp(29px,5.8dvh,70px);object-fit:contain}
+.handConsole .hcTiles span{display:block;flex:none;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.handConsole .hcTiles small{position:absolute;left:2px;top:2px;color:#a6c7f6;font:500 9px ui-monospace,monospace}
+.handConsole .hcTabs{gap:3px;border-top:1px solid var(--edge);padding-top:var(--space)}
+body.handConsole #motion #wrist .hcTabs button{padding:1px 4px;font-size:clamp(10px,.84vw,14px)}
+.handConsole .hcGrasps{overflow-y:auto;flex:1 1 auto;min-height:50px;scrollbar-width:thin;scrollbar-color:#46699b transparent}
+.handConsole .hcGrip{padding-top:var(--space);border-top:1px solid var(--edge)}
+.handConsole .hcGrip button{flex:1}
+.handConsole .hcFeed{justify-content:space-between;flex-wrap:wrap}
+.handConsole .hcFeed output{white-space:pre;font:500 11px/1.4 ui-monospace,monospace;color:#b8cff4}
+.handConsole dialog.hcEditor{
+  border-radius:13px;background:var(--hc);color:var(--ink);padding:12px;
+  border:1px solid #42516d;width:min(94vw,710px);height:min(945px,96dvh);
+  font-size:14px;box-shadow:0 30px 90px #0009;overflow:auto}
+.handConsole dialog.hcEditor[open]{display:flex;flex-direction:column;gap:9px}
+.hcEditor::backdrop{background:#040b18c4;backdrop-filter:blur(3px)}
+.handConsole .hcEditor .hcHeader{padding-top:0;border:none;gap:7px}
+.handConsole .hcEditor .hcHeader strong{font-size:16px;margin-right:8px}
+.handConsole .hcEditor [data-console=close]{margin-left:auto}
+.hcEditor .hcFingers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.hcEditor .hcPreview{position:relative;min-height:210px;overflow:hidden;flex:1;
+  background:radial-gradient(ellipse at center,#22364f,#0b1524 73%);border:1px solid #1f334d;border-radius:8px}
+.hcEditor .hcCanvas{width:100%;height:100%;position:absolute;inset:0;display:block;cursor:grab;touch-action:none}
+.hcEditor .hcCanvas:active{cursor:grabbing}
+.hcEditor .hcDraft,.hcEditor .hcName,.hcEditor .hcPreview small,.hcEditor .hcCamera{
+  position:absolute;font-size:12px;pointer-events:none;z-index:2;text-shadow:0 1px 3px #030915}
+.hcEditor .hcDraft,.hcEditor .hcName{left:10px;color:var(--mint)}
+.hcEditor .hcName{font-family:ui-monospace,monospace}
+.hcEditor .hcName,.hcEditor .hcPreview small{bottom:9px}
+.hcEditor .hcPreview small,.hcEditor .hcCamera{right:10px}
+.hcEditor .hcDraft{top:11px}
+.hcEditor .hcCamera{top:6px;pointer-events:auto}
+.hcEditor .hcMarkers button{
+  --c:#80bdff;position:absolute;transform:translate(-50%,-50%);height:24px;width:24px;
+  border-radius:50%;font:600 11px/1 system-ui,sans-serif;color:#d8ebff;background:#102440;border:1px solid var(--c)}
+.handConsole .hcEditor .hcMarkers button[aria-pressed=true]{--c:var(--mint);background:var(--mint);border-color:var(--mint);color:#0c2c31}
+.hcEditor .hcMarkers button:before,.hcEditor .hcMarkers button:after{content:'';position:absolute;
+  height:1px;width:var(--line);background:var(--c);transform-origin:left center;
+  top:50%;left:50%;transform:rotate(var(--angle)) translateX(12px) scaleX(.68);pointer-events:none}
+.hcEditor .hcMarkers button:after{width:7px;height:7px;top:calc(50% - 3px);border-radius:50%;box-shadow:0 0 0 1px #132840;
+  transform:rotate(var(--angle)) translateX(calc(var(--hc-reach) - 3px))}
+.hcEditor .hcSliders{min-height:calc(5 * (var(--h) + 4px))}
+.hcEditor .hcSlider{display:grid;gap:6px;align-items:center;grid-template-columns:minmax(90px,1fr) 46px minmax(75px,2fr) 48px 64px;
+  border-radius:6px;padding:2px 5px}
+.hcEditor .hcSlider small{font-variant-numeric:tabular-nums;text-align:center}
+.hcEditor .hcSlider button{font-variant-numeric:tabular-nums;text-align:left;background:transparent;border-color:transparent}
+.hcEditor .hcSlider input[type=range]{width:100%;padding:0;accent-color:var(--sky);cursor:pointer}
+.handConsole .hcEditor .hcSlider input[type=number]{width:100%}
+.hcEditor .hcCurrent{background:#103739}
+.hcEditor .hcCurrent input[type=range]{accent-color:var(--mint)}
+.hcEditor .hcCurrent :is(button,small){color:var(--mint)}
+.hcEditor .hcApply span{margin-right:auto}
+@media(max-width:1050px){
+  body.handConsole #top{grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:minmax(325px,1fr) auto;min-height:544px}
+  body.handConsole #top #view{grid-area:1/1}
+  body.handConsole #top #workspace{grid-area:1/2/3}
+  .handConsole .hcTools{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto auto 1fr;max-height:185px}
+  .hcTools .hcTitle,.hcTools .hcRun{grid-column:1}
+  .hcTools .hcGoal{grid-area:1/2/4;min-height:60px;max-height:165px}
+  .hcTools>strong{display:none}
+  .hcTools .hcLoad{grid-column:1;gap:1px;font-size:10px}
+  .hcTools .hcRun{border:0;margin:0;padding:0}
+}
+@media(max-width:760px){
+  body.handConsole #top{display:flex;flex-direction:column;min-height:0;height:auto}
+  body.handConsole #top #view{order:0;min-height:265px;height:44svh}
+  body.handConsole #top #workspace{order:1;height:575px}
+  body.handConsole #top .hcTools{order:2;display:grid;max-height:none}
+  .handConsole .hcPanel{min-height:519px}
+  body.handConsole #motion #wrist :is(button,select){font-size:11px;padding-inline:2px}
+  .handConsole .hcEditor .hcPreview small,.handConsole .hcEditor .hcApply span,
+  .handConsole .hcTabs strong,.handConsole .hcFeed small{display:none}
+  .hcEditor .hcSlider{padding:2px;gap:3px;grid-template-columns:86px 1fr 58px}
+  .hcEditor .hcSlider small{display:none}
+  .handConsole .hcEditor .hcHeader strong{font-size:13px}
+}
+
+.handConsole .hcStage{display:flex;align-items:center;gap:4px}
+.handConsole .hcStage output{flex:1;text-align:right;font:500 11px/1.2 ui-monospace,monospace;color:var(--soft);min-width:0;white-space:normal}
+.handConsole .hcStage [aria-pressed=true]+output{color:var(--mint)}
+body.handConsole #motion #wrist [data-console=move]{background:#204faf;color:white;border-color:#477ee2}
+.handConsole #main footer{color:#a5b6d0;line-height:1.3}
+@media (max-width:1050px) and (min-width:761px){body.handConsole #top{height:calc(100dvh - var(--hc-toolbar,95px) - 55px)}}
+@media (max-height:720px){body.handConsole{--space:4px;--h:24px}}
+
+body.handConsole #motion #wrist .hcGrasps span{
+  white-space:normal;text-overflow:clip;overflow-wrap:anywhere;width:100%;min-height:2.15em;
+  display:flex;justify-content:center;align-items:center;line-height:1.05}
+body.handConsole #motion #wrist .hcTiles button{font-size:clamp(9px,.74vw,13px)}
+@media(max-width:370px){.handConsole .hcGrasps{grid-template-columns:repeat(5,minmax(0,1fr))}}
