@@ -7,9 +7,11 @@ import {hammer,drive} from './revo-hammer.js?v=8'
 import {cup,hang} from './revo-cup.js?v=8'
 import {pour,measurePour} from './revo-pour.js?v=8'
 import {multiNames,multiple,arrange} from './revo-multi.js?v=28'
+import {dice,checkDice} from './revo-dice.js?v=32'
 import {pairNames,carrier,deliver} from './revo-bimanual.js?v=28'
 export const objectNames={
   ...pairNames,
+  double_dice_reorient:['Turn two dice','双手翻骰子'],
   ...multiNames,
   kettle_pour:['Pour from the kettle','水壶倾倒'],
   pour_can:['Pour from a can','罐中倾倒'],
@@ -62,6 +64,7 @@ function plug(double){
     free:{kind:'slot',xs,z,tip,x:0,y,zGoal:h+z,r,a,depth:double?.032:.06}}
 }
 export function objectStation(id,team=false){
+  if(id==='double_dice_reorient')return dice()
   if(Object.hasOwn(pairNames,id))return carrier(id)
   if(Object.hasOwn(multiNames,id))return multiple(id,team)
   if(id==='kettle_pour')return pour(true)
@@ -84,6 +87,7 @@ export function checkObject(s,cfg,d,c,grip){
   s.speed=v
   s.bump=Math.max(s.bump||0,c.bump)
   s.load=Math.max(s.load||0,c.fixtureLoad)
+  if(p.dice)return checkDice(s,cfg,d,c)
   if(s.bump>.1||s.load>20){
     s.outcome=s.bump>.1?'collision':'overload'
     return

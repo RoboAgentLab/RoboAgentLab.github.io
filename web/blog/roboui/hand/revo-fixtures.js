@@ -4,10 +4,12 @@
 import { RAD, add, length, mix, pos, scale, sub } from './math.js'
 
 import { rotatedFrame } from './mount.js?v=28'
-import {checkObject} from './revo-objects.js?v=28'
+import {diceGrasps} from './revo-dice.js?v=32'
+import {checkPot,potParts} from './revo-pot.js?v=31'
+import {checkObject} from './revo-objects.js?v=32'
 import {leftRig} from './revo-bimanual.js?v=28'
-import { stationNames, leftTasks, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=28'
-export const fixtureIds=['rotate_knob','lift_kettle_lid',...Object.keys(stationNames)]
+import { stationNames, leftTasks, mechanism, arcCenter, checkHinge } from './revo-stations.js?v=32'
+export const fixtureIds=['rotate_knob','lift_kettle_lid','lift_pot_lid',...Object.keys(stationNames)]
 const fingers=['thumb','index','middle','ring','little']
 const center=[.475,-.17,.796]
 const surface='group="3" contype="1" conaffinity="262143" solref=".004 1" solimp=".95 .99 .0005" friction="1 .001 .0001" condim="3"'
@@ -54,17 +56,17 @@ export function fixture(cfg,id,team=false,leftOnly=false) {
   if(leftOnly&&(team||!leftTasks.includes(id)))throw Error('Unsupported left hand profile')
   if(!fixtureIds.includes(id))return cfg
   if(cfg.pin||cfg.probes||cfg.bodies.at(-2)!=='blue_cup'||cfg.bodies.at(-1)!=='white_cup')throw Error('Wrong stand')
-  const grip=grasps(cfg)
+  const grip=id==='double_dice_reorient'?diceGrasps(cfg):grasps(cfg)
   const anchor=leftOnly?[center[0],-center[1],center[2]]:center
   if(leftOnly)cfg=leftRig(cfg,id)
   if(Object.hasOwn(stationNames,id))return mechanism({...cfg,grasps:grip},id,anchor,surface,team)
-  const dial=id==='rotate_knob'
+  const dial=id==='rotate_knob', pot=id==='lift_pot_lid'
   const rise=dial ? .020 : .093
   const origin=add(anchor,[0,0,rise])
   const joint=dial?'type="hinge" range="-.93 .93" stiffness=".026" damping=".004"':
     'type="slide" range="0 .105" damping="1.1" solreflimit=".004 1"'
-  const moving=dial?'knob':'lid', fixed=dial?'panel':'kettle'
-  const parts='<body name="'+moving+'" pos="'+origin.join(' ')+'">'+
+  const moving=dial?'knob':'lid', fixed=dial?'panel':pot?'stockpot':'kettle'
+  const parts=pot?potParts(origin,cylinder,surface):'<body name="'+moving+'" pos="'+origin.join(' ')+'">'+
     '<joint name="spindle" axis="0 0 1" '+joint+'/>'+
     '<inertial pos="0 0 0" mass=".072" diaginertia=".000084 .000084 .000042"/>'+
     (dial?cylinder('handle','.033 .051'):cylinder('handle','.033 .060',-.006)+cylinder('cover','.073 .004',-.070))+'</body>'+
@@ -89,16 +91,18 @@ export function toolPath(rig,offset,rotation,leftOffset=offset,leftRotation=rota
     Math.ceil(length(sub(offset,rig.offset))/4),
     cfg.pair?Math.ceil(length(sub(leftRotation,rig.leftRotation))):0,
     cfg.pair?Math.ceil(length(sub(leftOffset,rig.leftOffset))/4):0)
+  const spacing=cfg.free?.spacing||0
+  const rightCenter=add(cfg.origin,[0,-spacing,0]),leftCenter=add(cfg.origin,[0,spacing,0])
   const path=[rig.target]
   let peak=0
   for(let i=1;i<=count;i++){
     const angles=mix(rig.rotation,rotation,i/count)
     const mm=mix(rig.offset,offset,i/count),yaw=angles[2]*RAD
-    const [x,y,z]=sub(cfg.mount,cfg.origin), c=Math.cos(yaw), s=Math.sin(yaw)
+    const [x,y,z]=sub(cfg.mount,rightCenter), c=Math.cos(yaw), s=Math.sin(yaw)
     let base=cfg.pivot?arcCenter(cfg,angles):add(cfg.origin,[c*x-s*y,s*x+c*y,z])
     if(cfg.free?.pivot){
       const [ey,ez,ex]=rotatedFrame(angles)
-      base=add(cfg.origin,add(scale(ex,x),add(scale(ey,y),scale(ez,z))))
+      base=add(rightCenter,add(scale(ex,x),add(scale(ey,y),scale(ez,z))))
     }
     const palm=add(base,scale(mm,.001))
     const wrist=sub(palm,cfg.mount).map(x=>1000*x)
@@ -114,7 +118,7 @@ export function toolPath(rig,offset,rotation,leftOffset=offset,leftRotation=rota
       const turns=mix(rig.leftRotation,leftRotation,i/count)
       const travel=mix(rig.leftOffset,leftOffset,i/count)
       const [ey,ez,ex]=rotatedFrame(turns)
-      const left=add(add(cfg.origin,scale(travel,.001)),add(scale(ex,x),add(scale(ey,-y),scale(ez,z))))
+      const left=add(add(leftCenter,scale(travel,.001)),add(scale(ex,x),add(scale(ey,-y),scale(ez,z))))
       const delta=sub(left,cfg.pair.mount)
       if(Math.abs(delta[1]*1000)>bounds[1][1]+1e-6||[0,2].some(k=>
         1000*(delta[k]-(k===2?cfg.rise:0))<bounds[k][0]-1e-6||
@@ -162,6 +166,7 @@ export class FixtureScore {
     if(cfg.free)return checkObject(this,cfg,d,c,contact)
     if(cfg.pivot)return checkHinge(this,cfg,d,c,contact)
     this.height=1000*d.qpos[k]
+    if(this.task==='lift_pot_lid')return checkPot(this,c,velocity)
     if(this.task==='lift_kettle_lid'){
       if(this.phase==='grasp') {
         this.held=contact&&this.height>=60&&velocity<.012?this.held+5:0

@@ -123,6 +123,6 @@ for(const robot of ['sharpa','revo']){
     }finally{r.dispose()}
   }
 }
-assert.equal(combos,filter?filter==='revo'?124:62:186)
+assert.equal(combos,profiles.length*(filter?filter==='revo'?4:2:6))
 assert.equal(prompts,2*combos)
 console.log('TacDive',JSON.stringify({combos,prompts,controls,passes}))

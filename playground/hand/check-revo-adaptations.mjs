@@ -93,7 +93,8 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
   // accumulates MuJoCo mesh allocations until the wasm32 ceiling is hit.
   const mj=await init({wasmBinary})
   const cfg=fixture(read(robot+'-cups'),task)
-  const dial=task==='rotate_knob',stapler=task==='open_stapler',hinge=!!cfg.pivot
+  const dice=task==='double_dice_reorient'
+  const dial=task==='rotate_knob',pot=task==='lift_pot_lid',stapler=task==='open_stapler',hinge=!!cfg.pivot
   const turn=stapler?{...wrist(0),deg:[-27,0,0]}:wrist(0,30)
   const r=new Rig(mj,cfg,layout)
   const yaw=robot==='sharpa'?35:37
@@ -119,12 +120,12 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
       for(const zh of [false,true])for(const ui of ['jog','keys','drag','gizmo','point','path','pose','sliders']){
         const prompt=promptText({task,robot,zh,mode,variant,wrist:ui},
           {joints:cfg.joints,ranges:r.ranges,bounds:r.bounds})
-        assert.ok(prompt.includes('RevoBench')&&prompt.includes(cfg.free?Math.round(cfg.free.lift??cfg.free.depth*1000)+' mm':hinge?(stapler?'23°':'30°'):dial?'35°':'60 mm')&&!prompt.includes('undefined'))
+        assert.ok(prompt.includes('RevoBench')&&prompt.includes(dice?'28 mm':cfg.free?Math.round(cfg.free.lift??cfg.free.depth*1000)+' mm':hinge?(stapler?'23°':'30°'):dial?'35°':pot?'45 mm':'60 mm')&&!prompt.includes('undefined'))
         prompts++
       }
       const run={task,robot,variant,mode,peak:0,high:0}
       r.reset(task,mode,variant)
-      const steps=cfg.free?.pivot?tilt(task,robot):cfg.free?insert(task,robot):hinge?[grip(80),wait,turn,wait,wrist(0),wait]:dial?[grip(80),wait,wrist(0,yaw),wait,grip(0),wrist(90,yaw),wait]:
+      const steps=dice?[grip(80),wrist(64),{...wrist(64),deg:[-90,0,0]},wait]:pot?[grip(80),wait,wrist(53),wait,wrist(0),wait,grip(0),wait,wait]:cfg.free?.pivot?tilt(task,robot):cfg.free?insert(task,robot):hinge?[grip(80),wait,turn,wait,wrist(0),wait]:dial?[grip(80),wait,wrist(0,yaw),wait,grip(0),wrist(90,yaw),wait]:
         [grip(80),wrist(80),wait,wrist(0),wait,grip(0),wait]
       for(const step of steps){
         const s=move(step,run)
@@ -133,10 +134,22 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
         if(s.touch) assert.deepEqual(s.touch.digitLoad,r.contact.objectLoad)
         if(cfg.pair&&s.touch)assert.deepEqual(s.touch.leftLoad,r.contact.leftLoad)
         assert.ok(r.d.qpos.every(Number.isFinite))
+        if(pot){
+          assert.equal(!!s.touch?.lidLoad,mode==='touch')
+          if(step.type==='grip'&&step.percent)assert.ok(Math.min(...r.contact.lidLoad.slice(0,3))>=1.95)
+        }
         if(s.score.achieved)break
       }
       if(cfg.free?.pivot){
-        if(cfg.pair){
+        if(dice){
+          assert.ok(r.score.held>=250&&r.score.height>45)
+          assert.ok(r.score.tilt.every(v=>Math.cos(v*Math.PI/180)>=.985))
+          assert.ok(r.contact.diceLoad.every(a=>a.filter(v=>v>.05).length>=2))
+          const result=r.frame()
+          assert.equal(!!result.touch?.diceLoad,mode==='touch')
+          assert.ok(!('pads' in result.score))
+          run.tilt=r.score.tilt
+        }else if(cfg.pair){
           assert.equal(r.score.phase,'release')
           assert.ok(run.high>=75&&r.score.lifted&&r.score.drift<12&&r.score.held>=400)
           assert.ok(!r.contact.touching&&r.contact.onDesk&&Math.hypot(...r.score.offset)<=19)
@@ -195,7 +208,8 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
         assert.ok(run.load.every(v=>v>=.8))
         assert.ok(Math.abs(run.returned)<1 && r.score.clearance>=50)
       }else{
-        assert.ok(run.high>=60 && r.contact.nested && r.score.height<2)
+        assert.ok(run.high>=(pot?45:60) && r.contact.nested && r.score.height<2)
+        if(pot)assert.ok(r.score.held>=1000&&!r.contact.touching)
       }
       assert.ok(run.peak>0&&run.peak<10)
       assert.equal(r.finish().score,100)
@@ -204,7 +218,21 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
     }
     const reset=()=>r.reset(task,'vision')
     reset()
-    if(cfg.pair){
+    if(dice){
+      for(const commands of [
+        [grip(80),wrist(64)], // both lifted but the top faces are wrong
+        [grip(80),wrist(64),{...wrist(64),deg:[-40,0,0]}],
+        [grip(80),wrist(64),{...wrist(64),deg:[-90,0,0],hand:'right'}],
+        [wrist(64),{...wrist(64),deg:[-90,0,0]}]
+      ]){
+        reset()
+        for(const cmd of commands){
+          if(r.score.outcome!=='running')break
+          move(cmd)
+        }
+        assert.equal(r.finish().score,0)
+      }
+    }else if(cfg.pair){
       for(const cmd of [wrist(98),place(140,0,98),wait]){
         if(r.score.outcome!=='running')break
         move(cmd)
@@ -329,6 +357,18 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
       move(wrist(0,-10))
       move(grip(0))
       assert.equal(r.finish().score,0)
+    }else if(pot){
+      for(const commands of [
+        [wrist(53),wait,wrist(0)], // no grip
+        [grip(80),wait,wrist(32),wait,wrist(0),grip(0),wait,wait], // short lift
+        [grip(80),wait,wrist(53),wait,wrist(0),wait,wait], // held after seating
+        [grip(80),wait,wrist(53),wait,grip(0),wait,wait,wait], // dropped
+        [grip(80),wait,wrist(53),wait,wrist(0),wait,grip(0)] // too early
+      ]){
+        reset()
+        for(const cmd of commands)move(cmd)
+        assert.equal(r.finish().score,0)
+      }
     }else {
       move(wrist(80))
       move(wrist(0))

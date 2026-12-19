@@ -1,5 +1,5 @@
 import { wristText } from './wrist-modes.js?v=9'
-import {stationNames} from './revo-stations.js?v=28'
+import {stationNames} from './revo-stations.js?v=32'
 const goals={
   tray_carry:[
     '双手将托盘平稳提起 75 mm 以上，放到标记区后松开，两份食物都要留在原位。',
@@ -105,6 +105,14 @@ const goals={
     '五指握住旋钮，逆时针转至 35°（±2°）并稳定 0.2 秒。松手，让旋钮自行回零，手撤离至少 50 mm。',
     'Grip the dial with all five fingers. Turn counterclockwise to 35° (±2°) and hold for 0.2 s. Release, let the spring return the dial to zero and withdraw at least 50 mm.'
   ],
+  double_dice_reorient:[
+    '双手各握一枚骰子，左手 2 点、右手 5 点朝上，稳定保持 0.25 秒。',
+    'Hold one die per hand with 2 up on the left and 5 up on the right. Keep both steady for 0.25 s.'
+  ],
+  lift_pot_lid:[
+    '拇指、食指和中指指尖同时各施力至少 1.95 N，提起锅盖至少 45 mm 并保持 0.15 秒。慢慢放回，松开并静置 1 秒。',
+    'Press the lid knob with the thumb, index and middle fingertips at 1.95 N each or more. Lift at least 45 mm for 0.15 s. Lower gently, release and wait 1 s.'
+  ],
   lift_kettle_lid:[
     '用拇指和另一根手指提起壶盖至少 60 mm，稳定 0.15 秒。控制壶盖落回壶口，静置 0.25 秒。',
     'Lift the guided lid at least 60 mm with the thumb and another finger. Hold for 0.15 s, lower it under control and leave it seated for 0.25 s.'
@@ -180,7 +188,7 @@ export function controlText(settings,details) {
   if(!pose) message.unshift(wristText(settings,details.bounds),t(
     '高度和目标偏差以毫米显示。偏差为物体中心减去目标中心。抓握比例控制手型，0% 回到初始手型，100% 收紧。保持当前腕部控制方式。',
     'Heights and errors are in mm. Errors equal object minus destination. Grip controls the hand shape from the start at 0% to tight at 100%. Keep the selected wrist control.'))
-  if(task==='rotate_knob'||task==='lift_kettle_lid'||Object.hasOwn(stationNames,task)){
+  if(task==='rotate_knob'||task==='lift_kettle_lid'||task==='lift_pot_lid'||Object.hasOwn(stationNames,task)){
     message[1]=t('RevoBench 任务改编。RoboUI 使用重建的装置和独立判分规则。抓握比例调节五指，0% 张开，100% 最紧。',
       'RevoBench adaptation with a reconstructed fixture and RoboUI scoring. Grip adjusts all five fingers, from open at 0% to tight at 100%.')
     if(['tray_carry','lift_carton','carry_dutch_oven'].includes(task)){
@@ -266,6 +274,14 @@ export function controlText(settings,details) {
           'The hand starts around the grip. Wrist rotation is relative to the hinge. Negative Rx raises the lid. Watch the measured lid angle and wait for the phase change before closing.'):
         t('把手已对准。腕部绕滤杯中心转动，Rz 正向为逆时针。观察手柄角度，阶段更新后再转回。',
           'The hand starts around the grip. Wrist rotation is relative to the brew head. Positive Rz turns counterclockwise. Watch the measured handle angle and wait for the phase change before returning.'))
+    }
+    if(task==='double_dice_reorient'){
+      message.splice(2,0,t('两枚 28 mm 的骰子各自独立。握稳再抬起，让手掌和前臂避开支架。双手联动时 Rx 控制右腕，左腕反向转动，各自围绕起始抓握中心转动。每枚目标面的法线与竖直方向的夹角需在 9.9° 内。每手的拇指、食指、中指中至少两根指尖对各自的骰子施力超过 0.05 N。不要松手。',
+        'Each 28 mm die moves independently. Grip before lifting. Clear the stands with your hands and forearms. With both hands selected, Rx rolls the right wrist and mirrors the left around separate grip centers. Keep each marked face within 9.9° of level. On each hand, two or more of the thumb, index and middle fingertips must each apply over 0.05 N to that die. Keep holding.'))
+    }
+    if(task==='lift_pot_lid'){
+      message.splice(2,0,t('锅盖沿 60 mm 导轨上下移动。先在盖子落座时握紧，提放过程中持续接触。看到「松手」再张开手指，完全松开后等待。',
+        'The lid slides along a 60 mm guide. Grip while seated and maintain contact on the way down. Open only at Release and wait for the lid to settle.'))
     }
     if(task==='rotate_knob'){
       message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the tool center.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是工具中心。')

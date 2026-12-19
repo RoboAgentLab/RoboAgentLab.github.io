@@ -1,6 +1,6 @@
 import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
-import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=28'
-import { FixtureScore, toolPath } from './revo-fixtures.js?v=28'
+import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=32'
+import { FixtureScore, toolPath } from './revo-fixtures.js?v=32'
 
 import { mountRevo, mountBounds, rotatedFrame } from './mount.js?v=28'
 const finite = Number.isFinite
@@ -174,6 +174,7 @@ export class Rig {
         // previous separation, including any difference in wrist angles.
         leftOffset=hand==='left'?offset:add(offset,sub(this.leftOffset,this.offset))
         leftRotation=hand==='left'?rotation:add(rotation,sub(this.leftRotation,this.rotation))
+        if(hand==='both'&&cfg.free?.dice)leftRotation[0]=this.leftRotation[0]-(rotation[0]-this.rotation[0])
         if([...leftOffset,...leftRotation].some((x,i)=>x<this.bounds[i][0]||x>this.bounds[i][1]))throw Error('reach')
         if(hand==='left'){offset=this.offset;rotation=this.rotation}
       }
@@ -261,6 +262,7 @@ export class Rig {
     if(cfg.fixture) {
       const {task,outcome,phase,height,angle,held,required,achieved}=score
       state.score={task,outcome,phase,height,angle,held,required,achieved}
+      if(cfg.free?.dice)state.score.tilt=score.tilt.slice()
       if(cfg.free)Object.assign(state.score,{offset:score.offset?.slice()||[0,0],depth:score.depth||0,clearance:score.clearance,aim:score.aim,travel:score.travel,
         which:score.which,expectedHand:score.expectedHand,slot:score.slot,from:score.from,overall:score.overall,
         drift:score.drift,collected:score.collected,steady:score.steady})
@@ -269,6 +271,8 @@ export class Rig {
       state.touch={force:c.force.slice(),nonTip:c.nonTip.slice(),peak:c.peak.slice(),axes:c.axes}
       if(cfg.pair)state.touch.leftLoad=c.leftLoad.slice()
       if(cfg.fixture)state.touch.digitLoad=c.objectLoad.slice()
+      if(c.diceLoad)state.touch.diceLoad=c.diceLoad.map(x=>x.slice())
+      if(c.lidLoad)state.touch.lidLoad=c.lidLoad.slice(0,3)
       if(cfg.leftOnly)return state // GraspDock uses measured contact only
       if(this.revo) {
         Object.assign(state.touch,this.diffuse(revoSamples(cfg,this.regions,d)))

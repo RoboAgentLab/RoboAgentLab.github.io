@@ -1,15 +1,15 @@
 import { Dock,dockOption,wristId } from './dock.js?v=30'
-import { DirectControl } from './direct.js?v=30'
-import { TacDive } from './tacdive.js?v=29'
+import { DirectControl } from './direct.js?v=32'
+import { TacDive } from './tacdive.js?v=32'
 import { Wrist } from './wrist.js?v=8'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
-import { Studio } from './scene.js?v=28'
+import { Studio } from './scene.js?v=32'
 import { Editor } from './editor.js?v=9'
-import { GENTLE_LIMIT_N } from './contacts.js?v=28'
+import { GENTLE_LIMIT_N } from './contacts.js?v=32'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=30'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=32'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -19,12 +19,12 @@ const choose=(id,key,otherwise)=>{
   const value=params.get(key)
   $(id).value=Array.from($(id).options).some(o=>o.value===value)?value:otherwise
 }
-import {stationNames,teamTasks,leftTasks} from './revo-stations.js?v=28'
+import {stationNames,teamTasks,leftTasks} from './revo-stations.js?v=32'
 const adapted=params.get('suite')==='revobench'
 document.body.classList.toggle('adapted',adapted)
 if(adapted) {
   $('task').replaceChildren()
-  for(const [id,en,cn] of [['rotate_knob','Turn the knob','五指转动旋钮'],['lift_kettle_lid','Lift the kettle lid','提放壶盖'],...Object.entries(stationNames).map(([id,pair])=>[id,...pair])]){
+  for(const [id,en,cn] of [['rotate_knob','Turn the knob','五指转动旋钮'],['lift_kettle_lid','Lift the kettle lid','提放壶盖'],['lift_pot_lid','Lift the pot lid','三指提放锅盖'],...Object.entries(stationNames).map(([id,pair])=>[id,...pair])]){
     const option=new Option(en,id)
     option.dataset.zh=cn
     $('task').add(option)
@@ -310,7 +310,30 @@ function update(snapshot) {
       open:t('掀开 ≥23°','Open ≥23°'),rotate:t('转至 30°','Turn to 30°'),
       close:t('轻轻合上','Close gently'),return:t('回到 0°','Return to 0°'),
       turn:t('逆时针旋转','Turn CCW'),lower:t('放回壶盖','Lower lid'),release:t('松手','Release'),withdraw:t('撤离 50 mm','Withdraw 50 mm')}
-    if(adapted&&score.offset){
+    if(settings.task==='lift_pot_lid'){
+      phase.grasp=t('三指各 ≥1.95 N','Three tips ≥1.95 N each')
+      phase.raise=t('提起 ≥45 mm','Lift ≥45 mm')
+      phase.lower=t('放回锅盖','Lower lid')
+      phase.unpinch=t('松手并等待 1 秒','Release and wait 1 s')
+      if(state.touch?.lidLoad){
+        $('delta').textContent=t('拇 / 食 / 中 ','Thumb / index / middle ')+state.touch.lidLoad.map(f=>f.toFixed(2)).join(' / ')+' N'
+        $('delta').title=t('三根指尖与锅盖之间的合力','Resultant force on the lid per fingertip')
+      }
+    }
+    if(settings.task==='double_dice_reorient'){
+      const [l,r]=score.tilt.map(format)
+      $('objectZ').textContent=t('左 2','L 2')+' · '+l+'°   '+t('右 5','R 5')+' · '+r+'°'
+      $('delta').hidden=false
+      $('delta').textContent=t('提起 ','Lift ')+format(Math.max(0,score.height))+' mm'
+      if(state.touch?.diceLoad){
+        const rows=state.touch.diceLoad
+        $('delta').textContent+=' · '+rows.map((forces,i)=>(i?'R ':'L ')+forces.filter(f=>f>.05).length+'/3').join('  ')
+        $('delta').title=t('拇指、食指、中指指尖力','Thumb, index and middle fingertip forces')+' (N) · '+rows.map(f=>f.map(format).join(' / ')).join(' · ')
+      }
+      phase.grasp=t('每手两指握稳','Grip with two tips per hand')
+      phase.turn=t('橙色点朝上','Orange pips up')
+      phase.hold=t('保持 0.25 秒','Hold 0.25 s')
+    }else if(adapted&&score.offset){
       const drill=settings.task==='power_drill',pipette=settings.task==='insert_pipette'
       const pan=settings.task==='pan_to_stove'&&!settings.team
       const pen=settings.task==='insert_pen'||pipette||drill||pan
@@ -588,7 +611,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js?v=30',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=32',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return

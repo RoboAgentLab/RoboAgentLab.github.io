@@ -1,5 +1,5 @@
 import {DockViews} from './dock-views.js?v=30'
-import {axes,digits,jogAmount,jog,directRect} from './direct-motion.js?v=30'
+import {axes,digits,jogAmount,jog,directRect} from './direct-motion.js?v=32'
 
 const $=id=>document.getElementById(id)
 const num=n=>Number(n.toFixed(2))

@@ -8,7 +8,7 @@ export const stationNames={
   open_stapler:['Open the stapler','开合订书机']
 }
 import {ink,bright,orange,steel,steelDark,aqua,disc,box,handle} from './revo-parts.js?v=8'
-import {objectNames,objectStation} from './revo-objects.js?v=28'
+import {objectNames,objectStation} from './revo-objects.js?v=32'
 function espresso(){
   const y=.138
   const moving=[...handle(ink),disc(0,0,.062,.013,.018,steel),
@@ -89,15 +89,16 @@ import {pairedRig} from './revo-bimanual.js?v=28'
 export function mechanism(cfg,id,center,surface,team=false){
   const s=station(id,team,cfg.leftOnly)
   if(s.free?.kind==='pair'){
-    cfg=pairedRig(cfg)
+    cfg=pairedRig(s.free.dice?{...cfg,free:s.free}:cfg)
     center=[center[0],0,center[2]]
   }
   const origin=add(center,[0,0,s.rise]), pos=origin.join(' ')
   const joint=s.free?'<freejoint name="object"/>':'<joint name="axle" pos="'+s.pivot.join(' ')+'" type="hinge" axis="'+s.axis.join(' ')+
     '" range="'+s.range.join(' ')+'" damping="'+s.damping+'" frictionloss="'+(s.friction||0)+'" solreflimit=".004 1"/>'
   const extras=s.extra||[]
-  const loadCenter=team&&s.at?add(origin,s.at):origin
+  const loadCenter=(team||s.free?.dice)&&s.at?add(origin,s.at):origin
   const points=[...loadCenter,1,0,0,0],drag=Array(6).fill(0)
+  const payloadSurface=s.free?.dice?surface.replace('condim="3"','condim="6" priority="1"').replace('1 .001 .0001','1.25 .006 .0015'):surface
   const aux=extras.map(({key,at,parts,mass,inertia,com=[0,0,0],slide,material})=>{
     const p=add(origin,at)
     if(slide){points.push(0);drag.push(slide.damping||0)}
@@ -106,11 +107,11 @@ export function mechanism(cfg,id,center,surface,team=false){
       (slide?'<joint type="slide" axis="0 0 -1" range="0 '+slide.max+'" frictionloss="'+slide.friction+
         '" solreffriction=".002 1" solimpfriction=".9999 .9999 .001" solreflimit=".004 1" />':'<freejoint/>')+
       '<inertial pos="'+com.join(' ')+'" mass="'+mass+'" diaginertia="'+inertia.join(' ')+'"/>'+
-      body(parts,material==='grain'?surface.replace('condim="3"','condim="1" priority="2"'):material==='rubber'?surface.replace('condim="3"','condim="6"').replace('1 .001 .0001','1 .001 .0009'):surface)+'</body>'
+      body(parts,material==='grain'?surface.replace('condim="3"','condim="1" priority="2"'):material==='rubber'?surface.replace('condim="3"','condim="6"').replace('1 .001 .0001','1 .001 .0009'):payloadSurface)+'</body>'
   }).join('')
   const parts='<body name="load" pos="'+loadCenter.join(' ')+'">'+joint+
     '<inertial pos="'+s.com.join(' ')+'" mass="'+s.mass+'" diaginertia="'+s.inertia.join(' ')+'"/>'+
-    body(s.moving,surface)+'</body><body name="base" pos="'+pos+'">'+body(s.fixed,s.free?.kind==='pen'?surface.replace('condim="3"','condim="6"').replace('1 .001 .0001','1 .001 .0008'):surface)+'</body>'
+    body(s.moving,payloadSurface)+'</body><body name="base" pos="'+pos+'">'+body(s.fixed,s.free?.kind==='pen'?surface.replace('condim="3"','condim="6"').replace('1 .001 .0001','1 .001 .0008'):surface)+'</body>'
   const a=cfg.xml.indexOf('<body name="blue_cup"'),b=cfg.xml.indexOf('</worldbody>',a)
   if(a<0||b<a)throw Error('Fixture mount missing')
   const xml=cfg.xml.slice(0,a)+parts+aux+cfg.xml.slice(b)

@@ -1,12 +1,14 @@
 // Render the moving and stationary bodies separately. Decorative grooves,
 // ticks and enamel follow body transforms and never feed back into MuJoCo.
-import {fittings,kettlePoint} from './revo-fixtures.js?v=28'
-import {stationNames,station} from './revo-stations.js?v=28'
+import {potLoops} from './revo-pot.js?v=31'
+import {fittings,kettlePoint} from './revo-fixtures.js?v=32'
+import {stationNames,station} from './revo-stations.js?v=32'
 const T=window.THREE
 const tau=2*Math.PI
 export function addFixture(studio) {
   const {bodies,fixture}=studio.config
-  const dial=fixture==='rotate_knob'
+  const dial=fixture==='rotate_knob',pot=fixture==='lift_pot_lid'
+  const radius=pot ? .036 : .033
   const rotating=new T.Group(),base=new T.Group()
   function shape(group,geometry,color,x,y,z,metal=.18,rough=.44){
     const part=new T.Mesh(geometry,new T.MeshStandardMaterial({color,metalness:metal,roughness:rough}))
@@ -45,16 +47,16 @@ export function addFixture(studio) {
   }
   const graphite=0x243041,chrome=0xbecbd1,sun=0xffac2c,light=0xf1f8ff,teal=0x147181
   const h=dial ? .102 : .120,top=dial ? .051 : .054,mid=top-h/2
-  drum(rotating,.03285,h-.002,mid,graphite)
-  ring(rotating,.0316,.0013,top-.0014,graphite)
-  ring(rotating,.0316,.0013,top-h+.0014,graphite)
+  drum(rotating,radius-.00015,h-.002,mid,graphite)
+  ring(rotating,radius-.0014,.0013,top-.0014,graphite)
+  ring(rotating,radius-.0014,.0013,top-h+.0014,graphite)
   for(let k=0;k<72;k++){
     const a=k*tau/72
     const rib=shape(rotating,new T.BoxGeometry(.0005,.001,h-.011),
-      k%3?0x354453:0x46576a,.0328*Math.cos(a),.0328*Math.sin(a),mid)
+      k%3?0x354453:0x46576a,(radius-.0002)*Math.cos(a),(radius-.0002)*Math.sin(a),mid)
     rib.rotation.z=a
   }
-  drum(rotating,.0316,.0016,top-.0008,dial?0x206aae:graphite)
+  drum(rotating,radius-.0014,.0016,top-.0008,dial?0x206aae:graphite)
   if(dial){
     drum(base,.066,.006,.003,0x253548)
     drum(base,.015,.024,.018,chrome,.54)
@@ -70,6 +72,36 @@ export function addFixture(studio) {
     ring(rotating,.008,.0006,top,chrome)
     drum(rotating,.0074,.0003,top+.00016,graphite)
     for(let k=0;k<3;k++)tick(rotating,.017,.023,.001,top+.00023,tau*k/3+.29,0x2875b5)
+  }else if(pot){
+    const copper=0xbf562b, glaze=0xe17b40
+    const side=new T.CylinderGeometry(.089,.089,.077,80,1,true)
+    const coat=shape(base,side,copper,0,0,.041,.35,.26)
+    coat.rotation.x=Math.PI/2
+    coat.material.side=T.DoubleSide
+    const inside=shape(base,new T.CylinderGeometry(.083,.083,.074,80,1,true),graphite,0,0,.043)
+    inside.rotation.x=Math.PI/2
+    inside.material.side=T.BackSide
+    drum(base,.089,.006,.003,graphite)
+    drum(base,.083,.001,.006,0x171e28)
+    ring(base,.086,.003,.077,chrome)
+    ring(base,.088,.0014,.013,glaze)
+    for(const [a,b] of potLoops){
+      const p=new T.Vector3(...a),q=new T.Vector3(...b),mid=p.clone().lerp(q,.5)
+      const edge=shape(base,new T.CylinderGeometry(.006,.006,p.distanceTo(q),20),graphite,...mid.toArray())
+      edge.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),q.clone().sub(p).normalize())
+      for(const x of [p,q])shape(base,new T.SphereGeometry(.006,16,8),graphite,...x.toArray())
+    }
+    drum(rotating,.091,.008,-.070,copper,.37,.24)
+    ring(rotating,.089,.0016,-.067,chrome)
+    ring(rotating,.058,.0008,-.0657,glaze)
+    ring(rotating,.037,.0014,-.066,chrome)
+    ring(rotating,.028,.001,top,chrome)
+    drum(rotating,.026,.0006,top,copper,.41)
+    for(let i=0;i<3;i++){
+      const a=.2+.13*i
+      const vent=shape(rotating,new T.CylinderGeometry(.002,.002,.0005,16),graphite,.073*Math.cos(a),.073*Math.sin(a),-.0658)
+      vent.rotation.x=Math.PI/2
+    }
   }else{
     drum(base,.071,.08,.04,teal,.39,.31)
     const along=new T.Vector3(0,1,0)

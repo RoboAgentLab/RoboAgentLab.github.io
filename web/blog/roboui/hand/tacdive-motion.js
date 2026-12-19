@@ -38,14 +38,15 @@ export function geometry(cfg) {
   const mode=cfg.pivot?(cfg.axis[0]?'x':'z'):cfg.free?.pivot||cfg.pair?'xyz':
     cfg.fixture==='rotate_knob'?'z':'none'
   const guide=cfg.pair?[origin[0],-170,origin[2]]:origin
-  return {mount,origin,hinge,mode,guide}
+  return {mount,origin,hinge,mode,guide,separate:!!cfg.free?.dice}
 }
 export function reference(g,deg,ref,left=false){
   if(ref==='control')return zero
   const mirror=([x,y,z])=>[x,-y,z]
   const mount=left?mirror(g.mount):g.mount,guide=left?mirror(g.guide):g.guide
   const a=g.mode==='x'?[deg[0],0,0]:g.mode==='z'?[0,0,deg[2]]:deg
-  const wrist=g.mode==='none'?mount:add(g.hinge,turn(quat(a),sub(mount,g.hinge)))
+  const pivot=g.separate?guide:g.hinge
+  const wrist=g.mode==='none'?mount:add(pivot,turn(quat(a),sub(mount,pivot)))
   if(ref==='wrist')return sub(wrist,g.origin)
   if(ref==='guide')return sub(add(wrist,turn(quat(deg),sub(guide,mount))),g.origin)
   throw Error('reference')

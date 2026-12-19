@@ -38,10 +38,16 @@ export class Contacts {
       return digits.findIndex(x=>name.startsWith('left_'+x+'_'))
     })
     this.pads=Array.from(m.geom_bodyid,b=>cfg.tips.indexOf(b))
+    if(cfg.free?.dice){
+      const names=cfg.tips.slice(0,3).map(b=>cfg.bodies[b].replace('right_','left_'))
+      this.leftPads=Array.from(m.geom_bodyid,b=>names.indexOf(cfg.bodies[b]))
+    }
     this.peak=[0,0,0,0,0]
   }
   read(d) {
     const {mj,m,cfg}=this
+    const dice=cfg.free?.dice?[0,1].map(()=>[0,1,2].map(()=>[0,0,0])):null
+    const lid=cfg.fixture==='lift_pot_lid'?digits.map(()=>[0,0,0]):null
     this.force=[0,0,0,0,0]
     this.nonTip=[0,0,0,0,0]
     this.axes=digits.map(()=>[0,0,0,0,0,0])
@@ -68,6 +74,14 @@ export class Contacts {
         const w=this.wrench.GetView()
         if (w[0]<1e-4) continue
         const extra=multi&&(m.geom_bodyid[g]>cfg.item+1||m.geom_bodyid[h]>cfg.item+1)
+        if(dice){
+          const left=m.geom_bodyid[g]===cfg.item+2&&b===ROBOT
+          const pad=left?this.leftPads[h]:m.geom_bodyid[h]===cfg.item?this.pads[g]:-1
+          if(pad>=0&&pad<3){
+            const row=dice[left?0:1]
+            row[pad]=add(row[pad],scale(inv(c.frame,w),left?-sign:sign))
+          }
+        }
         if(multi){
           // 0 = primary body, 1 = stand, 2+ = independently moving bodies.
           // Negative keys identify table, arm and individual fingers.
@@ -99,6 +113,7 @@ export class Contacts {
           const link=cfg.tips[pad], R=mat(d,link)
           const p=local(d,link,c.pos)
           const f=scale(inv(R,inv(c.frame,w)),sign)
+          if(lid&&b===OBJECT)lid[pad]=add(lid[pad],f)
           const torque=add(cross(p,f),scale(inv(R,inv(c.frame,w.subarray(3))),sign))
           this.axes[pad]=add(this.axes[pad], [...f,...scale(torque,1000)])
           this.patches[pad].push({p,f,load:w[0],depth:Math.max(0,-c.dist*1000)})
@@ -121,6 +136,8 @@ export class Contacts {
         }
       } finally { c.delete() }
     }
+    if(dice)this.diceLoad=dice.map(row=>row.map(length))
+    if(lid)this.lidLoad=lid.map(length)
     contacts.delete()
     this.peak=this.peak.map((p,i)=>Math.max(p,this.force[i]))
   }
