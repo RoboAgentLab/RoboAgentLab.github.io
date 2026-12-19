@@ -17722,5 +17722,21 @@
         "url": "https://github.com/boss-server-ops/LiveRUA/blob/main/docs/EXPERIMENT_AUDIT.md"
       }
     ]
+  },
+  {
+    "id": "wu2026agentsdexteroushands",
+    "short_name": "Agents for Dexterous Hands",
+    "title": "Agents for Dexterous Hands",
+    "authors": [
+      "Yuliang Wu",
+      "Jianwen Li",
+      "Xiaolong Huang"
+    ],
+    "year": 2026,
+    "url": "https://yliangwu.github.io/agents-for-dexterous-hands/en.html",
+    "source_type": "Website",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "Evaluation case study on six simulated bimanual dexterity tasks with Astra (backend API) and Skydive (GUI). The state-based condition adds privileged simulator poses and contact feedback together with grasping and in-hand reorientation skills. In the showcased bulb task, Skydive reorients the bulb but never invokes the screw-in skill; Astra recovers and completes installation. The illustrated runs do not isolate skill effects or GUI versus API and are not real-hardware evidence."
   }
 ]
