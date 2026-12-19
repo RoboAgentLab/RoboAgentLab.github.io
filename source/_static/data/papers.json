@@ -16642,19 +16642,28 @@
       "RUABench Team"
     ],
     "year": 2026,
-    "url": "https://ruabench.github.io/",
+    "url": "https://arxiv.org/abs/2612.25287",
     "project_url": "https://ruabench.github.io/",
     "code_url": "https://github.com/RLinf/RUABench",
-    "source_type": "Repository",
+    "source_type": "Benchmark paper",
     "categories": [],
     "supporting_list": "infrastructure",
-    "scope_note": "Supporting simulation benchmark for the effect of decision latency on dynamic robot manipulation. It compares paused-world offline inference with three online physics clocks using matched layouts and simulation-time deadlines. The 73 task configurations span four embodiments; scoring distinguishes binary success, graded progress, and anytime progress. The source release is available and the technical report is still in preparation.",
+    "scope_note": "Supporting simulation benchmark for the effect of decision latency on dynamic robot manipulation. It compares paused-world offline inference with three online physics clocks at 1/8×, 1/4× and 1× speed under matched layouts and simulation-time deadlines. The 73 task configurations span four embodiments; reported scores are from simulation, not measured real-robot reaction time.",
     "companion_links": [
+      {
+        "label": "Website",
+        "url": "https://ruabench.github.io/"
+      },
+      {
+        "label": "Dataset",
+        "url": "https://huggingface.co/datasets/RLinf/RUABench"
+      },
       {
         "label": "Evaluation documentation",
         "url": "https://ruabench.github.io/docs/"
       }
-    ]
+    ],
+    "arxiv_id": "2612.25287"
   },
   {
     "id": "bao2026atomharness",
