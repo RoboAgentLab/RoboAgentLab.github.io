@@ -107,11 +107,11 @@ def build_hands(source, target):
         for robot in HANDS:
             for task in ("rotate_knob", "lift_kettle_lid", "coffee_handle_turn", "open_stapler", "insert_peg", "plug_charger", "insert_pen", "insert_pipette", "power_drill", "pan_to_stove", "hammer", "cup_hang", "pour_can", "kettle_pour", "set_table", "arrange_condiments", "pack_groceries", "kitchen", "stack_blocks", "tray_carry", "lift_carton", "carry_dutch_oven"):
                 for mode in FEEDBACK:
-                    controls = (*WRIST, "dock", "tacdive")
+                    controls = (*WRIST, "dock", "tacdive", "direct")
                     if task in {"arrange_condiments", "set_table", "pack_groceries", "pan_to_stove"}:
-                        controls += ("dock-pair", "tacdive-pair")
+                        controls += ("dock-pair", "tacdive-pair", "direct-pair")
                     if task in {"rotate_knob", "power_drill", "insert_pipette", "insert_peg", "plug_charger"}:
-                        controls += ("dock-left", "tacdive-left")
+                        controls += ("dock-left", "tacdive-left", "direct-left")
                     for wrist in controls:
                         protocol = {"pair": "roboui-bimanual-v1", "left": "roboui-left-v1"}.get(
                             wrist.partition("-")[2], "roboui-adaptation-v1")

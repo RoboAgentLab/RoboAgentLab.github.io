@@ -1,0 +1,131 @@
+/* Direct Control, adapted from the RevoBench viewer. Three camera
+   insets share the main simulation's canvas and frame clock. */
+body.rbDirect{--mint:#9fdbcb;--soft:#c3d3dd;--rd:#454749;--line:#292b2c;
+  --norm:#3b5469;--bright:#a9d5f5;background:#262829;color:#f2f3f4}
+.rbDirect #toolbar{background:#292c2e}
+.rbDirect #main{max-width:2140px;padding:6px 9px 3px}
+.rbDirect #top{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(300px,1fr) auto;
+  gap:5px;height:calc(100dvh - var(--rd-toolbar,97px) - 46px);min-height:472px}
+body.rbDirect #top #view{width:100%;background:var(--rd);gap:3px;height:auto;border-radius:4px;
+  align-self:stretch;position:relative;top:auto;z-index:auto}
+body.rbDirect #top #view #stage{min-height:0;flex:1;border-radius:0;background:#1f2021}
+.rbDirect .rdHeader{display:grid;grid-template-columns:minmax(0,64fr) minmax(0,36fr);background:#383a3c;
+  color:#f1f5f7;align-items:stretch;font-size:13px}
+.rbDirect .rdHeader strong{font-weight:630;letter-spacing:.005em}
+.rbDirect .rdMain,.rbDirect .rdSide{display:flex;min-width:0;gap:9px;align-items:center;padding:6px 10px}
+.rbDirect .rdMain{border-right:4px solid #262829}
+.rbDirect .rdMain>output,.rbDirect .rdInfo{font:12px/1.25 ui-monospace,monospace;white-space:pre-wrap;color:#d1e8f3}
+.rbDirect #view .rdHeader #progress{max-width:none;margin:0 0 0 auto;position:static;inset:auto;transform:none;flex:1;
+  padding:0;color:#e9f1f5;font-size:12px;background:transparent;border:none;box-shadow:none}
+.rbDirect #view .rdHeader #progress .meter{display:none}
+.rbDirect .rdSide>strong{margin-right:auto}
+.rbDirect .rdSide button{background:#43484e;border:1px solid #616469;min-width:0;color:#edf0f3;
+  flex:0 1 31%;font-size:12px;padding:5px 9px;border-radius:4px}
+.rbDirect .rdSide button[aria-pressed=true]{background:#345e91;border-color:#508ac7;color:white}
+.rbDirect .rdSide button:hover{background:#436c99;color:white}
+.rbDirect #view .dockTile{border-radius:1px;box-shadow:inset 0 0 0 1px #1115;cursor:default}
+.rbDirect #view .dockTile:not(.orbit){pointer-events:none}
+.rbDirect #view .dockTag,.rbDirect #view .dockZoom{top:5px;background:#292b2ee8;
+  border-radius:4px;color:#fff;border:1px solid #ffffff26}
+.rbDirect #view .dockZoom{right:5px}
+.rbDirect #view .dockTag{left:5px;font-size:12px}
+.rbDirect #view .tactile .dockZoom{display:none}
+.rbDirect .rdTouch{position:absolute;inset:0 0 0 calc(64% + 4px);display:grid;gap:8px;padding:clamp(8px,1.6vh,22px);
+  background:#404244;overflow:auto;align-content:center;color:#eef3f5}
+.rbDirect .rdLoad{font-size:13px;display:grid;gap:clamp(3px,.7dvh,10px);padding:clamp(7px,.9vw,16px);
+  background:#303234;border-radius:5px}
+.rbDirect .rdLoad strong{color:var(--bright);font-weight:570}
+.rbDirect .rdReading{display:grid;grid-template-columns:4.2em 1fr 4.2em;align-items:center;gap:9px}
+.rbDirect .rdScale{height:7px;background:#53575a;border-radius:2px;overflow:hidden}
+.rbDirect .rdReading i{display:block;height:100%;background:#70d7bf}
+.rbDirect .rdReading output{font:12px ui-monospace,monospace;text-align:right}
+.rbDirect #workspace{gap:0}
+.rbDirect #command{background:var(--rd);border:none;padding:8px 12px 7px;max-height:none;flex:auto;
+  overflow:visible;border-radius:4px}
+.rbDirect #motion #wrist{display:grid;grid-template-columns:auto minmax(155px,224px) 1fr;
+  column-gap:10px;row-gap:6px}
+.rbDirect #motion #wrist label{font-size:13px;font-weight:570;color:#fff}
+.rbDirect #motion #wrist #wristUI{height:27px;border-radius:4px;background:#27292b;
+  border:1px solid #565859;max-width:100%;padding:2px 8px;font-size:12px}
+.rbDirect #wristInputs{display:contents}
+.rbDirect .rdPanel{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,3.6fr) minmax(212px,1fr);
+  align-items:end;gap:13px}
+.rbDirect .rdControls{display:grid;grid-template-columns:minmax(76px,auto) 1fr 1fr 2.1fr;gap:12px}
+.rbDirect .rdLine{display:flex;align-items:center;gap:4px}
+.rbDirect .rdBox{min-width:0}
+.rbDirect .rdBox strong{display:block;color:var(--bright);font:560 11px/1.55 system-ui,sans-serif;
+  min-height:19px;letter-spacing:.024em;white-space:pre}
+.rbDirect #motion .rdLine button,.rbDirect #motion .rdLine input{background:var(--norm);padding:2px 4px;
+  border:1px solid #ffffff1c;font:570 12px system-ui,sans-serif;height:clamp(33px,4.7dvh,52px);
+  color:#f7fafc;display:flex;gap:2px;justify-content:space-evenly;align-items:center;border-radius:4px;
+  cursor:pointer;flex:auto;white-space:nowrap;text-align:center}
+.rbDirect #motion .rdLine button:has(span){touch-action:none;cursor:ew-resize;user-select:none;
+  -webkit-user-select:none;flex:1 1 0}
+.rbDirect #motion .rdFingers button{background:#32524d}
+.rbDirect #motion .rdActions{border-left:1px solid #686a6e;padding-left:13px}
+.rbDirect #motion .rdActions button{background:#244d55}
+.rbDirect #motion .rdActions input{background:#252729;border-color:#5d6062;cursor:text;width:50px;min-width:0;
+  flex:1;font-variant-numeric:tabular-nums}
+.rbDirect #motion .rdLine button:disabled{opacity:.38}
+.rbDirect #motion .rdLine button:enabled:hover{background:#496c87;border-color:#90b6cd}
+.rbDirect #motion .rdLine button[aria-pressed=true]{background:#2d70ae;border-color:#6598cc}
+.rbDirect #motion .rdLine button[data-sign]{background:#264968;box-shadow:inset 0 0 0 1px #91bbe1}
+.rbDirect .rdLine button span:first-child,.rbDirect .rdLine button span:last-child{color:#bfd3df}
+.rbDirect .rdLine button[data-sign="minus"] span:first-child,
+.rbDirect .rdLine button[data-sign="plus"] span:last-child{font-weight:850;color:white}
+.rbDirect .rdInfo{grid-column:3;grid-row:1;display:flex;align-items:center;justify-content:flex-end;
+  gap:12px;min-width:0;flex-wrap:wrap}
+.rbDirect #motion .rdInfo button{height:26px;padding:0 9px;background:#45494d;color:#eff5fa;
+  border-radius:4px;font-size:12px;line-height:1.2;border:1px solid #667073}
+.rbDirect #motion .rdInfo button:hover{background:#56676f}
+.rbDirect #motion .rdInfo button[aria-pressed=true],.rbDirect #motion .rdInfo [data-direct=move]{background:#14605e;border-color:#76e9d9}
+.rbDirect #motion .rdInfo button[hidden]{display:none}
+.rbDirect .rdPending output:last-child{color:#84f6d6}
+.rbDirect #motion .rdPending output:first-child{display:none}
+.rbDirect .rdInfo output:first-child{color:#a9e1cf}
+.rbDirect #main footer{margin-top:6px;font-size:11px}
+@media(max-width:1260px){
+  .rbDirect .rdControls{gap:6px}
+  .rbDirect .rdPanel{gap:7px}
+  .rbDirect .rdLine{gap:3px}
+  .rbDirect #motion .rdLine button{font-size:11px;padding-inline:2px}
+  .rbDirect #motion .rdActions{padding-left:7px}
+  .rbDirect .rdMain>output{display:none}
+  .rbDirect .rdInfo{gap:6px;font-size:11px}
+}
+@media(max-width:1090px){
+  .rbDirect .rdPanel{grid-template-columns:1fr minmax(200px,27%)}
+  .rbDirect .rdControls{grid-template-columns: minmax(70px,.65fr) 1fr 1fr}
+  .rbDirect .rdControls .rdFingers{grid-column:1/-1}
+  .rbDirect .rdInfo output:first-child{display:none}
+  .rbDirect .rdSide{gap:4px}
+  .rbDirect .rdSide button{padding-inline:3px}
+  .rbDirect #top{min-height:515px}
+}
+@media(max-width:760px){
+  .rbDirect #main{padding:4px}
+  .rbDirect #top{height:auto;min-height:0;display:flex;flex-direction:column}
+  body.rbDirect #top #view #stage{min-height:clamp(214px,calc(100dvh - var(--rd-toolbar,185px) - 368px),430px)}
+  .rbDirect .rdHeader{display:flex;flex-direction:column-reverse}
+  .rbDirect .rdMain{border:0}
+  .rbDirect .rdSide,.rbDirect .rdMain{padding:4px 6px}
+  .rbDirect .rdMain>strong{display:none}
+  .rbDirect #view .dockTag{font-size:10px;padding:4px}
+  .rbDirect #view .dockZoom{font-size:13px;padding:3px}
+  .rbDirect #view .dockTile:not(.orbit) .dockZoom{top:auto;bottom:5px}
+  .rbDirect .rdTouch{padding:3px;align-content:start}
+  .rbDirect .rdReading{font-size:10px;grid-template-columns:1fr auto;gap:3px}
+  .rbDirect .rdReading output{font-size:10px}
+  .rbDirect .rdLoad{padding:5px;gap:3px;font-size:11px}
+  .rbDirect .rdScale{display:none}
+  .rbDirect #motion #wrist{grid-template-columns:auto 1fr;gap:4px}
+  .rbDirect .rdPanel{grid-template-columns:1fr;gap:4px}
+  .rbDirect #motion .rdActions{padding-left:0;border:0}
+  .rbDirect #command{padding:6px}
+  .rbDirect .rdInfo{grid-column:1/-1;grid-row:3;justify-content:start;font-size:10px}
+  .rbDirect .rdInfo output:last-child{flex-basis:100%}
+  .rbDirect .rdControls{gap:4px}
+  .rbDirect #motion .rdControls button{min-height:36px}
+  .rbDirect .rdLine button:has(span) span:not(:nth-child(2)){display:none}
+  .rbDirect #motion .rdControls button:has(span){background-image:linear-gradient(to right,#0001 50%,#fff1 50%)}
+}

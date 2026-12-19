@@ -68,7 +68,7 @@ export class DockViews{
         studio.render()
       }
       const item={key,c,plate}
-      if(!main){
+      if(!main&&pick){
         item.label=el(plate,'output','dockDepth')
         item.point=el(plate,'span','dockPoint','＋')
         item.point.hidden=true
@@ -123,8 +123,10 @@ export class DockViews{
         plate.hidden=!!this.focus&&this.focus!==key
         if(plate.hidden)return
         const left=Math.floor((i-1)*w/3)
-        const [x,y,d,b]=this.focus?[0,0,w,h]:i===0?[0,bottom+3,w,h-bottom-3]:
+        const rect=this.rectangle?this.rectangle(i,w,h):this.focus?[0,0,w,h]:i===0?[0,bottom+3,w,h-bottom-3]:
           [left+(i>1?3:0),0,Math.floor(i*w/3)-left-(i===2?6:3),bottom-3]
+        if(!rect){plate.hidden=true;return}
+        const [x,y,d,b]=rect
         c.aspect=d/b
         cameraPose(key,c,s)
         r.setViewport(x,y,d,b)

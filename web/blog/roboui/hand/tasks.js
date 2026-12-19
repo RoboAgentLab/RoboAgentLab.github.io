@@ -138,6 +138,7 @@ export function handName({robot,variant}) {
 }
 
 export function note({robot,mode,zh,variant,task,wrist}) {
+  if(wrist==='direct')return zh?'RevoBench 手动控制适配 · MuJoCo 重建场景':'RevoBench Direct Control · RoboUI reconstruction in MuJoCo'
   if(wrist==='tacdive')return zh?'TacDive 五指适配。抓握参考点由腕部标定得到。':'TacDive for five fingers. The grip guide uses a fixed wrist calibration.'
   if(wrist==='dock')return mode==='touch'?
     (zh?'物体接触力来自 MuJoCo。点选距离从相机量到可见表面。':'MuJoCo contact loads. Distances run from the camera to the visible surface.'):
@@ -173,7 +174,8 @@ export function controlText(settings,details) {
       'Below the curve, All joints takes '+details.joints.length+' angles in degrees. Enter index, middle, ring, little, then thumb, starting each at J0. Separate with spaces or commas and choose Apply.')
   ]
   const tac=settings.wrist==='tacdive'&&!!details.fixture
-  const dock=tac||settings.wrist==='dock'&&!!details.fixture
+  const direct=settings.wrist==='direct'&&!!details.fixture
+  const dock=direct||tac||settings.wrist==='dock'&&!!details.fixture
   if(dock)message.length=0
   if(!pose) message.unshift(wristText(settings,details.bounds),t(
     '高度和目标偏差以毫米显示。偏差为物体中心减去目标中心。抓握比例控制手型，0% 回到初始手型，100% 收紧。保持当前腕部控制方式。',
@@ -183,7 +185,7 @@ export function controlText(settings,details) {
       'RevoBench adaptation with a reconstructed fixture and RoboUI scoring. Grip adjusts all five fingers, from open at 0% to tight at 100%.')
     if(['tray_carry','lift_carton','carry_dutch_oven'].includes(task)){
       message[0]=message[0].replace('The marker denotes the wrist base. Account for the fingertip offset.','The marker denotes the shared grip midpoint.').replace('圆点是腕部基点，保留腕部到指尖的偏移。','圆点是双手抓握中点。')
-      const pairHelp=tac?t('选左手或右手可单独微调。双手模式保留腕部差值，握合度会同时应用。','Choose Left or Right for individual adjustments. Both preserves wrist offsets and applies one closure to both hands. '):dock?t('默认选「双手」。选「左手」或「右手」可单独微调手腕和手指，切换本身不会移动机械臂。切回「双手」会保留腕部差值。整手滑杆同时设定两手握力，各指滑杆只改对应的关节。',
+      const pairHelp=direct?'':tac?t('选左手或右手可单独微调。双手模式保留腕部差值，握合度会同时应用。','Choose Left or Right for individual adjustments. Both preserves wrist offsets and applies one closure to both hands. '):dock?t('默认选「双手」。选「左手」或「右手」可单独微调手腕和手指，切换本身不会移动机械臂。切回「双手」会保留腕部差值。整手滑杆同时设定两手握力，各指滑杆只改对应的关节。',
         'Both is selected at the start. Select Left or Right to trim just that wrist and hand. Switching has no motion. Both moves the wrists together while keeping their offsets. Grip sets both hands to one percentage. Finger controls affect only their own joints. '):
         t('双手同步，手指目标左右镜像，腕部控制共同的抓握中点。','Grip and joint controls mirror both hands. Wrist controls move the shared midpoint. ')
       message.splice(2,0,pairHelp+t('双手都要用拇指与其他手指对握。提稳 0.15 秒，再移到目标中心 19 mm 内停稳 0.2 秒，倾角低于 5°。ΔXY 是物体中心减目标中心。保持抓握直到放稳，松手静置 0.4 秒。',
@@ -286,7 +288,19 @@ export function controlText(settings,details) {
     if(mode==='touch')message.push(t('曲线为近期各手指相对物体的法向接触力，单位 N。自动闭合按所选步长递增，每次都算作一次动作。每只手拇指和另一指同时接触物体后，或到达握合上限后，该手停止递增。可取消后续动作。',
       'Traces show recent simulated normal loads on the object in N. Auto close takes one action per increment on the selected hands. Each hand stops closing when its thumb and another digit make contact or Grip reaches its limit. Stop sequence cancels pending increments.'))
   }
-  if(dock&&!tac){
+  if(direct){
+    message[0]=t('RevoBench Direct Control · 左边拖动或滚轮查看，右上为俯视相机，右下为腕部与辅助视图。⛶ 切换放大。俯视图中 +X 向右、+Y 向上，+Z 抬高。',
+      'RevoBench Direct Control · Orbit or zoom the main view. The top view is at upper right, with wrist and auxiliary views below. Toggle ⛶ to enlarge. In Top, +X goes right, +Y up and +Z lifts.')
+    message.push(t('点轴键左半减少，右半增加。单击平移 2 mm 或旋转 1°。按住水平拖动后松开，平移每像素 0.5 mm、旋转每像素 0.25°。Esc 取消。旋转使用世界轴。',
+      'Click the left half of a key to decrease or its right half to increase. One click translates 2 mm or rotates 1° about a world axis. Drag horizontally for 0.5 mm or 0.25° per pixel, then release. Escape cancels.'))
+    message.push(t('需要斜向移动时先开启「组合移动」，用几个轴键设置下一步的目标，再点「执行」。Esc 清除未执行的目标。再点「组合移动」可恢复即时移动。',
+      'For a diagonal move, turn on Combine axes, adjust several wrist axes, then click Move. Escape discards the target. Turn off Combine axes for immediate motion.'))
+    message.push(t('点击单指键左半张开、右半弯曲，每次 2°。水平拖动每像素 0.5°。在整手握合栏填 0 至 100 后点「握合」会覆盖单指微调。动作间物理暂停，用「保持 0.5 秒」推进时间。',
+      'For one finger click left to open or right to curl by 2°, or drag at 0.5° per pixel. Enter 0 to 100 under GRIP and click Apply for the whole hand, replacing individual adjustments. Physics pauses between commands. Hold 0.5 s advances time.'))
+    if(details.dock?.views?.left)message.push(t('先确认选中的是 L、R 或 L+R。L+R 保留两腕相对偏差。','Check the selected hand before moving. L controls left, R right, and L+R moves both while keeping the wrist offsets.'))
+    if(mode==='touch')message.push(t('切换到「触觉」查看每指对物体的模拟接触力（N）。点「相机」返回。','Select Tactile for each finger’s simulated load on the object in N. Select Cameras to return.'))
+  }
+  if(dock&&!tac&&!direct){
     message[0]=t('GraspDock · 点「开启控制」。上方全景可拖动和缩放，下面的相机可点选可见表面测距（mm），有可能点到手本身。双击清除。⛶ 切换放大。俯视图 +X 向右、+Y 向上、+Z 升高。',
       'GraspDock · Select Enable control. Drag and zoom the overview. Click a visible surface in a lower view for its camera distance in mm. Double-click to clear. You may hit the hand itself. Use ⛶ to enlarge a view. In Top, +X is right, +Y up and +Z lifts.')
     message.push(t('平移与旋转分别选步长。U/I/O 为 +Z/+X/−Z，J/K/L 为 +Y/−X/−Y。按住 Shift 时，上排变为 −Rx/−Ry/+Rx，下排为 +Rz/+Ry/−Rz。按钮跟随面板上选中的模式。目标相对起始位姿。',
@@ -336,7 +350,7 @@ export function promptText(settings,details) {
   return [header,goal(settings),
     t('请以 Skydive 操作当前标签页的仿真。只看截图，只用可见鼠标、键盘控件。保持当前任务、本体和反馈模式，禁止重置、调用代码、读取页面内部状态或使用开发者工具。',
       'As Skydive, use only screenshots and visible mouse and keyboard controls in this tab. Keep the current task, hand and feedback mode. Do not reset, run code, read internal state or use developer tools.'),
-    ...controlText(settings,details),...(settings.wrist==='tacdive'?[]:[t('整度输入范围','Whole-degree limits')+'\n'+limits.join('\n')]),
+    ...controlText(settings,details),...(['tacdive','direct'].includes(settings.wrist)?[]:[t('整度输入范围','Whole-degree limits')+'\n'+limits.join('\n')]),
     t('每次动作后观察结果再调整。达到目标后点击「结束并验收」，只报告页面给出的得分、动作数和最终状态。若无法完成，请如实说明。',
       'Observe the result after each action and adjust. When the goal is met, click Finish. Report the displayed score, action count and final status. If you cannot complete the task, say so.')
   ].join('\n\n')

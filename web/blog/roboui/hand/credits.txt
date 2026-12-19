@@ -5104,6 +5104,14 @@ The independent browser controls use the RevoBench adaptations. Five simulated
 finger loads replace the parallel gripper sensors. The console has no access
 to object poses or suggested grasps. No TacDive assets are bundled here.
 
+RevoBench Direct Control
+Interaction reference for the jog controls and camera layout
+https://github.com/BrainCoTech/RevoBench/blob/f1caff4a3cebdb111fc7b274985dc946c90fa787/src/revobench/viewer.py
+https://github.com/BrainCoTech/RevoBench/blob/f1caff4a3cebdb111fc7b274985dc946c90fa787/src/revobench/motion.py
+The web interface is independently implemented. The browser uses RoboUI's
+MuJoCo fixtures and scoring. It doesn't invoke Isaac Sim or play authored
+skill scripts. Tactile readings are simulated normal loads on the object.
+
 GraspDock · https://github.com/jinjjm/graspdock/tree/f264629315c8eb7d4c5140773959ef3445143990
 The independent browser implementation uses Sharpa W01 and Revo 3 grasp
 calibrations, independent or linked targets for both arms and stepped MuJoCo
