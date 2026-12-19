@@ -12424,12 +12424,19 @@
     ],
     "year": 2026,
     "url": "https://haoailab.com/blogs/ora/",
-    "code_url": "https://github.com/hao-ai-lab/ORA",
+    "code_url": "https://github.com/fast-rua/ORA",
     "source_type": "Technical blog",
     "categories": [
-      "O2 / A2"
+      "O2 / A2",
+      "O2 / A3"
     ],
-    "scope_note": "The agent uses visual grounding and geometric tool outputs to select and parameterize motion calls during manipulation."
+    "scope_note": "The agent uses visual grounding and geometric tool outputs to select and parameterize motion calls. ORA v0.1 also supports Code Mode, where the agent synthesizes Python control logic over the same robot tools at runtime.",
+    "companion_links": [
+      {
+        "label": "v0.1 Code Mode",
+        "url": "https://fastrua.ai/blog/2026-11-code-mode/"
+      }
+    ]
   },
   {
     "id": "cai2026esi",
@@ -17610,5 +17617,56 @@
     "categories": [],
     "supporting_list": "infrastructure",
     "scope_note": "Beta integration toolkit for coding agents. It routes tasks to separate modules including RoboSimStudio, Graph-as-Policy, Agentic Self-Learning, Agentic Data Curation, ARISE Harness, Open Robot Skills and VABAR. This is a software collection rather than a new independently evaluated method. Ongoing projects listed by the toolkit are not necessarily included."
+  },
+  {
+    "id": "shah2026toyblocks",
+    "short_name": "ToyBlocks",
+    "title": "ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation",
+    "authors": [
+      "Naman Shah",
+      "Yejin Kim",
+      "Rohun Tripathi",
+      "Sumeet Batra",
+      "Xinyu Zhang",
+      "Tobias Jülg",
+      "Jason Lee",
+      "Jordi Salvador",
+      "Stone Tao",
+      "Yichen Wei",
+      "Alvaro Herrasti",
+      "Harikrishnan Seetharaman",
+      "Rose Hendrix",
+      "Benned Hedegaard",
+      "Dongwon Son",
+      "Wilbert Pumacay",
+      "Yiqing Xu",
+      "Winson Han",
+      "Haibo Zhao",
+      "Eli VanderBilt",
+      "Arth Shukla",
+      "Cornelius Braun",
+      "Yi Ru Wang",
+      "Ge Yan",
+      "Jesse Zhang",
+      "Max Argus",
+      "Florian Shkurti",
+      "Dieter Fox"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.27334",
+    "code_url": "https://github.com/allenai/ToyBlocks",
+    "source_type": "Paper",
+    "arxiv_id": "2612.27334",
+    "categories": [
+      "Infrastructure / Evaluation",
+      "Self-Evolver / Knowledge and Memory"
+    ],
+    "scope_note": "Predicate-based manipulation evaluation and oracle substitution isolate planner from controller failures. In a separate simulation study, the agent probes existing skills and retains revised descriptions for a fresh agent; it does not rewrite those skills or update weights.",
+    "companion_links": [
+      {
+        "label": "Website",
+        "url": "https://allenai.github.io/ToyBlocks/"
+      }
+    ]
   }
 ]
