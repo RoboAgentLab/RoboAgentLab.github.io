@@ -1,10 +1,29 @@
 // Render the moving and stationary bodies separately. Decorative grooves,
 // ticks and enamel follow body transforms and never feed back into MuJoCo.
 import {potLoops} from './revo-pot.js?v=31'
-import {fittings,kettlePoint} from './revo-fixtures.js?v=32'
-import {stationNames,station} from './revo-stations.js?v=32'
+import {fittings,kettlePoint} from './revo-fixtures.js?v=33'
+import {stationNames,station} from './revo-stations.js?v=33'
 const T=window.THREE
 const tau=2*Math.PI
+function legend(group,p,size,label,ink){
+  const canvas=document.createElement('canvas')
+  canvas.height=128
+  canvas.width=Math.round(canvas.height*size[1]/size[0])
+  const ctx=canvas.getContext('2d')
+  ctx.fillStyle='#'+ink.toString(16).padStart(6,'0')
+  ctx.textAlign='center'
+  ctx.textBaseline='middle'
+  ctx.font='bold '+(label.length===1?88:58)+'px system-ui, sans-serif'
+  ctx.fillText(label,canvas.width/2,64,canvas.width*.91)
+  const map=new T.CanvasTexture(canvas)
+  map.colorSpace=T.SRGBColorSpace
+  map.anisotropy=4
+  const mark=new T.Mesh(new T.PlaneGeometry(2*size[1],2*size[0]),
+    new T.MeshBasicMaterial({map,transparent:true,depthWrite:false}))
+  mark.rotation.z=-Math.PI/2
+  mark.position.set(p[0],p[1],p[2]+size[2]+.00012)
+  group.add(mark)
+}
 export function addFixture(studio) {
   const {bodies,fixture}=studio.config
   const dial=fixture==='rotate_knob',pot=fixture==='lift_pot_lid'
@@ -21,7 +40,8 @@ export function addFixture(studio) {
     const {moving,fixed,extra=[]}=station(fixture,studio.config.team,studio.config.leftOnly)
     for(const [i,parts] of [moving,fixed,...extra.map(e=>e.parts)].entries()) {
       const group=i>1?new T.Group():i?base:rotating
-      for(const {shape:kind,p,size,color,rx,rz} of parts) {
+      for(const {shape:kind,p,size,color,rx,rz,label,inkColor} of parts) {
+        if(label)legend(group,p,size,label,inkColor)
         const cylinder=kind==='cylinder'
         const geometry=kind==='sphere'?new T.SphereGeometry(size[0],14,10):cylinder?new T.CylinderGeometry(size[0],size[0],size[1]*2,56):
           new T.BoxGeometry(...size.map(half=>2*half))

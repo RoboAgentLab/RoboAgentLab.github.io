@@ -1,7 +1,7 @@
 import { clip } from './math.js'
 import { wristModes } from './wrist-modes.js?v=9'
 import { stepMM,stepDeg,stepGrip,moveWrist,mixCommand,readMix,contact,pinch } from './dock-motion.js?v=28'
-import { DockViews } from './dock-views.js?v=30'
+import { DockViews } from './dock-views.js?v=33'
 
 const $=key=>document.getElementById(key)
 const add=(base,tag,cls='',text='')=>{

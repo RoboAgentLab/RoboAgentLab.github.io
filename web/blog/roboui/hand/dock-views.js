@@ -6,6 +6,11 @@ export function mountViews(frame,cfg){
   function mount(id,sign){
     const anchor=pos(frame,id)
     const relative=p=>local(frame,id,add(p,anchor))
+    if(cfg.guides){
+      const aim=sub(cfg.guides[Number(sign===1)],anchor)
+      return {id,eye:relative(add(aim,[.055,.012*sign,.166])),at:relative(add(aim,[0,0,-.025])),
+        up:relative([1,0,0])}
+    }
     return {id,eye:relative([.012,.034*sign,.184]),at:relative([.145,-.045*sign,-.010]),up:relative([0,0,1])}
   }
   if(cfg.leftOnly)return {solo:mount(cfg.palm,1)}
@@ -23,7 +28,8 @@ export function cameraPose(key,c,studio) {
     c.lookAt(target)
   }else if(key==='top'||key==='side') {
     const elev=key==='top'
-    const distance=Math.max(studio.width*.55/c.aspect,studio.height*.54)/Math.tan(c.fov*Math.PI/360)
+    const height=config.wrists&&elev?studio.width:studio.height
+    const distance=Math.max(studio.width*.55/c.aspect,height*.54)/Math.tan(c.fov*Math.PI/360)
     c.position.copy(studio.target)
     if(elev)c.position.z+=distance
     else c.position.y+=config.leftOnly?distance:-distance

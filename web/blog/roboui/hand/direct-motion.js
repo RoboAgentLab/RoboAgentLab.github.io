@@ -1,6 +1,6 @@
 // RevoBench's direct-control panel uses a split click or horizontal drag.
 // These numbers mirror viewer.py. Commands actuate RoboUI's simulated joints.
-import {quat,angles} from './tacdive-motion.js?v=32'
+import {quat,angles} from './tacdive-motion.js?v=33'
 export const axes=['X','Y','Z','Rx','Ry','Rz']
 export const digits=['Thumb','Index','Middle','Ring','Little']
 const rounded=x=>Math.round(x*1e5)/1e5

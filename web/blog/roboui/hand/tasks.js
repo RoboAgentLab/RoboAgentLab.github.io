@@ -1,5 +1,5 @@
 import { wristText } from './wrist-modes.js?v=9'
-import {stationNames} from './revo-stations.js?v=32'
+import {stationNames} from './revo-stations.js?v=33'
 const goals={
   tray_carry:[
     '双手将托盘平稳提起 75 mm 以上，放到标记区后松开，两份食物都要留在原位。',
@@ -104,6 +104,14 @@ const goals={
   rotate_knob:[
     '五指握住旋钮，逆时针转至 35°（±2°）并稳定 0.2 秒。松手，让旋钮自行回零，手撤离至少 50 mm。',
     'Grip the dial with all five fingers. Turn counterclockwise to 35° (±2°) and hold for 0.2 s. Release, let the spring return the dial to zero and withdraw at least 50 mm.'
+  ],
+  type_text:[
+    '用两手的食指敲出 Sharpa，大写 S 要同时按住 Shift，最后松开所有键。',
+    'Type Sharpa with both index fingers. Hold Shift for the capital S and finish with all keys released.'
+  ],
+  dj_turntable:[
+    '左手搓碟，右手敲鼓。每拍来回搓一次，再依次按 1 2 3 4 3 1 4 2。',
+    'Scratch with the left index and drum with the right. Scratch both ways before each pad in 1 2 3 4 3 1 4 2.'
   ],
   double_dice_reorient:[
     '双手各握一枚骰子，左手 2 点、右手 5 点朝上，稳定保持 0.25 秒。',
@@ -325,6 +333,14 @@ export function controlText(settings,details) {
       'Grip drives the whole hand. The four sliders below adjust knuckles, fingertips, thumb opposition and thumb curl separately. Release to apply. Expand Individual joints for fine control. A dash marks a custom mix. Wait for Ready between commands. Time advances only on actions. Use Hold 0.5 s to settle.'))
     if(mode==='touch')message.push(t('物体接触力按手和手指显示。点「闭合至接触」会按选中比例逐次增加整手握力，每次都计入动作。选中的每只手都由拇指和另一指同时接触或达到 100% 时停止。出现接触不能保证夹稳。可点停止闭合取消后续动作。',
       'The contact table shows each finger’s simulated load on the object in N. Close to contact increases Grip by the chosen step until thumb and another digit on each selected hand register contact or Grip reaches 100%. Each increment counts. Stop closing cancels pending increments. Contact alone does not prove a stable grasp.'))
+  }
+  if(task==='type_text'||task==='dj_turntable'){
+    message[1]=t('RevoBench 任务改编，由 RoboUI 判分。选单手控制，另一只手保持当前目标。两只食指已伸出，无需抓握。腕部位移都相对于各自的起点。先横移至正上方，再下压，松开后再横移。',
+      'RevoBench adaptation with RoboUI scoring. Select one hand at a time. The other holds its last target. Both index fingers start extended. Grip is unnecessary. Each wrist has its own origin. Move above the target before pressing and lift clear before moving sideways.')
+    if(task==='type_text')message.splice(2,0,t('用食指按三维键盘，电脑键盘不能直接打字。键距 25 mm，向数字行是 +X，向 Esc 是 +Y，向下是 −Z。按下 2 mm 触发，回弹到 0.8 mm 内才能再次触发。先用一手压住 Shift，用另一手按 S。松开 Shift 后继续小写。输错即结束。',
+      'Use the fingertips on the 3D keyboard. Physical keyboard input does not type text. Keys are spaced 25 mm apart. +X points to the number row, +Y toward the Esc side and −Z presses. Travel of 2 mm registers a key. Release to 0.8 mm or less to re-arm. Hold Shift with one hand, type S with the other and release Shift before the lowercase letters. A wrong key ends the attempt.'))
+    else message.splice(2,0,t('左食指在唱片边缘轻压，沿切线来回滑动。每个方向需在接触时达到 0.5 rad/s 以上，累计转过 0.08 rad。再用右食指压下目标鼓垫超过 2 mm 并抬起。空转不计，打错即结束。',
+      'Rest the left index near the rim and slide along the tangent in both directions. For each direction, turn at least 0.08 rad while in contact above 0.5 rad/s. Then press the highlighted pad more than 2 mm with the right index and lift. Free spin does not count. A wrong pad ends the attempt.'))
   }
   if(dock){
     if(settings.leftOnly){

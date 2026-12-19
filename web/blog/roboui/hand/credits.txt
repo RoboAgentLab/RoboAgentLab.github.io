@@ -5086,8 +5086,10 @@ Task descriptions · https://huggingface.co/datasets/BrainCoTech/RevoTac_OXT/tre
 Dial checks · https://huggingface.co/datasets/DavidLXu/RevoBench-Refactor/blob/e44e15a700a21f77dcac6121a98c7defb537dc3a/meta/acceptance/rotate_knob/physical_report.json
 Twenty-two tasks follow the reference episodes. For the pot lid and two
 free dice, see the Pot and Dice skills in appliances.py and dice.py.
+The mechanical keyboard and DJ deck follow typing_task.py and turntable.py.
+The target word is Sharpa. Each scratch adds a minimum travel check.
 The MuJoCo models and checks are local reconstructions.
-Four scenes always use both hands.
+Six scenes always use both hands.
 Four more have optional two-hand layouts and five have left-hand layouts.
 Each hand has separate contacts. No reference episode, upstream policy or
 Isaac Sim scene is bundled in these reconstructions.

@@ -1,6 +1,7 @@
 import { RAD, add, clip, cross, length, leastSquares, mat, mix, pos, scale, smooth, sub } from './math.js'
-import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=32'
-import { FixtureScore, toolPath } from './revo-fixtures.js?v=32'
+import { Contacts, Score, centers, revoSamples, buildDiffusion } from './contacts.js?v=33'
+import {panelPath,panelPose} from './revo-panel.js?v=33'
+import { FixtureScore, toolPath } from './revo-fixtures.js?v=33'
 
 import { mountRevo, mountBounds, rotatedFrame } from './mount.js?v=28'
 const finite = Number.isFinite
@@ -35,6 +36,7 @@ export class Rig {
     if(cfg.leftOnly)this.bounds[1]=this.bounds[1].reverse().map(x=>-x)
     if(cfg.pair)this.bounds[1][1]=cfg.free?.team&&cfg.free.id==='pack_groceries'?220:-this.bounds[1][0]
     if(cfg.free?.roll)this.bounds[3]=[-cfg.free.roll,cfg.free.roll]
+    if(cfg.free?.panel)this.bounds=cfg.bounds.map(a=>a.slice())
     this.revo=cfg.robot==='revo'
     this.m=compile(mj,cfg)
     const m=this.m
@@ -78,7 +80,11 @@ export class Rig {
     d.qpos.set(task==='pose'?cfg.pose:cfg.start)
     this.target=Array.from(d.qpos.subarray(0,m.nu))
     const startLift=cfg.free?.startLift||0
-    if(cfg.rise||startLift) {
+    if(cfg.free?.panel){
+      this.target=panelPose(this,this.target,this.offset,this.rotation,false)
+      this.target=panelPose(this,this.target,this.offset,this.rotation,true)
+      d.qpos.set(this.target)
+    }else if(cfg.rise||startLift) {
       this.offset[2]=startLift
       if(this.revo)this.target[2]+=(cfg.rise||0)+startLift*.001
       else this.target.splice(cfg.leftOnly?34:5,7,...this.ik(add(cfg.mount,[0,0,startLift*.001]),this.rotation))
@@ -181,8 +187,8 @@ export class Rig {
       if(dist<1e-8)throw Error('unchanged')
       steps=dist<=20?225:Math.max(350,Math.ceil(dist/40*70)*5)
       pause=!this.revo&&abs&&turn>.1?350:dist<=20?125:150
-      if(cfg.fixture==='rotate_knob'||cfg.pivot||cfg.free?.pivot){
-        const plan=toolPath(this,offset,rotation,leftOffset,leftRotation,hand)
+      if(cfg.fixture==='rotate_knob'||cfg.pivot||cfg.free?.pivot||cfg.free?.panel){
+        const plan=(cfg.free?.panel?panelPath:toolPath)(this,offset,rotation,leftOffset,leftRotation,hand)
         path=plan.path
         steps=Math.max(steps,plan.ticks)
         // Shorter smooth downstroke only for an explicitly commanded vertical hit.
@@ -247,14 +253,14 @@ export class Rig {
     const state={
       xpos:d.xpos.slice(),xmat:d.xmat.slice(),tip,distance,measured,target,
       ms:this.ms,steps:this.steps,busy:this.busy,offset:this.offset,rotation:this.rotation,
-      wrist_mm:sub(Array.from(pos(d,cfg.palm)),cfg.mount).map(v=>rounded(v*1000)),
+      wrist_mm:sub(Array.from(pos(d,cfg.palm)),cfg.wrists?.[0]||cfg.mount).map(v=>rounded(v*1000)),
       score:{...score,achieved:score.achieved}
     }
     if(cfg.pair){
       const span=this.revo?27:29
       const mount=add(cfg.pair.mount,[0,0,cfg.rise])
       state.left={offset:this.leftOffset,rotation:this.leftRotation,
-        wrist_mm:sub(Array.from(pos(d,cfg.pair.palm)),mount).map(v=>rounded(v*1000)),
+        wrist_mm:sub(Array.from(pos(d,cfg.pair.palm)),cfg.wrists?.[1]||mount).map(v=>rounded(v*1000)),
         target:cfg.order.map((id,i)=>clip(rounded(this.target[id+span]/RAD),...this.ranges[i])),
         measured:cfg.order.map(id=>rounded(d.qpos[id+span]/RAD))}
     }
@@ -262,6 +268,7 @@ export class Rig {
     if(cfg.fixture) {
       const {task,outcome,phase,height,angle,held,required,achieved}=score
       state.score={task,outcome,phase,height,angle,held,required,achieved}
+      if(cfg.free?.panel)Object.assign(state.score,{text:score.text,modifier:score.modifier,beats:score.beats})
       if(cfg.free?.dice)state.score.tilt=score.tilt.slice()
       if(cfg.free)Object.assign(state.score,{offset:score.offset?.slice()||[0,0],depth:score.depth||0,clearance:score.clearance,aim:score.aim,travel:score.travel,
         which:score.which,expectedHand:score.expectedHand,slot:score.slot,from:score.from,overall:score.overall,
@@ -271,6 +278,7 @@ export class Rig {
       state.touch={force:c.force.slice(),nonTip:c.nonTip.slice(),peak:c.peak.slice(),axes:c.axes}
       if(cfg.pair)state.touch.leftLoad=c.leftLoad.slice()
       if(cfg.fixture)state.touch.digitLoad=c.objectLoad.slice()
+      if(cfg.fixture==='dj_turntable')state.touch.strokes=score.signs
       if(c.diceLoad)state.touch.diceLoad=c.diceLoad.map(x=>x.slice())
       if(c.lidLoad)state.touch.lidLoad=c.lidLoad.slice(0,3)
       if(cfg.leftOnly)return state // GraspDock uses measured contact only

@@ -1,15 +1,16 @@
-import { Dock,dockOption,wristId } from './dock.js?v=30'
-import { DirectControl } from './direct.js?v=32'
-import { TacDive } from './tacdive.js?v=32'
-import { Wrist } from './wrist.js?v=8'
+import { Dock,dockOption,wristId } from './dock.js?v=33'
+import { DirectControl } from './direct.js?v=33'
+import { TacDive } from './tacdive.js?v=33'
+import {pattern,targetText} from './revo-panel.js?v=33'
+import { Wrist } from './wrist.js?v=33'
 import { selectView, wireViews, feedbackStrip } from './panels.js'
 import { addInspectors } from './inspect.js'
-import { Studio } from './scene.js?v=32'
+import { Studio } from './scene.js?v=33'
 import { Editor } from './editor.js?v=9'
-import { GENTLE_LIMIT_N } from './contacts.js?v=32'
+import { GENTLE_LIMIT_N } from './contacts.js?v=33'
 import { Sensors, Palm, forceCells } from './touch.js'
 import { duration, phases } from './sweep.js'
-import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=32'
+import { controlText, goal, handName, note, phaseNames, promptText } from './tasks.js?v=33'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
@@ -19,7 +20,7 @@ const choose=(id,key,otherwise)=>{
   const value=params.get(key)
   $(id).value=Array.from($(id).options).some(o=>o.value===value)?value:otherwise
 }
-import {stationNames,teamTasks,leftTasks} from './revo-stations.js?v=32'
+import {stationNames,teamTasks,leftTasks} from './revo-stations.js?v=33'
 const adapted=params.get('suite')==='revobench'
 document.body.classList.toggle('adapted',adapted)
 if(adapted) {
@@ -115,6 +116,7 @@ function syncToolbar() {
   $('export').hidden=!dual&&!result
   $('export').disabled=!ready||dual&&requested&&!playing
   $('joints').disabled=locked()
+  if(wrist?.chooser)wrist.chooser.disabled=locked()
   if(wrist instanceof TacDive){
     $('command').disabled=!ready
     wrist.toolbar(locked())
@@ -133,6 +135,8 @@ function syncToolbar() {
   $('phase').classList.toggle('end',!success&&(!!result||terminal()))
   $('phase').textContent=result?result.score+' / 100':
     working?t('执行中','Moving'):success?t('已达标','Goal met'):
+    state?.score?.outcome==='wrongKey'?t('按错键','Wrong key'):
+    state?.score?.outcome==='wrongPad'?t('打错鼓垫','Wrong pad'):
     state?.score?.outcome==='spill'?t('提前洒出','Spilled early'):
     state?.score?.outcome==='miss'?t('敲击偏离','Missed strike'):
     state?.score?.outcome==='collision'?t('碰撞','Collision'):
@@ -174,6 +178,7 @@ function send(action) {
   if(locked()||dual)return
   working=true
   beforeAction=state.touch?.force.slice()
+  if(wrist instanceof Wrist&&wrist.hand&&action.type!=='wait')action={...action,hand:wrist.hand}
   pending=action
   syncToolbar()
   worker.postMessage({type:'act',action})
@@ -186,7 +191,13 @@ function connectWrist() {
     updateLink()
   }
   const Driver=adapted&&settings.wrist==='direct'?DirectControl:adapted&&settings.wrist==='tacdive'?TacDive:adapted&&settings.wrist==='dock'?Dock:Wrist
-  wrist=new Driver({studio,settings,details,locked,toast,send,change,t,read:()=>state})
+  const onHand=()=>{
+    const active=wrist.hand==='left'?state.left:state
+    wrist.sync(state,true)
+    editor.set(active.target,active.measured)
+    setGrip(null)
+  }
+  wrist=new Driver({studio,settings,details,locked,toast,send,change,t,read:()=>state,onHand})
   if(adapted)dockOption(settings,id=>{
     if(locked())return
     if(id.endsWith('-pair')!==!!settings.team||id.endsWith('-left')!==!!settings.leftOnly){
@@ -320,7 +331,22 @@ function update(snapshot) {
         $('delta').title=t('三根指尖与锅盖之间的合力','Resultant force on the lid per fingertip')
       }
     }
-    if(settings.task==='double_dice_reorient'){
+    if(settings.task==='type_text'||settings.task==='dj_turntable'){
+      $('delta').hidden=false
+      if(settings.task==='type_text'){
+        $('objectZ').textContent=(score.text||'')+(score.achieved?'':'▏')+' / '+targetText
+        $('delta').textContent=score.modifier?t('Shift 已按下','Shift down'):t('Shift 已松开','Shift up')
+        const next=targetText[score.text?.length||0]
+        phase.type=score.outcome==='wrongKey'?t('按错键','Wrong key'):next?t('下一个 ','Next ')+next:t('松开所有键','Release all keys')
+      }else{
+        const beat=score.beats||0,stroke=state.touch?.strokes
+        $('objectZ').textContent=t('节拍 ','Beat ')+beat+' / '+pattern.length
+        $('delta').textContent=pattern.map((n,i)=>i===beat?'['+n+']':n).join(' ')
+        phase.beat=score.outcome==='wrongPad'?t('鼓垫错误','Wrong pad'):
+          stroke===3?t('敲击 ','Strike ')+pattern[beat]:stroke===1?t('顺时针搓碟','Scratch CW'):
+          stroke===2?t('逆时针搓碟','Scratch CCW'):t('来回搓碟','Scratch both ways')
+      }
+    }else if(settings.task==='double_dice_reorient'){
       const [l,r]=score.tilt.map(format)
       $('objectZ').textContent=t('左 2','L 2')+' · '+l+'°   '+t('右 5','R 5')+' · '+r+'°'
       $('delta').hidden=false
@@ -429,7 +455,8 @@ function update(snapshot) {
   }
   if(!busy) {
     working=false
-    editor.set(state.target,state.measured)
+    const active=wrist instanceof Wrist&&wrist.hand==='left'?state.left:state
+    editor.set(active.target,active.measured)
     if(pending) {
       if(pending.type==='grip')setGrip(pending.percent)
       if(pending.type==='angles')setGrip(null)
@@ -611,7 +638,7 @@ async function start(change) {
   $('loadInfo').textContent='MuJoCo · WebAssembly'
   syncToolbar()
   document.title=handName(settings)+' · '+$('task').selectedOptions[0].textContent+' · RoboUI'
-  if(!reuse)worker=new Worker(new URL('./worker.js?v=32',import.meta.url),{type:'module'})
+  if(!reuse)worker=new Worker(new URL('./worker.js?v=33',import.meta.url),{type:'module'})
   const activeWorker=worker
   function failure(message) {
     if(worker!==activeWorker)return
@@ -696,6 +723,8 @@ function dialog(title,text,options=[],editable=false) {
 }
 function showResult() {
   dialog(result.score?t('任务成功 · 100 / 100','Goal met · 100 / 100'):
+    result.outcome==='wrongKey'?t('输入与目标不符 · 0 / 100','Typed text did not match · 0 / 100'):
+    result.outcome==='wrongPad'?t('鼓垫次序不符 · 0 / 100','Pads struck out of order · 0 / 100'):
     result.outcome==='spill'?t('容器提起前已经洒出 · 0 / 100','Grains left the vessel before the lift · 0 / 100'):
     result.outcome==='miss'?t('钉子在正确敲击前发生了移动 · 0 / 100','Nail moved before a valid strike · 0 / 100'):
     result.outcome==='collision'?t('手或机械臂碰到装置或桌面 · 0 / 100','Hand or arm hit the stand or table · 0 / 100'):

@@ -1,10 +1,10 @@
 // Physics stays off the UI thread. One worker owns exactly one live session.
 import init from './media/mujoco.js'
-import { Rig } from './engine.js?v=32'
-import { fixture } from './revo-fixtures.js?v=32'
+import { Rig } from './engine.js?v=33'
+import { fixture } from './revo-fixtures.js?v=33'
 import { calibrate } from './dock-motion.js?v=28'
-import { mountViews } from './dock-views.js?v=30'
-import {geometry} from './tacdive-motion.js?v=32'
+import { mountViews } from './dock-views.js?v=33'
+import {geometry} from './tacdive-motion.js?v=33'
 import { asset } from './math.js'
 import { Sweep, projection } from './sweep.js'
 
@@ -27,6 +27,10 @@ async function start({robot,variant,task,mode,team=false,leftOnly=false}) {
   } else {
     simulation=new Rig(mj,cfg,layout)
     details.mount=task==='rotate_knob'||cfg.free?.pivot?cfg.origin:cfg.pivot||cfg.mount
+    if(cfg.wrists){
+      details.wrists=cfg.wrists
+      details.mount=cfg.wrists[0]
+    }
     details.bounds=simulation.bounds
     details.ranges=simulation.ranges
     reset({task,mode,variant})

@@ -34,6 +34,9 @@ export function angles(q) {
 // offset from the palm. It is not a prediction of fingertip contact.
 export function geometry(cfg) {
   const mount=scale(cfg.mount,1000), origin=scale(cfg.origin,1000)
+  if(cfg.wrists)return {origin,mode:'none',hinge:origin,
+    mount:scale(cfg.wrists[0],1000),mountL:scale(cfg.wrists[1],1000),
+    guide:scale(cfg.guides[0],1000),guideL:scale(cfg.guides[1],1000)}
   const hinge=cfg.pivot?scale(cfg.pivot,1000):origin
   const mode=cfg.pivot?(cfg.axis[0]?'x':'z'):cfg.free?.pivot||cfg.pair?'xyz':
     cfg.fixture==='rotate_knob'?'z':'none'
@@ -43,7 +46,8 @@ export function geometry(cfg) {
 export function reference(g,deg,ref,left=false){
   if(ref==='control')return zero
   const mirror=([x,y,z])=>[x,-y,z]
-  const mount=left?mirror(g.mount):g.mount,guide=left?mirror(g.guide):g.guide
+  const mount=left?g.mountL||mirror(g.mount):g.mount
+  const guide=left?g.guideL||mirror(g.guide):g.guide
   const a=g.mode==='x'?[deg[0],0,0]:g.mode==='z'?[0,0,deg[2]]:deg
   const pivot=g.separate?guide:g.hinge
   const wrist=g.mode==='none'?mount:add(pivot,turn(quat(a),sub(mount,pivot)))

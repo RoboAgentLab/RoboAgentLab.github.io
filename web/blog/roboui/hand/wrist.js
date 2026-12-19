@@ -29,7 +29,7 @@ function box(el,values,selected,fn) {
 // UI adapters share a target but never step the solver until committed.
 // Units at this boundary are mm relative to home and degrees, not pixels.
 export class Wrist {
-  constructor({studio,settings,details,locked,send,change,toast}) {
+  constructor({studio,settings,details,locked,send,change,toast,onHand}) {
     this.t=(a,b)=>settings.zh?a:b
     this.settings=settings
     this.send=send
@@ -54,6 +54,20 @@ export class Wrist {
       this.select(value)
       this.change(value)
     })
+    if(details.wrists){
+      this.hand='right'
+      const picker=this.chooser=document.createElement('select')
+      picker.id='wristHand'
+      picker.setAttribute('aria-label',this.t('操作手','Active hand'))
+      select.after(picker)
+      box(picker,[['right',this.t('右手','Right')],['left',this.t('左手','Left')]],this.hand,id=>{
+        if(this.locked()){picker.value=this.hand;return}
+        this.cancel()
+        this.hand=id
+        this.stage.origin.set(...details.wrists[Number(id==='left')])
+        onHand()
+      })
+    }
     this.select(current)
     this.onKey=e=>this.key(e)
     window.addEventListener('keydown',this.onKey)
@@ -72,6 +86,7 @@ export class Wrist {
   }
   dispose() {
     window.removeEventListener('keydown',this.onKey)
+    this.chooser?.remove()
     this.alert.remove()
     this.stage.dispose()
     $('wristUI').onchange=null
@@ -84,14 +99,15 @@ export class Wrist {
   get base(){return this.rotate?3:0}
   sync(state,finished=false) {
     if(!state.offset)return
-    this.target=state.offset.concat(state.rotation||[0,0,0])
-    this.measured=state.wrist_mm
+    const active=this.hand==='left'?state.left:state
+    this.target=active.offset.concat(active.rotation||[0,0,0])
+    this.measured=active.wrist_mm
     const notes=[]
     if(!state.busy&&this.measured?.some((x,i)=>Math.abs(x-this.target[i])>=1))
       notes.push(this.t('实测腕位 ','Wrist measured ')+this.measured.map(fmt).join(' / ')+' mm')
     const fingers=this.t(['拇指','食指','中指','无名指','小指'],['Thumb','Index','Middle','Ring','Little'])
     const hit=state.touch?.nonTip?.flatMap((n,i)=>n>=.05?[fingers[i]+' '+fmt(n)+' N']:[])||[]
-    if(hit.length)notes.push(this.t('非指尖接触 ','Off-pad ')+hit.join(' · '))
+    if(this.hand!=='left'&&hit.length)notes.push(this.t('非指尖接触 ','Off-pad ')+hit.join(' · '))
     this.alert.hidden=!notes.length
     this.alert.textContent=notes.join('\n')
     if(finished)this.draft=null

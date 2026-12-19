@@ -29,6 +29,14 @@
 #progress,#distance{z-index:1;pointer-events:none}
 #motion{container:motion / inline-size}
 #motion #wrist select,#motion #wrist button{padding-inline:8px}
+@container motion (max-width:795px){
+  #wrist:has(#wristHand)>label{display:none}
+  #wrist:has(#wristHand) #offset{display:none}
+}
+@container motion (max-width:560px){
+  #wrist:has(#wristHand){flex-wrap:wrap}
+  #wrist:has(#wristHand) #wristInputs{order:1;flex:1 0 100%;flex-wrap:wrap}
+}
 @container motion (max-width:730px){
   #motion #wrist select,#motion #wrist button{padding-inline:5px}
   #wristInputs #axes button{min-width:30px}

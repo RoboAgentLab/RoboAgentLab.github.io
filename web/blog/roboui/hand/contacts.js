@@ -38,7 +38,7 @@ export class Contacts {
       return digits.findIndex(x=>name.startsWith('left_'+x+'_'))
     })
     this.pads=Array.from(m.geom_bodyid,b=>cfg.tips.indexOf(b))
-    if(cfg.free?.dice){
+    if(cfg.free?.dice||cfg.free?.panel){
       const names=cfg.tips.slice(0,3).map(b=>cfg.bodies[b].replace('right_','left_'))
       this.leftPads=Array.from(m.geom_bodyid,b=>names.indexOf(cfg.bodies[b]))
     }
@@ -47,6 +47,7 @@ export class Contacts {
   read(d) {
     const {mj,m,cfg}=this
     const dice=cfg.free?.dice?[0,1].map(()=>[0,1,2].map(()=>[0,0,0])):null
+    const deck=cfg.fixture==='dj_turntable'?Array.from({length:5},()=>[0,0,0]):null
     const lid=cfg.fixture==='lift_pot_lid'?digits.map(()=>[0,0,0]):null
     this.force=[0,0,0,0,0]
     this.nonTip=[0,0,0,0,0]
@@ -74,6 +75,13 @@ export class Contacts {
         const w=this.wrench.GetView()
         if (w[0]<1e-4) continue
         const extra=multi&&(m.geom_bodyid[g]>cfg.item+1||m.geom_bodyid[h]>cfg.item+1)
+        if(deck){
+          const k=m.geom_bodyid[h]-cfg.item-1
+          if(m.geom_bodyid[g]===cfg.item&&this.leftPads[h]===1)
+            deck[0]=add(deck[0],scale(inv(c.frame,w),-sign))
+          if(k>=1&&k<=4&&this.pads[g]===1)
+            deck[k]=add(deck[k],scale(inv(c.frame,w),sign))
+        }
         if(dice){
           const left=m.geom_bodyid[g]===cfg.item+2&&b===ROBOT
           const pad=left?this.leftPads[h]:m.geom_bodyid[h]===cfg.item?this.pads[g]:-1
@@ -96,7 +104,7 @@ export class Contacts {
             this.fixtureLoad=Math.max(this.fixtureLoad,impact)
           }
         }
-        if(cfg.pair&&(!extra||cfg.free.team)&&a===OBJECT&&b===ROBOT){
+        if(cfg.pair&&(!extra||cfg.free.team||cfg.free.panel)&&a===OBJECT&&b===ROBOT){
           const digit=this.left[h]
           if(digit>=0)this.leftLoad[digit]+=w[0]
         }
@@ -119,7 +127,7 @@ export class Contacts {
           this.patches[pad].push({p,f,load:w[0],depth:Math.max(0,-c.dist*1000)})
         }
         if(extra){
-          if((cfg.free.kind==='multi'||cfg.free.team)&&a<OBJECT&&b===OBJECT)this.objectLoad[a]+=w[0]
+          if((cfg.free.kind==='multi'||cfg.free.team||cfg.free.panel)&&a<OBJECT&&b===OBJECT)this.objectLoad[a]+=w[0]
           continue
         }
         if (a<OBJECT && b===OBJECT) {
@@ -136,6 +144,7 @@ export class Contacts {
         }
       } finally { c.delete() }
     }
+    if(deck){this.vinylForce=length(deck[0]);this.padForce=deck.slice(1).map(length)}
     if(dice)this.diceLoad=dice.map(row=>row.map(length))
     if(lid)this.lidLoad=lid.map(length)
     contacts.delete()

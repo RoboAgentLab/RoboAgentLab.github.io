@@ -5,6 +5,7 @@ import {gunzipSync} from 'node:zlib'
 import init from '../../web/blog/roboui/hand/media/mujoco.js'
 import {Rig} from '../../web/blog/roboui/hand/engine.js'
 import {fixture,fixtureIds} from '../../web/blog/roboui/hand/revo-fixtures.js'
+import {keys as board,pattern,targetText,isPanel} from '../../web/blog/roboui/hand/revo-panel.js'
 import {promptText} from '../../web/blog/roboui/hand/tasks.js'
 
 const base=new URL('../../web/blog/roboui/hand/media/',import.meta.url)
@@ -86,6 +87,28 @@ function tilt(task,robot){
   return [grip(80),wait,...approach,roll(x,sharpa?78:74,105,-90),wait,...approach.reverse(),
     wrist(12),wrist(0),wait,grip(0),place(-45,-30,0),wait,wait]
 }
+function panelTrial(task){
+  const act=(hand,x,y,z)=>({...place(x,y,z),hand})
+  if(task==='type_text'){
+    const letter=(ch,hand)=>{const k=typeof ch==='number'?board[ch]:board.find(x=>x.label===ch.toUpperCase())
+    const side=k.y<0?'right':'left';return [hand||side,k.x,Math.round(k.y+(side==='right'?110:-110))]}
+    const hover=(...p)=>act(...p,0), down=(...p)=>act(...p,-29)
+    const shift=letter(52), S=letter('s')
+    const seq=[hover(...shift),down(...shift),hover(...S),down(...S),hover(...S),hover(...shift),act('right',0,0,0),act('left',0,0,0)]
+    for(const ch of 'harpa'){
+     const x=letter(ch)
+     seq.push(hover(...x),down(...x),hover(...x),act(x[0],0,0,0))
+    }
+    return seq
+  }
+  const scratch=(x,z)=>act("left",x,0,z),pad=(i,z)=>act("right",i>2?-56:0,i%2?0:-58,z)
+  const seq=[scratch(0,-25)]
+  for(const [k,i] of pattern.entries()){
+   if(k)seq.push(pad(i,0))
+   seq.push(scratch(58,-25),scratch(0,-25),pad(i,-27),pad(i,0))
+  }
+  return seq
+}
 const done=[]
 let prompts=0
 for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
@@ -93,6 +116,7 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
   // accumulates MuJoCo mesh allocations until the wasm32 ceiling is hit.
   const mj=await init({wasmBinary})
   const cfg=fixture(read(robot+'-cups'),task)
+  const panel=isPanel(task)
   const dice=task==='double_dice_reorient'
   const dial=task==='rotate_knob',pot=task==='lift_pot_lid',stapler=task==='open_stapler',hinge=!!cfg.pivot
   const turn=stapler?{...wrist(0),deg:[-27,0,0]}:wrist(0,30)
@@ -120,12 +144,12 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
       for(const zh of [false,true])for(const ui of ['jog','keys','drag','gizmo','point','path','pose','sliders']){
         const prompt=promptText({task,robot,zh,mode,variant,wrist:ui},
           {joints:cfg.joints,ranges:r.ranges,bounds:r.bounds})
-        assert.ok(prompt.includes('RevoBench')&&prompt.includes(dice?'28 mm':cfg.free?Math.round(cfg.free.lift??cfg.free.depth*1000)+' mm':hinge?(stapler?'23°':'30°'):dial?'35°':pot?'45 mm':'60 mm')&&!prompt.includes('undefined'))
+        assert.ok(prompt.includes('RevoBench')&&prompt.includes(panel?'2 mm':dice?'28 mm':cfg.free?Math.round(cfg.free.lift??cfg.free.depth*1000)+' mm':hinge?(stapler?'23°':'30°'):dial?'35°':pot?'45 mm':'60 mm')&&!prompt.includes('undefined'))
         prompts++
       }
       const run={task,robot,variant,mode,peak:0,high:0}
       r.reset(task,mode,variant)
-      const steps=dice?[grip(80),wrist(64),{...wrist(64),deg:[-90,0,0]},wait]:pot?[grip(80),wait,wrist(53),wait,wrist(0),wait,grip(0),wait,wait]:cfg.free?.pivot?tilt(task,robot):cfg.free?insert(task,robot):hinge?[grip(80),wait,turn,wait,wrist(0),wait]:dial?[grip(80),wait,wrist(0,yaw),wait,grip(0),wrist(90,yaw),wait]:
+      const steps=panel?panelTrial(task):dice?[grip(80),wrist(64),{...wrist(64),deg:[-90,0,0]},wait]:pot?[grip(80),wait,wrist(53),wait,wrist(0),wait,grip(0),wait,wait]:cfg.free?.pivot?tilt(task,robot):cfg.free?insert(task,robot):hinge?[grip(80),wait,turn,wait,wrist(0),wait]:dial?[grip(80),wait,wrist(0,yaw),wait,grip(0),wrist(90,yaw),wait]:
         [grip(80),wrist(80),wait,wrist(0),wait,grip(0),wait]
       for(const step of steps){
         const s=move(step,run)
@@ -134,13 +158,27 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
         if(s.touch) assert.deepEqual(s.touch.digitLoad,r.contact.objectLoad)
         if(cfg.pair&&s.touch)assert.deepEqual(s.touch.leftLoad,r.contact.leftLoad)
         assert.ok(r.d.qpos.every(Number.isFinite))
+        if(panel){
+          for(const key of ['keysHeld','pads','signs','travelBySign','padForce','vinylForce'])
+            assert.equal(key in s.score,false)
+          assert.equal(s.touch?.strokes!==undefined,task==='dj_turntable'&&mode==='touch')
+        }
         if(pot){
           assert.equal(!!s.touch?.lidLoad,mode==='touch')
           if(step.type==='grip'&&step.percent)assert.ok(Math.min(...r.contact.lidLoad.slice(0,3))>=1.95)
         }
         if(s.score.achieved)break
       }
-      if(cfg.free?.pivot){
+      if(panel){
+        if(task==='type_text'){
+          assert.equal(r.score.text,targetText)
+          assert.ok(r.score.keysHeld.every(x=>!x))
+          run.text=r.score.text
+        }else{
+          assert.equal(r.score.beats,8)
+          run.beats=r.score.beats
+        }
+      }else if(cfg.free?.pivot){
         if(dice){
           assert.ok(r.score.held>=250&&r.score.height>45)
           assert.ok(r.score.tilt.every(v=>Math.cos(v*Math.PI/180)>=.985))
@@ -218,7 +256,29 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
     }
     const reset=()=>r.reset(task,'vision')
     reset()
-    if(dice){
+    if(panel){
+      const seq=panelTrial(task)
+      const reject=(moves,reason)=>{
+        reset()
+        for(const action of moves){
+          if(r.score.outcome!=='running')break
+          move(action)
+        }
+        assert.deepEqual(r.finish(),{score:0,outcome:reason})
+      }
+      if(task==='type_text'){
+        reject(seq.slice(0,2),'incomplete') // Shift alone
+        reject(seq.slice(2,4),'wrongKey') // lowercase s
+        reject([seq[0],seq[2],seq[8]],'incomplete') // no presses
+      }else{
+        reject(seq.slice(0,3),'incomplete') // scratching alone
+        reject([seq[0],seq[1],seq[3]],'incomplete')
+        assert.equal(r.score.beats,0)
+        reject([seq[3]],'incomplete') // pressing alone cannot count
+        assert.equal(r.score.beats,0)
+        reject([...seq.slice(0,3),seq[5],seq[8]],'wrongPad')
+      }
+    }else if(dice){
       for(const commands of [
         [grip(80),wrist(64)], // both lifted but the top faces are wrong
         [grip(80),wrist(64),{...wrist(64),deg:[-40,0,0]}],

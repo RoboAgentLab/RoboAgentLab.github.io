@@ -66,6 +66,11 @@ for(const robot of ['sharpa','revo'])for(const task of fixtureIds){
       const rotation=moveWrist(frame,true,3,1,bounds)
       assert.deepEqual(rotation.deg,frame.rotation.map((x,i)=>x+(i===2?1:0)))
       execute(rotation)
+      if(cfg.wrists){
+        // Clear spring keys before testing the entire range of grip controls.
+        execute(moveWrist(frame,false,0,10,bounds))
+        assert.equal(rig.score.outcome,'running')
+      }
       execute({type:'grip',percent:50,via:'dock'})
       for(const [g,v] of readMix(frame,details).entries()){
         assert.equal(v.manual,false,[robot,task,g,JSON.stringify(v)].join(' '))
