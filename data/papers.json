@@ -17689,5 +17689,38 @@
         "url": "https://github.com/HexaFuture/HexaShell"
       }
     ]
+  },
+  {
+    "id": "zhu2026liverua",
+    "short_name": "LiveRUA",
+    "title": "LiveRUA: Towards Real-Time, Physically Interactive Robot-Use Agents",
+    "authors": [
+      "Yixiang Zhu",
+      "Chenxi Xu",
+      "Jiangtao Xu",
+      "Yusong Hu",
+      "Xinyu Chen"
+    ],
+    "year": 2026,
+    "url": "https://github.com/boss-server-ops/LiveRUA",
+    "source_type": "Repository",
+    "categories": [
+      "O2 / A2"
+    ],
+    "scope_note": "A separate execution monitor reads vision, speech and execution state to continue, respond without stopping, or preempt and replan using the unchanged turn-based Fast-RUA planner. The reported 156.8 ms physical-trial figure is first-token soft-hold trigger timing, not measured cessation; the optional mid-decode cancellation proxy was not active in the reported experiments.",
+    "companion_links": [
+      {
+        "label": "Website",
+        "url": "https://boss-server-ops.github.io/LiveRUA-Page/"
+      },
+      {
+        "label": "Monitor LoRA weights",
+        "url": "https://huggingface.co/heart666888/LiveRUA-JoyAI-VL-8B-LoRA"
+      },
+      {
+        "label": "Experiment audit",
+        "url": "https://github.com/boss-server-ops/LiveRUA/blob/main/docs/EXPERIMENT_AUDIT.md"
+      }
+    ]
   }
 ]
