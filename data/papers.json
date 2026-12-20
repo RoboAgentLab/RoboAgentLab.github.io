@@ -17738,5 +17738,276 @@
     "categories": [],
     "supporting_list": "infrastructure",
     "scope_note": "Evaluation case study on six simulated bimanual dexterity tasks with Astra (backend API) and Skydive (GUI). The state-based condition adds privileged simulator poses and contact feedback together with grasping and in-hand reorientation skills. In the showcased bulb task, Skydive reorients the bulb but never invokes the screw-in skill; Astra recovers and completes installation. The illustrated runs do not isolate skill effects or GUI versus API and are not real-hardware evidence."
+  },
+  {
+    "id": "zhang2026cue",
+    "short_name": "CUE",
+    "title": "Closing the Dynamics Gap through Self-Directed Robotic Interaction",
+    "authors": [
+      "Xilun Zhang",
+      "Liam Achenbach",
+      "Luis Pabon",
+      "Matthew Foutter",
+      "Marco Pavone"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.02691",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "scope_note": "Selects robot interactions to probe mismatched reconstructed dynamics and refine simulator parameters. The 72% error reduction is from the simulation comparison, not a physical-task success gain.",
+    "project_url": "https://cue-dynamics.github.io/"
+  },
+  {
+    "id": "liang2026empiric",
+    "short_name": "EMPIRIC",
+    "title": "EMPIRIC: Experiment-Driven Learning of Residual World Models for Robot Planning",
+    "authors": [
+      "Yichao Liang",
+      "Amber Li",
+      "Dat Nguyen",
+      "Emily Bunnapradist",
+      "Michelangelo Naim",
+      "Sreela Kodali",
+      "Matteo Merler",
+      "Bowen Li",
+      "Kiran Gopinathan",
+      "Yiyun Liu",
+      "Nikhil Pimpalkhare",
+      "Joshua B. Tenenbaum",
+      "Adrian Weller",
+      "Zenna Tavares",
+      "Tom Silver",
+      "Kevin Ellis"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2609.35047",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "scope_note": "An agent proposes executable residual physics, chooses experiments, and revises hypotheses. Physical tests include wind and domino dynamics.",
+    "project_url": "https://yichao-liang.github.io/empiric/"
+  },
+  {
+    "id": "cao2026alder",
+    "short_name": "ALDER",
+    "title": "ALDER: Discovering the Laws of a World by Acting in It",
+    "authors": [
+      "Teng Cao",
+      "Yu Deng",
+      "Quentin Delfosse",
+      "Kristian Kersting"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2609.33728",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "scope_note": "Proposes and revises explicit physical laws; selected interventions disambiguate competing hypotheses and an independent verifier checks held-out evidence."
+  },
+  {
+    "id": "wang2026twinscaler",
+    "short_name": "TwinScaler",
+    "title": "TwinScaler: Scaling Up Real-world Robot Demonstrations via Automated Digital Twin Reconstruction, Identification, and Simulation",
+    "authors": [
+      "Wenbo Wang",
+      "Fangyun Wei",
+      "Siyu Xu",
+      "Chenghan Lyu",
+      "Shengjie Wang",
+      "Jianyi Wang",
+      "Jinjing Zhao",
+      "Yunke Wang",
+      "Jiaolong Yang",
+      "Baining Guo",
+      "Chang Xu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.41005",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation",
+      "Infrastructure / Dataset Construction"
+    ],
+    "scope_note": "A VLM initializes scene, task and physical priors; replay-based numerical identification refines physics and twins produce synthetic trajectories. Not active selection of new physical probes.",
+    "project_url": "https://dexhand.github.io/TwinScaler_Official/"
+  },
+  {
+    "id": "parameswaran2026fcts",
+    "short_name": "FCTS",
+    "title": "FCTS: Failure-Guided Curriculum Tree Search Over Generated Terrain for Legged Parkour",
+    "authors": [
+      "Narayanan Palghat Parameswaran",
+      "Dong-Ki Kim",
+      "Jay Patrikar",
+      "Santiago Gutierrez",
+      "Harshad Zade",
+      "Shayegan Omidshafiei",
+      "Harmish Khambhaita"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.22619",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation",
+      "Infrastructure / Training"
+    ],
+    "scope_note": "Localized traversal failures guide LLM terrain generation; tree search chooses curriculum branches under a training budget. The learned controller, not the LLM, runs on the robot."
+  },
+  {
+    "id": "yu2026coda",
+    "short_name": "CoDA",
+    "title": "CoDA: Co-Evolution of Data Engines and Action Policies",
+    "authors": [
+      "Tianjiao Yu",
+      "Zhilin Ou",
+      "Yifan Shen",
+      "Xinzhuo Li",
+      "Yuanzhe Liu",
+      "Onkar Kishor Susladkar",
+      "Fan Wang",
+      "Ismini Lourentzou"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.22362",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Environments and Datasets"
+    ],
+    "scope_note": "Retains validated VLM diagnoses as generation and training programs, and uses policy progress to revise generated environments and training supervision. No independent evidence of improved meta-optimization."
+  },
+  {
+    "id": "jegal2026arpg",
+    "short_name": "ARPG",
+    "title": "LLMs as MDP Designers: A Dependency-Aware Agentic Framework for Automated Robot Policy Generation",
+    "authors": [
+      "Hong Je-Gal",
+      "Jinwoo Kim",
+      "Chanbin Yi",
+      "Hyun-Suk Lee"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.04974",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation",
+      "Infrastructure / Training"
+    ],
+    "scope_note": "Development-time agents formulate and verify an MDP and implement an executable simulator and policy-training workflow. Not a runtime robot actor."
+  },
+  {
+    "id": "yao2024anybipe",
+    "short_name": "AnyBipe",
+    "title": "AnyBipe: An End-to-End Framework for Training and Deploying Bipedal Robots Guided by Large Language Models",
+    "authors": [
+      "Yifei Yao",
+      "Wentao He",
+      "Chenyu Gu",
+      "Jiaheng Du",
+      "Fuwei Tan",
+      "Zhen Zhu",
+      "Junguo Lu"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2409.08904",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Training"
+    ],
+    "scope_note": "LLM-guided reward iteration uses evaluation feedback to develop biped locomotion policies. The resulting control policy is distinct from the development agent."
+  },
+  {
+    "id": "yang2026groundedrsi",
+    "short_name": "Grounded RSI",
+    "title": "Grounded Recursive Self-Improvement of Robot Agents",
+    "authors": [
+      "Zhanjiang Yang",
+      "Xinan Xu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.39595",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Execution Workflows"
+    ],
+    "scope_note": "Persists measurement-grounded harness text revisions after paired checks with fixed model weights. Transfer across held-out task families is supported in simulation; improvement of the improvement procedure is not resolved.",
+    "code_url": "https://github.com/Fibonaccirabbit/GroundedRSI"
+  },
+  {
+    "id": "zhou2026whoimprovestherobot",
+    "short_name": "Who Improves the Robot?",
+    "title": "Who Improves the Robot? Toward Physical Recursive Self-Improvement",
+    "authors": [
+      "Hai Zhou",
+      "Fan Yang",
+      "Zeyi Chen",
+      "Lejun Zhang",
+      "Chenyang Fu",
+      "Jianping Li",
+      "Jiayi Zhu",
+      "Xianyang Liu",
+      "Yingxuan Yang",
+      "Lili Meng",
+      "Lu Wang",
+      "Xinyang Han",
+      "Jiankai Sun",
+      "Weirui Ye",
+      "Guanchu Wang",
+      "Wanhua Li",
+      "Ming Zhou",
+      "Boyi Li",
+      "Ming Jin",
+      "Kun Shao",
+      "Muhao Chen",
+      "Guang Chen",
+      "Lei Ma",
+      "Joey Tianyi Zhou",
+      "Costas Spanos",
+      "Xia Hu",
+      "Mac Schwager",
+      "Weinan Zhang",
+      "Qian Feng",
+      "Shangding Gu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.18842",
+    "source_type": "Paper",
+    "categories": [],
+    "scope_note": "Related survey on physical recursive self-improvement. Its L0–L5 framework separates task adaptation, retained capability, and independent evidence of improved improvement procedures.",
+    "supporting_list": "self-evolver"
+  },
+  {
+    "id": "sun2026gpuphysbench",
+    "short_name": "GPUPhysBench",
+    "title": "GPUPhysBench: Benchmarking Coding Agents for Correct and Efficient GPU Physics Simulation",
+    "authors": [
+      "Yuchen Sun",
+      "Jinjin He",
+      "Sinan Wang",
+      "Bo Zhu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2609.35639",
+    "source_type": "Paper",
+    "categories": [],
+    "scope_note": "Supporting evaluation reference for coding agents that implement and optimize GPU physics simulation; does not benchmark a robot agent's task performance.",
+    "supporting_list": "infrastructure"
+  },
+  {
+    "id": "wang2026robotsimulationrsilecture",
+    "short_name": "Robot Simulation RSI",
+    "title": "Robot Simulation RSI",
+    "authors": [
+      "Jingbo Wang"
+    ],
+    "year": 2026,
+    "url": "https://wangjingbo1219.github.io/robot_simulation_rsi_lecture/",
+    "source_type": "Website",
+    "categories": [],
+    "scope_note": "Lecture and bibliography on the simulation-to-hardware improvement loop. Distinguishes gains in the artifact or policy from verified improvement in the process that improves it.",
+    "supporting_list": "self-evolver"
   }
 ]
