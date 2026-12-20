@@ -18192,5 +18192,31 @@
         "url": "https://arxiv.org/abs/2610.18352"
       }
     ]
+  },
+  {
+    "id": "cao2026dextutor",
+    "short_name": "DexTutor",
+    "title": "DexTutor: Coding Agents Are Scalable Teachers for Dexterous Visuomotor Policies",
+    "authors": [
+      "Junyi Cao",
+      "Sikai Li",
+      "Jaehoon Choi",
+      "Sanghyun Son",
+      "Zu Wang",
+      "Zhenjia Xu",
+      "Tsun-Hsuan Wang",
+      "Yufei Wang",
+      "Yi-Ling Qiao",
+      "Mingyu Ding",
+      "Chuang Gan"
+    ],
+    "year": 2026,
+    "url": "https://dextutor.github.io/",
+    "source_type": "Project",
+    "categories": [
+      "Infrastructure / Dataset Construction",
+      "Infrastructure / Evaluation"
+    ],
+    "scope_note": "Development-time coding agents specify executable task checks and write simulation teachers that generate demonstrations for a learned visuomotor student. The checks are fixed before teacher synthesis and also supply training supervision; a separate audit examines their validity. The deployed student does not invoke the coding agent. The public website and replay artifacts are not a release of the full training implementation."
   }
 ]
