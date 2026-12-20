@@ -18112,5 +18112,33 @@
       "Self-Evolver / Programs and Skills"
     ],
     "scope_note": "A coding agent builds and checks an executable digital twin from robot footage and geometry, then revises control rules from simulated failures without updating weights. Real logs calibrate the twin and shared guards. Frozen Python controllers were evaluated on one bimanual YAM workstation, including five unseen layouts in a consecutive sequence. The project links a shared Robota repository; standalone Narcissus/YAM reproduction is not verified."
+  },
+  {
+    "id": "xiong2026robousersi",
+    "short_name": "RoboUse-RSI",
+    "title": "RoboUse-RSI: Composable Infrastructure for Embodied Recursive Self-Improvement",
+    "authors": [
+      "Zixuan Xiong",
+      "Ziteng Gao",
+      "Xiangcheng Zhan",
+      "Weisheng Dai",
+      "Feiyang Hong",
+      "Jiangbo Pei",
+      "Shuo Yang"
+    ],
+    "year": 2026,
+    "url": "https://deephys.github.io/RoboUse-RSI-Website/",
+    "project_url": "https://deephys.github.io/RoboUse-RSI-Website/",
+    "code_url": "https://github.com/DeePhys/RoboUse-RSI",
+    "source_type": "Software",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "Evaluation infrastructure for comparing embodied RSI reference implementations under matched tasks, models, and budgets. The repository lists eight methods and five benchmarks. Its LIBERO-PRO recipe compares empty and frozen skill/lesson snapshots on the same held-out layout. The recipe is not a new RSI method or evidence of broad transfer.",
+    "companion_links": [
+      {
+        "label": "Paired evaluation recipe",
+        "url": "https://github.com/DeePhys/RoboUse-RSI/blob/main/docs/experiments/paired-knowledge.md"
+      }
+    ]
   }
 ]
