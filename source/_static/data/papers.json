@@ -18082,5 +18082,35 @@
     "categories": [],
     "supporting_list": "infrastructure",
     "scope_note": "Cross-domain supporting reference for comparing wall, paused and token clocks in dynamic agent evaluations. It motivates documenting the evaluation clock but is not evidence of robot reaction, task execution or physical cessation."
+  },
+  {
+    "id": "cao2026narcissus",
+    "short_name": "Narcissus",
+    "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+    "authors": [
+      "Jin Cao",
+      "Wenkun He",
+      "Shixun Huang",
+      "Haonan Ge",
+      "Yunze Liu",
+      "Jing Wang",
+      "Yunong Liu",
+      "Peter Yichen Chen",
+      "Zhen Dong",
+      "Yuke Zhu",
+      "Linxi \"Jim\" Fan",
+      "Song Han",
+      "Han Cai"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.26114",
+    "arxiv_id": "2612.26114",
+    "source_type": "Paper",
+    "project_url": "https://jin-cao-tma.github.io/narcissus/",
+    "categories": [
+      "Infrastructure / Environment Generation",
+      "Self-Evolver / Programs and Skills"
+    ],
+    "scope_note": "A coding agent builds and checks an executable digital twin from robot footage and geometry, then revises control rules from simulated failures without updating weights. Real logs calibrate the twin and shared guards. Frozen Python controllers were evaluated on one bimanual YAM workstation, including five unseen layouts in a consecutive sequence. The project links a shared Robota repository; standalone Narcissus/YAM reproduction is not verified."
   }
 ]
