@@ -18009,5 +18009,78 @@
     "categories": [],
     "scope_note": "Lecture and bibliography on the simulation-to-hardware improvement loop. Distinguishes gains in the artifact or policy from verified improvement in the process that improves it.",
     "supporting_list": "self-evolver"
+  },
+  {
+    "id": "chen2026skydivehumanoid",
+    "short_name": "Skydive-Humanoid",
+    "title": "Skydive-Humanoid",
+    "authors": [
+      "Shengqian Chen"
+    ],
+    "year": 2026,
+    "url": "https://shengqianchen.github.io/Skydive-Humanoid/",
+    "code_url": "https://github.com/ShengqianChen/Skydive-Humanoid",
+    "source_type": "Software",
+    "categories": [
+      "O2 / A2"
+    ],
+    "scope_note": "Skydive selects fixed whole-body and hand primitives through a browser with onboard RGB-D, derived proprioception and tactile readouts. The repository reports a physical Unitree G1 pick-and-place demonstration plus MuJoCo runs. The 50 Hz tracker is not the agent decision rate, and real pause and damping exit remain operator-controlled by default."
+  },
+  {
+    "id": "roboparty2026skydiverua",
+    "short_name": "RoboParty Skydive-RUA",
+    "title": "Skydive-RUA: Asynchronous Visual Control for Simulated Robots",
+    "authors": [
+      "RoboParty"
+    ],
+    "year": 2026,
+    "url": "https://github.com/Roboparty/skydive-RUA",
+    "code_url": "https://github.com/Roboparty/skydive-RUA",
+    "source_type": "Software",
+    "categories": [
+      "O2 / A1 Code"
+    ],
+    "scope_note": "The direct JSON variant uses camera views, arm state and executor feedback to specify incremental end-effector targets for a fixed controller. Six RoboDojo layouts yielded two 100 mm lift passes with simulation running during inference. Three of 77 lookahead proposals arrived before the preceding receipt and were applied; the earlier button condition also used lookahead, so the logs do not isolate a causal preview speedup."
+  },
+  {
+    "id": "roboxyz2026solveddive",
+    "short_name": "Solved-Dive",
+    "title": "Solved-Dive: From Computer Use to Robot Use",
+    "authors": [
+      "RoboXYZ"
+    ],
+    "year": 2026,
+    "url": "https://github.com/RoboXYZ/Solved-Dive",
+    "code_url": "https://github.com/RoboXYZ/Solved-Dive",
+    "source_type": "Software",
+    "categories": [
+      "O2 / A1 Code"
+    ],
+    "scope_note": "In the RGB console, Skydive uses calibrated image clicks and drag gestures to specify 3D waypoints and wrist targets. The console shows robot state and derived previews; a fixed controller executes those targets. The released custom LIBERO drawer demonstration documents one visually judged agent run, not the separate scripted or depth-enabled bowl tests and not physical-robot evidence."
+  },
+  {
+    "id": "tang2026realtimebench",
+    "short_name": "Realtime-Bench",
+    "title": "Realtime-Bench: Can Frontier Models Solve Real-time Interactive Problems?",
+    "authors": [
+      "Jingyu Tang",
+      "Xu Yang",
+      "Zhehao Zhang",
+      "Zheng Wang",
+      "Qi Cheng",
+      "Haozhe Zhao",
+      "Manling Li",
+      "Wenxuan Li",
+      "Xide Xia",
+      "Jiaxin Pei"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.22155",
+    "project_url": "https://realtimeagents.org/",
+    "code_url": "https://github.com/RealtimeAgents/Realtime-Bench",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "Cross-domain supporting reference for comparing wall, paused and token clocks in dynamic agent evaluations. It motivates documenting the evaluation clock but is not evidence of robot reaction, task execution or physical cessation."
   }
 ]
