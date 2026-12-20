@@ -18140,5 +18140,57 @@
         "url": "https://github.com/DeePhys/RoboUse-RSI/blob/main/docs/experiments/paired-knowledge.md"
       }
     ]
+  },
+  {
+    "id": "wen2026orchestra",
+    "short_name": "Orchestra",
+    "title": "Let the Mind Conceive, Let the Hand Achieve: Coupling Grounded Action and Progress Evaluation for Long-Horizon Manipulation",
+    "authors": [
+      "Youpeng Wen",
+      "Gang Wang",
+      "Tianyu Huang",
+      "Weiwei Zhang",
+      "Zhijian Huang",
+      "Wei Chen",
+      "Xieyuanli Chen",
+      "Yunhui Liu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.18352",
+    "arxiv_id": "2610.18352",
+    "project_url": "https://youpengwen.github.io/Orchestra/",
+    "code_url": "https://github.com/youpengwen/Orchestra",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2"
+    ],
+    "scope_note": "The orchestration agent decomposes the multimodal request into ordered subtasks. At execution, the harness re-grounds each next subtask in the current scene with supplied perception, delegates motion to a learned action policy, and uses a separate progress evaluator to gate transitions. This label describes the runtime harness, not a new online program synthesis or self-improvement claim."
+  },
+  {
+    "id": "wen2026rmbenchcompose",
+    "short_name": "RMBench-Compose",
+    "title": "RMBench-Compose: Long-Horizon Compositional Manipulation",
+    "authors": [
+      "Youpeng Wen",
+      "Gang Wang",
+      "Tianyu Huang",
+      "Weiwei Zhang",
+      "Zhijian Huang",
+      "Wei Chen",
+      "Xieyuanli Chen",
+      "Yunhui Liu"
+    ],
+    "year": 2026,
+    "url": "https://youpengwen.github.io/Orchestra/#results",
+    "source_type": "Benchmark",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "Supporting simulation evaluation from Orchestra. Five environments compose 6–18 ordered subtasks while preserving scene state across subtask boundaries, with policies trained on atomic skills and short trajectories. Reported Average Success Length counts consecutive successful subtasks from episode start, not whole-instruction success. This is distinct from RMBench.",
+    "companion_links": [
+      {
+        "label": "Orchestra paper",
+        "url": "https://arxiv.org/abs/2610.18352"
+      }
+    ]
   }
 ]
