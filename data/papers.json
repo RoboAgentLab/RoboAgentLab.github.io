@@ -18304,5 +18304,26 @@
     "categories": [],
     "supporting_list": "infrastructure",
     "scope_note": "Supporting reference for dataset construction. A multimodal agent diagnoses geometric errors and invokes correction tools at selected frames to refine human hand and object poses and contacts in monocular video. The evaluation covers human hand–object reconstruction, not robot retargeting, policy training, or deployment."
+  },
+  {
+    "id": "shi2026skillgem",
+    "short_name": "SkillGEM",
+    "title": "SkillGEM: Agentic Skill Discovery through Action–Effect Mining – A Case Study on Real-World Robot Garment Manipulation",
+    "authors": [
+      "Jieao Shi",
+      "Yudi Lin",
+      "Chongkai Gao",
+      "Yoonchang Sung",
+      "Lin Shao"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.25417",
+    "project_url": "https://whiteeurya.github.io/SkillGEM/",
+    "code_url": "https://github.com/WhiteEurya/SkillGEM",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Knowledge and Memory"
+    ],
+    "scope_note": "An offline coding agent compares pre-action intentions with observed effects, filters recurring failures, and retains Markdown skills. A frozen VLM reuses them to parameterize an existing lift–pull–place primitive. On seven held-out T-shirts on the same physical platform, success was 98/105 versus 55/105 without the library. The repository provides prompts and skills, not runnable robot code."
   }
 ]
