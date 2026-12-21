@@ -7,7 +7,7 @@ let mj,T,sim,world,m,d,cfg,task,renderer,scene,defaultView,overview,fingerIds,vo
 let activePanel,sessionId=0,version=0,stats,openingTarget,finished,zh=false;
 const tr=(en,cn)=>zh?cn:en;
 const position=(i=0)=>dual()?sim.center(i):sim.tcp();
-const usesOSC=()=>['lib','suite','zoo','compo'].includes(cfg.family);
+const usesOSC=()=>['lib','geomotion','suite','zoo','compo'].includes(cfg.family);
 function objectPositions(){
   if(sim.objects){
     const objects=sim.objects();
@@ -48,7 +48,7 @@ async function setup(req){
     wasmBinary:runtime.get('wasm'),locateFile:name=>name
   }):await engine.default();
   T=graphics;
-  const expected={'runtime-390':'3.9.0','runtime-3170':'3.17.0','runtime-410':'4.1.0'}[task.runtime]||'3.3.8';
+  const expected={'runtime-370':'3.7.0','runtime-390':'3.9.0','runtime-3170':'3.17.0','runtime-410':'4.1.0'}[task.runtime]||'3.3.8';
   if(mj.mj_versionString()!==expected)throw Error('Incorrect physics runtime.');
   sim=installModel(mj,common,local);
   ({m,d,cfg,fingerIds}=sim);
@@ -128,7 +128,7 @@ function bindJoints(){
     // The newer JS bindings cannot expose a typed array of C++ bools.
     // Read the individual joint flag once and release the borrowed view.
     let limited;
-    if(['3.9.0','3.17.0','4.1.0'].includes(mj.mj_versionString())){
+    if(['3.7.0','3.9.0','3.17.0','4.1.0'].includes(mj.mj_versionString())){
       const joint=m.jnt(j);
       try{limited=joint.limited}finally{joint.delete()}
     }else limited=m.jnt_limited[j];
@@ -265,7 +265,7 @@ function timelineDriver(arm){
   const step=timedServo(sim,openingTarget);
   return {
     dt:m.opt.timestep*cfg.steps,gripper:cfg.hasGrip,
-    ended:()=>!!(sim.firstHit||sim.out||(cfg.family==='fruit'&&sim.horizon)),
+    ended:()=>!!(sim.firstHit||sim.out||(['fruit','geomotion'].includes(cfg.family)&&sim.horizon)),
     sync:()=>world.sync(),
     write(point,record){
       const {action,width}=step(point);
@@ -460,6 +460,9 @@ async function moveTogether(commands){
     return;
   }
   if(usesOSC()){
+    const limitReached=()=>cfg.family==='geomotion'&&sim.horizon;
+    const limitMessage=tr('Time limit reached. Submit this attempt.','已达到时间上限，请提交本轮。');
+    if(limitReached()){lastMessage=limitMessage;return}
     const ended=tr('Push ended. The object rose over 10 cm above the bin floor. Reset to retry.','推移任务结束。物体离箱底超过 10 厘米，请重试。');
     if(sim.out){lastMessage=ended;return}
     const completed=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
@@ -479,7 +482,7 @@ async function moveTogether(commands){
       const raw=[...a,...b.map((x,i)=>clamp(x/cfg.scale[3+i],-1,1)),Math.abs(level)<.0625?0:-Math.sign(level)];
       prev=p;
       sim.step(raw);stats.steps++;actions.push(raw);
-      if(sim.firstHit||sim.out)break;
+      if(sim.firstHit||sim.out||limitReached())break;
       const now=position();
       angle=turn?Math.hypot(...sim.rotationError(target,sim.basis())):0;
       stable=distance(goal,now)<.002&&distance(now,p)<.0007&&angle<.018?stable+1:0;
@@ -488,6 +491,7 @@ async function moveTogether(commands){
     const reached=position();
     if(sim.firstHit)lastMessage=completed;
     else if(sim.out)lastMessage=ended;
+    else if(limitReached())lastMessage=limitMessage;
     else if(sim.horizon)lastMessage=tr('Extended practice · native time limit reached.','已达到原版步数上限，进入延长练习。');
     else if(distance(goal,reached)>.014||angle>.10)lastMessage=tr('Motion limited by contact or reach.','接触或工作空间限制了移动。');
     latestPath.push({step:stats.moves,arms:{arm:reached}});
@@ -599,13 +603,13 @@ async function moveTogether(commands){
 }
 function verdict(){
   if(dual())return alohaCheck();
-  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',hil=cfg.family==='hil',compo=cfg.family==='compo',bounded=hil||cfg.family==='fruit'||cfg.family==='nexus'||cfg.family==='lowcost'||compo||cfg.family==='robopal',ok=(og||bounded)&&cfg.family!=='robopal'?!!sim.firstHit:v.success;
+  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',hil=cfg.family==='hil',compo=cfg.family==='compo',bounded=hil||cfg.family==='geomotion'||cfg.family==='fruit'||cfg.family==='nexus'||cfg.family==='lowcost'||compo||cfg.family==='robopal',ok=(og||bounded)&&cfg.family!=='robopal'?!!sim.firstHit:v.success;
   const scale=v.unit==='m'?1000:180/Math.PI,unit=v.unit==='m'?' mm':'°';
-  const termSummary=v.terms?.map(x=>x.op+'('+[x.argument,x.destination].filter((s,i,all)=>all.indexOf(s)===i).join(', ')+') '+(x.met?'✓':'✗')).join(' · ');
+  const termSummary=v.terms?.map(x=>x.op+'('+[x.argument,x.destination].filter((s,i,all)=>s!=null&&all.indexOf(s)===i).join(', ')+') '+(x.met?'✓':'✗')).join(' · ');
   const gap=termSummary||(v.error*scale).toFixed(2)+unit+(v.strict?' < ':' ≤ ')+(v.tolerance*scale).toFixed(2)+unit;
   const criterion=cfg.family==='fruit'?'Both pads on a ripe stem with displacement < 50 mm. '+v.picked+'/'+v.count+' picked.':og?[cfg.kind!=='puzzle'&&gap,cfg.targetButtons.length&&('button mismatches: '+v.wrong)].filter(Boolean).join(' · '):gap;
   const reason=termSummary?(ok?tr('All task conditions met.','所有任务条件已满足。'):tr('Still needed: ','仍需完成 ')+
-    v.terms.filter(x=>!x.met).map(x=>x.op+' '+[x.argument,x.destination].filter((s,i,all)=>all.indexOf(s)===i)
+    v.terms.filter(x=>!x.met).map(x=>x.op+' '+[x.argument,x.destination].filter((s,i,all)=>s!=null&&all.indexOf(s)===i)
       .map(k=>k.replaceAll('_',' ')).join(' → ')).join(' · ')):og&&v.wrong?
     tr('Buttons still out of place: ','尚未匹配的按钮数量为 ')+v.wrong:
     (og||cfg.family==='desk')?(ok?
@@ -616,7 +620,10 @@ function verdict(){
     tr('Goal error','目标误差')+' '+(v.error*scale).toFixed(2)+unit+tr(' · required ',' · 要求 ')+
       (v.strict?'< ':'≤ ')+(v.tolerance*scale).toFixed(2)+unit;
   const extended=bounded&&stats.steps>cfg.maxSteps;
-  const result=cfg.family==='fruit'?(ok?tr('All ripe stems grasped.','所有成熟果梗已夹住。'):
+  const result=cfg.family==='geomotion'&&!ok?(
+    (sim.horizon?tr('Time limit reached. ','已达到时间上限。'):'')+
+    (v.terms.every(x=>x.met)?tr('The goal must hold for 0.5 s after release.','松开后需要连续满足目标 0.5 秒。'):reason)):
+    cfg.family==='fruit'?(ok?tr('All ripe stems grasped.','所有成熟果梗已夹住。'):
     sim.horizon?tr('The step limit was reached before all ripe stems were grasped.','步数用尽，未采摘全部成熟草莓。'):
     v.count>1?tr('Ripe strawberries picked ','已采摘成熟草莓 ')+v.picked+'/'+v.count+tr('. Wait until each picked fruit disappears.','。请等到每颗已采摘的果实消失。'):
     v.bad?tr('Both pads touched other objects.','两侧夹指都碰到了其他物体。'):

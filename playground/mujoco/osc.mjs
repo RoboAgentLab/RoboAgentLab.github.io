@@ -1,3 +1,4 @@
+import {geoState} from './geomotion.mjs';
 import {hilDriver} from './hil.mjs';
 // Seven-joint arm Jacobian and operational-space inertia. LIBERO and robosuite use
 // an incremental pose controller. gym-hil supplies a separate setpoint
@@ -280,11 +281,14 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     if(r.kind==='Shelf')return [term('place',inside(p),'shelf')];
     throw Error('Unsupported CompoSuite task.');
   }
+  const geo=cfg.family==="geomotion"?geoState(cfg,d):null;
   function evaluate(){
+    if(geo)return geo.evaluate();
     const terms=compo?compoTerms(cfg.rule):zoo?zooTerms(cfg.rule):suite?suiteTerms(cfg.rule):cfg.rules.map(r=>({op:r.op,argument:r.argument,destination:r.destination,met:rule(r)}));
     return {terms,success:terms.every(x=>x.met)};
   }
   function reset(){
+    geo?.reset();
     mj.mj_resetData(m,d);
     for(const [k,v] of Object.entries(cfg.state))if(v.length)d[k].set(v);
     // Some tasks settle under an open-gripper command before the first user action.
@@ -292,8 +296,8 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     overLift=false;stoveOn=false;usedStove=false;policySteps=0;lastReward=null;
     mj.mj_forward(m,d);
   }
-  // MuJoCo 3.9 returns a vector owned by MjData. 3.3 returns a copy.
-  const warningView=mj.mj_versionString()==='3.9.0'?d.warning:null;
+  // MuJoCo 3.7 and 3.9 return a vector owned by MjData. 3.3 returns a copy.
+  const warningView=['3.7.0','3.9.0'].includes(mj.mj_versionString())?d.warning:null;
   function checkWarnings(){
     const list=warningView??d.warning;
     try{
@@ -305,6 +309,7 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     }finally{if(!warningView)list.delete()}
   }
   function step(raw){
+    if(geo&&policySteps>=cfg.maxSteps)throw Error("GeoMotion episode has ended.");
     if(overLift)throw Error('Push ended because the object was lifted too high. Reset this attempt.');
     if(firstHit)throw Error('The task is complete. Reset for another attempt.');
     if(raw.length!==7||!raw.every(Number.isFinite))throw Error('Expected a 7D pose and gripper command.');
@@ -341,7 +346,7 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
       // per policy step, and updates the reference from achieved orientation.
       // robosuite 1.4.0 leaves one cached OSC update after loading an external
       // initial state. Gravity compensation still uses the current MuJoCo state.
-      const first=policySteps===0&&s===0&&cfg.family==='lib'?cfg.cachedOSC:null;
+      const first=policySteps===0&&s===0&&(cfg.family==='lib'||geo)?cfg.cachedOSC:null;
       if(suite)mj.mj_step1(m,d);
       else {mj.mj_forward(m,d);if(!first)mj.mj_forward(m,d)}
       if(!s){
@@ -359,7 +364,7 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
     inertia,J,K,dot,matVec,inverse,rotationError,checkWarnings,dispose});
   reset();
   return {cfg,m,d,index,reset,step,tcp,basis,rotateBy,rotationError,object,objects,opening,evaluate,
-    fingerIds,get out(){return overLift},get horizon(){return compo&&policySteps>=cfg.maxSteps},get lastReward(){return lastReward},get stoveOn(){return stoveOn},get firstHit(){return firstHit},get gripCommand(){return (1+grip)*.5},
+    fingerIds,get out(){return overLift},get horizon(){return (compo||Boolean(geo&&!firstHit))&&policySteps>=cfg.maxSteps},get lastReward(){return lastReward},get stoveOn(){return stoveOn},get firstHit(){return firstHit},get gripCommand(){return (1+grip)*.5},
     dispose};
 }
 

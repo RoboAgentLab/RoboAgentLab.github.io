@@ -182363,6 +182363,772 @@
       "assets": [
         "aloha-set-6cfc0f1ae29db480"
       ]
+    },
+    {
+      "id": "geo-00",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_008_bar_gate_v0",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bar_gate",
+      "assets": [],
+      "series": "Narrow-Passage Transport",
+      "seriesZh": "长条穿窄通道"
+    },
+    {
+      "id": "geo-01",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_009_bar_gate_v1",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bar_gate",
+      "assets": [],
+      "series": "Narrow-Passage Transport",
+      "seriesZh": "长条穿窄通道"
+    },
+    {
+      "id": "geo-02",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_010_bar_gate_v2",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bar_gate",
+      "assets": [],
+      "series": "Narrow-Passage Transport",
+      "seriesZh": "长条穿窄通道"
+    },
+    {
+      "id": "geo-03",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_011_bar_gate_v3",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bar_gate",
+      "assets": [],
+      "series": "Narrow-Passage Transport",
+      "seriesZh": "长条穿窄通道"
+    },
+    {
+      "id": "geo-04",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_012_book_slot_v0",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "book_slot",
+      "assets": [
+        "geomotion-set-36265c6939e08790"
+      ],
+      "series": "Upright Book Placement",
+      "seriesZh": "书本直立入槽"
+    },
+    {
+      "id": "geo-05",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_013_book_slot_v1",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "book_slot",
+      "assets": [
+        "geomotion-set-36265c6939e08790"
+      ],
+      "series": "Upright Book Placement",
+      "seriesZh": "书本直立入槽"
+    },
+    {
+      "id": "geo-06",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_014_book_slot_v2",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "book_slot",
+      "assets": [
+        "geomotion-set-36265c6939e08790"
+      ],
+      "series": "Upright Book Placement",
+      "seriesZh": "书本直立入槽"
+    },
+    {
+      "id": "geo-07",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_015_book_slot_v3",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "book_slot",
+      "assets": [
+        "geomotion-set-36265c6939e08790"
+      ],
+      "series": "Upright Book Placement",
+      "seriesZh": "书本直立入槽"
+    },
+    {
+      "id": "geo-08",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_016_bottle_shelf_v0",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bottle_shelf",
+      "assets": [
+        "geomotion-set-f885b4d2e31fab11"
+      ],
+      "series": "Oriented Bottle Placement",
+      "seriesZh": "瓶子定向入架"
+    },
+    {
+      "id": "geo-09",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_017_bottle_shelf_v1",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bottle_shelf",
+      "assets": [
+        "geomotion-set-f885b4d2e31fab11"
+      ],
+      "series": "Oriented Bottle Placement",
+      "seriesZh": "瓶子定向入架"
+    },
+    {
+      "id": "geo-10",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_018_bottle_shelf_v2",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bottle_shelf",
+      "assets": [
+        "geomotion-set-f885b4d2e31fab11"
+      ],
+      "series": "Oriented Bottle Placement",
+      "seriesZh": "瓶子定向入架"
+    },
+    {
+      "id": "geo-11",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_019_bottle_shelf_v3",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bottle_shelf",
+      "assets": [
+        "geomotion-set-f885b4d2e31fab11"
+      ],
+      "series": "Oriented Bottle Placement",
+      "seriesZh": "瓶子定向入架"
+    },
+    {
+      "id": "geo-12",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_020_plate_detour_v0",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "plate_detour",
+      "assets": [
+        "geomotion-set-f8b33eba7d0a27c7"
+      ],
+      "series": "Plate Pushing Around Obstacles",
+      "seriesZh": "盘子绕障推移"
+    },
+    {
+      "id": "geo-13",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_021_plate_detour_v1",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "plate_detour",
+      "assets": [
+        "geomotion-set-f8b33eba7d0a27c7"
+      ],
+      "series": "Plate Pushing Around Obstacles",
+      "seriesZh": "盘子绕障推移"
+    },
+    {
+      "id": "geo-14",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_022_plate_detour_v2",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "plate_detour",
+      "assets": [
+        "geomotion-set-f8b33eba7d0a27c7"
+      ],
+      "series": "Plate Pushing Around Obstacles",
+      "seriesZh": "盘子绕障推移"
+    },
+    {
+      "id": "geo-15",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_023_plate_detour_v3",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "plate_detour",
+      "assets": [
+        "geomotion-set-f8b33eba7d0a27c7"
+      ],
+      "series": "Plate Pushing Around Obstacles",
+      "seriesZh": "盘子绕障推移"
+    },
+    {
+      "id": "geo-16",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_024_bowl_drawer_v0",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bowl_drawer",
+      "assets": [
+        "geomotion-set-36265c6939e08790",
+        "geomotion-set-7e2b2aba6b91212a"
+      ],
+      "series": "Book Storage in a Drawer",
+      "seriesZh": "书本入抽屉并关闭"
+    },
+    {
+      "id": "geo-17",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_025_bowl_drawer_v1",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bowl_drawer",
+      "assets": [
+        "geomotion-set-36265c6939e08790",
+        "geomotion-set-7e2b2aba6b91212a"
+      ],
+      "series": "Book Storage in a Drawer",
+      "seriesZh": "书本入抽屉并关闭"
+    },
+    {
+      "id": "geo-18",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_026_bowl_drawer_v2",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bowl_drawer",
+      "assets": [
+        "geomotion-set-36265c6939e08790",
+        "geomotion-set-7e2b2aba6b91212a"
+      ],
+      "series": "Book Storage in a Drawer",
+      "seriesZh": "书本入抽屉并关闭"
+    },
+    {
+      "id": "geo-19",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_027_bowl_drawer_v3",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bowl_drawer",
+      "assets": [
+        "geomotion-set-36265c6939e08790",
+        "geomotion-set-7e2b2aba6b91212a"
+      ],
+      "series": "Book Storage in a Drawer",
+      "seriesZh": "书本入抽屉并关闭"
+    },
+    {
+      "id": "geo-20",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_028_mug_cupboard_v0",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "mug_cupboard",
+      "assets": [
+        "geomotion-set-19dbabf0970da1ca"
+      ],
+      "series": "Single-Mug Alignment and Closure",
+      "seriesZh": "单杯定向入箱并关门"
+    },
+    {
+      "id": "geo-21",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_029_mug_cupboard_v1",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "mug_cupboard",
+      "assets": [
+        "geomotion-set-19dbabf0970da1ca"
+      ],
+      "series": "Single-Mug Alignment and Closure",
+      "seriesZh": "单杯定向入箱并关门"
+    },
+    {
+      "id": "geo-22",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_030_mug_cupboard_v2",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "mug_cupboard",
+      "assets": [
+        "geomotion-set-19dbabf0970da1ca"
+      ],
+      "series": "Single-Mug Alignment and Closure",
+      "seriesZh": "单杯定向入箱并关门"
+    },
+    {
+      "id": "geo-23",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_031_mug_cupboard_v3",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "mug_cupboard",
+      "assets": [
+        "geomotion-set-19dbabf0970da1ca"
+      ],
+      "series": "Single-Mug Alignment and Closure",
+      "seriesZh": "单杯定向入箱并关门"
+    },
+    {
+      "id": "geo-24",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_034_mango_decor_yaw0_layout2",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "mango_decor",
+      "assets": [
+        "geomotion-set-36265c6939e08790",
+        "geomotion-set-cccd5d8c2dfe9489"
+      ],
+      "series": "Mango Transport and Avoidance",
+      "seriesZh": "芒果搬运与避碰"
+    },
+    {
+      "id": "geo-25",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_043_mango_decor_yaw90_layout2",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "mango_decor",
+      "assets": [
+        "geomotion-set-36265c6939e08790",
+        "geomotion-set-cccd5d8c2dfe9489"
+      ],
+      "series": "Mango Transport and Avoidance",
+      "seriesZh": "芒果搬运与避碰"
+    },
+    {
+      "id": "geo-26",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_050_mango_safety_yaw90_layout0",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "mango_safety",
+      "assets": [
+        "geomotion-set-36265c6939e08790",
+        "geomotion-set-47c318c698cc11ed",
+        "geomotion-set-cccd5d8c2dfe9489"
+      ],
+      "series": "Mango Transport and Avoidance",
+      "seriesZh": "芒果搬运与避碰"
+    },
+    {
+      "id": "geo-27",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp_051_mango_safety_yaw90_layout1",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "mango_safety",
+      "assets": [
+        "geomotion-set-36265c6939e08790",
+        "geomotion-set-47c318c698cc11ed",
+        "geomotion-set-cccd5d8c2dfe9489"
+      ],
+      "series": "Mango Transport and Avoidance",
+      "seriesZh": "芒果搬运与避碰"
+    },
+    {
+      "id": "geo-28",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp3_028_cream_cheese_drawer_v0",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bowl_drawer",
+      "assets": [
+        "geomotion-set-75450859deef0772",
+        "geomotion-set-7e2b2aba6b91212a"
+      ],
+      "series": "Package Storage and Drawer Closure",
+      "seriesZh": "食品盒入抽屉并关闭"
+    },
+    {
+      "id": "geo-29",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp3_029_cream_cheese_drawer_v1",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bowl_drawer",
+      "assets": [
+        "geomotion-set-75450859deef0772",
+        "geomotion-set-7e2b2aba6b91212a"
+      ],
+      "series": "Package Storage and Drawer Closure",
+      "seriesZh": "食品盒入抽屉并关闭"
+    },
+    {
+      "id": "geo-30",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp3_030_butter_drawer_v0",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bowl_drawer",
+      "assets": [
+        "geomotion-set-039be4c026bbcb90",
+        "geomotion-set-7e2b2aba6b91212a"
+      ],
+      "series": "Package Storage and Drawer Closure",
+      "seriesZh": "食品盒入抽屉并关闭"
+    },
+    {
+      "id": "geo-31",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp3_031_butter_drawer_v1",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bowl_drawer",
+      "assets": [
+        "geomotion-set-039be4c026bbcb90",
+        "geomotion-set-7e2b2aba6b91212a"
+      ],
+      "series": "Package Storage and Drawer Closure",
+      "seriesZh": "食品盒入抽屉并关闭"
+    },
+    {
+      "id": "geo-32",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp3_032_chocolate_pudding_drawer_v0",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bowl_drawer",
+      "assets": [
+        "geomotion-set-7e2b2aba6b91212a",
+        "geomotion-set-cdb3f40e513ac192"
+      ],
+      "series": "Package Storage and Drawer Closure",
+      "seriesZh": "食品盒入抽屉并关闭"
+    },
+    {
+      "id": "geo-33",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp3_033_chocolate_pudding_drawer_v1",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "bowl_drawer",
+      "assets": [
+        "geomotion-set-7e2b2aba6b91212a",
+        "geomotion-set-cdb3f40e513ac192"
+      ],
+      "series": "Package Storage and Drawer Closure",
+      "seriesZh": "食品盒入抽屉并关闭"
+    },
+    {
+      "id": "geo-34",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp3_034_two_mugs_v0",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "mug_cupboard",
+      "assets": [
+        "geomotion-set-19dbabf0970da1ca",
+        "geomotion-set-47c318c698cc11ed"
+      ],
+      "series": "Dual-Mug Alignment and Closure",
+      "seriesZh": "双杯定向入箱并关门"
+    },
+    {
+      "id": "geo-35",
+      "family": "geomotion",
+      "suite": "LIBERO-GeoMotion",
+      "native": "libero_rp/rp3_035_two_mugs_v1",
+      "robot": "Franka Panda",
+      "source": "uooon/LIBERO-GeoMotion",
+      "sourceVersion": "6b294c8 · robosuite 1.4.1",
+      "runtime": "runtime-370",
+      "hasGrip": true,
+      "rotation": true,
+      "seed": 0,
+      "successMode": "terminal",
+      "maxSteps": 4000,
+      "process": "mug_cupboard",
+      "assets": [
+        "geomotion-set-19dbabf0970da1ca",
+        "geomotion-set-47c318c698cc11ed"
+      ],
+      "series": "Dual-Mug Alignment and Closure",
+      "seriesZh": "双杯定向入箱并关门"
     }
   ],
   "files": {
@@ -207165,6 +207931,194 @@
     "aloha-set-6cfc0f1ae29db480": {
       "bytes": 115985,
       "sha256": "123c03887f9c09a541f769c8ca20b996dd95cbe0cdca890b5faa20baa3c47073"
+    },
+    "geo-00": {
+      "bytes": 10225,
+      "sha256": "306325e69036e6cfb7253da6b7f311a7d5fbf01430a2a57700b3951bb6a512dd"
+    },
+    "geo-01": {
+      "bytes": 10227,
+      "sha256": "c31adc1f1bedf4be8b11c3781ebcc00d44d7f1c15829c740ac36250e4d1b0363"
+    },
+    "geo-02": {
+      "bytes": 10224,
+      "sha256": "92858d553ea69ae626e4054b6922e9b021ee433ccb22ff45829ac70df3b98521"
+    },
+    "geo-03": {
+      "bytes": 10223,
+      "sha256": "fc37306815aa2fa5d237a0374e4cfb45ca48f79bd173b90c42c52a71375d92d4"
+    },
+    "geo-04": {
+      "bytes": 10378,
+      "sha256": "6e4ea0fa4f7ef0c29b1dde07d756788131bb246ec5e23c5b2c7f7c9ddecca7aa"
+    },
+    "geomotion-set-36265c6939e08790": {
+      "bytes": 280942,
+      "sha256": "68c3b70cc9245ec56d2aac10633ff994a7b39e2d2022b12383d611379be877f4"
+    },
+    "geo-05": {
+      "bytes": 10313,
+      "sha256": "73598151225f85342c4da3ab42e3d329480cc23bfac83aa729465d705ae9e75b"
+    },
+    "geo-06": {
+      "bytes": 10312,
+      "sha256": "befb575fd45fd5cc769cd03758f8dba04b08aadd403b81ff085c7d450227c965"
+    },
+    "geo-07": {
+      "bytes": 10287,
+      "sha256": "5decb37097fbd4b7c41823457a3808c33b84e824c455f682bfd2e60e8c25bd7d"
+    },
+    "geo-08": {
+      "bytes": 11270,
+      "sha256": "08b377252f302d58d2a30eda38666e35ab1386cfa6d3868184702b0751614e68"
+    },
+    "geomotion-set-f885b4d2e31fab11": {
+      "bytes": 752454,
+      "sha256": "90ac2463fae2624e62e0d5ea82886349c6ce3c051f6ffe7066d9509dfac6049f"
+    },
+    "geo-09": {
+      "bytes": 11352,
+      "sha256": "0a036efd14c909973b68f67e56856194f49de95208766e653b4fa51957653d3a"
+    },
+    "geo-10": {
+      "bytes": 11334,
+      "sha256": "fb9a7b1e26deb71e7076630b7e87c07aadf001f8ab455cdbcb3a6848af3a7480"
+    },
+    "geo-11": {
+      "bytes": 11320,
+      "sha256": "63dc2e729c55243a7000d398894059509dfaf06a78cbb62c3cdc67f56c43289d"
+    },
+    "geo-12": {
+      "bytes": 10261,
+      "sha256": "653c287bb8bf2260ec2f35c40858df7f57feac294dba0174caef08d6b603356f"
+    },
+    "geomotion-set-f8b33eba7d0a27c7": {
+      "bytes": 256842,
+      "sha256": "e190a316fbe0a36c0d1a001b8a79df1c097d31a4eec900b059f4c8765a64e3fc"
+    },
+    "geo-13": {
+      "bytes": 10295,
+      "sha256": "10ff9cb5af1f1ea2e186046031ef995437fad0d772fa2095a52a78d348b6e70b"
+    },
+    "geo-14": {
+      "bytes": 10320,
+      "sha256": "6c598a288a76ea4e1ebe8af76a96a660904786ecc192df757b851e43403fdd22"
+    },
+    "geo-15": {
+      "bytes": 10341,
+      "sha256": "5188b274ada0cbe847d6eda46354810de536cf1561aa98e07de202a664b8f76a"
+    },
+    "geo-16": {
+      "bytes": 11841,
+      "sha256": "aa0b325f644ea2b9b9e59dcc01cd5f953d18c92f1ee0608ae1c51cfda5460258"
+    },
+    "geomotion-set-7e2b2aba6b91212a": {
+      "bytes": 169004,
+      "sha256": "6bef46b0cb20519160c6db3591a326d62d46e1d10b5a41a4495680828c4d128f"
+    },
+    "geo-17": {
+      "bytes": 11980,
+      "sha256": "d8893e00b1d0620ca4208b34c3b6dce1d79f73136baa255f62f2ef19de512bfe"
+    },
+    "geo-18": {
+      "bytes": 11983,
+      "sha256": "ab7c3478e0e7b1b346342a357d90f43bac384c48e532d90b3b1153b5a2177aab"
+    },
+    "geo-19": {
+      "bytes": 11964,
+      "sha256": "294db9c9eb1c006e878a429b8c24b7e8d9774f9286e09d6a3f15f1c5832d02b5"
+    },
+    "geo-20": {
+      "bytes": 11967,
+      "sha256": "e0cd8a24bcd45c8b576a48413279ea4e98e08011b7f764d16148a2aec7518229"
+    },
+    "geomotion-set-19dbabf0970da1ca": {
+      "bytes": 443068,
+      "sha256": "898c6fc691e8cefe3fdc6bae0e506e79ff1f8f7525d75e9720162baf733ccd43"
+    },
+    "geo-21": {
+      "bytes": 12027,
+      "sha256": "1921c6a3f5317a153444901c62c0de42eb9374f2c2c3aa26aa96fde0dea6a5db"
+    },
+    "geo-22": {
+      "bytes": 12017,
+      "sha256": "8215816e6192db4ad42b130fca5efee297228eb5bdbbf6a57a2891a8a1f48a57"
+    },
+    "geo-23": {
+      "bytes": 12002,
+      "sha256": "b0277b7d5c339beb9720483e831489e1103373946e599f3ad9d00f0a2be36990"
+    },
+    "geo-24": {
+      "bytes": 11185,
+      "sha256": "c421367a662c2eea1f664118a2939cd295fef819e424631202ce8e76129485f0"
+    },
+    "geomotion-set-cccd5d8c2dfe9489": {
+      "bytes": 957491,
+      "sha256": "bfa0da9c1bbcbdb7e266614e81b19278a99333e13544ab52a36b0a2768756637"
+    },
+    "geo-25": {
+      "bytes": 11188,
+      "sha256": "99b0fcf601f68dd3c6450a97c887378dd8ad14463165e48b6a7a33b3f5564d1b"
+    },
+    "geo-26": {
+      "bytes": 23433,
+      "sha256": "47f3bc2c9d43427a5bf84afcc147561d2e4add3632527a9b9585e28f96c738ec"
+    },
+    "geomotion-set-47c318c698cc11ed": {
+      "bytes": 652390,
+      "sha256": "b047d4818b01217c104db17b67d031083897c58a1d2dcdbbcad1ad97263c6c66"
+    },
+    "geo-27": {
+      "bytes": 23408,
+      "sha256": "b7ef082accc934515e7a775881512e6484783ae71cd48477f09331ca38eaf228"
+    },
+    "geo-28": {
+      "bytes": 11840,
+      "sha256": "00e7165c2b4d53f4abcd35b39b518c487cbd1e200fc832cadab6281059f49401"
+    },
+    "geomotion-set-75450859deef0772": {
+      "bytes": 948376,
+      "sha256": "529a91683b28cc1d89642c671761b96707ce5218cf50cc19773a266f369305c9"
+    },
+    "geo-29": {
+      "bytes": 11882,
+      "sha256": "877dc2314a8adc73a93ad00505e55b20e3ffa65f5905c4a00b697d2290b868fd"
+    },
+    "geo-30": {
+      "bytes": 11823,
+      "sha256": "0422f21a01e7f7de1f42eb4a61bf375cd58e8f0f7a2506c76c8a06ff6f46c641"
+    },
+    "geomotion-set-039be4c026bbcb90": {
+      "bytes": 874954,
+      "sha256": "58a76c806e307bf135b86307bd97fd36dc8cd2c3e89d82dd467efe125ca6ac22"
+    },
+    "geo-31": {
+      "bytes": 11869,
+      "sha256": "23d11e651393c5cb0d97f19b037d92d845496c01539ad8d446f174cc7a58610f"
+    },
+    "geo-32": {
+      "bytes": 11927,
+      "sha256": "3bd28c8bfc2f9972176a0aa26108ec75b55ae64d0c29217c28e61a58c498eb92"
+    },
+    "geomotion-set-cdb3f40e513ac192": {
+      "bytes": 1034956,
+      "sha256": "08fe8d69bc8e3bbe449cb975ec50993f6b68a0f2033e5fa624d77c08f06263bb"
+    },
+    "geo-33": {
+      "bytes": 11977,
+      "sha256": "87d974f3243ea97f31cb921044bd944e7e2b9ac3dd3b25d57b8c36e07af04e21"
+    },
+    "geo-34": {
+      "bytes": 13101,
+      "sha256": "aa29310e68af405025b114e9567522039151e1b9e94c7abcb45d9ebbc0e69a8a"
+    },
+    "geo-35": {
+      "bytes": 13178,
+      "sha256": "abccb3b83a84071daf2253760c214568ae2e7f84698e80e319516536e7c28623"
+    },
+    "geomotion": {
+      "bytes": 6956669,
+      "sha256": "b8fe624cc8d06ec8d1db0e6cf55e9a831e07df19a2723e860d1e2c33c6532bab"
     }
   }
 }

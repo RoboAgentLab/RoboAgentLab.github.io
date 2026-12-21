@@ -66,7 +66,7 @@ function installModel(mj, common, local){
   const geom = name => read3(d.geom_xpos,index(5,name));
   const joint = name => d.qpos[m.jnt_qposadr[index(3,name)]];
   if(cfg.family==='aloha')return alohaDriver({mj,m,d,cfg,index,limit});
-  if(['lib','suite','zoo','compo','hil'].includes(cfg.family))return oscDriver({mj,m,d,cfg,index,site,limit,distance});
+  if(['lib','geomotion','suite','zoo','compo','hil'].includes(cfg.family))return oscDriver({mj,m,d,cfg,index,site,limit,distance});
   if(cfg.family==='nexus')return nexusDriver({mj,m,d,cfg,index,site,limit,distance});
   if(cfg.family==='og')return ogDriver({mj,m,d,cfg,index,site,geom,joint,limit,distance});
   if(cfg.family==='robopal')return robopalDriver({mj,m,d,cfg,index,site,body,limit,distance});

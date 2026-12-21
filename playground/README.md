@@ -144,6 +144,36 @@ python scripts/export_roboui_variants.py "$FIXTURES" --works libero-plus libero-
 node scripts/check_roboui_libero.mjs "$FIXTURES" --suites lplus perm pro2 vpro
 ```
 
+### LIBERO-GeoMotion
+
+The [upstream release](https://huggingface.co/datasets/uooon/LIBERO-GeoMotion/tree/6b294c88140ce0a3490b0493c59d62bea0d6e76a)
+defines 36 tasks in nine families. Each interface starts with seed 0 and
+the same first saved state. The Panda controller runs at 20 Hz in MuJoCo
+3.7.0 with 25 physics steps per command. A single click can issue several
+commands. An attempt ends at the first success or after 4,000 commands.
+
+The judge follows the path as well as the final pose. Depending on the
+task, it tracks passage through a gate, sliding without lifting, nearby
+objects and drawer closure. The released object must rest on the required
+support and meet the remaining conditions for 0.5 seconds of simulated
+time. Reading sensors or switching cameras does not advance the clock.
+
+To check the browser implementation, install the simulator from the linked
+release in a separate environment with robosuite 1.4.1 and MuJoCo 3.7.0.
+Keep its reference data available. Run these commands from the site root.
+
+```sh
+python scripts/export_roboui_geomotion.py --out /tmp/geo-scenes --fixtures /tmp/geo-traces
+node scripts/check_roboui_geomotion.mjs /tmp/geo-traces --limits
+```
+
+The checker compares the site's packs with native motion traces, exercises
+the success predicates on controlled states, and tests the time limit in
+every scene. It also replays the six upstream action sequences from reset
+and checks the first successful step. The reference trajectories stay
+outside the website. These checks measure simulator agreement. They do
+not measure a policy's success rate.
+
 ### Gym Low Cost Robot
 
 With gym-lowcostrobot at a1a2286 on the Python path, Gymnasium 1.4.0,

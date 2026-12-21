@@ -4,7 +4,7 @@
 function drawWorld(T,sim){
   const {m,d,cfg}=sim;
   const family=cfg.family, isFetch=family==='fetch', isMW=family==='mw';
-  const nativeCamera=['lib','suite','zoo','compo','contact4'].includes(family),desk=family==='desk',og=family==='og',table=nativeCamera||family==='fruit'?cfg.table:desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
+  const nativeCamera=['lib','geomotion','suite','zoo','compo','contact4'].includes(family),desk=family==='desk',og=family==='og',table=nativeCamera||family==='fruit'?cfg.table:desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
   const center=og?[.402,0,.114]:desk?[0,.666,.866]:isFetch?[slide?1.24:1.365,.79,.508]:isMW?[0,.677,.102]:[slide?.792:.63,-.012,.123];
   // Look into cabinets, housings and receptacles from the open side.
   const frontal=/^mw-(shelf|door|drawer|coffee|button|window|handle|peg-insert|pick-place-wall|push-wall|reach-wall|stick|soccer)/.test(cfg.id);
@@ -235,6 +235,24 @@ function drawWorld(T,sim){
     plate.position.set(...read3(d.site_xpos,id));
     const mat=new T.Matrix4().setFromMatrix3(new T.Matrix3().fromArray(d.site_xmat,9*id).transpose());
     plate.setRotationFromMatrix(mat);
+    scene.add(goal);
+  }
+  // The plate destination is an MJCF site. Unlike the gate and mango
+  // tasks there's no pad geom. Use its box in RGB only, including insets.
+  if(family==='geomotion'&&cfg.process==='plate_detour'){
+    const id=sim.index(6,cfg.rules[0].destination);
+    if(id<0)throw new Error('Missing GeoMotion plate region');
+    const rgba=m.site_rgba.subarray(4*id,4*id+4);
+    const color=new T.Color().setRGB(...rgba.subarray(0,3)).convertSRGBToLinear();
+    const box=new T.BoxGeometry(...read3(m.site_size,id).map(s=>2*s));
+    const fill=new T.Mesh(box,new T.MeshBasicMaterial({color,transparent:true,opacity:rgba[3],depthWrite:false}));
+    const line=new T.LineSegments(new T.EdgesGeometry(box),new T.LineBasicMaterial({color,depthWrite:false}));
+    const rotation=new T.Matrix4().setFromMatrix3(new T.Matrix3().fromArray(d.site_xmat,id*9).transpose());
+    for(const mark of [fill,line]){
+      mark.position.set(...read3(d.site_xpos,id));
+      mark.setRotationFromMatrix(rotation);
+      mark.layers.set(1);goal.add(mark);
+    }
     scene.add(goal);
   }
   // Show the task's native target sites without affecting depth or picking.

@@ -263,8 +263,17 @@ def check(site):
     assert all(t["arms"] == 2 and t["maxSteps"] == 4000
                and t["runtime"] == ("runtime-410" if t["native"] == "DesktopWrapHeadphone" else "runtime-3170")
                and t["successMode"] == "first-hit" for t in aloha)
+    geo = [t for t in catalog["tasks"] if t.get("family") == "geomotion"]
+    assert len(geo) == len({t["native"] for t in geo}) == 36
+    assert {t["id"] for t in geo} == {f"geo-{i:02d}" for i in range(36)}
+    assert len({t["series"] for t in geo}) == len({t["seriesZh"] for t in geo}) == 9
+    assert {t["process"] for t in geo} == {"bar_gate", "book_slot", "bottle_shelf", "plate_detour",
+                                         "bowl_drawer", "mug_cupboard", "mango_decor", "mango_safety"}
+    assert all(t["suite"] == "LIBERO-GeoMotion" and t["runtime"] == "runtime-370" and
+               t["hasGrip"] and t["rotation"] and t["maxSteps"] == 4000 and
+               t["successMode"] == "terminal" and t["seed"] == 0 for t in geo)
     dual = {t["id"] for t in aloha}
-    additional = extras + len(lowcost) + len(robopal) + len(contact) + len(fruit) + len(aloha)
+    additional = extras + len(lowcost) + len(robopal) + len(contact) + len(fruit) + len(aloha) + len(geo)
     assert len(single) == 542 + additional and len(tasks) == 590 + additional
     assert {t["id"] for t in catalog["tasks"]} == tasks
     libero = [t for t in catalog["tasks"] if t.get("family") == "lib"]

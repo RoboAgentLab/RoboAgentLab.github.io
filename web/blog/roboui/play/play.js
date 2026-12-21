@@ -37,6 +37,7 @@ const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
   robopal:['RoboPal','robopal-pick'],
   fruit:['Fruit Gym','fruit-stem'],
   aloha:['ALOHA Sim','aloha-laptop'],
+  geomotion:['LIBERO-GeoMotion','geo-00'],
   contact4:['Contact Harness','contact4-stack'],
   fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue'],
   og:['OGBench','og-cube-single-1'],lib:['LIBERO','lib-spatial-01'],suite:['robosuite','suite-lift'],
@@ -206,6 +207,12 @@ function refreshTasks(){
       const [robot,item,obstacle,kind]=t.native.split('_');
       const name=robot+' · '+item+' · '+kind+' · '+(obstacle==='None'?tr('No obstacle','无障碍物'):obstacle);
       (groups[t.robot+' · '+item]??=[]).push([t.id,name]);
+      continue;
+    }
+    if(t.family==='geomotion'){
+      const label=t.native.split('/').pop();
+      const group=tr(t.series,t.seriesZh);
+      (groups[group]??=[]).push([t.id,label+' · '+t.goal]);
       continue;
     }
     if(t.family==='lib'){
@@ -492,6 +499,7 @@ function review(){
   textBlock(status.goal);
   if(taskOpt(selected).successMode==='once')textBlock(tr('RoboDesk records the first time the goal is reached during this attempt.','RoboDesk 在本轮内首次达到目标时即记录成功。'),'small');
   else if(taskOpt(selected).successMode==='pre')textBlock(tr('OGBench stops at the first successful pre-action check.','OGBench 每步动作开始前检查目标，首次成功时停止。'),'small');
+  else if(taskOpt(selected).family==='geomotion')textBlock(geoGoal(),'small');
   else if(taskOpt(selected).family==='aloha')textBlock(alohaGoal(),'small');
   else if(taskOpt(selected).family==='fruit')textBlock(tr('Both pads must touch a ripe stem while the berry stays within 50 mm of its initial position. In the cluster, wait for each picked fruit to disappear.','两侧夹指必须夹住成熟果梗，果实与起点的距离要小于 50 毫米。多果任务须等到采摘的果实消失。'),'small');
   else if(taskOpt(selected).family==='contact4'){
@@ -505,7 +513,7 @@ function review(){
   else if(packaged(selected))textBlock(tr('This fixed-layout practice uses the original task’s success condition at submission.','本次固定布局练习按提交时的状态检查原任务成功条件。'),'small');
   else textBlock(tr('Wait until the motion you want to score has settled. The native robo-panda judge checks the simulation when you confirm.',
     '等待动作完成再确认。robo-panda 的原生判定会在你确认时读取当前仿真状态。'),'small');
-  const max=['hil','nexus','lowcost','robopal','compo','fruit','aloha'].includes(taskOpt(selected).family)?taskOpt(selected).maxSteps:0;
+  const max=['hil','nexus','lowcost','robopal','compo','fruit','aloha','geomotion'].includes(taskOpt(selected).family)?taskOpt(selected).maxSteps:0;
   if(max)textBlock(status.steps+tr(' control steps · ',' 个控制步 · ')+(status.steps>max?
     tr('extended practice beyond the '+max+'-step limit','已超过原版 '+max+' 步，记为延长练习'):
     tr('native limit of '+max,'原版上限 '+max+' 步')),'small');
@@ -564,6 +572,25 @@ function download(rows,name){
   const url=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));
   const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
+function geoGoal(){
+  const task=taskOpt(selected);
+  const rule={
+    bar_gate:tr('Move the bar through the gate toward the green pad. Both ends must clear the gate before you set it down.',
+      '向绿垫的方向移动长条，等两端都穿过门框再放下。'),
+    book_slot:tr('Stand the book upright inside the slot.', '把书竖直放入槽内。'),
+    bottle_shelf:tr('Lay the bottle along the rack with the cap facing out.', '让瓶子沿架子长边平放，瓶盖朝外。'),
+    plate_detour:tr('Slide the plate to the center of the green square. Keep it flat on the table and go around any obstacles.',
+      '沿桌面将盘子平推到绿色方框中央，遇到障碍请绕行。全程不要抬起或过度倾斜盘子。'),
+    bowl_drawer:tr('Place the object in the specified drawer and push it fully shut.', '将物体放入指定抽屉并完全关上。'),
+    mug_cupboard:tr('Check the handle direction for each mug, then close the door.', '检查每个杯子的把手方向，然后关上柜门。'),
+    mango_decor:tr('Place the mango on the pad and withdraw the gripper.', '把芒果放在垫子上，再移开夹爪。'),
+    mango_safety:tr('Leave the vase and cup in place throughout the move. Putting them back later will not count.',
+      '移动时避免碰倒或挪动花瓶和杯子。事后放回也无法补救。')
+  }[task.process];
+  return rule+' '+tr('Release the object and keep all conditions satisfied for 0.5 s of simulation. If needed, move the open gripper clear to advance time.',
+    '松开物体，所有条件需连续满足 0.5 秒仿真时间。需要时可移开张开的夹爪，让仿真继续。');
+}
+
 function alohaGoal(){
   const settle=tr('Keep each checked object still, below 1 mm/s along each axis.','相关物体在各方向上的速度均需低于 1 毫米/秒。');
   const joint=tr('The base must move slower than 1 mm/s along each axis.','底座各方向的速度必须小于 1 毫米/秒。');
@@ -685,6 +712,10 @@ function instructions(p){
       if(selected==='zoo-kitchen')notes.push(tr('The stove must turn on at least once before you turn it off.','炉灶必须先打开一次，再关闭。'));
       if(selected==='zoo-hammer')notes.push(tr('Open the drawer before picking up the hammer.','先打开抽屉，再拿锤子。'));
       notes.push(tr('The arm stops at the first successful step. Submit with Finish.','首次成功后机械臂停止，请点击「结束并验收」。'));
+    }else if(task.family==='geomotion'){
+      if(['sky','touch'].includes(p.id))notes.push(tr('Use Rx, Ry and Rz to change the wrist orientation.','用 Rx、Ry 和 Rz 调整手腕朝向。'));
+      notes.push(geoGoal());
+      notes.push(tr('The arm stops on success or at 4,000 control steps. Click Finish to submit.','成功或达到 4,000 个控制步后机械臂停止，点击结束提交。'));
     }else if(task.family==='lib'){
       if(task.variant==='perm')notes.push(tr('Follow the named placement. Left and right refer to the starting camera view.','按指定位置放置，左右以起始镜头为准。'));
       if(task.variant==='vpro')notes.push(task.condition.startsWith('D1.')

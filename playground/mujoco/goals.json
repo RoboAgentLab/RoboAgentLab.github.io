@@ -29258,5 +29258,185 @@
     "object": "headphones",
     "en": "Lift the headphones and wind the cable around them",
     "zh": "拿起耳机，把线缠绕在耳机上"
+  },
+  "geo-00": {
+    "object": "bar_1",
+    "en": "Put the blue bar on the green pad.",
+    "zh": "把蓝色长条放到绿色垫子上"
+  },
+  "geo-01": {
+    "object": "bar_1",
+    "en": "Put the blue bar on the green pad.",
+    "zh": "把蓝色长条放到绿色垫子上"
+  },
+  "geo-02": {
+    "object": "bar_1",
+    "en": "Put the blue bar on the green pad.",
+    "zh": "把蓝色长条放到绿色垫子上"
+  },
+  "geo-03": {
+    "object": "bar_1",
+    "en": "Put the blue bar on the green pad.",
+    "zh": "把蓝色长条放到绿色垫子上"
+  },
+  "geo-04": {
+    "object": "book_1",
+    "en": "Put the book upright in the organizer.",
+    "zh": "把书本直立放入收纳槽"
+  },
+  "geo-05": {
+    "object": "book_1",
+    "en": "Put the book upright in the organizer.",
+    "zh": "把书本直立放入收纳槽"
+  },
+  "geo-06": {
+    "object": "book_1",
+    "en": "Put the book upright in the organizer.",
+    "zh": "把书本直立放入收纳槽"
+  },
+  "geo-07": {
+    "object": "book_1",
+    "en": "Put the book upright in the organizer.",
+    "zh": "把书本直立放入收纳槽"
+  },
+  "geo-08": {
+    "object": "bottle_1",
+    "en": "Place the bottle in the rack with its cap facing the opening and its body parallel to the long sides.",
+    "zh": "竖瓶放倒并定向放入托架"
+  },
+  "geo-09": {
+    "object": "bottle_1",
+    "en": "Place the bottle in the rack with its cap facing the opening and its body parallel to the long sides.",
+    "zh": "竖瓶放倒并定向放入托架"
+  },
+  "geo-10": {
+    "object": "bottle_1",
+    "en": "Place the bottle in the rack with its cap facing the opening and its body parallel to the long sides.",
+    "zh": "竖瓶放倒并定向放入托架"
+  },
+  "geo-11": {
+    "object": "bottle_1",
+    "en": "Place the bottle in the rack with its cap facing the opening and its body parallel to the long sides.",
+    "zh": "竖瓶放倒并定向放入托架"
+  },
+  "geo-12": {
+    "object": "plate_1",
+    "en": "Slide the plate along the table into the green region without lifting it.",
+    "zh": "绕障推盘"
+  },
+  "geo-13": {
+    "object": "plate_1",
+    "en": "Slide the plate along the table into the green region without lifting it.",
+    "zh": "绕障推盘"
+  },
+  "geo-14": {
+    "object": "plate_1",
+    "en": "Slide the plate along the table into the green region without lifting it.",
+    "zh": "绕障推盘"
+  },
+  "geo-15": {
+    "object": "plate_1",
+    "en": "Slide the plate along the table into the green region without lifting it.",
+    "zh": "绕障推盘"
+  },
+  "geo-16": {
+    "object": "book_1",
+    "en": "Put the book in the drawer organizer and close the drawer.",
+    "zh": "把书本放进抽屉收纳槽并关上"
+  },
+  "geo-17": {
+    "object": "book_1",
+    "en": "Put the book in the drawer organizer and close the drawer.",
+    "zh": "把书本放进抽屉收纳槽并关上"
+  },
+  "geo-18": {
+    "object": "book_1",
+    "en": "Put the book in the drawer organizer and close the drawer.",
+    "zh": "把书本放进抽屉收纳槽并关上"
+  },
+  "geo-19": {
+    "object": "book_1",
+    "en": "Put the book in the drawer organizer and close the drawer.",
+    "zh": "把书本放进抽屉收纳槽并关上"
+  },
+  "geo-20": {
+    "object": "mug_1",
+    "en": "Put the mug in the open-top storage box with its handle pointing to the back and close the front door.",
+    "zh": "带把杯定向入箱并关前门"
+  },
+  "geo-21": {
+    "object": "mug_1",
+    "en": "Put the mug in the open-top storage box with its handle pointing to the back and close the front door.",
+    "zh": "带把杯定向入箱并关前门"
+  },
+  "geo-22": {
+    "object": "mug_1",
+    "en": "Put the mug in the open-top storage box with its handle pointing to the back and close the front door.",
+    "zh": "带把杯定向入箱并关前门"
+  },
+  "geo-23": {
+    "object": "mug_1",
+    "en": "Put the mug in the open-top storage box with its handle pointing to the back and close the front door.",
+    "zh": "带把杯定向入箱并关前门"
+  },
+  "geo-24": {
+    "object": "mango_1",
+    "en": "Pick up the mango half and place it on the green pad.",
+    "zh": "带稀疏装饰的半块芒果短轴抓取"
+  },
+  "geo-25": {
+    "object": "mango_1",
+    "en": "Pick up the mango half and place it on the green pad.",
+    "zh": "带稀疏装饰的半块芒果短轴抓取"
+  },
+  "geo-26": {
+    "object": "mango_1",
+    "en": "Pick up the mango half and place it on the green pad without knocking over or moving the vase and nearby cup.",
+    "zh": "保护易倒物体的半块芒果抓取与绕行"
+  },
+  "geo-27": {
+    "object": "mango_1",
+    "en": "Pick up the mango half and place it on the green pad without knocking over or moving the vase and nearby cup.",
+    "zh": "保护易倒物体的半块芒果抓取与绕行"
+  },
+  "geo-28": {
+    "object": "package_1",
+    "en": "Put the cream cheese package in the top drawer organizer and close the drawer.",
+    "zh": "打开上层抽屉收纳奶油奶酪盒后关闭"
+  },
+  "geo-29": {
+    "object": "package_1",
+    "en": "Put the cream cheese package in the top drawer organizer and close the drawer.",
+    "zh": "打开上层抽屉收纳奶油奶酪盒后关闭"
+  },
+  "geo-30": {
+    "object": "package_1",
+    "en": "Put the butter package in the middle drawer organizer and close the drawer.",
+    "zh": "打开中层抽屉收纳黄油盒后关闭"
+  },
+  "geo-31": {
+    "object": "package_1",
+    "en": "Put the butter package in the middle drawer organizer and close the drawer.",
+    "zh": "打开中层抽屉收纳黄油盒后关闭"
+  },
+  "geo-32": {
+    "object": "package_1",
+    "en": "Put the chocolate pudding package in the bottom drawer organizer and close the drawer.",
+    "zh": "打开下层抽屉收纳布丁盒后关闭"
+  },
+  "geo-33": {
+    "object": "package_1",
+    "en": "Put the chocolate pudding package in the bottom drawer organizer and close the drawer.",
+    "zh": "打开下层抽屉收纳布丁盒后关闭"
+  },
+  "geo-34": {
+    "object": "mug_1",
+    "en": "Put the yellow and white mug in the storage box with its handle facing the back, put the white mug beside it with its handle facing the opening, and close the door.",
+    "zh": "双杯把手朝相反方向入柜并关门"
+  },
+  "geo-35": {
+    "object": "mug_1",
+    "en": "Put the yellow and white mug in the storage box with its handle facing the back, put the white mug beside it with its handle facing the opening, and close the door.",
+    "zh": "双杯把手朝相反方向入柜并关门"
   }
 }

@@ -5,7 +5,7 @@ import {mj, pack, manifest, load} from './wasm.mjs';
 import {installModel} from '../../playground/mujoco/physics.mjs';
 import {timedPath, timedServo} from '../../playground/timeline.mjs';
 
-const engines = {'runtime-390': await load('3.9.0'), 'runtime-3170': await load('3.17.0'), 'runtime-410': await load('4.1.0')};
+const engines = {'runtime-370': await load('3.7.0'), 'runtime-390': await load('3.9.0'), 'runtime-3170': await load('3.17.0'), 'runtime-410': await load('4.1.0')};
 function simulation(task) {
   const common = new Map(pack(task.family));
   for (const key of task.assets ?? []) for (const [name, bytes] of pack(key)) common.set(name, bytes);
@@ -72,7 +72,7 @@ for (const task of tasks) {
       byFamily[cfg.family]=(byFamily[cfg.family]||0)+1;
       continue;
     }
-    const initial=['lib','suite','zoo','compo','nexus'].includes(cfg.family)?sim.gripCommand:
+    const initial=['lib','geomotion','suite','zoo','compo','nexus'].includes(cfg.family)?sim.gripCommand:
       ['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
     const drive=timedServo(sim,initial);
     const p=sim.tcp().map(v=>v*1000);

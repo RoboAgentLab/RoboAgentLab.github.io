@@ -223,7 +223,7 @@ def build_worlds(source, target):
     # Only load the runtime pinned by the selected suite. Other suites keep
     # the 3.3.8 engine from the original robo-panda bundle.
     pins = json.loads((source / "sources.json").read_text())
-    for label, version in [("runtime-390", "3.9.0"), ("runtime-3170", "3.17.0"), ("runtime-410", "4.1.0")]:
+    for label, version in [("runtime-370", "3.7.0"), ("runtime-390", "3.9.0"), ("runtime-3170", "3.17.0"), ("runtime-410", "4.1.0")]:
         vendor = source / "vendor" / ("mujoco-" + version)
         binaries = {}
         files = pins["mujoco-" + version]["files"]
@@ -333,7 +333,7 @@ def assemble(root: Path, out: Path):
     check_sources(source, pins, (target.parent / "credits.txt").read_text(encoding="utf-8"))
     panels = {f.stem for f in (source / "layouts").glob("*.html")}
     # Timed Waypoints is an in-house implementation. No third-party files.
-    if panels != (pins.keys() - {"robopanda", "mujoco-3.9.0", "mujoco-3.17.0", "mujoco-4.1.0"}) | {"timed"}:
+    if panels != (pins.keys() - {"robopanda", "mujoco-3.7.0", "mujoco-3.9.0", "mujoco-3.17.0", "mujoco-4.1.0"}) | {"timed"}:
         raise ValueError("Each panel requires a source attribution")
     build_cases(source, target, panels)
     for name in sorted(panels | {"gumi-arm"}):
@@ -388,6 +388,7 @@ def assemble(root: Path, out: Path):
     world = swap(world, "import {robopalDriver} from './robopal.mjs';", (source / "mujoco/robopal.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {lowcostDriver} from './lowcost.mjs';", (source / "mujoco/lowcost.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {oscDriver} from './osc.mjs';", (source / "mujoco/osc.mjs").read_text(encoding="utf-8"))
+    world = swap(world, "import {geoState} from './geomotion.mjs';", (source / "mujoco/geomotion.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {hilDriver} from './hil.mjs';", (source / "mujoco/hil.mjs").read_text(encoding="utf-8"))
     shell = ('<!doctype html><html lang="en"><head><meta charset="utf-8">' + engine_tag + NOTICE +
              '<title>MuJoCo</title></head><body><script type="module">\n' +

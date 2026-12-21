@@ -5609,3 +5609,202 @@ Section 8 -- Interpretation.
      as a limitation upon, or waiver of, any privileges and immunities
      that apply to the Licensor or You, including from the legal
      processes of any jurisdiction or authority.
+
+MuJoCo 3.7.0 · browser runtime for LIBERO-GeoMotion
+https://www.npmjs.com/package/@mujoco/mujoco/v/3.7.0
+https://github.com/google-deepmind/mujoco/tree/72cb2b210da666617924de709406d6aadbe60c71/wasm
+Copyright 2021 DeepMind Technologies Limited.
+The single-threaded JS bindings and WebAssembly binary are distributed
+unchanged apart from compression. Apache License 2.0, reproduced above.
+
+LIBERO-GeoMotion · LIBERO rotation planning
+https://huggingface.co/datasets/uooon/LIBERO-GeoMotion/tree/6b294c88140ce0a3490b0493c59d62bea0d6e76a
+https://huggingface.co/datasets/uooon/LIBERO-GeoMotion/tree/6b294c88140ce0a3490b0493c59d62bea0d6e76a/THIRD_PARTY_NOTICES
+Browser adaptation by RoboAgentLab. The scene packs use initial state 0
+and seed 0. The controller and history-dependent checks are implemented
+in JavaScript. Three.js renders the views. The practice interface changes
+the controls and camera presentation. Browser trajectories can diverge
+on contact. The reference demonstrations are separate from the playground.
+
+LICENSE
+MIT License
+
+Copyright (c) 2026 GEoMotion contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+THIRD_PARTY_NOTICES/NOTICE
+# Third-party notices
+
+GEoMotion's new code/documentation uses the root MIT license. Do not treat that notice as a replacement copyright or a blanket grant for externally sourced assets.
+
+* LIBERO source: https://github.com/Lifelong-Robot-Learning/LIBERO . Its MIT notice is retained as `LIBERO_LICENSE` (source: https://raw.githubusercontent.com/Lifelong-Robot-Learning/LIBERO/master/LICENSE).
+* LIBERO-Plus simulator: https://github.com/sylvestf/LIBERO-plus . The bundled runtime is based on commit `4976dc30028e805ff8094b55501d532c48fec182`.
+* LIBERO-Plus assets: https://huggingface.co/datasets/Sylvest/LIBERO-plus . The [upstream dataset card](https://huggingface.co/datasets/Sylvest/LIBERO-plus/blob/main/README.md) declares MIT. The source checkout did not include a root license file.
+* Asset sources and geometry adaptations are listed in [asset_provenance.json](asset_provenance.json) and [additional_asset_provenance.json](additional_asset_provenance.json). Decorative books reuse the book mesh; food packages and the white mug are additional upstream-derived assets.
+
+Bundled assets retain their upstream terms. The dataset's MIT declaration does not establish separate license grants from the original mesh and texture suppliers, including scanned/new-object and TurboSquid collections; no supplier-specific licenses were included in the source distribution.
+
+Base arena resources are bundled; robot and simulator-library resources come from the installed robosuite distribution. Python dependencies are installed separately under their own licenses.
+
+THIRD_PARTY_NOTICES/LIBERO_LICENSE
+MIT License
+
+Copyright (c) 2023 Lifelong Robot Learning
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+THIRD_PARTY_NOTICES/asset_provenance.json
+[
+  {
+    "category": "rp_book",
+    "source": "libero/libero/assets/new_objects/comic_book/qkczyc/usd/MJCF/qkczyc.xml",
+    "scale": [
+      0.6187964231959303,
+      0.5215919496993368,
+      1.153874979716362
+    ],
+    "center": [
+      4.11495566368103e-05,
+      0.004485875368118286,
+      -2.4493783712387085e-07
+    ],
+    "rotation_xyz_deg": [
+      0,
+      0,
+      0
+    ],
+    "method": "Textured source book mesh with box collision fitted to its visual bounding dimensions."
+  },
+  {
+    "category": "rp_bottle",
+    "source": "libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle.xml",
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "center": [
+      0.0,
+      0.0,
+      0.065
+    ],
+    "rotation_xyz_deg": [
+      0,
+      0,
+      0
+    ],
+    "method": "Upstream textured visual mesh and corresponding collision geometry transformed together; no primitive visual replacement."
+  },
+  {
+    "category": "rp_mug",
+    "source": "libero/libero/assets/turbosquid_objects/white_yellow_mug/white_yellow_mug.xml",
+    "scale": [
+      0.7,
+      0.7,
+      0.7
+    ],
+    "center": [
+      -0.018,
+      0.0,
+      0.055
+    ],
+    "rotation_xyz_deg": [
+      0,
+      0,
+      0
+    ],
+    "method": "Upstream textured visual mesh and corresponding collision geometry transformed together; no primitive visual replacement."
+  }
+]
+
+THIRD_PARTY_NOTICES/additional_asset_provenance.json
+[
+  {
+    "category": "rp_mango",
+    "source": "libero/libero/assets/new_objects/half_mango/jywliv/usd/MJCF/jywliv.xml",
+    "scale": [
+      1.0969739087223997,
+      0.5860699401588242,
+      1.3205693562531964
+    ],
+    "method": "Native textured half-mango visual; 130 x 60 x 46 mm rigid ellipsoid collision proxy matching visual bounds. Proxy avoids unstable contacts from tiny scan facets; it approximates the cut surface."
+  },
+  {
+    "category": "rp_plate",
+    "source": "libero/libero/assets/stable_scanned_objects/plate/plate.xml",
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "center": [
+      0.0,
+      0.0,
+      0.01
+    ],
+    "rotation_xyz_deg": [
+      0,
+      0,
+      0
+    ],
+    "method": "Upstream scanned textured plate visual with a fitted 120 x 120 x 18 mm ellipsoid collision proxy; approximation of the rim and base for planar pushing, not suitable for nesting objects inside the plate."
+  },
+  {
+    "category": "rp_safety_cup",
+    "source": "libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.xml",
+    "scale": [
+      0.7,
+      0.7,
+      0.7
+    ],
+    "center": [
+      0.011,
+      0.0,
+      0.053
+    ],
+    "rotation_xyz_deg": [
+      0,
+      0,
+      180
+    ],
+    "method": "Upstream textured visual mesh and corresponding collision geometry transformed together; no primitive visual replacement."
+  },
+  {
+    "category": "native_drawer_fixtures",
+    "source": "libero/libero/assets/articulated_objects/wooden_cabinet.xml",
+    "method": "Native textured cabinet, transformed by -90 degrees around Z into the front-negative-X fixture frame. Only the selected drawer slide remains active; narrow insert rails are additional visible collision geometry. Bottom-drawer variants stand on four 80 mm legs."
+  }
+]
