@@ -1,7 +1,7 @@
 // Native / WebAssembly parity test. Produce the initial fixtures with
 // export_roboui_aloha.py. Run this file with <fixtures> --emit-actions,
 // rerun the exporter with --paired, then run this file without the flag.
-// Use check_roboui_aloha_predicates.py <fixtures> for 16 additional
+// Use check_roboui_aloha_predicates.py <fixtures> for 17 additional
 // native reward tests on synthetic states. No agent episodes are scored.
 // Offline solver checks are isolated from the public UI and agent results.
 import assert from 'node:assert/strict';
@@ -14,7 +14,7 @@ const dir=process.argv[2],emit=process.argv.includes('--emit-actions');
 assert(dir,'Pass the exported fixtures directory.');
 const mj=await load('3.17.0');
 const records=manifest.tasks.filter(t=>t.family==='aloha');
-assert.equal(records.length,18);
+assert.equal(records.length,19);
 const rotation=(yaw,pitch,roll)=>{
   const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),d=Math.sin(pitch),e=Math.cos(roll),f=Math.sin(roll);
   return [a*c,a*d*f-b*e,a*d*e+b*f,b*c,b*d*f+a*e,b*d*e-a*f,-d,c*f,c*e];

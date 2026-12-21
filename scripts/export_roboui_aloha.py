@@ -29,6 +29,7 @@ NAMES={
 }
 
 NAMES.update({
+    'TowelFoldInHalf': ('aloha-towel', 'pink towel', '把粉色毛巾从远侧向近侧对折'),
     'BlocksSpelling': ('aloha-blocks', 'letter blocks', '将字母 A 和 I 放在桌面上半部'),
     'BowlOnRack': ('aloha-rack', 'bowl', '将碗放在架子上'),
     'DiningPlaceBananaInBowl': ('aloha-dining-banana', 'banana', '把香蕉放到碗里'),
@@ -110,6 +111,18 @@ def root_velocity_idx(p,physics):
 
 
 def object_rule(e,p,name):
+    if name=='TowelFoldInHalf':
+        from aloha_sim.tasks import towel_fold_in_half
+        m=p.model.ptr
+        assert m.nflex==1 and m.flex_dim[0]==2 and m.flex_vertnum[0]==256
+        assert not m.flex_vert.any() and m.flex_elemnum[0]==450
+        ids=m.flex_vertbodyid.copy()
+        corners=[0,e._towel_width-1,(e._towel_width-1)*e._towel_height,e._towel_width*e._towel_height-1]
+        assert all(m.body(int(ids[i])).name.endswith('/towel_'+str(i)) for i in corners)
+        assert np.array_equal(p.data.flexvert_xpos,p.data.xpos[ids])
+        return dict(kind='fold',body=int(ids[0]),corners=ids[corners],
+                    threshold=towel_fold_in_half._EDGE_DISTANCE_THRESHOLD,
+                    vertices=ids,triangles=m.flex_elem.copy(),color=m.flex_rgba[0,:3].copy())
     from aloha_sim.tasks import blocks_spelling, marker_remove_lid, tools_in_caddy
     from aloha_sim.utils import oobb_utils
     m=p.model.ptr

@@ -29248,5 +29248,10 @@
     "object": "scissors",
     "en": "Place the scissors in the right compartment of the caddy",
     "zh": "将剪刀放入工具盒的右格"
+  },
+  "aloha-towel": {
+    "object": "pink towel",
+    "en": "Fold the pink cloth from top to bottom vertically",
+    "zh": "把粉色毛巾从远侧向近侧对折"
   }
 }

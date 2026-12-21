@@ -182325,6 +182325,23 @@
       "assets": [
         "aloha-set-5106be42f962f5ec"
       ]
+    },
+    {
+      "id": "aloha-towel",
+      "native": "TowelFoldInHalf",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": []
     }
   ],
   "files": {
@@ -207115,6 +207132,10 @@
     "aloha-scissors-right": {
       "bytes": 17090,
       "sha256": "eb3e9f5911ecc7128ccb7712bfdbc2dc2772a3a707700b0fd6e5050ba5dd2e4f"
+    },
+    "aloha-towel": {
+      "bytes": 16459,
+      "sha256": "c7b8e35e95ffd04ec4ef4fd6a7de98c3133ec1f23a8b5d592c0ac32c986a2509"
     }
   }
 }

@@ -169,6 +169,10 @@ function bimanualReadings(i,pads){
 function placementFeedback(v){
   if(v.ok&&!v.still)return tr('The objects are in place but still moving.','物体已就位，尚未静止。');
   switch(v.kind){
+    case 'fold':{
+      const gaps=[v.left,v.right].map(x=>(1000*x).toFixed(1)+' mm').join(' / ');
+      return tr('Corner gaps, left / right: ','左右两侧角点间距：')+gaps+tr('. Both must be under 50 mm.','，均需小于 50 毫米。');
+    }
     case 'rack':return tr('The bowl must touch the rack and sit above it.','碗要接触架子且位于架子上方。');
     case 'contact':return tr('The red mug must touch the plate.','红杯需接触盘子。');
     case 'letters':return tr('Letters in the target area: ','目标区内的字母：')+(v.present.join(', ')||'—');

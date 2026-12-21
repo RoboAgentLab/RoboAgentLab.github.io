@@ -43,7 +43,26 @@ def poses(a,e,m,d,name):
     assert not sample('initial')
     d.qvel[:]=0
     mj.mj_forward(m,d)
-    if kind=='overlap':
+    if kind=='fold':
+        # Test the native corner metric either side of the 5 cm threshold.
+        # qpos here contains three Cartesian slides for each vertex.
+        original=d.qpos.copy()
+        loc=d.xipos.copy()
+        left,far_left,right,far_right=judge['corners']
+        def shift(near,far,dx):
+            j=m.body_jntadr[far]
+            assert m.body_jntnum[far]==3 and np.array_equal(m.jnt_axis[j:j+3],np.eye(3))
+            q=m.jnt_qposadr[j]
+            delta=loc[near]-loc[far]+np.array([dx,0,0])
+            d.qpos[q:q+3]=original[q:q+3]+d.xmat[far].reshape(3,3).T@delta
+        for dx in (0,.049999,.050001,.075):
+            for dy in (0,.049999,.050001,.075):
+                shift(left,far_left,dx)
+                shift(right,far_right,dy)
+                assert sample('edge distances')==(max(dx,dy)<judge['threshold'])
+        shift(left,far_left,0)
+        shift(right,far_right,0)
+    elif kind=='overlap':
         # Align the long axis of a pen with the centres of its two goal boxes.
         dest=judge['dest']
         boxes=judge['target']

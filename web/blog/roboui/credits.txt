@@ -5013,12 +5013,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-ALOHA Sim · 18 fixed-layout tasks
+ALOHA Sim · 19 fixed-layout tasks
 Google DeepMind / google-deepmind/aloha_sim
+Original task code and model definitions · Copyright 2025 Google LLC
 https://github.com/google-deepmind/aloha_sim/tree/bacf7cb6af81f7666e65c85f5710fe5b4340ee2c
 Fixed seed 0, ALOHA 2 robot by Trossen Robotics, and original prop models.
 Asset folders under aloha_sim/assets at the revision above include
-edr/drawer, edr/pen and letters, plus these CC BY 4.0 assets
+edr/drawer, edr/pen, letters and mujoco/Towel, plus these CC BY 4.0 assets
 (https://creativecommons.org/licenses/by/4.0/).
 
 Google Scanned Objects · Copyright 2022 Google LLC

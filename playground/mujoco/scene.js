@@ -260,7 +260,33 @@ function drawWorld(T,sim){
     burner=new T.Mesh(ring,new T.MeshBasicMaterial({color:0xff5233,transparent:true,opacity:.8}));
     burner.layers.set(1);scene.add(burner);
   }
+  // Render the actual deformed surface in both RGB and depth. MuJoCo's
+  // contact spheres stay hidden in group 4. Do not sample a rigid proxy.
+  let syncCloth;
+  if(family==='aloha'&&cfg.judge.kind==='fold'){
+    const {vertices,triangles,color}=cfg.judge;
+    if(m.nflex!==1||d.flexvert_xpos.length!==vertices.length*3)throw Error('Missing towel mesh.');
+    const sheet=new T.BufferGeometry();
+    const position=new T.BufferAttribute(new Float32Array(vertices.length*3),3);
+    sheet.setAttribute('position',position);
+    sheet.setIndex(triangles);
+    const shade=new T.MeshStandardMaterial({
+      color:new T.Color().setRGB(...color).convertSRGBToLinear(),
+      side:T.DoubleSide,roughness:.94
+    });
+    const cloth=new T.Mesh(sheet,shade);
+    cloth.castShadow=true;
+    cloth.receiveShadow=true;
+    scene.add(cloth);
+    syncCloth=()=>{
+      position.array.set(d.flexvert_xpos);
+      position.needsUpdate=true;
+      sheet.computeVertexNormals();
+      sheet.computeBoundingSphere();
+    };
+  }
   function sync(){
+    if(syncCloth)syncCloth();
     for(const [obj,id] of targets)obj.position.set(...read3(d.site_xpos,id));
     if(burner){
       const [id,address]=cfg.burner;

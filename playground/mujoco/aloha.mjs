@@ -36,7 +36,12 @@ function alohaDriver({mj,m,d,cfg,index,limit}){
     }finally{list.delete()}
     return (a,b)=>out.some(([u,v])=>a.includes(u)&&b.includes(v)||a.includes(v)&&b.includes(u));
   }
+  const corners=()=>rule.corners.map(i=>read(d.xipos,i));
   function objects(){
+    if(rule.kind==='fold'){
+      const [nearLeft,farLeft,nearRight,farRight]=corners();
+      return {nearLeft,farLeft,nearRight,farRight};
+    }
     if(rule.kind==='letters'){
       const entries=Object.entries(rule.letters).flatMap(([k,items])=>items.map(({body},i)=>
         [items.length>1?k+(i+1):k,read(d.xpos,body)]));
@@ -51,7 +56,13 @@ function alohaDriver({mj,m,d,cfg,index,limit}){
   function objectVerdict(){
     const j=rule;
     let speed=0,still=true,ok=false,details={};
-    if(j.kind==='letters'){
+    if(j.kind==='fold'){
+      const [a,b,c,d]=corners();
+      const gap=(x,y)=>Math.hypot(...x.map((v,i)=>v-y[i]));
+      const left=gap(a,b),right=gap(c,d);
+      ok=left<j.threshold&&right<j.threshold;
+      details={left,right};
+    }else if(j.kind==='letters'){
       const goal={...j.target,axes:columns(j.target.r)};
       const present=Object.keys(j.letters).filter(k=>j.letters[k].some(item=>
         item.boxes.some(t=>overlap(box(t,item.body),goal))));
