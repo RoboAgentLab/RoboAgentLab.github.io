@@ -654,6 +654,9 @@ function instructions(p){
       notes.push(tr('The arm stops at the first successful step. Submit with Finish.','首次成功后机械臂停止，请点击「结束并验收」。'));
     }else if(task.family==='lib'){
       if(task.variant==='perm')notes.push(tr('Follow the named placement. Left and right refer to the starting camera view.','按指定位置放置，左右以起始镜头为准。'));
+      if(task.variant==='vpro')notes.push(task.condition.startsWith('D1.')
+        ?tr('A distractor is on the table. Check the target against the instruction before grasping.','桌上有干扰物，抓取前请对照任务描述确认目标。')
+        :tr('The target shape has changed. Check the contact points before closing the gripper.','目标形状有变化，闭合夹爪前请确认接触点。'));
       if(task.variant==='pro2')notes.push(tr('This is a fixed, settled scene. Check object positions before moving.','这是已静置的固定场景。动作前请先确认物体位置。'));
       notes.push(tr('One Panda arm. Open the gripper before reaching for an object. Close around it, lift, then move.','单臂 Panda。接近物体前张开夹爪，夹紧后抬起再移动。'));
       if(['sky','touch'].includes(p.id))notes.push(tr('Use Rx, Ry and Rz for small orientation changes.','使用 Rx、Ry、Rz 微调姿态。'));

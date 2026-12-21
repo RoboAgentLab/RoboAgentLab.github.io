@@ -229,7 +229,7 @@ def check(site):
     single = {t["id"] for t in catalog["tasks"] if "native" in t}
     variants = {
         "lplus": ("LIBERO-Plus · Layouts", 777), "perm": ("LIBERO-PeRM · Task SR", 260),
-        "pro2": ("LIBERO-Pro2.0 · Static", 455),
+        "pro2": ("LIBERO-Pro2.0 · Static", 455), "vpro": ("LIBERO-VPro · Physical", 668),
         "lpro": ("LIBERO-PRO", 285), "boss": ("BOSS", 99), "lgap": ("LangGap", 52),
         "lx": ("LIBERO-X", 2538), "soma": ("RoboHarness · SOMA", 4), "lood": ("LIBERO-OOD", 30),
         "lcf": ("LIBERO-CF", 29), "l10r": ("LIBERO-10-R", 41), "locc": ("LIBERO-Occ", 37),
@@ -268,6 +268,11 @@ def check(site):
             if variant in ("lx", "soma", "lcf", "locc"):
                 reset = task.get("resetIndex", 0 if variant in ("lcf", "locc") else None)
                 assert type(reset) is int and 0 <= reset < (10 if variant == "lx" else 50)
+            elif variant == "vpro":
+                assert task["condition"] == task["native"].split("/")[0]
+                assert task["subset"].startswith(("D1 · ", "D4 · "))
+                assert task["seed"] == 0 and 0 <= task["resetIndex"] < 10
+                assert task["stabilization"] == (18 if task["condition"].startswith("D1.") else 0)
             elif variant in ("lplus", "pro2"):
                 assert task["resetIndex"] == 0 and task["seed"] == (142 if variant == "pro2" else 0)
                 assert task["stabilization"] == (10 if variant == "pro2" else 5)
@@ -279,6 +284,10 @@ def check(site):
                 if variant == "perm":
                     assert task["stabilization"] == 10
             seen.add(sha)
+        if variant == "vpro":
+            assert len({t["condition"] for t in group}) == 18
+            assert sum(t["condition"].startswith("D1.") for t in group) == 237
+            assert sum(t["condition"].startswith("D4.") for t in group) == 431
     assert len(seen) == extras and len(libero) == len(original) + extras
     assert all(t.get("rotation") and t["successMode"] == "terminal" for t in libero)
     suite = [t for t in catalog["tasks"] if t.get("family") == "suite"]

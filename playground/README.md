@@ -126,14 +126,22 @@ timestep and the per-case material and dynamics edits. Each controller action
 advances 50 ms. The site reports a practice outcome for one fixed start.
 The benchmark's moving disturbances and aggregate score are outside this mode.
 
+[LIBERO-VPro](https://github.com/huiqiongli/LIBERO-VPro-Dataset) contributes
+two kinds of changes to the physical scene. D1 adds a distractor and settles
+the scene for 18 controls. D4 changes the target shape. All interfaces use
+the same saved start for each case. The reset index identifies the first
+of the ten released starts with an in-bounds scene, a stable idle trace and
+matching native and browser controls. One start per case lets you compare
+interfaces. It does not reproduce the ten-trial benchmark score.
+
 The variant exporter expects an offline snapshot, a native trace, and
 separate success and failure fixtures for each definition. The trajectory
 test compares the wrist, joints, actuators and objects against the native
 trajectory. Check the extra nonzero first-action trace on saved resets too.
 
 ```sh
-python scripts/export_roboui_variants.py "$FIXTURES" --works libero-plus libero-perm libero-pro2-0
-node scripts/check_roboui_libero.mjs "$FIXTURES" --suites lplus perm pro2
+python scripts/export_roboui_variants.py "$FIXTURES" --works libero-plus libero-perm libero-pro2-0 libero-vpro
+node scripts/check_roboui_libero.mjs "$FIXTURES" --suites lplus perm pro2 vpro
 ```
 
 ### Gym Low Cost Robot

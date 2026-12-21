@@ -27,6 +27,7 @@ VARIANTS = {
     "libero-plus": ("lplus", "LIBERO-Plus · Layouts"),
     "libero-perm": ("perm", "LIBERO-PeRM · Task SR"),
     "libero-pro2-0": ("pro2", "LIBERO-Pro2.0 · Static"),
+    "libero-vpro": ("vpro", "LIBERO-VPro · Physical"),
     "libero-roboharness": ("soma", "RoboHarness · SOMA"),
 }
 ORIGINAL = ("libero-pro", "boss", "langgap")
@@ -71,6 +72,17 @@ def group_label(uid, native):
     if uid.startswith("perm-"):
         return {"rss_version": "RSS layouts", "LIBERO_mission": "Mission"}.get(
             native.split("/")[0], native.split("/")[0].replace("_", " ").title())
+    if uid.startswith("vpro-"):
+        condition, suite, task = native.split("/")
+        if not re.fullmatch(r"libero_(?:10|object|spatial|goal)", suite) or not re.fullmatch(r"task0[0-9]", task):
+            raise ValueError(native)
+        if re.fullmatch(r"D1\.(?:same_(?:affordance|category|color|position|shape)|trajectory)", condition):
+            name = condition[3:].replace("_", " ").capitalize()
+            return "D1 · " + ("Trajectory obstruction" if name == "Trajectory" else name)
+        if re.fullmatch(r"D4\.(?:asymmetric|multipeak|taper|twist)\.(?:low|medium|high)", condition):
+            _, shape, level = condition.split(".")
+            return "D4 · " + shape.capitalize() + " · " + level
+        raise ValueError(native)
     if uid.startswith("pro2-"):
         return native.split("/")[0].removeprefix("libero_").title()
     if uid.startswith("lpro-"):
@@ -190,15 +202,26 @@ def run(source, out, works=ORIGINAL):
             cfg = json.loads(raw["reset.json"])
             if cfg != x["cfg"] or cfg["seed"] != meta["seed"] or not cfg["rules"]:
                 raise ValueError(uid)
-            if variant in ("lx", "soma", "lplus", "pro2") or (variant in ("lcf", "locc") and row.get("init") != 0):
+            if variant in ("lx", "soma", "lplus", "pro2", "vpro") or (variant in ("lcf", "locc") and row.get("init") != 0):
                 # A single fixed upstream state per definition, common to every UI.
                 idx = row["init"]
-                if (type(idx) is not int or not 0 <= idx < (10 if variant == "lx" else 50) or row["seed"] != cfg["seed"]
-                        or cfg.get("resetIndex", 0) != idx or meta.get("resetIndex", 0) != idx):
+                # VPro puts the trial index in the native trace receipt. Other
+                # variants embed it in the scene or use the default first state.
+                expected = idx if variant == "vpro" else 0
+                if (type(idx) is not int or not 0 <= idx < (10 if variant in ("lx", "vpro") else 50) or row["seed"] != cfg["seed"]
+                        or cfg.get("resetIndex", expected) != idx or meta.get("resetIndex", expected) != idx):
                     raise ValueError("Unverified reset " + uid)
                 cfg["resetIndex"] = meta["resetIndex"] = idx
                 if variant in ("lplus", "pro2") and (idx != 0 or cfg["seed"] != (142 if variant == "pro2" else 0)):
                     raise ValueError("Unexpected initial state " + uid)
+                if variant == "vpro":
+                    distractor = meta["native"].startswith("D1.")
+                    delay = 18 if distractor else 0
+                    if (cfg["seed"] != 0 or cfg.get("grip0") != int(distractor)
+                            or meta.get("stabilization") != delay or cfg.get("stabilization") != delay
+                            or bool(cfg.get("cachedOSC")) == distractor):
+                        raise ValueError("Unexpected VPro reset " + uid)
+                    meta["condition"] = meta["native"].split("/")[0]
                 if variant == "pro2" and (cfg.get("grip0") != 1 or meta["stabilization"] != 10
                                           or not re.fullmatch("S(0[1-9]|1[0-2])", meta["case"])):
                     raise ValueError("Expected a settled static case " + uid)

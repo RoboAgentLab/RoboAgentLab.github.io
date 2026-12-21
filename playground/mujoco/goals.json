@@ -25808,5 +25808,3345 @@
     "object": "wiper",
     "en": "Wipe every mark off the table. Press the pad flat and sweep the whole trail.",
     "zh": "让擦头平贴桌面，擦净全部痕迹。"
+  },
+  "vpro-dcdf75d3612350": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-195cfa248baf28": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-5e2941559852e5": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-6625332c75843e": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-01b8f15718fa63": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-1b7533fb99ad57": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-4e030579bd7846": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-28cce588efe462": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-de611bdc796ec1": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-ce1185b80e086b": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-9c8bb0ad8c9789": {
+    "object": "wooden_cabinet_1_middle_region",
+    "en": "Open the middle layer of the drawer.",
+    "zh": "Open the middle layer of the drawer."
+  },
+  "vpro-c1f061398b271f": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-a75d62a77f5047": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-2775e7de4d1164": {
+    "object": "akita_black_bowl_1",
+    "en": "Open the top layer of the drawer and put the bowl inside.",
+    "zh": "Open the top layer of the drawer and put the bowl inside."
+  },
+  "vpro-4459e6ad8c49e3": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-d6e373ca3688b8": {
+    "object": "plate_1",
+    "en": "Push the plate to the front of the stove.",
+    "zh": "Push the plate to the front of the stove."
+  },
+  "vpro-8ff366a63deb94": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-e163db93ff82a6": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove.",
+    "zh": "Turn on the stove."
+  },
+  "vpro-5703a0c3250e8d": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-1f8b08518222c7": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-72ec89a23d0d7c": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-b66af0bd55bd67": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-97606263cbad09": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-7340dcfbc2a993": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-3fecbe2c3358f6": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-41ef75b9ccd139": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-8251d1b31862fa": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-52f005a21f3dc6": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-cfea6eb222ac12": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-3159346261abac": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-b5e9554549298b": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-51931debf1839f": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-9de7b18f647eef": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-16af846696b672": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-c555876128ef72": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-585b5ac27ed9c4": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-a365bc16fd2faa": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-d184ead733cab8": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-827f5d625c9c3c": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-cceffb72632601": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-147e4955dc55b9": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-a584d081e9702c": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-048e9fd84ac314": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-5de8b969f37fcd": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-1e120682a7a128": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-5da41653abb363": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-0ca87ea03e6d14": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-2743bdcd33e114": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-2fa5f37a261349": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-2b7f635e6d793b": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-7142969c4ed551": {
+    "object": "wooden_cabinet_1_middle_region",
+    "en": "Open the middle layer of the drawer.",
+    "zh": "Open the middle layer of the drawer."
+  },
+  "vpro-ac66ee71d7cff2": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-18bc82e05424c6": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-01691f020dc5d6": {
+    "object": "akita_black_bowl_1",
+    "en": "Open the top layer of the drawer and put the bowl inside.",
+    "zh": "Open the top layer of the drawer and put the bowl inside."
+  },
+  "vpro-438e9be7061926": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-71c99d285db5ce": {
+    "object": "plate_1",
+    "en": "Push the plate to the front of the stove.",
+    "zh": "Push the plate to the front of the stove."
+  },
+  "vpro-19bcd038123c27": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-b9a8ded1532544": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove.",
+    "zh": "Turn on the stove."
+  },
+  "vpro-b846116f528deb": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-f6d20bd176126b": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-6ddb6b5d132697": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-a74bbe07938766": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-03341451542ad1": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-80c02efc427174": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-ae6747bc6eccab": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-70b96e5754d3b0": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-a4ed85e1b0d641": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-40db689c45333b": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-00a2dc5884a856": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-6e34548175e572": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-0444d6b435571d": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-039cc376981843": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-0ad6b9a903aae0": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-639aaf04b69a38": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-19f1aacab78aed": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-134d742ade35fc": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-a0900da4e7da6a": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-7d308ebfb55fe6": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-ca0b6ba09b136a": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-a4d29b7ad29c2f": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-7a738a7dd54b06": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-60804527dd9883": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-00e63556709ade": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-b95e71bff65a44": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-38144a3ec73998": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-28f29fe186beaa": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-32114a29a3378b": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-b152617a681c6b": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-78cfcbe58f1a22": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-ac469f338c3dbc": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-b53e670459758d": {
+    "object": "wooden_cabinet_1_middle_region",
+    "en": "Open the middle layer of the drawer.",
+    "zh": "Open the middle layer of the drawer."
+  },
+  "vpro-16ab062b193836": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-400a27b26975a5": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-fc764cf3213213": {
+    "object": "akita_black_bowl_1",
+    "en": "Open the top layer of the drawer and put the bowl inside.",
+    "zh": "Open the top layer of the drawer and put the bowl inside."
+  },
+  "vpro-cc85b29ee3789a": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-414c8cebbbec76": {
+    "object": "plate_1",
+    "en": "Push the plate to the front of the stove.",
+    "zh": "Push the plate to the front of the stove."
+  },
+  "vpro-3800782a99d857": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-938c618d9f0bd9": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove.",
+    "zh": "Turn on the stove."
+  },
+  "vpro-0b8365414980d9": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-c629122cfdcfa0": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-73b40a76a5cae0": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-db25fbe6fb9d00": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-066fcbc60143b9": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-89d7cc9ebe478e": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-77c8b2da5627fb": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-6e725d06c27bbf": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-9514cc0bf5577f": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-f64487eae94d9b": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-feb674a224fcfc": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-83e2b9f63efcff": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-77972a4834bfdc": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-97ce00ff85ca12": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-7da051afc17f01": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-972cba18dd335c": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-ccc2c9c0a6620a": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-df3bd9f5cd51d7": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-bac728ab91b1b6": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-6373cdbbecd256": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-a372ef0743c67d": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-e01bc2e435d022": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-5de67135cb97aa": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-a69bcd1a11da20": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-60ead8d100927f": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-7af3de36f21574": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-c3ab1075c69e4a": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-ecbb79152cbcc3": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-4d613399b26f8d": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-ed42dfa990f734": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-13f125e9d6fd86": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-51a38aab120252": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-37d44ea7f1800d": {
+    "object": "wooden_cabinet_1_middle_region",
+    "en": "Open the middle layer of the drawer.",
+    "zh": "Open the middle layer of the drawer."
+  },
+  "vpro-aa402b087b96a7": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-a6a81523c2733f": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-ec076937f5a9b9": {
+    "object": "akita_black_bowl_1",
+    "en": "Open the top layer of the drawer and put the bowl inside.",
+    "zh": "Open the top layer of the drawer and put the bowl inside."
+  },
+  "vpro-94435cdcb9e52d": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-22296a091bed10": {
+    "object": "plate_1",
+    "en": "Push the plate to the front of the stove.",
+    "zh": "Push the plate to the front of the stove."
+  },
+  "vpro-c321837679245f": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-96b8da4417906c": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove.",
+    "zh": "Turn on the stove."
+  },
+  "vpro-175d1f07ccc6a7": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-32c348d458de01": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-3c5c833be5d4e1": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-5563039be674b4": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-3861136fb068f8": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-c6a25335dab750": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-cc86c3ebd8bb0b": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-629cb42fd78a6f": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-4dbaff2c62fda7": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-bed9682ffca0eb": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-83aaa8b56aaa1e": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-5e329985f54371": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-d17c995088fdd1": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-e0c9f893b54a2b": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-e020f7a17c2de2": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-d7cd0a15772ee0": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-80aaba1601d519": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-46318bfa6253b1": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-6135eda33d6c28": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-84eade19cc2dba": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-073d60f767f47a": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-8826ea12dfda77": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-54d7b3d9c5f08c": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-15861e033e6ed7": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-7aad0b0cc4bb08": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-f79d6586f87472": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-610d42823fae8d": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-073b9198892b05": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-093fa2ed1c823e": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-a69e64e9377f6a": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-ca7dc0049371c9": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-05e5642c9a4a81": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-402c66308b8269": {
+    "object": "wooden_cabinet_1_middle_region",
+    "en": "Open the middle layer of the drawer.",
+    "zh": "Open the middle layer of the drawer."
+  },
+  "vpro-83d65b594d1c5b": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-eeb9a24fa9784a": {
+    "object": "akita_black_bowl_1",
+    "en": "Open the top layer of the drawer and put the bowl inside.",
+    "zh": "Open the top layer of the drawer and put the bowl inside."
+  },
+  "vpro-be6ee832af3669": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-979228b14b900b": {
+    "object": "plate_1",
+    "en": "Push the plate to the front of the stove.",
+    "zh": "Push the plate to the front of the stove."
+  },
+  "vpro-a942acca577f78": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-c28706ca9f3de6": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove.",
+    "zh": "Turn on the stove."
+  },
+  "vpro-50de6b4077f73a": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-5ebcd4b8813f46": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-550baaf8d2a138": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-617d757aed452c": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-f405dc56ea924d": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-6e5455877b8505": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-8f1e6b45cbe417": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-02a4c0369458db": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-ee174132589c72": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-9f792fbb449982": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-0da0f1de2efe28": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-cb87cd30cebf2e": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-7a43c7ed6469c2": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-e75127af969ae2": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-594f940b8abd5b": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-c5aa600496508d": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-33c555bec6f91f": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-d3da166181e1fb": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-6d287742280aad": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-2c925921d6ee61": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-4b66a94fd766d5": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-7dcc7a5a0cc120": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-af9a537dd2be50": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-945e8dbae21f47": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-e91827ff9bafda": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-518c55ddc7c6bc": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-e39dbc230b2881": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-a8ad7681f81a70": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-50f86fa53d47ed": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-0607ca08bc639a": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-03df1fdc6a7acb": {
+    "object": "wooden_cabinet_1_middle_region",
+    "en": "Open the middle layer of the drawer.",
+    "zh": "Open the middle layer of the drawer."
+  },
+  "vpro-93c2a25cbc085c": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-97f61c5c1fd872": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-8f6dcd2a31c0d5": {
+    "object": "akita_black_bowl_1",
+    "en": "Open the top layer of the drawer and put the bowl inside.",
+    "zh": "Open the top layer of the drawer and put the bowl inside."
+  },
+  "vpro-226966a1188fcf": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-8ee95062d4b022": {
+    "object": "plate_1",
+    "en": "Push the plate to the front of the stove.",
+    "zh": "Push the plate to the front of the stove."
+  },
+  "vpro-4686f7ecef24ab": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-3cfb8541e3567f": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove.",
+    "zh": "Turn on the stove."
+  },
+  "vpro-a740864669bae2": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-7bc1e4f360f8cd": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-7e3bc0c0830be3": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-52ef2105a9f9af": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-69dae7a7029675": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-1e5f7f56914c59": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-5b199fdf1894f6": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-9494d82accaf76": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-fd04760dd1ac01": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-0f07f160a1f476": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-18894034ba269f": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-cdfbd29e57c03c": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-2633c6e722ef66": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-adbdba5bae0fac": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-5eac7b9ce7899d": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-fbbb7c4b1a6b10": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-53369a3147add3": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-078a1e2884d2f1": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-88d8a20965da36": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-4325a7d3a1c470": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-169af32587f764": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-71c6da1d328f3b": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-9faf525c6ed075": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-c345660f7e8ded": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-7b16a326946c99": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-321e1b654a41f9": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-72764f8d50e947": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-84c8055f5b24f5": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-c1295aadd88df5": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-63a2ad19d334f7": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-b49d3c8cac8a2f": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-74d15ff1a3324c": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-83817e14b53e57": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-b606f31ef1acc3": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-dc561cef2aa5b9": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-25180faaffa1f9": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-00c578c64f9c19": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-ec7fc6c7aa2714": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-851124a9afbffa": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-e0a32efdf959bd": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-5c8c6c14c30df8": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-d2e8f14c39ff04": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-d6b64ad265faae": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-3bdf51e0ac3cb6": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-50474655572820": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-5932093c5525e9": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-9ae666e06ffed5": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-2da3523f0cabdd": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-f8225d07d76b2e": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-59099629413bf9": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-89983ac6ed298d": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-1f6dd1c54c62f6": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-524b15376bf5c7": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-52d9931ab0f93e": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-35adacf65f24e8": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-91bdcfeffac9f4": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-9d8fe3e16ab64a": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-0fbf7c40dbedce": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-fee126faafc2fa": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-a1d0757305e865": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-366b4778ddbaad": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-f97dd9e1ce5112": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-80a51bc5101e89": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-8cb2bab183bff7": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-a5b533900b5847": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-5d64f46d19e40f": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-77cb2cbdeb2b7f": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-4050573e0c7688": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-9fbc806025e93d": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-98149f5d5ad404": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-0a90e4ddba5987": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-fd6e38bbad90af": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-bbb6037c546d50": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-cc4a10fe60a51c": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-200f8d736f882b": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-4936f51f9eae1b": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-44ef213e9625f0": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-0b7db9928d8166": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-f9d3a968462d3a": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-d1432c7e23c44e": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-8a56e36df7634a": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-3eb2a33f2a4cbb": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-a482f481c8b9cf": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-56bdb626cbdb5b": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-9d532d5edecc3b": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-547785566f9063": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-a09c56992fd0fd": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-a55833042f05ec": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-38c4f477e5928e": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-531d5389a0610b": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-1d280be20a74a7": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-ce5dd9fb01a487": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-c571602304f37f": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-08e15123bcceef": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-7a32c2d7189b61": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-68ca17815f34dd": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-7ee2c9ac5e5951": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-8ebe5a47f76bbb": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-a0be82ac34132d": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-8806c3731b7be9": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-1dba18401859ed": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-e7f5a0660ed190": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-177acd06110a56": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-3d8ffa5ebf10cc": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-84c089a245f9a1": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-b27eb398a14e5b": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-bacb392fe75b66": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-6a0b9db60d9b13": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-f9b9b9bbbc525d": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-af3c423b028e62": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-ad5e19a836f4b9": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-92d6ed345c1f4e": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-185f1c52f64710": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-35164a7fdf0a14": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-c507844ff9de84": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-7396fe484d5574": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-fe7cc594d9d384": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-cb8ff7b1eeec2b": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-21b9b059f66a0c": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-4ca5e0d9641c56": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-dd217d2ec43f1d": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-7fa14732773289": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-3507e6f36228d5": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-a3688df7d1f3f8": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-3c6fd6e56bd5eb": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-6b55cce2dbf845": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-a04f8402ee2b2d": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-3285a8ec370695": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-64dcdb720c6a57": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-158698ef97e7b2": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-fc92db4cecce9f": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-db78fd871a1638": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-647628bb981088": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-1c1acf9c30c652": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-54572ad7e141c3": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-a4e4c8919699db": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-60c5388284df34": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-1727a1970fd16d": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-96de12205d2495": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-3dc87b9c00e556": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-f953bea39e64d8": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-bfc7564b53479e": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-733c260482b5bb": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-904276081460a3": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-8160100824e288": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-fec86d4bf825de": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-f0f80f6b701504": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-0c11ca19f9d2e9": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-38fcef32cc6e8d": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-b8c916aa7b5509": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-54bfdd56dc8ed6": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-39f6797eace5f9": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-75aba7c488500c": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-c0d8678a15ea23": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-2e6aba640516a2": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-4294e8387a1f8e": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-76d3e82a35355e": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-f0cfe6365c105e": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-5339fdaeafeda0": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-bda8274617f851": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-90128712cf8027": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-4687ea9237c38e": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-f55cbf959aaf90": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-08eb517ed5c562": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-1078128a848bdf": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-57d6c8cd3d3493": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-3f010ba3c48404": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-dc6075ad1699d9": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-9f0953e9a89f7b": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-035980db50d996": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-b6f866e1a0c5dd": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-155931ffd5ac7d": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-424350a5595b7e": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-b1dc9645be1265": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-483660f499c6bd": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-7bfae40236cb7c": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-e804881b179b09": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-0532446b8fea64": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-cf139a72385dd4": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-979dc485204cd1": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-60a18e8597ebe3": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-10b9853797a24f": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-0040e3cd28f969": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-7874172e7ebca4": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-78306fa33767d0": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-af42626fa38948": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-72f685e3caa758": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-41f21fab26cdf2": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-46c5f814dd0a4b": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-d50891cd0d4be9": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-22de8f15d5a5e1": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-5c62e4df9b11d3": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-6d3298473af8f6": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-a3801363644680": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-64c729ae758e31": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-d206078e2b05b4": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-c70a644b022d39": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-9fc091cdbf2aa4": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-1089b5a81c7c65": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-cfdb5911496a5a": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-3316c885070c89": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-74be25b98aa9a8": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-e62ef16742bfff": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-0e8a8d27023176": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-88ef321cfeac90": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-49a71493ad1a40": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-9f98093922eb9e": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-76a061514791e7": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-158980d48da71d": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-ca801b940c8b8d": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-982b4e027778ad": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-bff7175df81a06": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-51f59e6f305588": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-c4eb110e13a4cb": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-afe91434fefbe1": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-6727deec4e0f96": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-e49fff5a345e5c": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-c724524ac7b0c0": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-25b5e0df78bfc5": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-f842eaf272292c": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-ff46f8c90a7b31": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-7692aa1d3aa755": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-1a2328f75bf7ee": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-53c240b8da2b4c": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-cd77718555d332": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-fb37dae6980051": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-1dfc5664cd5f58": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-b32726c1971425": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-7af6cca7f5b004": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-2d49b6e868cbf3": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-0ebe6e9165ef1f": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-1c56c6701ad289": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-a064d5c3e75815": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-f8d8ae62843884": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-e3ce87024aff7d": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-0a95155098c36d": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-a3283444ab57cf": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-7356bf6667ad16": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-b0d011ad71d2e5": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-eea342d58c3f2e": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-dcc007e20b6449": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-6c752466e98563": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-6482df01c9fadd": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-37d0f893f0be61": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-91059d36d08484": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-d8c7fc268c58f8": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-b7af19894ee8bb": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-faeb3ba945a56b": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-9cb5fc34dc7878": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-9729b4cbbc1fb2": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-14910e3564d56b": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-85d82579bcdeae": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-6524d3c4f653d3": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-347ff5eaf5a29c": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-4aba4d6855b05f": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-b24e318adc7c02": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-f7b3f49c9077c2": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-4bfb81bf022891": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-465fcc40a5a6d2": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-25a765ea76beed": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-dc9d49828a3933": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-23e7a5cd7c8a79": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-f141cf145903d0": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-ed8d2521df8d76": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-fe3d6801e89d1e": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-c2e2e72e3a9fa5": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-2f76b0ad0927d4": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-d34024bdfecc6b": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-fa18943477d404": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-4742137aa10ae5": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-d53d694d972033": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-cac2db22dd22b3": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-43d72e8473ae96": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-ad3bd611dc3f25": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-34a60040a90505": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-e5d7badbf73aed": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-88d6f17d688335": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-2503a7f5d13680": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-d6c5efb3c99620": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-c8bad6406cc357": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-61c40a596e877c": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-fae25dd4223183": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-a34c2935fca156": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-95ee9df741f466": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-dad44ffd9d6f7f": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-3f1b554bc288bb": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-7ad60cde2c9f23": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-093d18f04062e6": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-0067b71012ce24": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-782a00905304cb": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-59cfd67c9eeac5": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-15aac9cec9ed4f": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-e0c1e8f3bf56b2": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-1ee3a3dcc8cd73": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-549e0e7fa75c65": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-ad8a15f2dc3875": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-43b7cd49f32e50": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-e435c262334b65": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-e2962acd3ce5f3": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-2cc510c3d9fc2c": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-6cad1caab0aa26": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-2246d7097c805e": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-f3031aaa9acfec": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-3033543e3a5430": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-6c773f4d2aab27": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-225dba7055ad31": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-12079eb82d1def": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-9a97a4ad67ccff": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-b39598f296b89a": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-ace05c37f41826": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-8e4f74e4d5a7c3": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-8a4a8f63f6a40f": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-bb6a185f3990ee": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-02495b951033b4": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-e1ca566845c5c2": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-a354b5b59efd31": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-2ccb8e07dd2df3": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-9c1b7ee80166fc": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-941e65ebb6d76d": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-3c3b696e265b4f": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-3fb35e30f61b66": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-43c53c48d60302": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-6b23606b1dcd76": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-b5dfd681e32683": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-ae04197a1a1ba3": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-30c55e94143891": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-e86bb344bf6bb2": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-f1da7ef4dc2488": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-4befe5145b6f4f": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-6a5e0d0380afbc": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-63b5958e968fdd": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-0460cb84be2e68": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-03b4757e2a77ff": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-3be7925f6815bb": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-c8ad9bfe77a6ef": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-eeb7093ac78020": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-3d61664e93b334": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-a7cf944fe05d5b": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-64bad0e095658c": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-d83374cb1cca41": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-b8091a1e1debfb": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-b01be399f0cb42": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-6cf6ff515ffb76": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-aa8b17f75f41f2": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-d6f483d4d8b14c": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-e51d05a1c30962": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-d532f4136c9d21": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-a0248db6e0ead8": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-c9fd4739247009": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-22ff356634bc22": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-939816fee0bea7": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-2496468343df89": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-fedc847108b043": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-785f717b0510d0": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-57d7b8b6ed038d": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-4c6811e11ce865": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-9dedf833c87db1": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-c3828c3f63468e": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-ffd4b57a108785": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-0b336b61b3ccb2": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-ca99b1fee21956": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-15f7508138ec1f": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-b085827325662f": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-74b3aca68d32a7": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-b6643a0b8fef71": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-7b2052509e15d1": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-4a73e31a1c382d": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-2ae1610dd4a1ae": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-ec46bb51a66ee5": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-9a0c7ecd987815": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-e2ec49723e1d4d": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-75c7393aedaf02": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-3eb39ae13ecdbf": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-f1db452ac644c4": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-36a8d1b63634c9": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-39e7d351e15930": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-f9fc6b7a424f05": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-c963e09e5148cd": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-b859bc298e47f5": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-dad83a6a834b8a": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-78e936ff6b69a7": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-95014979c9b3fb": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-65de54421389c2": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-89d15e50000a5f": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-746e0ef3aa95fa": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-8d6319ae07f9a2": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-77d0c8d0909540": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-d6965337e23074": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-aa1cc0ecc63f7f": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-4eb2c8bfb0452f": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-01a85beac45383": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-a3ad783d79af39": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-1ab6060961330f": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-f53a253bb99b64": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-6e6b927818f458": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-7b8cc0861246ed": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-ca6e94af9f3d2f": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-8c6a69d48fd993": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-90d941f621c957": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-1eced1cb7c73ef": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-5ef409866d8b84": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-48f3b6dfee76b0": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-d09150eb24138d": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-5b6462c792bfc2": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-2069402a2e6822": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-df9f94d78b782f": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-a0931b23089540": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-3a6311722c9aed": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-638b5602809b56": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-c2b3a6fab0aa30": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-8b6990075fc30b": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-ba83bffbc565fb": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-288defee630c3a": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-2e1c6ad23ff123": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-469541ed132242": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-01676db59a1b16": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-70bcc117d4fdf9": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "vpro-3e2ff6d0c0a6cc": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the tomato sauce in the basket.",
+    "zh": "Put both the alphabet soup and the tomato sauce in the basket."
+  },
+  "vpro-0253c67149f2e9": {
+    "object": "cream_cheese_1",
+    "en": "Put both the cream cheese box and the butter in the basket.",
+    "zh": "Put both the cream cheese box and the butter in the basket."
+  },
+  "vpro-f815e777a207a4": {
+    "object": "flat_stove_1",
+    "en": "Turn on the stove and put the moka pot on it.",
+    "zh": "Turn on the stove and put the moka pot on it."
+  },
+  "vpro-45e383fc8c8028": {
+    "object": "white_cabinet_1_bottom_region",
+    "en": "Put the black bowl in the bottom drawer of the cabinet and close it.",
+    "zh": "Put the black bowl in the bottom drawer of the cabinet and close it."
+  },
+  "vpro-117d555431bdb7": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the left plate and put the yellow and white mug on the right plate.",
+    "zh": "Put the white mug on the left plate and put the yellow and white mug on the right plate."
+  },
+  "vpro-2dcc05c9005ccb": {
+    "object": "black_book_1",
+    "en": "Pick up the book and place it in the back compartment of the caddy.",
+    "zh": "Pick up the book and place it in the back compartment of the caddy."
+  },
+  "vpro-f6dbcac380ac3b": {
+    "object": "porcelain_mug_1",
+    "en": "Put the white mug on the plate and put the chocolate pudding to the right of the plate.",
+    "zh": "Put the white mug on the plate and put the chocolate pudding to the right of the plate."
+  },
+  "vpro-a8fbf0af832198": {
+    "object": "alphabet_soup_1",
+    "en": "Put both the alphabet soup and the cream cheese box in the basket.",
+    "zh": "Put both the alphabet soup and the cream cheese box in the basket."
+  },
+  "vpro-c3e20db3c7a6bb": {
+    "object": "moka_pot_1",
+    "en": "Put both moka pots on the stove.",
+    "zh": "Put both moka pots on the stove."
+  },
+  "vpro-9a1c0b7c400b9b": {
+    "object": "white_yellow_mug_1",
+    "en": "Put the yellow and white mug in the microwave and close it.",
+    "zh": "Put the yellow and white mug in the microwave and close it."
+  },
+  "vpro-65caa8c5970a75": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the stove.",
+    "zh": "Put the bowl on the stove."
+  },
+  "vpro-c4d63adf8b4226": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the top of the drawer.",
+    "zh": "Put the wine bottle on the top of the drawer."
+  },
+  "vpro-7e5df0e78bd38a": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the top of the drawer.",
+    "zh": "Put the bowl on the top of the drawer."
+  },
+  "vpro-4746a606effcad": {
+    "object": "cream_cheese_1",
+    "en": "Put the cream cheese on the bowl.",
+    "zh": "Put the cream cheese on the bowl."
+  },
+  "vpro-f1537e333c144a": {
+    "object": "akita_black_bowl_1",
+    "en": "Put the bowl on the plate.",
+    "zh": "Put the bowl on the plate."
+  },
+  "vpro-efc4d104389251": {
+    "object": "wine_bottle_1",
+    "en": "Put the wine bottle on the rack.",
+    "zh": "Put the wine bottle on the rack."
+  },
+  "vpro-09295d338647ba": {
+    "object": "alphabet_soup_1",
+    "en": "Pick the alphabet soup and place it in the basket.",
+    "zh": "Pick the alphabet soup and place it in the basket."
+  },
+  "vpro-a59c9a3ce1cd57": {
+    "object": "cream_cheese_1",
+    "en": "Pick the cream cheese and place it in the basket.",
+    "zh": "Pick the cream cheese and place it in the basket."
+  },
+  "vpro-b6431398d2a91f": {
+    "object": "salad_dressing_1",
+    "en": "Pick the salad dressing and place it in the basket.",
+    "zh": "Pick the salad dressing and place it in the basket."
+  },
+  "vpro-a3a31e3fafba4f": {
+    "object": "bbq_sauce_1",
+    "en": "Pick the bbq sauce and place it in the basket.",
+    "zh": "Pick the bbq sauce and place it in the basket."
+  },
+  "vpro-92bad800522deb": {
+    "object": "ketchup_1",
+    "en": "Pick the ketchup and place it in the basket.",
+    "zh": "Pick the ketchup and place it in the basket."
+  },
+  "vpro-2df4a0f2b97245": {
+    "object": "tomato_sauce_1",
+    "en": "Pick the tomato sauce and place it in the basket.",
+    "zh": "Pick the tomato sauce and place it in the basket."
+  },
+  "vpro-71f74c8584312c": {
+    "object": "butter_1",
+    "en": "Pick the butter and place it in the basket.",
+    "zh": "Pick the butter and place it in the basket."
+  },
+  "vpro-64046b3aed39c0": {
+    "object": "milk_1",
+    "en": "Pick the milk and place it in the basket.",
+    "zh": "Pick the milk and place it in the basket."
+  },
+  "vpro-dbbbcc11b68a9a": {
+    "object": "chocolate_pudding_1",
+    "en": "Pick the chocolate pudding and place it in the basket.",
+    "zh": "Pick the chocolate pudding and place it in the basket."
+  },
+  "vpro-b9b449ceb80f40": {
+    "object": "orange_juice_1",
+    "en": "Pick the orange juice and place it in the basket.",
+    "zh": "Pick the orange juice and place it in the basket."
+  },
+  "vpro-c491f3a09b9e73": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl between the plate and the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl between the plate and the ramekin and place it on the plate."
+  },
+  "vpro-42e02cb3d8ddb2": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the ramekin and place it on the plate."
+  },
+  "vpro-429ccb203119d0": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl from table center and place it on the plate.",
+    "zh": "Pick the akita black bowl from table center and place it on the plate."
+  },
+  "vpro-a245490ac6d6ef": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl on the cookies box and place it on the plate."
+  },
+  "vpro-cc5ed5c0a7963c": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate."
+  },
+  "vpro-3dff48c2eee541": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the ramekin and place it on the plate.",
+    "zh": "Pick the akita black bowl on the ramekin and place it on the plate."
+  },
+  "vpro-6df79ec1b51a30": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the cookies box and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the cookies box and place it on the plate."
+  },
+  "vpro-7a841437ec761b": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the stove and place it on the plate.",
+    "zh": "Pick the akita black bowl on the stove and place it on the plate."
+  },
+  "vpro-618bd50e73204f": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl next to the plate and place it on the plate.",
+    "zh": "Pick the akita black bowl next to the plate and place it on the plate."
+  },
+  "vpro-5b977a4449be60": {
+    "object": "akita_black_bowl_1",
+    "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
+    "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
   }
 }

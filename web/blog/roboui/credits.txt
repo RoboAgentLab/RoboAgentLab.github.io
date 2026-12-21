@@ -4915,3 +4915,67 @@ you may not use the files except in compliance with the License.
 
 You may obtain a copy of the License at
     http://www.apache.org/licenses/LICENSE-2.0
+
+
+LIBERO-VPro · Physical
+https://github.com/huiqiongli/LIBERO-VPro-Dataset/tree/1a3b57de91f6d47744921a38f5f27d03fd99a868
+The browser edition packages D1 distractors and D4 target meshes with one fixed initial state per case. File references and simulator assets are adapted for MuJoCo in the browser.
+
+# LIBERO-VPro benchmark data license
+
+Copyright (c) 2026 LIBERO-VPro Authors.
+
+The benchmark authors' original setting definitions, case manifests, annotations,
+original assets, and original modifications to upstream assets are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+When sharing or adapting these materials, give appropriate credit to
+LIBERO-VPro, link to this license, and indicate if changes were made.
+
+This license does not relicense third-party materials. Bundled LIBERO-derived
+files and other upstream assets retain their applicable upstream terms and
+attribution requirements; see `THIRD_PARTY_NOTICES.md` and any file-level
+notices. Model checkpoints and external LIBERO assets are not included.
+
+# Third-party notices
+
+The following upstream notices are retained with the bundled reference code:
+
+- FastWAM-derived evaluation code, including the reference evaluator and the
+  FastWAM snapshots under `source/*/isolated_sources/`:
+  `source/fastwam_reference/LICENSE` (MIT).
+- LIBERO-derived source code:
+  `source/_shared_core/LICENSE.libero` (MIT).
+
+Existing per-file copyright and license notices remain applicable. Model
+weights and environment assets retain their own upstream terms; the source
+code licenses above do not automatically license all meshes, textures, or
+checkpoints. See `source/fastwam_reference/PROVENANCE.md` for the bundled
+runtime's origins.
+
+Project-authored code and benchmark data use separate MIT and CC BY 4.0
+licenses, respectively; see `LICENSE` and `LICENSE-DATA.md`. These licenses
+do not replace the terms attached to third-party files.
+
+MIT License
+
+Copyright (c) 2026 LIBERO-VPro Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
