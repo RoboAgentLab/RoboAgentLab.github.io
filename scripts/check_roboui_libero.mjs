@@ -12,7 +12,7 @@ const text=path=>JSON.parse(readFileSync(path,'utf8'));
 const delta=(a,b)=>a.reduce((d,v,i)=>Math.max(d,Math.abs(v-b[i])),0);
 if(!key||key==='--variants'||key==='--suites'){
   const variants=!!key;
-  const works={lpro:'libero-pro',boss:'boss',lgap:'langgap',lcf:'libero-cf',l10r:'libero-10-r',locc:'libero-occ',lx:'libero-x',soma:'libero-roboharness',lood:'libero-ood'};
+  const works={lpro:'libero-pro',boss:'boss',lgap:'langgap',lcf:'libero-cf',l10r:'libero-10-r',locc:'libero-occ',lx:'libero-x',soma:'libero-roboharness',lood:'libero-ood',lplus:'libero-plus',pro2:'libero-pro2-0',perm:'libero-perm'};
   const subset=key==='--suites'?process.argv.slice(4):key?['lpro','boss','lgap']:[undefined];
   const tasks=text(new URL('../playground/mujoco/packs/index.json',import.meta.url)).tasks.filter(t=>t.family==='lib'&&subset.includes(t.variant));
   assert.ok(subset.length && subset.every(s=>tasks.some(t=>t.variant===s)));
@@ -60,8 +60,8 @@ if(!key||key==='--variants'||key==='--suites'){
   }
   s.reset();
   assert.ok(!s.evaluate().success&&!s.firstHit);
-  if(s.cfg.cachedOSC || ['lcf','locc','lx','soma'].includes(meta.variant)){
-    assert.ok(['lgap','lcf','locc','lx','soma'].includes(meta.variant));
+  if(s.cfg.cachedOSC || ['lcf','locc','lx','soma','lplus','pro2','perm'].includes(meta.variant)){
+    assert.ok(['lgap','lcf','locc','lx','soma','lplus','pro2','perm'].includes(meta.variant));
     const extra=text(join(meta.variant==='lgap'?join(dir,'..','initial'):dir,key+'.diag.json'));
     assert.equal(extra.length,3);
     for(const r of extra){

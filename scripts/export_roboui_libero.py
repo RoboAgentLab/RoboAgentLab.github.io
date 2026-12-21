@@ -12,7 +12,6 @@ import mujoco
 import numpy as np
 import robosuite
 from libero.libero import get_libero_path
-from libero.libero.benchmark import task_maps
 from libero.libero.envs.env_wrapper import ControlEnv
 from roboui_fixtures import OUT, base_state, dump
 from roboui_assets import assemble
@@ -22,6 +21,8 @@ GROUPS = ["spatial", "object", "goal", "10", "90"]
 
 
 def cases():
+    # Some forks provide runnable mission files without the base benchmark registry.
+    from libero.libero.benchmark import task_maps
     for group in GROUPS:
         for i, task in enumerate(task_maps["libero_" + group].values(), 1):
             yield group, i, task
@@ -129,7 +130,10 @@ def snapshot(w, group, number, task, seed, *, profile="libero"):
                   speed=r.gripper.speed, bodies=bodies, table=e.workspace_offset[2],
                   camera=m.camera("agentview").id)
     assert all(m.body(name).id >= 0 for name in config["fingers"]+[config["hand"]])
-    assert config["steps"] == 25
+    if profile == "libero-pro2-0":
+        assert 25 <= config["steps"] <= 500 and np.isclose(config["steps"] * m.opt.timestep, .05)
+    else:
+        assert config["steps"] == 25
     for key in bodies:
         if key.startswith("flat_stove_") and m.site(key + "_burner").id >= 0:
             config["burner"] = [m.site(key + "_burner").id, m.joint(e.get_object(key).joints[0]).qposadr[0]]

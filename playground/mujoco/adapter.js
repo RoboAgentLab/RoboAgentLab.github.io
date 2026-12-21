@@ -57,8 +57,16 @@ function start(){
   stats={moves:0,steps:0,started:performance.now(),inputs:[]};
   openingTarget=usesOSC()||cfg.family==='nexus'||cfg.family==='lowcost'||cfg.family==='robopal'?sim.gripCommand:['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
 }
+// A definition path can be much longer than the control surface, and
+// PeRM path names sometimes describe a different preference. Keep native
+// identifiers in the result and picker. Name the selected scene here.
+function displayTask(){
+  if(!task.variant)return task.native;
+  const number=String(task.ordinal).padStart(3,'0');
+  return [task.subset,number,task.case].filter(Boolean).join(' · ');
+}
 function description(){
-  return {task:cfg.id,title:task.native,suite:task.suite,goal:task.goal,side:activeSide,
+  return {task:cfg.id,title:displayTask(),suite:task.suite,goal:task.goal,side:activeSide,
     moves:stats.moves,steps:stats.steps,version,sessionId,message:lastMessage};
 }
 function cameraFor(name){
@@ -132,7 +140,7 @@ function payload(request={}){
     reward:null,ended:finished,success:!!sim.firstHit||(cfg.family!=='og'&&sim.evaluate().success),engine:'MuJoCo '+mj.mj_versionString(),
     objects:objectPositions(),message:lastMessage,last:latestPath,
     controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,yawOnly:!!task.yawOnly,rotation:!!cfg.rotation&&usesOSC(),joints:cfg.family==='nexus'}};
-  const profile={id:task.id,task:task.native,label:task.native,robot:task.robot,work:task.suite,driver:cfg.family==='nexus'?'so101':task.family};
+  const profile={id:task.id,task:displayTask(),label:task.goal||displayTask(),robot:task.robot,work:task.suite,driver:cfg.family==='nexus'?'so101':task.family};
   return {side:activeSide,panel:activePanel,goal:task.goal,attached:false,
     applied:request.action,panelState:request.panelState,
     state:{id:String(sessionId),version,profile,vocabulary,seed:cfg.seed,frame}};

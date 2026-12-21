@@ -228,6 +228,8 @@ def check(site):
     catalog = json.loads((play / "catalog.js").read_text().removeprefix("export default ").strip().removesuffix(";"))
     single = {t["id"] for t in catalog["tasks"] if "native" in t}
     variants = {
+        "lplus": ("LIBERO-Plus · Layouts", 777), "perm": ("LIBERO-PeRM · Task SR", 260),
+        "pro2": ("LIBERO-Pro2.0 · Static", 455),
         "lpro": ("LIBERO-PRO", 285), "boss": ("BOSS", 99), "lgap": ("LangGap", 52),
         "lx": ("LIBERO-X", 2538), "soma": ("RoboHarness · SOMA", 4), "lood": ("LIBERO-OOD", 30),
         "lcf": ("LIBERO-CF", 29), "l10r": ("LIBERO-10-R", 41), "locc": ("LIBERO-Occ", 37),
@@ -262,8 +264,16 @@ def check(site):
             if variant in ("lx", "soma", "lcf", "locc"):
                 reset = task.get("resetIndex", 0 if variant in ("lcf", "locc") else None)
                 assert type(reset) is int and 0 <= reset < (10 if variant == "lx" else 50)
-            elif variant == "lood":
+            elif variant in ("lplus", "pro2"):
+                assert task["resetIndex"] == 0 and task["seed"] == (142 if variant == "pro2" else 0)
+                assert task["stabilization"] == (10 if variant == "pro2" else 5)
+                if variant == "pro2":
+                    assert re.fullmatch(r"S(0[1-9]|1[0-2])", task["case"])
+                    assert task["native"].endswith("/" + task["case"])
+            elif variant in ("lood", "perm"):
                 assert task["seed"] == 0 and "resetIndex" not in task
+                if variant == "perm":
+                    assert task["stabilization"] == 10
             seen.add(sha)
     assert len(seen) == extras and len(libero) == len(original) + extras
     assert all(t.get("rotation") and t["successMode"] == "terminal" for t in libero)

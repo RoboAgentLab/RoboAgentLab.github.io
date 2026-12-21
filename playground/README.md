@@ -109,6 +109,33 @@ python scripts/export_roboui_variants.py "$FIXTURES" --works libero-cf libero-10
 node scripts/check_roboui_libero.mjs "$FIXTURES" --suites lcf l10r locc lx lood soma
 ```
 
+### Layouts, explicit placement goals and static perturbations
+
+[LIBERO-Plus](https://github.com/sylvestf/LIBERO-plus) uses the Objects Layout
+variants of Object and Spatial, with five settling steps from initial state 0. In
+[LIBERO-PeRM](https://github.com/tasl-lab/LIBERO-PeRM) the player sees an
+explicit goal for a seed-0 reset. For instance, “put a drink on my plate”
+can become “put the orange juice on the red plate.” Only the placement and
+drawer predicates count here. Each PeRM reset starts after ten settling steps
+with the gripper open. Preference prediction needs a separate test.
+
+[LIBERO-Pro2.0](https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0) uses static
+cases S01–S12. The browser restores the state after the ten settling actions
+with perturbation seed 142. This includes the gripper command, the physics
+timestep and the per-case material and dynamics edits. Each controller action
+advances 50 ms. The site reports a practice outcome for one fixed start.
+The benchmark's moving disturbances and aggregate score are outside this mode.
+
+The variant exporter expects an offline snapshot, a native trace, and
+separate success and failure fixtures for each definition. The trajectory
+test compares the wrist, joints, actuators and objects against the native
+trajectory. Check the extra nonzero first-action trace on saved resets too.
+
+```sh
+python scripts/export_roboui_variants.py "$FIXTURES" --works libero-plus libero-perm libero-pro2-0
+node scripts/check_roboui_libero.mjs "$FIXTURES" --suites lplus perm pro2
+```
+
 ### Gym Low Cost Robot
 
 With gym-lowcostrobot at a1a2286 on the Python path, Gymnasium 1.4.0,

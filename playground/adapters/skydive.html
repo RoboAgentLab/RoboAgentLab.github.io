@@ -1,6 +1,11 @@
 <style>
 #mainView,#wristView{object-fit:contain;background:#10151b;display:block}
-#sceneChoice{pointer-events:none}
+#sceneChoice{pointer-events:none;min-width:0;max-width:56%}
+.scene-header{min-width:0;max-width:100%;overflow:hidden}
+#instruction,#sceneTitle,#sceneRef{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#instruction{display:block;padding-left:12px;border-left:1px solid var(--line)}
+#instruction:before{display:none}
+#sceneRef{flex-shrink:0}
 #sceneChoice svg:last-child,.focus-tip,#api,#focusTip,.brand-star{display:none!important}
 .brand * {max-height:28px}
 .ral-coordinates{font:11px ui-monospace,monospace;overflow:auto}

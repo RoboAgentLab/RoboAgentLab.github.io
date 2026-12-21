@@ -24,6 +24,9 @@ VARIANTS = {
     "libero-occ": ("locc", "LIBERO-Occ"),
     "libero-x": ("lx", "LIBERO-X"),
     "libero-ood": ("lood", "LIBERO-OOD"),
+    "libero-plus": ("lplus", "LIBERO-Plus · Layouts"),
+    "libero-perm": ("perm", "LIBERO-PeRM · Task SR"),
+    "libero-pro2-0": ("pro2", "LIBERO-Pro2.0 · Static"),
     "libero-roboharness": ("soma", "RoboHarness · SOMA"),
 }
 ORIGINAL = ("libero-pro", "boss", "langgap")
@@ -56,7 +59,7 @@ def verified(path, uid):
     first = path/"initial"/(uid+".json")
     patched = first.is_file()
     q = read(path/("patched" if patched else "wasm")/(uid+".json"))
-    diagnostic = patched or type(row.get("init")) is int
+    diagnostic = patched or type(row.get("init")) is int or uid.startswith("perm-")
     if not (q.get("ok") and q["id"] == uid and q["steps"] == 24 and
             q["motion"] and q["clean"] and q["positive"] and q["negative"] and
             (not diagnostic or q.get("extraOK") and q.get("diagnosticSteps") == 3)):
@@ -65,10 +68,73 @@ def verified(path, uid):
 
 def group_label(uid, native):
     stem = native.rsplit("/", 1)[0]
+    if uid.startswith("perm-"):
+        return {"rss_version": "RSS layouts", "LIBERO_mission": "Mission"}.get(
+            native.split("/")[0], native.split("/")[0].replace("_", " ").title())
+    if uid.startswith("pro2-"):
+        return native.split("/")[0].removeprefix("libero_").title()
     if uid.startswith("lpro-"):
         stem = stem.split("/", 1)[1].removeprefix("libero_")
     stem = stem.replace("/extended/", " · ").replace("libero_", "").replace("_", " ")
     return stem[0].upper() + stem[1:]
+
+def perm_objective(x):
+    """Expose the scored BDDL goal in the fixed layout, without inferring a preference."""
+    cfg = x["cfg"]
+    xml = ET.fromstring(x["xml"])
+    p, coords = 0, {}
+    for body in xml.find("worldbody").iter("body"):
+        for joint in body:
+            if joint.tag not in ("joint", "freejoint"):
+                continue
+            if joint.tag == "freejoint" or joint.get("type") == "free":
+                coords[body.get("name").removesuffix("_main")] = cfg["state"]["qpos"][p:p + 3]
+                p += 7
+            else:
+                p += 4 if joint.get("type") == "ball" else 1
+    assert p == len(cfg["state"]["qpos"])
+
+    def noun(name):
+        # All fixed PeRM agent cameras look from +X. +Y is to the viewer's right.
+        if re.search(r'cabinet_1_(top|middle|bottom)_region$', name):
+            return name.split("_")[-2] + " drawer"
+        if name.endswith("_top_side"):
+            return "top shelf" if "shelf" in name else "cabinet top"
+        if "desk_caddy" in name:
+            return name.split("_")[3] + " compartment of the caddy"
+        if name == "floor_basket_target_region":
+            return "basket target area on the floor"
+        key = name.removesuffix("_contain_region")
+        base = re.sub(r"_\d+$", "", key)
+        same = [k for k in coords if re.sub(r"_\d+$", "", k) == base]
+        side = ""
+        if len(same) > 1:
+            values = [coords[k] for k in same]
+            axis = max((0, 1), key=lambda j: max(v[j] for v in values) - min(v[j] for v in values))
+            order = sorted(same, key=lambda k: coords[k][axis])
+            side = ("far " if axis == 0 else "left ") if key == order[0] else (
+                ("near " if axis == 0 else "right ") if key == order[-1] else "middle ")
+        words = {"akita_black_bowl":"black bowl", "red_akita_black_bowl":"red bowl",
+                 "red_yellow_book":"red and yellow book", "red_yellow_book_side":"red and yellow book",
+                 "bigger_cheese":"large cheese box", "bbq_sauce":"BBQ sauce", "ketchup":"ketchup bottle",
+                 "blue_ketchup":"blue ketchup bottle", "red_bigger_wine":"large red wine bottle",
+                 "new_salad_dressing":"salad dressing", "glazed_rim_porcelain_ramekin":"ramekin",
+                 "white_yellow_mug":"white and yellow mug", "porcelain_mug":"white mug"}
+        return side + words.get(base, base.replace("bigger_", "large_").replace("_", " "))
+
+    clauses = []
+    for rule in sorted(cfg["rules"], key=lambda r: {"open": 0, "on": 1, "in": 1, "close": 2}[r["op"]]):
+        op = rule["op"]
+        obj = noun(rule["argument"])
+        if op in {"open", "close"}:
+            clauses.append(f"{op.title()} the {obj}.")
+        else:
+            dest = noun(rule["destination"])
+            clauses.append(f"Put the {obj} {op} the {dest}.")
+    sentence = " ".join(clauses)
+    return dict(x["label"], en=sentence, zh=sentence)
+
+
 
 def run(source, out, works=ORIGINAL):
     """Refresh the specified suites only. Preserve every unrelated published pack."""
@@ -119,24 +185,34 @@ def run(source, out, works=ORIGINAL):
             meta.update(suite=label,variant=variant,subset=group_label(uid,meta["native"]),
                         ordinal=no,definitionSha256=digest,assets=[])
             metadata[uid] = meta
-            goals[uid] = x["label"]
+            goals[uid] = perm_objective(x) if variant == "perm" else x["label"]
             raw = unpack(path/"pack"/(uid+".pack"))
             cfg = json.loads(raw["reset.json"])
             if cfg != x["cfg"] or cfg["seed"] != meta["seed"] or not cfg["rules"]:
                 raise ValueError(uid)
-            if variant in ("lx", "soma") or (variant in ("lcf", "locc") and row.get("init") != 0):
+            if variant in ("lx", "soma", "lplus", "pro2") or (variant in ("lcf", "locc") and row.get("init") != 0):
                 # A single fixed upstream state per definition, common to every UI.
                 idx = row["init"]
                 if (type(idx) is not int or not 0 <= idx < (10 if variant == "lx" else 50) or row["seed"] != cfg["seed"]
                         or cfg.get("resetIndex", 0) != idx or meta.get("resetIndex", 0) != idx):
                     raise ValueError("Unverified reset " + uid)
                 cfg["resetIndex"] = meta["resetIndex"] = idx
-            elif variant == "lood":
+                if variant in ("lplus", "pro2") and (idx != 0 or cfg["seed"] != (142 if variant == "pro2" else 0)):
+                    raise ValueError("Unexpected initial state " + uid)
+                if variant == "pro2" and (cfg.get("grip0") != 1 or meta["stabilization"] != 10
+                                          or not re.fullmatch("S(0[1-9]|1[0-2])", meta["case"])):
+                    raise ValueError("Expected a settled static case " + uid)
+            elif variant in ("lood", "perm"):
                 if (row["init"] != "reset" or cfg["seed"] != row["seed"] or cfg.get("cachedOSC")
                         or "resetIndex" in cfg or "resetIndex" in meta):
                     raise ValueError("Expected seeded reset " + uid)
             elif cfg.get("cachedOSC") and row.get("init") != 0:
                 raise ValueError("Controller cache without reference state "+uid)
+            if variant in ("lplus", "perm", "pro2"):
+                stable_steps, gripper = (5, 0) if variant == "lplus" else (10, 1)
+                if (meta.get("stabilization") != stable_steps or cfg.get("stabilization") != stable_steps
+                        or cfg.get("grip0") != gripper):
+                    raise ValueError("Incorrect initial conditions " + uid)
             cfg["suite"] = label
             if cached:
                 if work != "langgap" or row["init"] != 0:

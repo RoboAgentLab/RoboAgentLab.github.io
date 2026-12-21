@@ -640,6 +640,8 @@ function instructions(p){
       if(selected==='zoo-hammer')notes.push(tr('Open the drawer before picking up the hammer.','先打开抽屉，再拿锤子。'));
       notes.push(tr('The arm stops at the first successful step. Submit with Finish.','首次成功后机械臂停止，请点击「结束并验收」。'));
     }else if(task.family==='lib'){
+      if(task.variant==='perm')notes.push(tr('Follow the named placement. Left and right refer to the starting camera view.','按指定位置放置，左右以起始镜头为准。'));
+      if(task.variant==='pro2')notes.push(tr('This is a fixed, settled scene. Check object positions before moving.','这是已静置的固定场景。动作前请先确认物体位置。'));
       notes.push(tr('One Panda arm. Open the gripper before reaching for an object. Close around it, lift, then move.','单臂 Panda。接近物体前张开夹爪，夹紧后抬起再移动。'));
       if(['sky','touch'].includes(p.id))notes.push(tr('Use Rx, Ry and Rz for small orientation changes.','使用 Rx、Ry、Rz 微调姿态。'));
       notes.push(tr('All task conditions must hold together. The arm stops on success. Click Finish to submit.','所有任务条件需同时满足。成功时机械臂停止，点击结束提交。'));

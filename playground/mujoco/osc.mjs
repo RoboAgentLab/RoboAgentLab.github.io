@@ -287,7 +287,8 @@ function oscDriver({mj,m,d,cfg,index,site,limit,distance}){
   function reset(){
     mj.mj_resetData(m,d);
     for(const [k,v] of Object.entries(cfg.state))if(v.length)d[k].set(v);
-    d.time=cfg.time;goalRot=cfg.rotation0.slice();grip=0;firstHit=null;
+    // Some tasks settle under an open-gripper command before the first user action.
+    d.time=cfg.time;goalRot=cfg.rotation0.slice();grip=cfg.grip0??0;firstHit=null;
     overLift=false;stoveOn=false;usedStove=false;policySteps=0;lastReward=null;
     mj.mj_forward(m,d);
   }
