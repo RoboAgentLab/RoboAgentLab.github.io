@@ -254,7 +254,12 @@ def check(site):
     assert len(fruit) == 2 and {t["native"] for t in fruit} == {"PickStrawbEnv-v1", "PickMultiStrawbEnv-v1"}
     assert all(t["maxSteps"] == 1000 and t["rotation"] and t["hasGrip"] and
                t["runtime"] == "runtime-3170" and t["successMode"] == "first-hit" for t in fruit)
-    additional = extras + len(lowcost) + len(robopal) + len(contact) + len(fruit)
+    aloha = [t for t in catalog["tasks"] if t.get("family") == "aloha"]
+    assert len(aloha) == 2 and {t["native"] for t in aloha} == {"DrawerOpen", "LaptopClose"}
+    assert all(t["arms"] == 2 and t["maxSteps"] == 4000 and t["runtime"] == "runtime-3170"
+               and t["successMode"] == "first-hit" for t in aloha)
+    dual = {t["id"] for t in aloha}
+    additional = extras + len(lowcost) + len(robopal) + len(contact) + len(fruit) + len(aloha)
     assert len(single) == 542 + additional and len(tasks) == 590 + additional
     assert {t["id"] for t in catalog["tasks"]} == tasks
     libero = [t for t in catalog["tasks"] if t.get("family") == "lib"]
@@ -365,7 +370,7 @@ def check(site):
         expected.remove((t, p))
         assert row["case_id"] == f"{t}__{p}"
         for key, lang in (("url", "en"), ("url_zh", "zh")):
-            arm = "" if t in single else "&arm=left"
+            arm = "" if t in single and t not in dual else "&arm=left"
             assert row[key] == f"{PLAY_URL}?task={t}&ui={p}{arm}&lang={lang}"
     assert not expected
     print(f"Verified links, {len(frames)} sandboxed frames and {len(rows)} bilingual cases")

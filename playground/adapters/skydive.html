@@ -142,9 +142,18 @@ function setup(f,data){
  if(!f.controls.grip)document.querySelectorAll('.grip button,.grip input,#padOpen,#padClose').forEach(el=>RAL.disable(el));
  const isPanda=data.state.profile.robot.includes("Panda")&&!['hil','compo'].includes(data.state.profile.driver);
  const scale=data.state.profile.driver==='fruit'?8:isPanda?80:100;
- for(const id of ['gripper'])byId(id).max=scale;
+ const millimeters=isPanda||data.state.profile.driver==='fruit';
  const track=byId('gripper');
- track.oninput=()=>text('width',Math.round(track.value)+(isPanda?' mm':' %'));
+ track.max=scale;
+ if(!millimeters){
+   track.setAttribute('aria-label','Gripper opening in percent');
+   for(const [id,action] of [['lessGrip','Decrease'],['moreGrip','Increase']]){
+     const btn=byId(id);
+     btn.title=action+' gripper opening by 1 percentage point';
+     btn.setAttribute('aria-label',btn.title);
+   }
+ }
+ track.oninput=()=>text('width',Math.round(track.value)+(millimeters?' mm':' %'));
  track.onchange=()=>grip(Number(track.value)/scale);
  for(const selector of ['openGrip','padOpen'])on(selector,()=>grip(1));
  for(const selector of ['closeGrip','padClose'])on(selector,()=>grip(0));
@@ -235,7 +244,7 @@ function setup(f,data){
   RAL.act({type:'view',yaw:(v.yaw-dx*.4)%360,pitch:limit(v.pitch-dy*.3,-88,-6),distance:v.distance})
  };
  window.makeGizmo({api:{moveEE:push},getFrame:()=>tool?'tool':'world',stopKeys:()=>{}});
- return {joints,scale,isPanda}
+ return {joints,scale,millimeters}
 }
 RAL.observe((f,data)=>{
  init=init||setup(f,data);
@@ -247,7 +256,7 @@ RAL.observe((f,data)=>{
  init.joints.forEach(({r,field},i)=>{r.value=a.q[i]*180/Math.PI;field.value=Number(r.value).toFixed(1)});
  const measured=a.opening*init.scale;
  byId('gripper').value=measured;
- text('width',measured.toFixed(1)+(init.isPanda?' mm':' %'));
+ text('width',measured.toFixed(1)+(init.millimeters?' mm':' %'));
  tactile?.update(true);
 });
 })();

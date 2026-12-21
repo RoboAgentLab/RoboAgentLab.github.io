@@ -18,6 +18,10 @@ function drawWorld(T,sim){
     home.distance=(loc[2]-table-.09)/Math.max(.2,z[2]);
     for(let i=0;i<3;i++)center[i]=loc[i]-home.distance*z[i];
   }
+  if(family==='aloha'){
+    center.splice(0,3,0,.035,.14);
+    Object.assign(home,{yaw:-90,pitch:-36,distance:1.07});
+  }
   if(family==='fruit'){
     const multi=cfg.kind==='multi';
     center.splice(0,3,.298,multi?-.138:0,multi?.657:.785);

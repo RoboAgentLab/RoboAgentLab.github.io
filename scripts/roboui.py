@@ -182,7 +182,7 @@ def selection(items, default):
                 key = (label, label)
                 en, zh = (number + " · " + row["objective"][lang] for lang in ("en", "zh"))
         selected = " selected" if row["id"] == default else ""
-        if "native" in row:
+        if "native" in row and row.get("arms") != 2:
             selected += " data-single"
         groups.setdefault(key, []).append(
             f'<option value="{row["id"]}" data-zh="{escape(zh)}"{selected}>{escape(en)}</option>'
@@ -288,7 +288,7 @@ def build_cases(source, target, panels):
                 if not available(task, panel):
                     continue
                 params = {"task": t, "ui": p}
-                if "native" not in task:
+                if "native" not in task or task.get("arms") == 2:
                     params["arm"] = "left"
                 link = PLAY_URL + "?" + urlencode(params)
                 writer.writerow((f"{t}__{p}", t, task["en"], p, panel["name"], link + "&lang=en", link + "&lang=zh"))
@@ -379,6 +379,7 @@ def assemble(root: Path, out: Path):
     (target / "sim.html").write_text(html, encoding="utf-8")
     modules = ["physics.mjs", "scene.js", "adapter.js"]
     world = "\n".join((source / "mujoco" / file).read_text(encoding="utf-8") for file in modules)
+    world = swap(world, "import {alohaDriver} from './aloha.mjs';", (source / "mujoco/aloha.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {fruitDriver} from './fruit.mjs';", (source / "mujoco/fruit.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {contactDriver} from './contact4.mjs';", (source / "mujoco/contact4.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {deskDriver} from './desk.mjs';", (source / "mujoco/desk.mjs").read_text(encoding="utf-8"))

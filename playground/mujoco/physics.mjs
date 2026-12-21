@@ -1,3 +1,4 @@
+import {alohaDriver} from './aloha.mjs';
 import {fruitDriver} from './fruit.mjs';
 import {contactDriver} from './contact4.mjs';
 import {nexusDriver} from './nexus.mjs';
@@ -64,6 +65,7 @@ function installModel(mj, common, local){
   const body = name => read3(d.xpos,index(1,name));
   const geom = name => read3(d.geom_xpos,index(5,name));
   const joint = name => d.qpos[m.jnt_qposadr[index(3,name)]];
+  if(cfg.family==='aloha')return alohaDriver({mj,m,d,cfg,index,limit});
   if(['lib','suite','zoo','compo','hil'].includes(cfg.family))return oscDriver({mj,m,d,cfg,index,site,limit,distance});
   if(cfg.family==='nexus')return nexusDriver({mj,m,d,cfg,index,site,limit,distance});
   if(cfg.family==='og')return ogDriver({mj,m,d,cfg,index,site,geom,joint,limit,distance});

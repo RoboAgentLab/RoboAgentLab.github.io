@@ -181981,6 +181981,40 @@
       "maxSteps": 1000,
       "successMode": "first-hit",
       "assets": []
+    },
+    {
+      "id": "aloha-drawer",
+      "native": "DrawerOpen",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": []
+    },
+    {
+      "id": "aloha-laptop",
+      "native": "LaptopClose",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": []
     }
   ],
   "files": {
@@ -206675,6 +206709,18 @@
     "fruit": {
       "bytes": 12310348,
       "sha256": "0a8a0fa9da7290f41ce1b4628a78d2b3d246c543b9eb76962c2fcfda7bb84643"
+    },
+    "aloha-drawer": {
+      "bytes": 8355,
+      "sha256": "9b035a50d1132a03f150c7e88140b66fbd27d3869edbbc40818b97e6b3ded5ab"
+    },
+    "aloha-laptop": {
+      "bytes": 123459,
+      "sha256": "d233c17d3ab1e6d77d9d986dde00c34fcc5a773713b33cf4f4af039ab3bc589b"
+    },
+    "aloha": {
+      "bytes": 8343062,
+      "sha256": "ae1b31376694dcad78467220a35dc60c0c1168b1f8b9dd99b0c636de70e0a347"
     }
   }
 }

@@ -1,10 +1,12 @@
 // Inside the same opaque sandbox as the original two-arm controller. Pack
 // loading happens in the parent. Only the private MessagePort accepts inputs.
-const sides=['arm'],activeSide='arm',worldUp=[0,0,1],deg2rad=Math.PI/180,clamp=limit;
+let sides=['arm'], activeSide='arm';
+const dual=()=>cfg.family==='aloha';
+const worldUp=[0,0,1],deg2rad=Math.PI/180,clamp=limit;
 let mj,T,sim,world,m,d,cfg,task,renderer,scene,defaultView,overview,fingerIds,vocabulary,armJoints;
 let activePanel,sessionId=0,version=0,stats,openingTarget,finished,zh=false;
 const tr=(en,cn)=>zh?cn:en;
-const position=()=>sim.tcp();
+const position=(i=0)=>dual()?sim.center(i):sim.tcp();
 const usesOSC=()=>['lib','suite','zoo','compo'].includes(cfg.family);
 function objectPositions(){
   if(sim.objects)return sim.objects();
@@ -44,7 +46,10 @@ async function setup(req){
   sim=installModel(mj,common,local);
   ({m,d,cfg,fingerIds}=sim);
   if(cfg.id!==task.id||cfg.native!==task.native)throw Error('Wrong model for '+task.native);
-  armJoints=bindJoints();
+  if(dual()){
+    sides=['left','right'];activeSide='left';
+    if(task.arms!==2)throw Error('Expected a pair of ALOHA arms.');
+  }else armJoints=bindJoints();
   world=drawWorld(T,sim);
   ({renderer,scene,home:defaultView}=world);
   vocabulary=[...Object.keys(directions),...(cfg.hasGrip?['GRASP','RELEASE']:[])];
@@ -70,10 +75,10 @@ function description(){
     moves:stats.moves,steps:stats.steps,version,sessionId,message:lastMessage};
 }
 function cameraFor(name){
-  const close=name==='arm',w=close?384:720,h=close?256:480;
-  const cam=new T.PerspectiveCamera(close?68:41,w/h,.002,6);
-  if(close&&(usesOSC()||cfg.wrist!=null)){
-    const k=cfg.wrist??sim.index(7,'robot0_eye_in_hand');
+  const close=sides.includes(name),w=close?384:720,h=close?256:480;
+  const cam=new T.PerspectiveCamera(close?68:41,w/h,dual()?(close?.008:.04):.002,6);
+  if(close&&(dual()||usesOSC()||cfg.wrist!=null)){
+    const k=dual()?cfg.wrists[sides.indexOf(name)]:cfg.wrist??sim.index(7,'robot0_eye_in_hand');
     const R=d.cam_xmat,base=9*k,axis=i=>new T.Vector3(R[base+i],R[base+i+3],R[base+i+6]);
     cam.position.set(...read3(d.cam_xpos,k));cam.up.copy(axis(1));
     cam.fov=m.cam_fovy[k];cam.updateProjectionMatrix();
@@ -134,18 +139,93 @@ function payload(request={}){
   const cloud=['arc','via'].includes(activePanel);
   const pixels=cloud||['ui','butler','tidy','rpent','urai','moss'].includes(activePanel);
   latestDepth={};world.sync();
-  const head=capture('head',pixels,cloud),wrist=capture('arm',cloud||activePanel==='ui',cloud);
-  const frame={...head,images:{wrist:wrist.rgb,...(['lowcost','robopal'].includes(cfg.family)?{detail:wrist.rgb}:{})},views:cloud?{wrist,back:capture('back',true,true)}:{},
-    view:{...overview},viewDefault:defaultView,table:world.table,arms:{arm:readings()},step:stats.moves,
+  const head=capture('head',pixels,cloud);
+  const wrists=Object.fromEntries(sides.map(name=>[name,capture(name,cloud||activePanel==='ui',cloud)]));
+  const wrist=wrists[activeSide],pads=dual()?touchReadings(true):null;
+  const arms=dual()?{left:bimanualReadings(0,pads),right:bimanualReadings(1,pads)}:{arm:readings()};
+  const frame={...head,images:{wrist:wrist.rgb,...(dual()?{left:wrists.left.rgb,right:wrists.right.rgb}:{}),...(['lowcost','robopal'].includes(cfg.family)?{detail:wrist.rgb}:{})},views:cloud?{wrist,...(dual()?wrists:{}),back:capture('back',true,true)}:{},
+    view:{...overview},viewDefault:defaultView,table:world.table,arms,step:stats.moves,
     reward:null,ended:finished,success:!!sim.firstHit||(cfg.family!=='og'&&sim.evaluate().success),engine:'MuJoCo '+mj.mj_versionString(),
     objects:objectPositions(),message:lastMessage,last:latestPath,
-    controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,yawOnly:!!task.yawOnly,rotation:!!cfg.rotation&&(usesOSC()||cfg.family==='contact4'||cfg.family==='fruit'),joints:cfg.family==='nexus'}};
+    controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,yawOnly:!!task.yawOnly,rotation:!!cfg.rotation&&(dual()||usesOSC()||cfg.family==='contact4'||cfg.family==='fruit'),joints:cfg.family==='nexus'}};
   const profile={id:task.id,task:displayTask(),label:task.goal||displayTask(),robot:task.robot,work:task.suite,driver:cfg.family==='nexus'?'so101':task.family};
   return {side:activeSide,panel:activePanel,goal:task.goal,attached:false,
     applied:request.action,panelState:request.panelState,
     state:{id:String(sessionId),version,profile,vocabulary,seed:cfg.seed,frame}};
 }
-function timelineDriver(){
+function bimanualReadings(i,pads){
+  const q=Array.from(d.qpos.subarray(i*8,i*8+6));
+  const ranges=q.map((_,j)=>[cfg.lo[i*7+j],cfg.hi[i*7+j]]);
+  return {xyz:position(i),basis:[0,1,2].map(j=>read3(d.site_xmat,3*cfg.tips[i]+j)),
+    q,ranges,opening:sim.opening(i),targetOpening:sim.gripTarget(i),pads:pads.slice(2*i,2*i+2)};
+}
+function alohaStatus(){
+  if(sim.firstHit)return tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
+  if(sim.horizon)return tr('Time limit reached. Submit this attempt.','已达到时间上限，请提交本轮。');
+  const e=sim.evaluate();
+  if(e.ok&&!e.still)return tr('Wait for the object to settle.','等待物体静止。');
+  return cfg.native==='DrawerOpen'?
+    tr('Bottom drawer ','最下层抽屉 ')+(e.value*1000).toFixed(1)+tr(' mm open.',' 毫米。'):
+    tr('Screen angle ','屏幕角度 ')+(-e.value/deg2rad).toFixed(1)+'°';
+}
+async function alohaMove(commands){
+  if(sim.firstHit||sim.horizon)throw Error(alohaStatus());
+  const targets=commands.map(cmd=>{
+    const {i}=cmd;
+    let xyz=cmd.xyz?tuple(cmd.xyz,4):null;
+    if(cmd.mm){
+      const p=xyz||position(i);
+      xyz=tuple(cmd.mm,150).map((v,j)=>v/1000+p[j]);
+    }
+    return {i,xyz,deg:cmd.deg?tuple(cmd.deg,180):null,
+      opening:cmd.opening===undefined?undefined:clipped(cmd.opening,0,1)};
+  });
+  const path=sim.plan(targets),actions=[];
+  for(let k=1;k<=path.n+12&&!sim.firstHit&&!sim.horizon;k++){
+    sim.step(path.at(k));
+    actions.push(sim.last);
+    if(k%7===0){
+      world.sync();send({kind:'motion',rgb:capture('head').rgb});
+      await new Promise(resolve=>setTimeout(resolve,16));
+    }
+  }
+  stats.moves++;stats.steps+=actions.length;
+  latestPath.push({step:stats.moves,arms:{left:position(0),right:position(1)}});
+  stats.inputs.push({targets,steps:actions.length,actions});
+  lastMessage=alohaStatus();
+}
+function alohaTimeline(arm){
+  return {
+    dt:m.opt.timestep*cfg.steps,gripper:true,
+    ended:()=>!!(sim.firstHit||sim.horizon),
+    sync:()=>world.sync(),
+    write(point,record){
+      const path=sim.plan([{i:arm,xyz:point.xyz,opening:point.opening}]);
+      sim.step(path.at(1));
+      if(point.first)stats.moves++;
+      stats.steps++;record.actions.push(sim.last);
+    },
+    finish(){lastMessage=alohaStatus()}
+  };
+}
+function alohaCheck(){
+  const v=sim.evaluate(),ok=!!sim.firstHit;
+  const drawer=cfg.native==='DrawerOpen',scale=drawer?1000:1/deg2rad;
+  const metric=drawer?tr('Bottom drawer ','底层抽屉 '):tr('Lid angle ','合盖角度 ');
+  const unit=drawer?' mm':'°';
+  const measure=metric+((drawer?1:-1)*v.value*scale).toFixed(2)+unit;
+  const goal=drawer?tr('Open past 50 mm','拉开超过 50 毫米'):tr('Close below 0.01 rad','合盖至小于 0.01 弧度');
+  const reason=ok?tr('Goal reached. ','任务完成。'):v.ok?tr('The base was still moving. ','底座仍在运动。'):goal+'. ';
+  return {score:ok?100:0,reason:(sim.horizon?tr('Time limit. ','时间已到。'):'')+reason+measure,
+    moves:stats.moves,seconds:Math.round((performance.now()-stats.started)/1000),
+    suite:task.suite,native:cfg.native,seed:cfg.seed,sourceVersion:cfg.sourceVersion,physics:mj.mj_versionString(),
+    simulationSeconds:stats.steps*cfg.steps*m.opt.timestep,environmentSteps:stats.steps,judgeVersion:'browser-aloha-1',
+    nativeTimeLimit:cfg.maxSteps,pastTimeLimit:false,truncated:sim.horizon,withinLimitSuccess:ok,
+    check:{...v,criterion:goal+tr(' and keep each base velocity component below 1 mm/s.','，底座各方向速度均小于 1 毫米/秒。'),mode:'first-hit'},
+    inputs:stats.inputs};
+}
+function timelineDriver(arm){
+  if(dual())return alohaTimeline(arm);
   const step=timedServo(sim,openingTarget);
   return {
     dt:m.opt.timestep*cfg.steps,gripper:cfg.hasGrip,
@@ -234,6 +314,7 @@ async function fruitMove(cmd,goal,rot){
 }
 
 async function moveTogether(commands){
+  if(dual())return alohaMove(commands);
   if(commands.length!==1||commands[0].i!==0)throw Error('This environment uses a single arm.');
   const cmd=commands[0],from=position();
   const desk=cfg.family==='desk',og=cfg.family==='og';
@@ -481,6 +562,7 @@ async function moveTogether(commands){
   stats.inputs.push({xyz:goal,opening:openingTarget,steps:count});
 }
 function verdict(){
+  if(dual())return alohaCheck();
   const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',hil=cfg.family==='hil',compo=cfg.family==='compo',bounded=hil||cfg.family==='fruit'||cfg.family==='nexus'||cfg.family==='lowcost'||compo||cfg.family==='robopal',ok=(og||bounded)&&cfg.family!=='robopal'?!!sim.firstHit:v.success;
   const scale=v.unit==='m'?1000:180/Math.PI,unit=v.unit==='m'?' mm':'°';
   const termSummary=v.terms?.map(x=>x.op+'('+[x.argument,x.destination].filter((s,i,all)=>all.indexOf(s)===i).join(', ')+') '+(x.met?'✓':'✗')).join(' · ');
@@ -521,6 +603,7 @@ async function handle(req){
   if(req.kind==='reset')start();
   if(finished)throw Error('Start a fresh attempt.');
   if(['switch','reset'].includes(req.kind)){
+    if(dual())activeSide=sides.includes(req.arm)?req.arm:'left';
     activePanel=req.panel;latestPath=[];lastMessage='';version++;
     send({kind:'mounted',status:description(),data:payload()});
   }else if(req.kind==='action'){
@@ -529,7 +612,9 @@ async function handle(req){
     send({kind:'frame',status:description(),data:payload(req)});
   }else if(req.kind==='sensor'){
     const name=['wrist','left_wrist','arm'].includes(req.sensor)?'arm':'head';
-    const image=latestDepth[name];
+    const sensor=dual()?({left_wrist:'left',right_wrist:'right',wrist:activeSide,
+      arm:activeSide,left:'left',right:'right'}[req.sensor]||'head'):name;
+    const image=latestDepth[sensor];
     if(req.version!==version||!image)throw Error('Select a point in the current view.');
     send({kind:'sensor',data:{sensor:{...image.camera,depth:b64(image.full)}}});
   }else if(req.kind==='finish'){

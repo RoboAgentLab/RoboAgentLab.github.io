@@ -80,7 +80,7 @@ function capture(name,withDepth=false,cloud=false){
     scene.overrideMaterial=override;scene.background=background;renderer.setRenderTarget(previous);
   }
 }
-function touchReadings(){
+function touchReadings(aloha=false){
   const pads=fingerIds.map(()=>({force:0,contacts:[]}));
   const all=d.contact, forces=d.efc_force, bodies=m.geom_bodyid;
   try{
@@ -89,14 +89,19 @@ function touchReadings(){
       try{
         const row=hit.efc_address;
         if(row<0||forces[row]<=1e-6)continue;
-        for(const body of [bodies[hit.geom1],bodies[hit.geom2]]){
+        // The two ALOHA fingertips touch one another at rest. An empty
+        // closed gripper must not register a grasp or object pressure.
+        const pair=[bodies[hit.geom1],bodies[hit.geom2]];
+        if(aloha&&pair.every(body=>fingerIds.includes(body)))continue;
+        for(const body of pair){
           // Some Panda models attach the contact pads to fixed child bodies.
           let i=fingerIds.indexOf(body);
           if(i<0&&m.body_jntnum[body]===0)i=fingerIds.indexOf(m.body_parentid[body]);
           if(i<0)continue;
           const padBody=fingerIds[i],p=hit.pos,origin=slice3(d.xpos,padBody),R=d.xmat;
           const local=k=>origin.reduce((a,n,l)=>a+(p[l]-n)*R[padBody*9+l*3+k],0);
-          const u=clamp(.5+local(0)/.024,0,1), v=clamp(1-(local(2)-.032)/.026,0,1);
+          const u=clamp(.5+(local(0)-(aloha?.015:0))/.024,0,1);
+          const v=aloha?clamp((.092-Math.abs(local(1)))/.059,0,1):clamp(1-(local(2)-.032)/.026,0,1);
           pads[i].force+=forces[row];pads[i].contacts.push({u,v,force:forces[row]});
         }
       } finally {hit.delete()}
@@ -119,7 +124,7 @@ function units(action){
     if(!vocabulary.includes(u))throw Error('Unsupported motion: '+u);
     if(Object.hasOwn(directions,u)){
       let [x,y,z]=directions[u];
-      if(sides.length===1){
+      if(sides.length===1||(typeof sim!=='undefined'&&sim.cfg.family==='aloha')){
         const yaw=overview.yaw*deg2rad;
         // Screen-aligned planar movement for the GUMI and UIverse keys.
         [x,y]=[-x*Math.cos(yaw)+y*Math.sin(yaw),-x*Math.sin(yaw)-y*Math.cos(yaw)];

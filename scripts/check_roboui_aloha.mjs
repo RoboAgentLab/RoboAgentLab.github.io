@@ -1,0 +1,145 @@
+// Native / WebAssembly parity test. Produce the initial fixtures with
+// export_roboui_aloha.py. Run this file with <fixtures> --emit-actions,
+// rerun the exporter with --paired, then run this file without the flag.
+// Offline solver checks are isolated from the public UI and agent results.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {load,pack,manifest} from './roboui_qa/wasm.mjs';
+import {installModel} from '../playground/mujoco/physics.mjs';
+
+const dir=process.argv[2],emit=process.argv.includes('--emit-actions');
+assert(dir,'Pass the exported fixtures directory.');
+const mj=await load('3.17.0');
+const records=manifest.tasks.filter(t=>t.family==='aloha');
+assert.deepEqual(records.map(r=>r.id).sort(),['aloha-drawer','aloha-laptop']);
+const rotation=(yaw,pitch,roll)=>{
+  const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),d=Math.sin(pitch),e=Math.cos(roll),f=Math.sin(roll);
+  return [a*c,a*d*f-b*e,a*d*e+b*f,b*c,b*d*f+a*e,b*d*e-a*f,-d,c*f,c*e];
+};
+
+// Generate joint controls from the fixed reset, never from edited state.
+// The Python reference receives exactly the 14 float32 follower commands.
+function positive(s){
+  const right=s.cfg.native==='DrawerOpen',i=right?1:0,k=7*i,actions=[];
+  function move(p,r,grip,n,hold=8){
+    if(s.firstHit)return;
+    const a=s.last,b=a.slice();
+    if(p)b.splice(k,6,...s.solve(i,p,r?rotation(...r):null));
+    if(grip!=null)b[k+6]=s.cfg.lo[k+6]+grip*(s.cfg.hi[k+6]-s.cfg.lo[k+6]);
+    for(let j=1;j<=n+hold&&!s.firstHit;j++){
+      const u=a.map((v,l)=>Math.fround(v+(b[l]-v)*Math.min(j/n,1)));
+      s.step(u);actions.push(u);
+    }
+  }
+  if(right){
+    const r=[2.8,.76,-1.57];
+    move(null,null,null,1,16);
+    move([.034,-.11,.163],r,.4,46,12);
+    move([.034,-.075,.076],r,.4,23,9);
+    move([.034,-.018,.076],r,.4,25,14);
+    move(null,null,0,12,6);
+    move([.034+.005,-.018-.095,.076],r,0,40,15);
+  }else{
+    move(null,null,null,10,35);
+    for(const args of [
+      [[-0.13,0.271,0.316],null,0,49],
+      [[-0.132,0.295,0.222],null,0,25],
+      [[-0.129,0.183,0.23],[0.21,0.5,0],0,20],
+      [[-0.111,0.118,0.206],[0.19,0.46,0],0,18],
+      [[-0.107,0.04,0.16],[0.17,0.55,0],0,29],
+      [[-0.093,0.02,0.074],[0.12,0.58,0],0,25],
+      [[-0.083,-0.01,0.034],[0.15,0.68,0],0,23,45]
+    ])move(...args);
+  }
+  assert(s.firstHit,s.cfg.native);
+  // No more browser steps after success. Give the native replay extra
+  // hold commands in case contact solver drift delays settling.
+  return actions.concat(Array(20).fill(actions.at(-1)));
+}
+
+const diff=(a,b)=>{
+  assert.equal(a.length,b.length);
+  return Math.max(...Array.from(a,(v,i)=>Math.abs(v-b[i])));
+};
+function replay(s,rows,positive){
+  s.reset();
+  const err={q:0,v:0,ctrl:0,tip:0};
+  let browserHit=0;
+  for(const [j,r] of rows.entries()){
+    if(j)s.step(r.a);
+    assert(Math.abs(s.d.time-r.t)<1e-8);
+    const actual={q:s.d.qpos,v:s.d.qvel,ctrl:s.d.ctrl,tip:[...s.tcp(0),...s.tcp(1)]};
+    for(const k of Object.keys(err))err[k]=Math.max(err[k],diff(actual[k],r[k].flat()));
+    if(s.firstHit){browserHit=j;break}
+  }
+  const nativeHit=rows.findIndex(r=>r.success);
+  console.log(s.cfg.native,positive?'contact':'no grasp',{nativeHit,browserHit,...err});
+  assert(err.ctrl<1e-7);
+  if(positive){
+    assert(browserHit>0&&nativeHit>0&&nativeHit===rows.length-1&&rows.at(-1).last);
+    assert(Math.abs(browserHit-nativeHit)<=5);
+    assert.throws(()=>s.step(s.last),/ended/);
+    assert.equal(s.horizon,false);
+  }else{
+    assert.equal(rows.length,76);
+    assert(!browserHit&&nativeHit<0&&!rows.some(r=>r.last));
+    assert(err.tip<1e-7&&err.q<.0002&&err.v<.08);
+  }
+}
+
+function interfaceChecks(s){
+  s.reset();
+  const home=Array.from(s.d.qpos);
+  assert.throws(()=>s.step([1,2]),/14/);
+  assert.throws(()=>s.step(Array(14).fill(NaN)),/14/);
+  assert.equal(s.evaluate().step,0);
+  assert.throws(()=>s.plan([{i:1},{i:1}]),/once/);
+  assert.throws(()=>s.plan([{i:2}]),/once/);
+  for(let j=0;j<35;j++)s.step(s.last);
+  const run=targets=>{
+    const before=s.evaluate().step,q=s.d.qpos.slice();
+    const p=s.plan(targets);
+    assert.equal(s.evaluate().step,before);
+    assert.deepEqual(q,s.d.qpos);
+    for(let j=1;j<=p.n+12;j++)s.step(p.at(j));
+  };
+  for(const i of [0,1]){
+    const k=7*(1-i),other=s.last.slice(k,k+7),p=s.center(i);
+    run([{i,xyz:[p[0],p[1],p[2]+.035],opening:.7}]);
+    assert(s.center(i)[2]-p[2]>.015);
+    assert(Math.abs(s.gripTarget(i)-.7)<1e-5);
+    assert(diff(other,s.last.slice(k,k+7))<1e-7);
+  }
+  const a=s.last;
+  run([{i:0,deg:[0,0,5],opening:.1},{i:1,deg:[0,0,-5],opening:.35}]);
+  for(let i=0;i<2;i++){
+    assert(diff(a.slice(7*i,7*i+6),s.last.slice(7*i,7*i+6))>.001);
+    assert(Math.abs(s.gripTarget(i)-[.1,.35][i])<1e-5);
+  }
+  s.reset();
+  assert.deepEqual(Array.from(s.d.qpos),home);
+  assert.equal(s.cfg.maxSteps,4000);
+  for(let t=0;t<s.cfg.maxSteps;t++)s.step(s.last);
+  assert(!s.firstHit&&s.horizon);
+  assert.throws(()=>s.step(s.last),/ended/);
+  s.reset();
+  assert(!s.firstHit&&!s.horizon);
+  assert.deepEqual(Array.from(s.d.qpos),home);
+}
+for(const {id,assets} of records){
+  const file=what=>join(dir,id+'.'+what+'.json');
+  const read=what=>JSON.parse(readFileSync(file(what),'utf8'));
+  const files=new Map(pack('aloha'));
+  for(const k of assets)for(const [key,v] of pack(k))files.set(key,v);
+  const s=installModel(mj,files,pack(id));
+  try{
+    if(emit)writeFileSync(file('actions'),JSON.stringify(positive(s)));
+    else{
+      replay(s,read('negative'),false);
+      replay(s,read('paired'),true);
+      interfaceChecks(s);
+      console.log(id,'reset, independent and paired control, rejection, timeout OK');
+    }
+  }finally{s.dispose()}
+}

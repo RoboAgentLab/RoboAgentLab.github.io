@@ -1,4 +1,4 @@
-import catalog from './catalog.js?v=21';
+import catalog from './catalog.js?v=22';
 import {controls} from './controls.js?v=5';
 
 const $=id=>document.getElementById(id);
@@ -29,12 +29,14 @@ let selected=query.get('task')?.replace(/^rp-/,'')||'lift';
 const tasks=catalog.tasks.map(t=>({...t,title:t[lang],goal:t.objective?.[lang]}));
 const taskIndex=new Map(tasks.map(t=>[t.id,t]));
 const taskOpt=k=>taskIndex.get(k);
-const single=k=>!!taskOpt(k)?.native;
+const packaged=k=>!!taskOpt(k)?.native;
+const single=k=>packaged(k)&&taskOpt(k)?.arms!==2;
 const suiteOf=k=>taskOpt(k)?.variant||taskOpt(k)?.family||'rp';
 const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
   lowcost:['Gym Low Cost Robot','lowcost-reach'],
   robopal:['RoboPal','robopal-pick'],
   fruit:['Fruit Gym','fruit-stem'],
+  aloha:['ALOHA Sim','aloha-laptop'],
   contact4:['Contact Harness','contact4-stack'],
   fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue'],
   og:['OGBench','og-cube-single-1'],lib:['LIBERO','lib-spatial-01'],suite:['robosuite','suite-lift'],
@@ -43,7 +45,7 @@ const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
 // the original task list, goal, reset or suite name.
 for(const t of tasks)if(t.variant&&!Object.hasOwn(suites,t.variant))suites[t.variant]=[t.suite,t.id];
 if(!taskIndex.has(selected))selected='lift';
-if(single(selected)&&isNative(ui))ui='sky';
+if(packaged(selected)&&isNative(ui))ui='sky';
 let engine, surface, enginePort, panelPort, lastPacket, status, latest;
 let holding=false, loading=true, failure=false, ended=false, historyOfPanels=[], spinTimer,toastTimer;
 let requestId=0, watchdog, attemptStart=ui, startArm=hand;
@@ -90,7 +92,7 @@ function applyLocale(){
   refreshTasks();
 }
 function refreshPanels(){
-  const choices=Object.fromEntries(Object.entries(groupNames).filter(([g])=>g!=='native'||!single(selected)).map(([g,label])=>[
+  const choices=Object.fromEntries(Object.entries(groupNames).filter(([g])=>g!=='native'||!packaged(selected)).map(([g,label])=>[
     label,controls.filter(c=>c.family===g).map(c=>[c.id,c.name])
   ]));
   list($('panel'),choices);
@@ -293,7 +295,7 @@ function lock(kind){
   $('loader').querySelector('.loading-icon').hidden=false;
   $('loader').querySelector('strong').textContent=kind==='init'?tr('Preparing the workcell','正在加载仿真环境'):findPanel(ui).name;
   $('loader').querySelector('small').textContent=kind==='init'?
-    single(selected)?taskOpt(selected).suite+' · '+taskOpt(selected).native:tr('First load is about 11 MB. Physics runs in this tab.','首次加载约 11 MB，仿真在本页运行。'):
+    packaged(selected)?taskOpt(selected).suite+' · '+taskOpt(selected).native:tr('First load is about 11 MB. Physics runs in this tab.','首次加载约 11 MB，仿真在本页运行。'):
     tr('Loading cameras and controls…','正在加载相机和控件…');
   spinTimer=deadline(50000,()=>fail(tr('Loading timed out. Check that WebGL is enabled.','加载超时，请确认浏览器已启用 WebGL。')));
   refresh();
@@ -305,7 +307,7 @@ function fail(message){
   $('loader').querySelector('.loading-icon').hidden=true;
   $('loader').querySelector('strong').textContent=tr('Unable to open this view','无法打开此界面');
   $('loader').querySelector('small').textContent=message;
-  $('restore').hidden=!status||isNative(ui)||single(selected);
+  $('restore').hidden=!status||isNative(ui)||packaged(selected);
   refresh();
 }
 function ready(){
@@ -367,7 +369,7 @@ function attachPanel(data){
 function change(kind,method=ui,task=selected,arm=hand){
   if(holding)return;
   const resetFrame=(kind==='start'&&(selected!==task||failure))||!enginePort;
-  if(single(task)&&isNative(method))method='sky';
+  if(packaged(task)&&isNative(method))method='sky';
   if(kind==='switch'&&method!==ui)historyOfPanels.push(method);
   if(kind!=='switch'){historyOfPanels=[method];attemptStart=method;startArm=arm;latest=null}
   ui=method;hand=arm;selected=task;
@@ -415,7 +417,7 @@ function receive(event){
     latest={...msg.result,attempt_id:crypto.randomUUID?.()||Date.now().toString(36),
       date:new Date().toISOString(),case_id:selected+'__'+attemptStart,task:selected,title:status.title,
       start:attemptStart,arm:single(selected)?'arm':startArm,lang,panels:[...historyOfPanels],goal:status.goal,
-      level:single(selected)?'fixed-seed-practice':'standard',url:caseURL(selected,attemptStart,startArm)};
+      level:packaged(selected)?'fixed-seed-practice':'standard',url:caseURL(selected,attemptStart,startArm)};
     showResult();
   }else if(msg.kind==='frame'||msg.kind==='sensor'){
     if(msg.kind==='frame')lastPacket=msg.data;
@@ -429,7 +431,7 @@ window.addEventListener('message',e=>{
   enginePort=e.ports[0];
   const port=enginePort;
   port.onmessage=event=>{if(port===enginePort)receive(event)};
-  if(single(selected)){
+  if(packaged(selected)){
     const task=taskOpt(selected);
     const load=async key=>{
       const hash=catalog.hashes[key];
@@ -455,7 +457,7 @@ function boot(){
   lock('init');
   const params=new URLSearchParams({practice:'1',lang,task:selected,start:'1',level:'1',panel:ui==='rp-drag'?'drag':'xyz'});
   // Fragment settings keep the large engine cacheable across all case URLs.
-  const src=single(selected)?'mujoco.html':'sim.html';
+  const src=packaged(selected)?'mujoco.html':'sim.html';
   engine=frame('engine',src+new URL(import.meta.url).search+'#'+params,suites[suiteOf(selected)][0]+' · MuJoCo');
   $('workspace').append(engine);sizeStage();
 }
@@ -490,6 +492,7 @@ function review(){
   textBlock(status.goal);
   if(taskOpt(selected).successMode==='once')textBlock(tr('RoboDesk records the first time the goal is reached during this attempt.','RoboDesk 在本轮内首次达到目标时即记录成功。'),'small');
   else if(taskOpt(selected).successMode==='pre')textBlock(tr('OGBench stops at the first successful pre-action check.','OGBench 每步动作开始前检查目标，首次成功时停止。'),'small');
+  else if(taskOpt(selected).family==='aloha')textBlock(alohaGoal(),'small');
   else if(taskOpt(selected).family==='fruit')textBlock(tr('Both pads must touch a ripe stem while the berry stays within 50 mm of its initial position. In the cluster, wait for each picked fruit to disappear.','两侧夹指必须夹住成熟果梗，果实与起点的距离要小于 50 毫米。多果任务须等到采摘的果实消失。'),'small');
   else if(taskOpt(selected).family==='contact4'){
     const messages={
@@ -499,10 +502,10 @@ function review(){
     textBlock(messages[selected]||tr('After release, the placement must hold for 10 seconds of simulation. Stability is checked automatically.','松开后，物体需在目标处保持 10 秒仿真时间。仿真器自动验收。'),'small');
   }
   else if(taskOpt(selected).successMode==='terminal')textBlock(tr('The task ends when all goal conditions hold in the same step.','所有目标条件同时成立时结束。'),'small');
-  else if(single(selected))textBlock(tr('This fixed-layout practice uses the original task’s success condition at submission.','本次固定布局练习按提交时的状态检查原任务成功条件。'),'small');
+  else if(packaged(selected))textBlock(tr('This fixed-layout practice uses the original task’s success condition at submission.','本次固定布局练习按提交时的状态检查原任务成功条件。'),'small');
   else textBlock(tr('Wait until the motion you want to score has settled. The native robo-panda judge checks the simulation when you confirm.',
     '等待动作完成再确认。robo-panda 的原生判定会在你确认时读取当前仿真状态。'),'small');
-  const max=['hil','nexus','lowcost','robopal','compo','fruit'].includes(taskOpt(selected).family)?taskOpt(selected).maxSteps:0;
+  const max=['hil','nexus','lowcost','robopal','compo','fruit','aloha'].includes(taskOpt(selected).family)?taskOpt(selected).maxSteps:0;
   if(max)textBlock(status.steps+tr(' control steps · ',' 个控制步 · ')+(status.steps>max?
     tr('extended practice beyond the '+max+'-step limit','已超过原版 '+max+' 步，记为延长练习'):
     tr('native limit of '+max,'原版上限 '+max+' 步')),'small');
@@ -561,8 +564,15 @@ function download(rows,name){
   const url=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));
   const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
+function alohaGoal(){
+  const goal=selected==='aloha-drawer'?
+    tr('Pull the bottom drawer out more than 50 mm.','将最下层抽屉拉开超过 50 毫米。'):
+    tr('Close the screen to less than 0.01 rad from shut.','合上屏幕，使剩余角度小于 0.01 弧度。');
+  return goal+' '+tr('The base must move slower than 1 mm/s along each axis. The first successful step ends the attempt.',
+    '底座各方向的速度必须小于 1 毫米/秒。首次达标后仿真停止。');
+}
 function instructions(p){
-  if(single(selected)){
+  if(packaged(selected)){
     const task=taskOpt(selected);
     const specific={
       sky:tr('Select a step in mm. Use + and − on X and Y to move over the table, +Z to raise and −Z to lower. Check the camera after each move. Swap views for a close-up.','选择毫米步长，用 X、Y 旁的正负键沿桌面移动，+Z 抬高，−Z 降低。每步核对画面，可切换主视图与近景。'),
@@ -597,6 +607,14 @@ function instructions(p){
     if(task.family==='nexus'){
       specific.insp=tr('Set the five joint targets in radians. Grip is 0–1. Click SEND TO SIM if LIVE is off.','用弧度设定五个关节，夹爪开度范围为 0–1。LIVE 关闭时点 SEND TO SIM。');
       specific.strands=tr('The five sliders control joint angles in radians. Move the gripper slider to open or close.','用五个滑块控制关节角度，单位为弧度。夹爪滑块控制开合。');
+    }
+    if(task.family==='aloha'){
+      const panel=['gumi','ui','urai'].includes(p.id)?p[lang]:specific[p.id]||p[lang];
+      const control=p.embedded?'':tr('The '+hand+' arm is selected. Use Arm to switch grippers. The other arm keeps its last command.',
+        '当前选中'+(hand==='right'?'右':'左')+'臂。通过顶部操作臂切换夹爪，另一只臂保持上次指令。');
+      const axes=tr('In the initial view, +X is right, +Y is away from you and +Z is up. Use the wrist views for fine alignment.',
+        '初始画面中 +X 向右、+Y 向远处、+Z 向上。用腕部视角检查对齐。');
+      return [panel,control,axes,alohaGoal()].filter(Boolean).join(' ');
     }
     const notes=[specific[p.id]||p[lang]];
     if(['sky','touch','nebius','insp','strands','rpent','timed'].includes(p.id))notes.push(dirs);
@@ -679,9 +697,9 @@ function promptText(){
     '仅在当前 RoboAgentLab 网页内，通过可见的 '+p.name+' 界面操作仿真机器人。');
   const resetIndex=taskOpt(selected).resetIndex;
   const preset=Number.isInteger(resetIndex)?tr(' · reset index ',' · 初态序号 ')+resetIndex:'';
-  const handInfo=single(selected)?taskOpt(selected).robot+' · '+tr('Fixed layout, seed ','固定布局，种子 ')+taskOpt(selected).seed+preset:p.embedded?'':tr('The top Arm selector currently targets the '+hand+' hand. You can change hands when needed.',
+  const handInfo=packaged(selected)?taskOpt(selected).robot+' · '+tr('Fixed layout, seed ','固定布局，种子 ')+taskOpt(selected).seed+preset:p.embedded?'':tr('The top Arm selector currently targets the '+hand+' hand. You can change hands when needed.',
     '顶部操作臂当前为'+(hand==='left'?'左臂':'右臂')+'，需要时可以切换。');
-  return [intro,(single(selected)?status.suite:'robo-panda')+' · '+status.title+' ('+selected+')',status.goal,handInfo,instructions(p),
+  return [intro,(packaged(selected)?status.suite:'robo-panda')+' · '+status.title+' ('+selected+')',status.goal,handInfo,instructions(p),
     tr('Use only screenshots and visible mouse or keyboard controls. Keep this task and interface. Do not reset, reload, edit the scene, run code or use any API. When available, use small motions and close-up views to check alignment. Wait for feedback after each action. If blocked, report what you see.',
        '只看屏幕并使用鼠标或键盘。保持当前任务与界面，不重置、不刷新、不编辑场景、不运行代码或调用 API。先小幅移动确认方向，接近物体时用近景校准。每次操作后等画面更新。若无法继续，请说明可见的障碍。'),
     tr('When the goal is met and stable, click Finish, then Score attempt. Report the exact score, move count, time and any reason shown. Only 100/100 counts as success. Do not retry in the same attempt.',
@@ -706,13 +724,13 @@ function preview(value=promptText(),fallback=false){
 }
 function guide(){
   const p=findPanel(ui);
-  openDialog((single(selected)?status.suite:'robo-panda')+' · '+status.title,p.name);
+  openDialog((packaged(selected)?status.suite:'robo-panda')+' · '+status.title,p.name);
   textBlock(status.goal);
   textBlock(instructions(p));
   if(!p.embedded&&!single(selected))textBlock(tr('Use Arm in the top bar to switch hands.','在顶部「操作臂」切换左右手。'));
   const src=document.createElement('a');src.href='https://github.com/'+p.source;
   src.textContent=p.source;src.target='_blank';src.rel='noopener noreferrer';$('body').append(src);
-  if(single(selected)){
+  if(packaged(selected)){
     const t=taskOpt(selected), link=document.createElement('a');
     link.href='https://github.com/'+t.source;link.textContent=t.suite+' · '+t.sourceVersion;link.target='_blank';link.rel='noopener';
     $('body').append(document.createTextNode(' · '),link);

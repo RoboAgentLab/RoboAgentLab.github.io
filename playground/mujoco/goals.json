@@ -29158,5 +29158,15 @@
     "object": "ripe strawberry",
     "en": "Pick all ripe strawberries",
     "zh": "采摘所有成熟草莓"
+  },
+  "aloha-drawer": {
+    "object": "bottom drawer",
+    "en": "Open the bottom drawer of the jewelry box",
+    "zh": "打开首饰盒的最下层抽屉"
+  },
+  "aloha-laptop": {
+    "object": "laptop screen",
+    "en": "Close the laptop",
+    "zh": "合上笔记本电脑"
   }
 }
