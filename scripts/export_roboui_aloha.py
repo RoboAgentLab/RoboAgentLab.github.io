@@ -1,7 +1,10 @@
 """Export fixed-reset scenes and independent action receipts from aloha_sim.
 
 Use a clean google-deepmind/aloha_sim checkout at bacf7cb, dm-control
-1.0.50 and MuJoCo 3.17.0. No cameras or task logic are changed upstream.
+1.0.50 and MuJoCo 3.17.0 for the first 19 tasks. Then export the cable
+task to the same fixtures directory with dm-control 1.0.53 and MuJoCo
+4.1.0. The 4.1.0 run combines the two sets without changing any model.
+No cameras or task logic are changed upstream.
 Render the same triangle and collision meshes in the browser. Display
 textures are downsampled by the asset packer. QA traces stay out of packs.
 """
@@ -28,6 +31,7 @@ NAMES={
     'LaptopClose':('aloha-laptop','laptop screen','合上笔记本电脑'),
 }
 
+CABLE='DesktopWrapHeadphone'
 NAMES.update({
     'TowelFoldInHalf': ('aloha-towel', 'pink towel', '把粉色毛巾从远侧向近侧对折'),
     'BlocksSpelling': ('aloha-blocks', 'letter blocks', '将字母 A 和 I 放在桌面上半部'),
@@ -45,6 +49,8 @@ for tool, en, cn in [('Screwdriver','screwdriver','螺丝刀'), ('Magnifier','ma
         name='ToolsPlace'+tool+'In'+side+'Compartment'
         NAMES[name]=('aloha-'+en.replace(' ','-')+'-'+side.lower(), en, '将'+cn+'放入工具盒的'+side_cn+'格')
 
+
+NAMES[CABLE]=('aloha-headphones', 'headphones', '拿起耳机，把线缠绕在耳机上')
 
 STATE='qpos qvel act ctrl qacc_warmstart qfrc_applied xfrc_applied mocap_pos mocap_quat userdata'.split()
 FIELDS=('body_pos body_quat geom_pos geom_quat geom_group geom_contype geom_conaffinity '
@@ -90,7 +96,16 @@ def scene(e,m,path):
     return s,changes
 
 
+def task_names():
+    if mj.__version__=='4.1.0':
+        return [CABLE]
+    if mj.__version__=='3.17.0':
+        return [k for k in NAMES if k!=CABLE]
+    raise ValueError('Unsupported ALOHA runtime: '+mj.__version__)
+
+
 def make(name,seed):
+    assert name in task_names(), (name,mj.__version__)
     a=task_suite.create_task_env(name,time_limit=80.,random_state=seed,cameras=())
     a.reset()
     m=a.physics.model.ptr
@@ -166,6 +181,18 @@ def object_rule(e,p,name):
     def touch(a,b):
         return dict(kind='contact',body=body(a),dest=body(b),a=geoms(a),b=geoms(b),**stationary([a,b]))
 
+    if name==CABLE:
+        from aloha_sim.tasks import desktop_wrap_headphone as wrap
+        from dm_control.utils import transformations
+        root=e._headphone_prop.mjcf_model
+        skull=root.find('body','headphone')
+        # This revision falls back to the cable flex edges (no B_ geoms).
+        assert not any(part.find_all('geom') for part in root.find_all('body') if 'B_' in part.name)
+        assert m.nflex==1 and m.flex_dim[0]==1 and m.nflexedge==19
+        return dict(kind='wrap',body=int(p.bind(skull).element_id),threshold=wrap._LIFT_HEIGHT,
+                    edges=m.flex_edge.copy(),radius=float(m.flex_radius[0]),color=m.flex_rgba[0,:3].copy(),
+                    offset=transformations.quat_to_mat(wrap.BOX_ROTATION)[:3,:3],
+                    zones=[[coords(o) for o in items] for items in (wrap.TOP_OOBB,wrap.FRONT_OOBB,wrap.BEHIND_OOBB)])
     if name.startswith('DiningPlace'):
         setting=e._object_sets[e._task_id]
         obj,dest=setting['object'],setting['receptacle']
@@ -225,7 +252,8 @@ def snapshot(a,e,m,d,spec,hold,name,seed,path):
     key,obj,zh=NAMES[name]
     meta=dict(id=key,native=name,suite='ALOHA Sim',family='aloha',source='google-deepmind/aloha_sim',
               sourceVersion=REV[:7],seed=seed,robot='ALOHA 2',rotation=True,hasGrip=True,
-              runtime='runtime-3170',maxSteps=round(80/e.control_timestep),successMode='first-hit',arms=2)
+              runtime='runtime-410' if name==CABLE else 'runtime-3170',
+              maxSteps=round(80/e.control_timestep),successMode='first-hit',arms=2)
     hands=['left','right']
     cfg=dict(**meta,xml='world.xml',changes=changes,time=d.time,
              shape=[m.nbody,m.ngeom,m.njnt,m.nsite,m.nq,m.nv,m.nu,m.nmocap],
@@ -239,15 +267,32 @@ def snapshot(a,e,m,d,spec,hold,name,seed,path):
              gripCtrl=[base.SIM_GRIPPER_CTRL_CLOSE,base.SIM_GRIPPER_CTRL_OPEN],
              gripPos=[base.SIM_GRIPPER_QPOS_CLOSE,base.SIM_GRIPPER_QPOS_OPEN],
              judge=rule(e,a.physics,name))
+    if name==CABLE:
+        cfg['state']['plastic']=d.plastic.copy()
     instruction=e.get_instruction().strip()
+    if name==CABLE:
+        # Both phases need to be visible when copying one prompt at reset.
+        instruction='Lift the headphones and wind the cable around them'
     label=dict(object=obj,en=instruction[0].upper()+instruction[1:],zh=zh)
     return dict(xml=xml,meta=meta,cfg=cfg,label=label)
 
 
 def sample(m,d,action=None,ts=None):
-    return dict(a=action,t=d.time,q=d.qpos.copy(),v=d.qvel.copy(),ctrl=d.ctrl.copy(),
+    row=dict(a=action,t=d.time,q=d.qpos.copy(),v=d.qvel.copy(),ctrl=d.ctrl.copy(),
                 tip=d.site_xpos[[m.site(x+'\\gripper').id for x in ('left','right')]].copy(),
                 success=False if ts is None else bool(ts.reward>=1.0),last=bool(ts and ts.last()))
+    if m.nflex==1 and m.flex_dim[0]==1:
+        # Retain native integration state in offline receipts only. Never
+        # re-anchor a live browser session or an agent episode.
+        assert m.jnt_qposadr[19]==31 and m.jnt_dofadr[19]==29
+        assert all('B_' in m.body(m.jnt_bodyid[j]).name for j in range(19,m.njnt))
+        # The flexible wire retains material history between actions.
+        # Reconstruct the *full* previous state in one-step checks.
+        assert d.plastic.size>0 and np.array_equal(d.eq_active,m.eq_active0)
+        row.update(warm=d.qacc_warmstart.copy(),plastic=d.plastic.copy(),wire=d.flexvert_xpos.copy(),
+                   headset=d.xipos[m.body('Razer_Kraken_Pro_headset_Full_size_Black/headphone').id].copy(),
+                   contacts=d.ncon)
+    return row
 
 
 def trace(a,spec,m,d,actions):
@@ -269,12 +314,12 @@ if __name__=='__main__':
     p.add_argument('--paired',action='store_true')
     p.add_argument('--names',nargs='+',choices=list(NAMES))
     args=p.parse_args()
-    assert mj.__version__=='3.17.0'
+    assert not args.paired or mj.__version__=='3.17.0'
     assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=SOURCE,text=True).strip()==REV
     path=args.out/'fixtures'
     path.mkdir(exist_ok=True,parents=True)
     ids=[]
-    names=args.names or (['DrawerOpen','LaptopClose'] if args.paired else NAMES)
+    names=args.names or (['DrawerOpen','LaptopClose'] if args.paired else task_names())
     for name in names:
         a,e,m,d,spec,hold=make(name,args.seed)
         try:
@@ -301,4 +346,10 @@ if __name__=='__main__':
         finally:
             a.close()
     if not args.paired:
+        if not args.names and mj.__version__=='4.1.0':
+            for name,(key,_,_) in NAMES.items():
+                meta=json.loads((path/(key+'.json')).read_text())['meta']
+                assert meta['seed']==args.seed and meta['sourceVersion']==REV[:7]
+                assert meta['runtime']==('runtime-410' if name==CABLE else 'runtime-3170')
+            ids=[v[0] for v in NAMES.values()]
         assemble(path,args.out,'aloha',ids)

@@ -1,7 +1,7 @@
 // Native / WebAssembly parity test. Produce the initial fixtures with
 // export_roboui_aloha.py. Run this file with <fixtures> --emit-actions,
 // rerun the exporter with --paired, then run this file without the flag.
-// Use check_roboui_aloha_predicates.py <fixtures> for 17 additional
+// Use check_roboui_aloha_predicates.py <fixtures> for 18 additional
 // native reward tests on synthetic states. No agent episodes are scored.
 // Offline solver checks are isolated from the public UI and agent results.
 import assert from 'node:assert/strict';
@@ -12,9 +12,9 @@ import {installModel} from '../playground/mujoco/physics.mjs';
 
 const dir=process.argv[2],emit=process.argv.includes('--emit-actions');
 assert(dir,'Pass the exported fixtures directory.');
-const mj=await load('3.17.0');
+const standard=await load('3.17.0'), cable=await load('4.1.0');
 const records=manifest.tasks.filter(t=>t.family==='aloha');
-assert.equal(records.length,19);
+assert.equal(records.length,20);
 const rotation=(yaw,pitch,roll)=>{
   const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),d=Math.sin(pitch),e=Math.cos(roll),f=Math.sin(roll);
   return [a*c,a*d*f-b*e,a*d*e+b*f,b*c,b*d*f+a*e,b*d*e-a*f,-d,c*f,c*e];
@@ -90,6 +90,61 @@ function replay(s,rows,positive){
   }
 }
 
+// Keep the same absolute generalized-coordinate checks on each native
+// action. In uninterrupted cable replay also compare the rigid bodies,
+// the wire in world coordinates and the reward at *every* control step.
+// B_twist joints describe the twist of a circular cross-section. They
+// accumulate different angles across ARM and Wasm after contact.
+function wireCheck(s,rows){
+  const {body,radius,edges}=s.cfg.judge;
+  assert.equal(rows.length,76);
+  assert.equal(edges.length,19);
+  assert.equal(radius,.0045);
+  assert.equal(s.cfg.steps,10);
+  const max={};
+  let mismatches=0;
+  for(const mode of ['continuous','oneStep']){
+    s.reset();
+    for(const [j,r] of rows.entries()){
+      if(j){
+        if(mode==='oneStep'){
+          s.reset();
+          const prev=rows[j-1];
+          s.d.time=prev.t;
+          for(const [key,value] of Object.entries({qpos:prev.q,qvel:prev.v,ctrl:prev.ctrl,qacc_warmstart:prev.warm,plastic:prev.plastic})){
+            s.d[key].set(value);
+          }
+          cable.mj_forward(s.m,s.d);
+        }
+        s.step(r.a);
+      }
+      assert(!s.firstHit&&!s.horizon&&!r.last&&!r.success);
+      assert(Math.abs(s.d.time-r.t)<1e-8);
+      const measure=(k,x)=>{assert(Number.isFinite(x));const key=mode+'.'+k;max[key]=Math.max(max[key]||0,x)};
+      measure('ctrl',diff(s.d.ctrl,r.ctrl));
+      measure('grippers',diff([...s.tcp(0),...s.tcp(1)],r.tip.flat()));
+      measure('q',diff(s.d.qpos,r.q));measure('v',diff(s.d.qvel,r.v));
+      measure('rigidQ',diff(s.d.qpos.subarray(0,31),r.q.slice(0,31)));
+      measure('rigidV',diff(s.d.qvel.subarray(0,29),r.v.slice(0,29)));
+      measure('headset',Math.hypot(...r.headset.map((x,i)=>s.d.xipos[3*body+i]-x)));
+      for(const [v,xyz] of r.wire.entries()){
+        measure('cable',Math.hypot(...xyz.map((x,i)=>s.d.flexvert_xpos[3*v+i]-x)));
+      }
+      if(mode==='oneStep')assert.equal(s.d.ncon,r.contacts);
+      else if(s.d.ncon!==r.contacts)mismatches++;
+    }
+    const err=k=>max[mode+'.'+k];
+    assert(err('ctrl')<1e-7&&err('grippers')<1e-7);
+    assert(err('rigidQ')<.0002&&err('rigidV')<.08&&err('headset')<.0002);
+    if(mode==='oneStep'){
+      assert(err('q')<.0002&&err('v')<.08&&err('cable')<.0002);
+    }else{
+      assert(err('cable')<radius/3);
+    }
+  }
+  console.log('DesktopWrapHeadphone: per-action and continuous errors',max,'contact count differences',mismatches);
+}
+
 function interfaceChecks(s){
   s.reset();
   const home=Array.from(s.d.qpos);
@@ -129,7 +184,8 @@ function interfaceChecks(s){
   assert(!s.firstHit&&!s.horizon);
   assert.deepEqual(Array.from(s.d.qpos),home);
 }
-for(const {id,assets} of records){
+for(const {id,assets,runtime} of records){
+  const mj=runtime==='runtime-410'?cable:standard;
   const file=what=>join(dir,id+'.'+what+'.json');
   const read=what=>JSON.parse(readFileSync(file(what),'utf8'));
   const files=new Map(pack('aloha'));
@@ -140,7 +196,8 @@ for(const {id,assets} of records){
       if(s.cfg.judge.kind==='joint')writeFileSync(file('actions'),JSON.stringify(positive(s)));
     }
     else{
-      replay(s,read('negative'),false);
+      if(s.cfg.judge.kind==='wrap')wireCheck(s,read('negative'));
+      else replay(s,read('negative'),false);
       if(s.cfg.judge.kind==='joint')replay(s,read('paired'),true);
       else{
         const cases=read('predicate');

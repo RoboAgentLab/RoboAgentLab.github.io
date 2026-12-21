@@ -5,7 +5,7 @@ import {mj, pack, manifest, load} from './wasm.mjs';
 import {installModel} from '../../playground/mujoco/physics.mjs';
 import {timedPath, timedServo} from '../../playground/timeline.mjs';
 
-const engines = {'runtime-390': await load('3.9.0'), 'runtime-3170': await load('3.17.0')};
+const engines = {'runtime-390': await load('3.9.0'), 'runtime-3170': await load('3.17.0'), 'runtime-410': await load('4.1.0')};
 function simulation(task) {
   const common = new Map(pack(task.family));
   for (const key of task.assets ?? []) for (const [name, bytes] of pack(key)) common.set(name, bytes);
@@ -53,6 +53,25 @@ for (const task of tasks) {
     sim=simulation(task);
     const {cfg,d,m}=sim;
     sim.reset();
+    if(cfg.family==='aloha'){
+      for(const i of [0,1]){
+        sim.reset();
+        const start=sim.center(i).map(v=>1000*v),t0=d.time,other=7*(1-i);
+        const hold=sim.last.slice(other,other+7);
+        const path=timedPath([[start[0],start[1],start[2]+10,.2,'Open']],start,m.opt.timestep*cfg.steps);
+        while(!path.done&&!sim.firstHit&&!sim.horizon){
+          const {xyz,opening}=path.tick();
+          sim.step(sim.plan([{i,xyz,opening}]).at(1));
+          assert.deepEqual(sim.last.slice(other,other+7),hold);
+        }
+        assert(path.done&&path.steps>0&&d.time>t0);
+        assert(sim.last.every(Number.isFinite)&&sim.center(i).every(Number.isFinite));
+        assert(sim.gripTarget(i)>.95);
+        assert.equal(typeof sim.evaluate().success,'boolean');
+      }
+      byFamily[cfg.family]=(byFamily[cfg.family]||0)+1;
+      continue;
+    }
     const initial=['lib','suite','zoo','compo','nexus'].includes(cfg.family)?sim.gripCommand:
       ['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
     const drive=timedServo(sim,initial);

@@ -7,7 +7,7 @@ import argparse
 from pathlib import Path
 import numpy as np
 import mujoco as mj
-from export_roboui_aloha import make, rule, NAMES, dump
+from export_roboui_aloha import make, rule, NAMES, dump, task_names
 
 
 def free(m,b):
@@ -43,7 +43,35 @@ def poses(a,e,m,d,name):
     assert not sample('initial')
     d.qvel[:]=0
     mj.mj_forward(m,d)
-    if kind=='fold':
+    if kind=='wrap':
+        start=d.qpos.copy()
+        root=free(m,b)
+        # Probe all three cable zones in isolation, together, and after
+        # rotating the entire headphone frame. Only the evaluator is under test.
+        def arrangement(height,sequence,angle,jitter):
+            d.qpos[:]=start
+            quat=np.array([np.cos(angle/2),0.,0.,np.sin(angle/2)])
+            mj.mju_mulQuat(d.qpos[root+3:root+7],quat,start[root+3:root+7])
+            mj.mj_forward(m,d)
+            d.qpos[root+2]+=height-d.xipos[b,2]
+            mj.mj_forward(m,d)
+            R=d.ximat[b].reshape(3,3)@judge['offset']
+            for i,child in enumerate(m.flex_vertbodyid[1:]):
+                j=m.body_jntadr[child]
+                assert m.body_jntnum[child]==3 and np.array_equal(m.jnt_axis[j:j+3],np.eye(3))
+                loc=judge['zones'][sequence[i%len(sequence)]][0]['c']
+                x=d.xipos[b]+R@(loc+jitter+rng.normal(0,.002,3))
+                addr=m.jnt_qposadr[j]
+                d.qpos[addr:addr+3]+=d.xmat[child].reshape(3,3).T@(x-d.flexvert_xpos[i+1])
+            return sample('wire in zones')
+        for a0 in (0.,.5,-1.4,2.7):
+            for seq in ([0],[1],[2],[0,1],[1,2],[0,2],[0,1,2]):
+                arrangement(.12,seq,a0,0.)
+            for _ in range(18):
+                arrangement(.1,[1,0,2],a0,rng.uniform(-.055,.055,3))
+        assert not arrangement(.079999,[0,1,2],0.,0.)
+        assert arrangement(.080001,[0,1,2],0.,0.)
+    elif kind=='fold':
         # Test the native corner metric either side of the 5 cm threshold.
         # qpos here contains three Cartesian slides for each vertex.
         original=d.qpos.copy()
@@ -168,7 +196,7 @@ def main():
     p.add_argument('--names',nargs='+',choices=list(NAMES))
     args=p.parse_args()
     args.fixtures.mkdir(exist_ok=True,parents=True)
-    for name in args.names or NAMES:
+    for name in args.names or task_names():
         if name in ('LaptopClose','DrawerOpen'):
             continue
         a,e,m,d,_,_=make(name,0)

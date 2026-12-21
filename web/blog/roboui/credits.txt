@@ -5013,13 +5013,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-ALOHA Sim · 19 fixed-layout tasks
+ALOHA Sim · 20 fixed-layout tasks
 Google DeepMind / google-deepmind/aloha_sim
 Original task code and model definitions · Copyright 2025 Google LLC
 https://github.com/google-deepmind/aloha_sim/tree/bacf7cb6af81f7666e65c85f5710fe5b4340ee2c
 Fixed seed 0, ALOHA 2 robot by Trossen Robotics, and original prop models.
 Asset folders under aloha_sim/assets at the revision above include
-edr/drawer, edr/pen, letters and mujoco/Towel, plus these CC BY 4.0 assets
+edr/drawer, edr/pen, letters, mujoco/Laptop and mujoco/Towel, plus these CC BY 4.0 assets
 (https://creativecommons.org/licenses/by/4.0/).
 
 Google Scanned Objects · Copyright 2022 Google LLC
@@ -5030,6 +5030,7 @@ gso/Granimals_20_Wooden_ABC_Blocks_Wagon
 gso/Kingston_DT4000MR_G2_Management_Ready_USB_64GB
 gso/Diamond_Visions_Scissors_Red
 gso/Rubbermaid_Large_Drainer
+gso/Razer_Kraken_Pro_headset_Full_size_Black_with_cable
 gso/BIA_Cordon_Bleu_White_Porcelain_Utensil_Holder_900028
 
 Yale-CMU-Berkeley Object and Model Set · Copyright 2015 YCB Authors
@@ -5037,8 +5038,15 @@ ycb/011_banana, ycb/024_bowl, ycb/025_mug, ycb/029_plate
 
 RoboUI converts the scene assets to web packs, resizes visual textures,
 provides a browser controller and ports the success tests to JavaScript.
-The 80 second practice episode uses MuJoCo 3.17.0. Contact trajectories
-can differ across runtimes. These trials are not official benchmark scores.
+The 80-second practice episodes use MuJoCo 3.17.0 for 19 tasks and MuJoCo
+4.1.0 for DesktopWrapHeadphone. Contact trajectories can differ across
+runtimes. These practice runs do not enter official benchmark scores.
+
+MuJoCo 4.1.0 · browser runtime for the deformable headphone cable
+https://www.npmjs.com/package/@mujoco/mujoco/v/4.1.0
+https://github.com/google-deepmind/mujoco/tree/86d5b4407bb22242dfed458c1be8d7e0997ed492
+Single-threaded JS bindings and WebAssembly binary, compressed without
+modification. Apache License 2.0, reproduced above.
 ================================================================================
 License for contents in the directory 'aloha_sim', unless specified below.
 ================================================================================

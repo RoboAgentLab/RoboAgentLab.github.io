@@ -214,5 +214,14 @@
       "mujoco.js": "b4012b5ca6a8910bc4118321d57a335c04d9ae05b7bec2c08db2ee0fa1c83186",
       "mujoco.wasm": "d0a496a9b0d1cc780857fdf5026980ae653da850e840919ca58ac0cfbb248889"
     }
+  },
+  "mujoco-4.1.0": {
+    "repo": "google-deepmind/mujoco",
+    "commit": "86d5b4407bb22242dfed458c1be8d7e0997ed492",
+    "package": "@mujoco/mujoco@4.1.0",
+    "files": {
+      "mujoco.js": "34ac064deba9c3444404fe1d0515c5b03666a3465160faf4fe2169eb3caed4ce",
+      "mujoco.wasm": "b4b59d8129e7435b1f756cbdd58b8b20bb52f79026efbb84866a18dc6483d42b"
+    }
   }
 }

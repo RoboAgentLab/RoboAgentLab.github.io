@@ -1,4 +1,4 @@
-import catalog from './catalog.js?v=24';
+import catalog from './catalog.js?v=25';
 import {controls} from './controls.js?v=5';
 
 const $=id=>document.getElementById(id);
@@ -571,6 +571,7 @@ function alohaGoal(){
   if(selected==='aloha-drawer')rule=tr('Pull the bottom drawer out more than 50 mm.','将最下层抽屉拉开超过 50 毫米。')+' '+joint;
   else if(selected==='aloha-laptop')rule=tr('Close the screen to less than 0.01 rad from shut.','合上屏幕，使剩余角度小于 0.01 弧度。')+' '+joint;
   else if(selected==='aloha-blocks')rule=tr('Move A and I into the far half of the table. Keep every other letter outside it.','将 A 和 I 移入桌面远侧半区。其他字母都要留在区外。');
+  else if(selected==='aloha-headphones')rule=tr('Lift the headset so its center of mass is at least 80 mm above the tabletop. Wind the cable so it crosses the top, front and back zones at the same time. This is a practice task. Cable contacts can differ from a native replay.','将耳机质心抬至桌面上方至少 80 毫米，同时让线缆绕过顶部、前侧和后侧三个区域。此任务用于练习，线缆接触可能与原生回放不同。');
   else if(selected==='aloha-towel')rule=tr('Fold the far edge of the pink towel toward you. Bring each far corner within 50 mm of the near corner on the same side. Both gaps must be strictly less than 50 mm at the same time.','将粉色毛巾的远端向近侧对折。左右两侧远角到同侧近角的距离必须同时小于 50 毫米。');
   else if(selected==='aloha-marker')rule=tr('Separate the cap and marker by more than 5 cm. Let both rest on the table out of contact with the grippers.','笔身与笔帽分开超过 5 厘米，均静止在桌面上，且不接触夹爪。');
   else if(selected==='aloha-rack')rule=tr('The bowl must touch the rack with its centre more than 2 cm above the rack origin.','碗要与架子接触，碗的参考点要高出架子参考点 2 厘米以上。')+' '+settle;

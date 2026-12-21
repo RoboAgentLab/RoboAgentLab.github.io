@@ -29253,5 +29253,10 @@
     "object": "pink towel",
     "en": "Fold the pink cloth from top to bottom vertically",
     "zh": "把粉色毛巾从远侧向近侧对折"
+  },
+  "aloha-headphones": {
+    "object": "headphones",
+    "en": "Lift the headphones and wind the cable around them",
+    "zh": "拿起耳机，把线缠绕在耳机上"
   }
 }

@@ -36,8 +36,45 @@ function alohaDriver({mj,m,d,cfg,index,limit}){
     }finally{list.delete()}
     return (a,b)=>out.some(([u,v])=>a.includes(u)&&b.includes(v)||a.includes(v)&&b.includes(u));
   }
+  // DesktopWrapHeadphone measures in the inertial frame of the
+  // headphone body. The wire has flex edges and no rigid collision geoms.
+  function cableStatus(j){
+    const o=read(d.xipos,j.body);
+    const lifted=o[2]>=j.threshold;
+    const hit=[false,false,false];
+    if(lifted){
+      const apply=(r,v)=>r.map(row=>dot(row,v));
+      const orient=(r,m)=>columns(m).map(col=>apply(r,col));
+      const h=[0,1,2].map(i=>read(d.ximat,j.body*3+i));
+      const axes=columns(orient(h,j.offset));
+      const edgeBox=([i,k])=>{
+        const p=read(d.flexvert_xpos,i),q=read(d.flexvert_xpos,k);
+        const v=q.map((x,l)=>x-p[l]),length=Math.hypot(...v);
+        const [x,y,z]=length?v.map(t=>t/length):[0,0,1];
+        const f=1+z,r=j.radius;
+        // Shortest rotation from the Z axis, with the same antipodal
+        // branch as the task's native edge-box constructor.
+        const a=z<-.999999?[[1,0,0],[0,-1,0],[0,0,-1]]:
+          [[1-x*x/f,-x*y/f,-x],[-x*y/f,1-y*y/f,-y],[x,y,z]];
+        return {c:p.map((x,l)=>(x+q[l])*.5),axes:a,h:[r,r,r+length/2]};
+      };
+      const edges=j.edges.map(edgeBox);
+      j.zones.forEach((zone,k)=>{
+        hit[k]=zone.some(local=>{
+          const c=apply(axes,local.c).map((v,i)=>v+o[i]);
+          const target={c,axes:orient(axes,local.r),h:local.h};
+          return edges.some(edge=>overlap(edge,target));
+        });
+      });
+    }
+    return {height:o[2],lifted,hit};
+  }
+
   const corners=()=>rule.corners.map(i=>read(d.xipos,i));
   function objects(){
+    if(rule.kind==='wrap'){
+      return {headphones:read(d.xipos,rule.body),cableEnd:read(d.flexvert_xpos,rule.edges.at(-1)[1])};
+    }
     if(rule.kind==='fold'){
       const [nearLeft,farLeft,nearRight,farRight]=corners();
       return {nearLeft,farLeft,nearRight,farRight};
@@ -56,7 +93,10 @@ function alohaDriver({mj,m,d,cfg,index,limit}){
   function objectVerdict(){
     const j=rule;
     let speed=0,still=true,ok=false,details={};
-    if(j.kind==='fold'){
+    if(j.kind==='wrap'){
+      details=cableStatus(j);
+      ok=details.lifted&&details.hit.every(Boolean);
+    }else if(j.kind==='fold'){
       const [a,b,c,d]=corners();
       const gap=(x,y)=>Math.hypot(...x.map((v,i)=>v-y[i]));
       const left=gap(a,b),right=gap(c,d);

@@ -189,3 +189,38 @@ The page freezes on the first upstream success and flags steps beyond
 The default Python replay respects the step limit. Use `--practice` only
 to check an extended attempt. Compare first-success times independently,
 since contact can shift by one or more steps across runtime versions.
+
+## ALOHA Sim
+
+Pin [aloha_sim at bacf7cb](https://github.com/google-deepmind/aloha_sim/tree/bacf7cb6af81f7666e65c85f5710fe5b4340ee2c)
+in both environments. Use dm-control 1.0.50 and MuJoCo 3.17.0 for the
+19 original layouts. DesktopWrapHeadphone uses dm-control 1.0.53 and MuJoCo
+4.1.0 for cable shear and plasticity. Set `PY317` and `PY410` to the
+corresponding Python interpreters and `qa` to an empty scratch directory.
+The two exports write different task IDs to the same fixtures directory.
+The second export packs them together.
+
+```sh
+"$PY317" scripts/export_roboui_aloha.py "$qa"
+"$PY410" scripts/export_roboui_aloha.py "$qa"
+"$PY317" scripts/check_roboui_aloha_predicates.py "$qa/fixtures"
+"$PY410" scripts/check_roboui_aloha_predicates.py "$qa/fixtures"
+node scripts/check_roboui_aloha.mjs "$qa/fixtures" --emit-actions
+"$PY317" scripts/export_roboui_aloha.py "$qa" --paired
+node scripts/check_roboui_aloha.mjs "$qa/fixtures"
+ROBOUI_QA_PREFIXES=aloha node scripts/roboui_qa/timed_checks.mjs
+```
+
+The offline harness checks the checked-in browser packs against fresh native
+fixtures. It replays both arms' 14 follower commands for DrawerOpen and
+LaptopClose. The other 18 tasks have state-based reward checks. Those states
+are synthetic and never enter the simulation or the agent results.
+
+For the cable, restoring position and velocity alone loses material history.
+The independent action check restores each native integration checkpoint,
+including the plastic state, and compares contacts, pose, velocity and reward
+after a 20 ms control interval. Continuous replay runs without re-anchoring.
+It checks both grippers, the rigid bodies, reward, and the world position of
+each cable vertex within one third of its radius. It also reports twist and
+contact differences. A successful parity check does not establish a solved
+episode or identical contact trajectories.

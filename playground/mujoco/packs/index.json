@@ -182014,7 +182014,9 @@
       "maxSteps": 4000,
       "successMode": "first-hit",
       "arms": 2,
-      "assets": []
+      "assets": [
+        "aloha-set-6cfc0f1ae29db480"
+      ]
     },
     {
       "id": "aloha-blocks",
@@ -182342,6 +182344,25 @@
       "successMode": "first-hit",
       "arms": 2,
       "assets": []
+    },
+    {
+      "id": "aloha-headphones",
+      "native": "DesktopWrapHeadphone",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-410",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-6cfc0f1ae29db480"
+      ]
     }
   ],
   "files": {
@@ -207042,8 +207063,8 @@
       "sha256": "9b035a50d1132a03f150c7e88140b66fbd27d3869edbbc40818b97e6b3ded5ab"
     },
     "aloha-laptop": {
-      "bytes": 123459,
-      "sha256": "d233c17d3ab1e6d77d9d986dde00c34fcc5a773713b33cf4f4af039ab3bc589b"
+      "bytes": 7072,
+      "sha256": "aae550dc2d08cad341993fcf11048d407700b979096a914cd2fa0aea421bdd39"
     },
     "aloha": {
       "bytes": 8343062,
@@ -207136,6 +207157,14 @@
     "aloha-towel": {
       "bytes": 16459,
       "sha256": "c7b8e35e95ffd04ec4ef4fd6a7de98c3133ec1f23a8b5d592c0ac32c986a2509"
+    },
+    "aloha-headphones": {
+      "bytes": 660310,
+      "sha256": "d95655bb1dce95a1bd4a11cc1e44181630d56f8919b316dde2bc41604d815696"
+    },
+    "aloha-set-6cfc0f1ae29db480": {
+      "bytes": 115985,
+      "sha256": "123c03887f9c09a541f769c8ca20b996dd95cbe0cdca890b5faa20baa3c47073"
     }
   }
 }

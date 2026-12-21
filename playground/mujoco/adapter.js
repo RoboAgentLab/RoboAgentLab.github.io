@@ -48,7 +48,7 @@ async function setup(req){
     wasmBinary:runtime.get('wasm'),locateFile:name=>name
   }):await engine.default();
   T=graphics;
-  const expected={'runtime-390':'3.9.0','runtime-3170':'3.17.0'}[task.runtime]||'3.3.8';
+  const expected={'runtime-390':'3.9.0','runtime-3170':'3.17.0','runtime-410':'4.1.0'}[task.runtime]||'3.3.8';
   if(mj.mj_versionString()!==expected)throw Error('Incorrect physics runtime.');
   sim=installModel(mj,common,local);
   ({m,d,cfg,fingerIds}=sim);
@@ -128,7 +128,7 @@ function bindJoints(){
     // The newer JS bindings cannot expose a typed array of C++ bools.
     // Read the individual joint flag once and release the borrowed view.
     let limited;
-    if(['3.9.0','3.17.0'].includes(mj.mj_versionString())){
+    if(['3.9.0','3.17.0','4.1.0'].includes(mj.mj_versionString())){
       const joint=m.jnt(j);
       try{limited=joint.limited}finally{joint.delete()}
     }else limited=m.jnt_limited[j];
@@ -169,6 +169,12 @@ function bimanualReadings(i,pads){
 function placementFeedback(v){
   if(v.ok&&!v.still)return tr('The objects are in place but still moving.','物体已就位，尚未静止。');
   switch(v.kind){
+    case 'wrap':{
+      if(!v.lifted)return tr('Lift the headset to at least 80 mm. Its current height is ','将耳机抬至至少 80 毫米。当前高度为 ')+(v.height*1000).toFixed(1)+' mm.';
+      const names=zh?['顶部','前侧','后侧']:['top','front','back'];
+      const missing=names.filter((_,i)=>!v.hit[i]);
+      return missing.length?tr('Keep the headset up. Cable missing at the ','保持耳机抬起。耳机线还需经过')+missing.join(zh?'、':', ')+tr('.','。'):tr('Cable in all three zones.','耳机线已通过全部三个区域。');
+    }
     case 'fold':{
       const gaps=[v.left,v.right].map(x=>(1000*x).toFixed(1)+' mm').join(' / ');
       return tr('Corner gaps, left / right: ','左右两侧角点间距：')+gaps+tr('. Both must be under 50 mm.','，均需小于 50 毫米。');

@@ -285,7 +285,43 @@ function drawWorld(T,sim){
       sheet.computeBoundingSphere();
     };
   }
+  // The 19 edge positions come directly from the current flex state,
+  // shared by the RGB, depth and point-cloud cameras.
+  let syncCable;
+  if(family==='aloha'&&cfg.judge.kind==='wrap'){
+    const {edges,radius,color}=cfg.judge;
+    if(m.nflex!==1||m.nflexedge!==edges.length||d.flexvert_xpos.length!==3*(edges.length+1)){
+      throw Error('Missing headphone cable.');
+    }
+    const material=new T.MeshStandardMaterial({
+      color:new T.Color().setRGB(...color).convertSRGBToLinear(),roughness:.62
+    });
+    const rod=new T.CylinderGeometry(radius,radius,1,12),cap=new T.SphereGeometry(radius,12,8);
+    function piece(shape){
+      const mesh=new T.Mesh(shape,material);
+      mesh.castShadow=true;
+      mesh.receiveShadow=true;
+      scene.add(mesh);
+      return mesh;
+    }
+    const nodes=Array.from({length:edges.length+1},()=>piece(cap));
+    const links=edges.map(()=>piece(rod)),up=new T.Vector3(0,1,0),v=new T.Vector3();
+    syncCable=()=>{
+      nodes.forEach(({position},k)=>position.fromArray(d.flexvert_xpos,k*3));
+      edges.forEach(([i,j],k)=>{
+        const link=links[k],a=nodes[i].position,b=nodes[j].position;
+        v.subVectors(b,a);
+        const length=v.length();
+        link.visible=length>1e-9;
+        if(!link.visible)return;
+        link.position.lerpVectors(a,b,.5);
+        link.quaternion.setFromUnitVectors(up,v.divideScalar(length));
+        link.scale.y=length;
+      });
+    };
+  }
   function sync(){
+    if(syncCable)syncCable();
     if(syncCloth)syncCloth();
     for(const [obj,id] of targets)obj.position.set(...read3(d.site_xpos,id));
     if(burner){
