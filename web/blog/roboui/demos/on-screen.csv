@@ -1,0 +1,7 @@
+task,feedback,ui,score,commands,clicks,key_releases,elapsed_s,simulated_s,prior_interruption,skydive_build,web_version,url
+double_dice_reorient,vision,Jog,100,6,9,0,17.782,8.05,0,26.1217.1002610,1f7f524,https://roboagentlab.github.io/blog/roboui/hand/?suite=revobench&robot=sharpa&task=double_dice_reorient&mode=vision&wrist=jog&lang=en
+double_dice_reorient,vision,GraspDock,100,15,18,0,21.819,11.33,0,26.1217.1002610,1f7f524,https://roboagentlab.github.io/blog/roboui/hand/?suite=revobench&robot=sharpa&task=double_dice_reorient&mode=vision&wrist=dock&lang=en
+lift_pot_lid,touch,Jog,100,13,13,0,15.484,5.495,0,26.1217.1002610,1f7f524,https://roboagentlab.github.io/blog/roboui/hand/?suite=revobench&robot=sharpa&task=lift_pot_lid&mode=touch&wrist=jog&lang=en
+lift_pot_lid,touch,GraspDock,100,12,14,0,14.518,5.05,0,26.1217.1002610,1f7f524,https://roboagentlab.github.io/blog/roboui/hand/?suite=revobench&robot=sharpa&task=lift_pot_lid&mode=touch&wrist=dock&lang=en
+type_text,touch,Jog,100,38,39,0,105.908,24.065,0,26.1217.1002610,1f7f524,https://roboagentlab.github.io/blog/roboui/hand/?suite=revobench&robot=sharpa&task=type_text&mode=touch&wrist=jog&lang=en
+type_text,touch,GraspDock,100,38,46,0,54.599,25.995,0,26.1217.1002610,1f7f524,https://roboagentlab.github.io/blog/roboui/hand/?suite=revobench&robot=sharpa&task=type_text&mode=touch&wrist=dock&lang=en

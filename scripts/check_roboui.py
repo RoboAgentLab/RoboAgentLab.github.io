@@ -44,6 +44,47 @@ class Page(HTMLParser):
             self.select = None
 
 
+def check_films(article):
+    """Guard the published evidence and replay links separately from live results."""
+    folder = article.path.parent / "demos"
+    text = article.path.read_text()
+    names = re.findall(r'data-chapter="([^"]+)" data-frame="(\d+)"', text)
+    assert [s for s, frame in names] == re.findall(r'data-notes="([^"]+)"', text)
+    assert len(set(s for s, _ in names)) == 10
+    for cut, prefix, count in (("side-by-side", "pair-", 3), ("tasks", "task-", 7)):
+        times = [int(n) for key, n in names if key.startswith(prefix)]
+        assert len(times) == count and times == sorted(set(times)) and times[0] == 0
+        vtt = (folder / f"{cut}.vtt").read_text()
+        stamps = re.findall(r"^00:(\d\d):([\d.]+) -->", vtt, flags=re.M)
+        assert times == [round(24 * (60 * int(m) + float(s))) for m, s in stamps]
+        assert (folder / f"{cut}.mp4").is_file() and (folder / f"{cut}.jpg").is_file()
+    assert len({link for link in article.links if link.startswith("demos/full/")}) == 11
+
+    def read(name):
+        with (folder / f"{name}.csv").open(encoding="utf-8") as handle:
+            return list(csv.DictReader(handle))
+
+    paired, examples, clicks = map(read, ("hand-console-graspdock", "on-screen", "clicks"))
+    tasks = set(record["task"] for record in paired)
+    assert len(tasks) == 23 and len(paired) == 92
+    methods = ("Hand Console", "GraspDock")
+    assert {(r["task"], r["feedback"], r["ui"]) for r in paired} == set(product(tasks, FEEDBACK, methods))
+    assert all(r["score"] in ("0", "100") for r in paired)
+    for method in methods:
+        wins = sum(r["score"] == "100" for r in paired if r["ui"] == method)
+        assert f"{wins} / 46 <b>{wins / 46:.1%}</b>" in text
+    assert len(examples) == 6 and all(r["score"] == "100" for r in examples)
+    for r in paired + examples:
+        assert r["url"].startswith(HAND_URL)
+        link = r["url"].split("/roboui/", 1)[1].removesuffix("&lang=en")
+        assert link in article.links, link
+    for r in examples:
+        timestamps = [int(c["time_ms"]) for c in clicks if (c["task"], c["ui"]) == (r["task"], r["ui"])]
+        assert len(timestamps) == int(r["clicks"]) and timestamps == sorted(timestamps)
+        assert 0 <= timestamps[0] <= timestamps[-1] <= round(1000 * float(r["elapsed_s"]))
+
+
+
 def check_exam(root, pairings):
     index = json.loads((root / "benchmarks/exam/catalog.json").read_text())
     media = root / "media/benchmarks/exam"
@@ -175,6 +216,7 @@ def check(site):
     index, article, app = [Page(p / "index.html") for p in (blog, play.parent, play)]
     hand = Page(play.parent / "hand/index.html")
     pairings = check_hands(hand)
+    check_films(article)
     assert index.pickers == article.pickers
     tasks, panels = index.pickers["task"], index.pickers["ui"]
     assert len(panels) == 21 and "timed" in panels
