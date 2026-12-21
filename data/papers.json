@@ -1383,7 +1383,14 @@
       "O1 / A3"
     ],
     "code_url": "https://github.com/terminalworld/OpenRUA",
-    "short_name": "OpenRUA"
+    "short_name": "OpenRUA",
+    "companion_links": [
+      {
+        "label": "Voyager external evaluation",
+        "url": "https://openai.com/index/voyager/#robotics-sim"
+      }
+    ],
+    "scope_note": "OpenAI Voyager reports Open-RUA as a shared harness in its internal simulation benchmark and uses it for GPT-Ada on RoboColiseum II, where the listed Gemini and Claude models used Agent2Act. The report does not specify the Open-RUA revision or configuration; these are simulation results, not a reproduced run or evidence of real-robot performance."
   },
   {
     "id": "audit261003476",
