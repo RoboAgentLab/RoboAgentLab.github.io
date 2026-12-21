@@ -18286,5 +18286,23 @@
       "O2 / A3"
     ],
     "scope_note": "The agent streams Python statements while executing earlier ones, interrupts on a changed instruction, and uses RGB-D tracking for local updates without a new call. LIBERO uses a rendered robot self-mask but no privileged target poses. Paired simulator redirect and next-tool timing are distinct from Franka voice demos and do not measure physical stopping."
+  },
+  {
+    "id": "fang2026hoigpt",
+    "short_name": "HOI-GPT",
+    "title": "HOI-GPT: Agentic 4D Hand-Object Reconstruction",
+    "authors": [
+      "Dinglong Fang",
+      "Jingcheng Zheng",
+      "Hao Zhu",
+      "Jiemin Fang",
+      "Xiao-Xiao Long"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.11062",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "Supporting reference for dataset construction. A multimodal agent diagnoses geometric errors and invokes correction tools at selected frames to refine human hand and object poses and contacts in monocular video. The evaluation covers human hand–object reconstruction, not robot retargeting, policy training, or deployment."
   }
 ]
