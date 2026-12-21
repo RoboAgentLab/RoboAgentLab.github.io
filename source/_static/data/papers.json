@@ -18332,5 +18332,25 @@
       "Self-Evolver / Knowledge and Memory"
     ],
     "scope_note": "An offline coding agent compares pre-action intentions with observed effects, filters recurring failures, and retains Markdown skills. A frozen VLM reuses them to parameterize an existing lift–pull–place primitive. On seven held-out T-shirts on the same physical platform, success was 98/105 versus 55/105 without the library. The repository provides prompts and skills, not runnable robot code."
+  },
+  {
+    "id": "li2026autostagerl",
+    "short_name": "AutoStageRL",
+    "title": "AutoStageRL: From Human Video to Long-Horizon Loco-Manipulation Across Embodiments",
+    "authors": [
+      "Andrew Ting Yan Li",
+      "Zhelin Yang",
+      "Quentin Rouxel",
+      "Fei Chen"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.06980",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Training",
+      "Self-Evolver / Rewards"
+    ],
+    "code_url": "https://github.com/papers0314/AutoStageRL",
+    "scope_note": "A VLM decomposes a human video into stages, revises reward candidates after failed checks, and retunes current-stage weights from rollout video. Later stages retain prior rewards at their originally written weights. Policies are trained separately in simulation for each embodiment; carry-and-place uses a scaffold. The trained policy does not invoke the VLM at runtime."
   }
 ]
