@@ -272,13 +272,13 @@ def build_cases(source, target, panels):
         return "native" not in task or not panel["id"].startswith("rp-")
 
     case_count = sum(available(t, c) for t in tasks for c in controls)
-    for dest in (target.parent.parent / "index.html", target.parent / "index.html"):
-        page = dest.read_text(encoding="utf-8")
-        page = page.replace("{{task_count}}", f"{len(tasks):,}").replace("{{case_count}}", f"{case_count:,}")
-        page = page.replace("{{interface_count}}", str(len(controls))).replace("{{shared_count}}", str(len(panels)))
-        page = swap(page, "<!-- task-options -->", selection(tasks, "lift"))
-        page = swap(page, "<!-- ui-options -->", selection(controls, "rp-xyz"))
-        dest.write_text(page, encoding="utf-8")
+    dest = target.parent / "index.html"
+    page = dest.read_text(encoding="utf-8")
+    page = page.replace("{{task_count}}", f"{len(tasks):,}").replace("{{case_count}}", f"{case_count:,}")
+    page = page.replace("{{interface_count}}", str(len(controls))).replace("{{shared_count}}", str(len(panels)))
+    page = swap(page, "<!-- task-options -->", selection(tasks, "lift"))
+    page = swap(page, "<!-- ui-options -->", selection(controls, "rp-xyz"))
+    dest.write_text(page, encoding="utf-8")
     with (target / "cases.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(("case_id", "task_id", "task", "interface_id", "interface", "url", "url_zh"))

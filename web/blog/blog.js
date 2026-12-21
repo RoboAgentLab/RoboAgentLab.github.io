@@ -20,6 +20,13 @@
   }
   for (const link of all("a[data-local]")) link.href = local(link.href);
 
+  if ($(".index")) {
+    if (["#hands", "#arms", "#choose", "#recordings", "#results"].includes(location.hash)) {
+      location.replace(local("roboui/" + location.hash));
+    }
+    return;
+  }
+
   const clip = $(".clip video");
   const play = $(".clip button");
   if (clip && play) {
@@ -29,20 +36,6 @@
       if (document.activeElement === play) clip.focus({preventScroll:true});
       play.hidden = true;
     }, {once:true});
-  }
-
-  const previews = all("[data-scene]");
-  for (const button of previews) {
-    if (zh) button.setAttribute("aria-label", button.dataset.zh);
-    button.addEventListener("click", () => {
-      const image = $(".preview img");
-      const task = button.dataset.scene;
-      for (const other of previews) other.setAttribute("aria-pressed", other === button);
-      image.src = "roboui/" + task + ".png";
-      image.alt = button.getAttribute("aria-label");
-      $(".shot-title").textContent = image.alt;
-      $(".preview").href = local("roboui/play/?task=" + task + "&ui=rp-xyz");
-    });
   }
 
   const chooser = $('select[name="task"]'), panel = $('select[name="ui"]');

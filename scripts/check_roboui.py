@@ -217,8 +217,13 @@ def check(site):
     hand = Page(play.parent / "hand/index.html")
     pairings = check_hands(hand)
     check_films(article)
-    assert index.pickers == article.pickers
-    tasks, panels = index.pickers["task"], index.pickers["ui"]
+    listing = index.path.read_text(encoding="utf-8")
+    assert not index.pickers and "<form" not in listing and "<video" not in listing
+    assert listing.count("<article") == 1 and index.links.count("roboui/") == 1
+    assert not any("roboui/play/" in url or "roboui/hand/" in url for url in index.links)
+    assert {"arms", "hands", "choose", "recordings", "results"} <= article.ids
+    assert {"hand/?robot=revo&task=pose", "hand/?robot=revo&task=probes", "hand/?robot=sharpa&task=gentle"} <= set(article.links)
+    tasks, panels = article.pickers["task"], article.pickers["ui"]
     assert len(panels) == 21 and "timed" in panels
     catalog = json.loads((play / "catalog.js").read_text().removeprefix("export default ").strip().removesuffix(";"))
     single = {t["id"] for t in catalog["tasks"] if "native" in t}
@@ -326,7 +331,7 @@ def check(site):
         rows = list(csv.DictReader(f))
     expected = {(t, p) for t, p in product(tasks, panels) if t not in single or not p.startswith("rp-")}
     assert len(rows) == len(expected)
-    assert f"{len(tasks):,} tasks" in index.path.read_text()
+    assert f"{len(tasks):,} tasks" in article.path.read_text()
     assert f"{len(rows):,} pairings" in article.path.read_text()
     for row in rows:
         t, p = row["task_id"], row["interface_id"]
