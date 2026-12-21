@@ -18234,5 +18234,57 @@
       "O2 / A2"
     ],
     "scope_note": "The runtime combines derived 3D perception, high-level planning, and JEPA-assisted feedback control. On 40 LIBERO tasks with two paired starts each, FusionServo reached the goal in 50/80 episodes and sustained it in 42/80 under the release check. JEPA inference frequency and voice-interface tests do not establish end-to-end timing on a physical robot."
+  },
+  {
+    "id": "yao2026streamrua",
+    "short_name": "StreamRUA",
+    "title": "StreamRUA: Full-Duplex Streaming Robot-Use Agents",
+    "authors": [
+      "Lin Yao",
+      "Jian Ma",
+      "Junbiao Zhang",
+      "Yuanzhe Lan",
+      "Nuo Sun",
+      "Rui Wang",
+      "Xiaohan Yi",
+      "Shizhao Sun"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.26902",
+    "code_url": "https://github.com/synsis/StreamRUA",
+    "project_url": "https://synsis.github.io/StreamRUA/",
+    "source_type": "Preprint",
+    "categories": [
+      "O2 / A2"
+    ],
+    "scope_note": "Streams a fixed robot DSL over live 3D perception and proprioception. The runtime validates queued commands at commit, rebinds poses for small shifts, and drops stale commands to replan for larger changes or operator redirects. The reported 290.9 ms is post-scan time to first motion in simulation, not physical end-to-end response."
+  },
+  {
+    "id": "zhang2026pyruaduplex",
+    "short_name": "PyRUA-Duplex",
+    "title": "PyRUA-Duplex: Real-Time Voice Control for Robots in Motion",
+    "authors": [
+      "Yintianrun Zhang",
+      "Kewei Zhang",
+      "Wenbo Huang",
+      "Guodong Lv",
+      "Ruiyang Si",
+      "Ye Huang",
+      "Shukai Gong",
+      "Feixiang Ruan",
+      "Jiayu Huang",
+      "Hao Chen",
+      "Yichen Liu",
+      "Yufan Deng",
+      "Daquan Zhou"
+    ],
+    "year": 2026,
+    "url": "https://dagroup-pku.github.io/pyrua-duplex/",
+    "code_url": "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Duplex",
+    "source_type": "Project",
+    "categories": [
+      "O2 / A3"
+    ],
+    "scope_note": "The agent streams Python statements while executing earlier ones, interrupts on a changed instruction, and uses RGB-D tracking for local updates without a new call. LIBERO uses a rendered robot self-mask but no privileged target poses. Paired simulator redirect and next-tool timing are distinct from Franka voice demos and do not measure physical stopping."
   }
 ]
