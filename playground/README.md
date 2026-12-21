@@ -151,6 +151,31 @@ cube. It can pass while the gripper is still holding the blue cube. Results
 after 50 control steps are extended practice. LiftCube and PushCubeLoop have
 no terminal success signal and are excluded from the binary comparison.
 
+### Contact Harness
+
+Use NTUMARS/Contact-Harness at `5827438` in a scratch Python environment.
+Install its `contact4/requirements-sim.txt` with MuJoCo 2.3.2 and robosuite
+1.4.0. From the site root, with CONTACT4 pointing at that contact4 directory, run
+
+```sh
+PYTHONPATH="$CONTACT4" python scripts/export_roboui_contact4.py /tmp/contact-reference
+node scripts/check_roboui_contact4.mjs /tmp/contact-reference
+```
+
+Stack, Place, Pivot and Wipe use seed 0 and the Cartesian impedance
+controller at 2 ms per tick. The UI chooses bounded waypoint durations
+and gripper targets. The simulator advances while a command or stability
+check runs. It is paused between inputs. This practice mode omits the
+upstream network loop and its real-time constraints.
+
+Stack and Place require a 10 s stable placement. Pivot requires the
+upright box at the wall with 2 s free of arm force. The auxiliary
+force-limited result is distinct from ordinary completion. Wipe tracks
+all 100 markers at contact. The checks compare command traces and both
+passing and failing states with the reference simulator. Placement
+fixtures start from known states to isolate the judge. They do not
+measure policy performance.
+
 ### RoboPal
 
 Use a scratch checkout of NoneJou072/robopal at df5a503 with MuJoCo 3.1.6.

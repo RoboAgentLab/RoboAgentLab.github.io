@@ -246,7 +246,11 @@ def check(site):
         "PickAndPlace-v1", "MultiCubeStack-v1", "Drawer-v1", "LockedCabinet-v1", "DrawerBox-v1"}
     assert all(t["maxSteps"] == 50 and t["seed"] == 42 and t["hasGrip"] for t in robopal)
     assert {t["id"] for t in robopal if t["successMode"] == "all-flags"} == {"robopal-box", "robopal-cabinet"}
-    additional = extras + len(lowcost) + len(robopal)
+    contact = [t for t in catalog["tasks"] if t.get("family") == "contact4"]
+    assert len(contact) == 4 and {t["native"] for t in contact} == {"stack", "place", "pivot", "wipe"}
+    assert all(t["hasGrip"] == (t["native"] != "wipe") and t["rotation"] and
+               t["successMode"] == "terminal" and t["seed"] == 0 for t in contact)
+    additional = extras + len(lowcost) + len(robopal) + len(contact)
     assert len(single) == 542 + additional and len(tasks) == 590 + additional
     assert {t["id"] for t in catalog["tasks"]} == tasks
     libero = [t for t in catalog["tasks"] if t.get("family") == "lib"]

@@ -34,6 +34,7 @@ const suiteOf=k=>taskOpt(k)?.variant||taskOpt(k)?.family||'rp';
 const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
   lowcost:['Gym Low Cost Robot','lowcost-reach'],
   robopal:['RoboPal','robopal-pick'],
+  contact4:['Contact Harness','contact4-stack'],
   fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue'],
   og:['OGBench','og-cube-single-1'],lib:['LIBERO','lib-spatial-01'],suite:['robosuite','suite-lift'],
   compo:['CompoSuite','compo-panda-box-none-push'],zoo:['robosuite Task Zoo','zoo-tool'],hil:['gym-hil','hil-pick'],nexus:['SO101-Nexus','nexus-touch']};
@@ -488,6 +489,13 @@ function review(){
   textBlock(status.goal);
   if(taskOpt(selected).successMode==='once')textBlock(tr('RoboDesk records the first time the goal is reached during this attempt.','RoboDesk 在本轮内首次达到目标时即记录成功。'),'small');
   else if(taskOpt(selected).successMode==='pre')textBlock(tr('OGBench stops at the first successful pre-action check.','OGBench 每步动作开始前检查目标，首次成功时停止。'),'small');
+  else if(taskOpt(selected).family==='contact4'){
+    const messages={
+      'contact4-wipe':tr('Every mark must be gone. The pad must touch the table to clean it.','擦头需接触桌面并擦掉全部痕迹。'),
+      'contact4-pivot':tr('The box must stay upright at the wall, free of robot force for 2 seconds of simulation.','盒子需靠墙立住，机械臂连续 2 秒仿真时间不再施力。')
+    };
+    textBlock(messages[selected]||tr('After release, the placement must hold for 10 seconds of simulation. Stability is checked automatically.','松开后，物体需在目标处保持 10 秒仿真时间。仿真器自动验收。'),'small');
+  }
   else if(taskOpt(selected).successMode==='terminal')textBlock(tr('The task ends when all goal conditions hold in the same step.','所有目标条件同时成立时结束。'),'small');
   else if(single(selected))textBlock(tr('This fixed-layout practice uses the original task’s success condition at submission.','本次固定布局练习按提交时的状态检查原任务成功条件。'),'small');
   else textBlock(tr('Wait until the motion you want to score has settled. The native robo-panda judge checks the simulation when you confirm.',
@@ -565,7 +573,7 @@ function instructions(p){
       tr('In the initial view, +X goes up-right and +Y goes up-left.','在初始视角中，+X 朝右上，+Y 朝左上。'):yaw<0?
       tr('In the initial view, +X goes down-right and +Y goes up-right.','在初始视角中，+X 朝右下，+Y 朝右上。'):
       tr('In the initial view, +X goes down and slightly left, +Y right and slightly down.','在初始视角中，+X 向下略偏左，+Y 向右略偏下。');
-    specific.touch=specific.sky+' '+tr('Compare the two finger force readings to check contact.','比较两侧指尖的接触力。');
+    specific.touch=grip?specific.sky+' '+tr('Compare the two finger force readings to check contact.','比较两侧指尖的接触力。'):specific.sky;
     specific.bigym=tr('Choose 1, 2 or 3 cm. Tap a direction or drag and release the joystick. Use Up and Down to change height.','选择 1、2 或 3 厘米步长，点击方向或拖放摇杆。用 Up 和 Down 升降。')+(grip?tr(' Open and Grab control the fingers.',' 用 Open 和 Grab 开合夹爪。'):'');
     specific.roboclock=tr('Focus the camera. Use W/S, A/D and R/F for 20 mm increments. Hold Shift for 5 mm. The on-screen keys work too.','点击相机后，用 W/S、A/D、R/F 移动 20 毫米，按住 Shift 移动 5 毫米。也可以点屏幕按键。')+(grip?tr(' Space toggles grip.',' 空格开合夹爪。'):'');
     specific.via=specific.arc=tr('Drag the target gripper in the point cloud or nudge X, Y and Z. Check the preview and click Execute Waypoint.','在点云中拖动夹爪目标或微调 X、Y、Z。确认预览后点 Execute Waypoint。')+(grip?tr(' G toggles grip.',' G 开合夹爪。'):'');
@@ -590,7 +598,8 @@ function instructions(p){
     }
     const notes=[specific[p.id]||p[lang]];
     if(['sky','touch','nebius','insp','strands','rpent','timed'].includes(p.id))notes.push(dirs);
-    if(!grip)notes.push(tr('The original task locks the gripper. Use translation only.','原任务锁定夹爪，仅用平移。'));
+    if(selected==='contact4-wipe')notes.push(tr('The pad is fixed to the wrist. Lower it until it touches the table, then sweep slowly.','擦头固定在腕部，降低到接触桌面后缓慢擦拭。'));
+    else if(!grip)notes.push(tr('The original task locks the gripper. Use translation only.','原任务锁定夹爪，仅用平移。'));
     else if(['sky','touch','rss','yam'].includes(p.id))notes.push(tr('Use the gripper controls to open or close the fingers.','用夹爪控件开合双指。'));
     if(task.family==='desk'){
       if(['sky','touch'].includes(p.id))notes.push(tr('J7 turns the wrist. Rx and Ry are unavailable.','J7 可以旋转腕关节，Rx 和 Ry 不可用。'));
@@ -605,6 +614,10 @@ function instructions(p){
       if(selected.startsWith('suite-pick-place'))notes.push(tr('The objects in the second bin show the target compartments. After sorting, pull the gripper away.','按第二个箱子中的样品位置分拣。放好后移开夹爪。'));
       if(selected.startsWith('suite-nut-'))notes.push(tr('Grasp a nut by its tab, lower it over the matching peg and withdraw.','夹住螺母的把手，对准对应销钉放下，再移开夹爪。'));
       notes.push(tr('Click Finish while the goal is still satisfied.','保持任务目标成立时点击结束提交。'));
+    }else if(task.family==='contact4'){
+      notes.push(tr('The arm yields on contact. Check the wrist view after each move.','机械臂接触物体时会顺应，移动后检查腕部画面。'));
+      if(selected==='contact4-pivot')notes.push(tr('Keep the fingers closed. Push the box to at least 80° and leave it within 3 cm of the wall.','保持夹爪闭合，将盒子立至至少 80°，靠墙距离不超过 3 厘米。'));
+      if(selected!=='contact4-wipe')notes.push(tr('Move clear of the object after release. The simulator checks stability automatically.','放开后移开机械臂，仿真器会自动检查稳定性。'));
     }else if(task.family==='robopal'){
       notes.push(tr('The wrist orientation is fixed. Open the fingers before descending. Translucent markers show the goal sites. The final pose is scored.','腕部朝向固定。下降前先打开夹爪，半透明标记表示目标位置，按提交时的状态判分。'));
       if(task.successMode==='all-flags')notes.push(tr('Practice requires both native subgoals at submission.','练习需要提交时同时达到两个原生子目标。'));

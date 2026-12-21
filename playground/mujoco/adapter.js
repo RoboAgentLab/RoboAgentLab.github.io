@@ -55,7 +55,7 @@ function start(){
   sim.reset();finished=false;sessionId++;
   overview={...defaultView};
   stats={moves:0,steps:0,started:performance.now(),inputs:[]};
-  openingTarget=usesOSC()||cfg.family==='nexus'||cfg.family==='lowcost'||cfg.family==='robopal'?sim.gripCommand:['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
+  openingTarget=usesOSC()||cfg.family==='contact4'||cfg.family==='nexus'||cfg.family==='lowcost'||cfg.family==='robopal'?sim.gripCommand:['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
 }
 // A definition path can be much longer than the control surface, and
 // PeRM path names sometimes describe a different preference. Keep native
@@ -93,7 +93,7 @@ function cameraFor(name){
     cam.position.copy(p).add(new T.Vector3(dist*Math.cos(a),dist*Math.sin(a),.106));
     cam.up.set(-Math.cos(a),-Math.sin(a),0);cam.lookAt(p.clone().add(new T.Vector3(0,0,-.019)));
   }else{
-    if(usesOSC()){cam.fov=m.cam_fovy[cfg.camera];cam.updateProjectionMatrix()}
+    if(usesOSC()||cfg.family==='contact4'){cam.fov=m.cam_fovy[cfg.camera];cam.updateProjectionMatrix()}
     const view=name==='back'?{yaw:153,pitch:-55,distance:defaultView.distance}:overview;
     const yaw=view.yaw*deg2rad,pitch=-view.pitch*deg2rad;
     const center=new T.Vector3(...world.center);
@@ -139,7 +139,7 @@ function payload(request={}){
     view:{...overview},viewDefault:defaultView,table:world.table,arms:{arm:readings()},step:stats.moves,
     reward:null,ended:finished,success:!!sim.firstHit||(cfg.family!=='og'&&sim.evaluate().success),engine:'MuJoCo '+mj.mj_versionString(),
     objects:objectPositions(),message:lastMessage,last:latestPath,
-    controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,yawOnly:!!task.yawOnly,rotation:!!cfg.rotation&&usesOSC(),joints:cfg.family==='nexus'}};
+    controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,yawOnly:!!task.yawOnly,rotation:!!cfg.rotation&&(usesOSC()||cfg.family==='contact4'),joints:cfg.family==='nexus'}};
   const profile={id:task.id,task:displayTask(),label:task.goal||displayTask(),robot:task.robot,work:task.suite,driver:cfg.family==='nexus'?'so101':task.family};
   return {side:activeSide,panel:activePanel,goal:task.goal,attached:false,
     applied:request.action,panelState:request.panelState,
@@ -168,16 +168,49 @@ function timelineDriver(){
     }
   };
 }
+async function settleContact(actions){
+  // The source requires 10 s without losing placement, or 2 s free of
+  // robot force for Pivot. Never count the time spent reading the screen.
+  const hold=[0,0,0,0,0,0,sim.gripCommand,100];
+  for(let i=0;i<52&&sim.settling();i++){
+    sim.step(hold);stats.steps++;actions.push(hold);
+    if(i%6===5)await new Promise(resolve=>setTimeout(resolve,0));
+  }
+}
+async function contactMove(cmd,goal,rot){
+  const done=tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
+  if(sim.firstHit){lastMessage=done;return}
+  const xyz=cmd.xyz||cmd.mm?goal:null,actions=[];
+  const plan=sim.plan(xyz,rot.map(x=>x*deg2rad),openingTarget);
+  stats.moves++;
+  for(const a of plan){
+    sim.step(a);stats.steps++;actions.push(a);
+    if(sim.firstHit)break;
+    if(actions.length%2===0){
+      world.sync();send({kind:'motion',rgb:capture('head').rgb});
+      await new Promise(resolve=>setTimeout(resolve,16));
+    }
+  }
+  await settleContact(actions);
+  const at=position();
+  if(sim.firstHit)lastMessage=done;
+  else if(cfg.kind==='wipe')lastMessage=tr('Cleaned ','已清除 ')+sim.wiped.size+' / '+cfg.task.markers.length;
+  else if(xyz&&distance(goal,at)>.01)lastMessage=tr('Motion limited by contact or reach.','接触或工作空间限制了移动。');
+  latestPath.push({step:stats.moves,arms:{arm:at}});
+  stats.inputs.push({xyz,deg:rot,opening:openingTarget,steps:actions.length,actions});
+}
+
 async function moveTogether(commands){
   if(commands.length!==1||commands[0].i!==0)throw Error('This environment uses a single arm.');
   const cmd=commands[0],from=position();
   const desk=cfg.family==='desk',og=cfg.family==='og';
   const rot=cmd.deg?tuple(cmd.deg,180):[0,0,0];
-  if(!usesOSC()&&rot.some((v,i)=>Math.abs(v)>.0001&&!((desk||og)&&i===2)))throw Error(og?'Only tool yaw is available.':desk?
+  if(!usesOSC()&&cfg.family!=='contact4'&&rot.some((v,i)=>Math.abs(v)>.0001&&!((desk||og)&&i===2)))throw Error(og?'Only tool yaw is available.':desk?
     'Only wrist joint 7 can rotate independently.':'This task has a fixed wrist orientation.');
   let goal=cmd.xyz?tuple(cmd.xyz,4):from;
   if(cmd.mm)goal=tuple(cmd.mm,150).map((x,i)=>goal[i]+x/1000);
   if(cmd.opening!==undefined&&cfg.hasGrip)openingTarget=clipped(cmd.opening,0,1);
+  if(cfg.family==='contact4')return contactMove(cmd,goal,rot);
   if(cfg.family==='robopal'){
     const xyz=cmd.xyz||cmd.mm?goal:undefined,actions=[];
     stats.moves++;
@@ -435,7 +468,7 @@ function verdict(){
     hil&&sim.out&&!ok?tr('Cube outside the workspace.','方块超出工作区。'):reason;
   return {score:ok?100:0,reason:extended?tr('Extended practice · ','延长练习 · ')+result:result,moves:stats.moves,seconds:Math.round((performance.now()-stats.started)/1000),
     suite:task.suite,native:cfg.native,seed:cfg.seed,sourceVersion:cfg.sourceVersion,physics:mj.mj_versionString(),
-    simulationSeconds:d.time-cfg.time,environmentSteps:stats.steps,judgeVersion:'browser-predicate-v1',
+    simulationSeconds:d.time-cfg.time,environmentSteps:cfg.family==='contact4'?sim.ticks:stats.steps,judgeVersion:'browser-predicate-v1',
     ...(cfg.family==='zoo'||compo||hil?{lastReward:sim.lastReward}:{}),
     ...(compo?{overLift:sim.out}:{}),
     ...(bounded?{nativeTimeLimit:cfg.maxSteps,pastTimeLimit:extended,truncated:sim.horizon,
@@ -460,6 +493,11 @@ async function handle(req){
     if(req.version!==version||!image)throw Error('Select a point in the current view.');
     send({kind:'sensor',data:{sensor:{...image.camera,depth:b64(image.full)}}});
   }else if(req.kind==='finish'){
+    if(cfg.family==='contact4'&&sim.settling()){
+      const actions=[];
+      await settleContact(actions);
+      stats.inputs.push({settle:true,steps:actions.length,actions});
+    }
     finished=true;
     send({kind:'result',status:description(),result:verdict()});
   }else throw Error('Unknown simulation command.');

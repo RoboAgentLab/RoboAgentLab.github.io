@@ -1,3 +1,4 @@
+import {contactDriver} from './contact4.mjs';
 import {nexusDriver} from './nexus.mjs';
 import {oscDriver} from './osc.mjs';
 import {ogDriver} from './og.mjs';
@@ -67,6 +68,7 @@ function installModel(mj, common, local){
   if(cfg.family==='og')return ogDriver({mj,m,d,cfg,index,site,geom,joint,limit,distance});
   if(cfg.family==='robopal')return robopalDriver({mj,m,d,cfg,index,site,body,limit,distance});
   if(cfg.family==='lowcost')return lowcostDriver({mj,m,d,cfg,index,site,body,limit,distance});
+  if(cfg.family==='contact4')return contactDriver({mj,m,d,cfg,index,site,limit});
   if(cfg.family==='desk')return deskDriver({mj,m,d,cfg,index,body,site,geom,joint,limit,distance});
   const mw = cfg.family==='mw', fetchRobot = cfg.family==='fetch';
   const fingerIds = (mw ? ['leftpad','rightpad'] : fetchRobot ?

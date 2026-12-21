@@ -157449,6 +157449,68 @@
         "lib-set-dfaf7b4d44dd2864"
       ],
       "resetIndex": 0
+    },
+    {
+      "id": "contact4-stack",
+      "native": "stack",
+      "suite": "Contact Harness",
+      "family": "contact4",
+      "source": "NTUMARS/Contact-Harness",
+      "sourceVersion": "5827438",
+      "seed": 0,
+      "robot": "Panda",
+      "rotation": true,
+      "hasGrip": true,
+      "successMode": "terminal",
+      "assets": [
+        "contact4-set-35add36d54c29477"
+      ]
+    },
+    {
+      "id": "contact4-place",
+      "native": "place",
+      "suite": "Contact Harness",
+      "family": "contact4",
+      "source": "NTUMARS/Contact-Harness",
+      "sourceVersion": "5827438",
+      "seed": 0,
+      "robot": "Panda",
+      "rotation": true,
+      "hasGrip": true,
+      "successMode": "terminal",
+      "assets": [
+        "contact4-set-35add36d54c29477"
+      ]
+    },
+    {
+      "id": "contact4-pivot",
+      "native": "pivot",
+      "suite": "Contact Harness",
+      "family": "contact4",
+      "source": "NTUMARS/Contact-Harness",
+      "sourceVersion": "5827438",
+      "seed": 0,
+      "robot": "Panda",
+      "rotation": true,
+      "hasGrip": true,
+      "successMode": "terminal",
+      "assets": [
+        "contact4-set-35add36d54c29477"
+      ]
+    },
+    {
+      "id": "contact4-wipe",
+      "native": "wipe",
+      "suite": "Contact Harness",
+      "family": "contact4",
+      "source": "NTUMARS/Contact-Harness",
+      "sourceVersion": "5827438",
+      "seed": 0,
+      "robot": "Panda",
+      "rotation": true,
+      "hasGrip": false,
+      "successMode": "terminal",
+      "assets": []
     }
   ],
   "files": {
@@ -178831,6 +178893,30 @@
     "pro2-ff9bcf0936c528": {
       "bytes": 16177,
       "sha256": "d65a857b495a414a69d32a03ceacaf7083666fc3a83ac89c8350ef9b3054f072"
+    },
+    "contact4-stack": {
+      "bytes": 347888,
+      "sha256": "b5e3efe79d1b7f2335f856613bd59acf3769b103490ef2b8e2df54a8d90b552d"
+    },
+    "contact4-set-35add36d54c29477": {
+      "bytes": 181037,
+      "sha256": "fae39946909644f8e9a4006ec0b689dcb03487d778b7f8cc33da0f43b7659283"
+    },
+    "contact4-place": {
+      "bytes": 2098138,
+      "sha256": "4f067a263bd45d9fd1d89d2a905e94fc96b0ac04b1606142d4a6318fc3e4ea32"
+    },
+    "contact4-pivot": {
+      "bytes": 9429,
+      "sha256": "ad80ec2075fda078039f9bca925929e647ac4c85670a6807a55a273ca5a1df4f"
+    },
+    "contact4-wipe": {
+      "bytes": 548275,
+      "sha256": "7fb64a0ee46373ea2fd6f9c677c2703a0ebdca984e83539b19646cd822958c9e"
+    },
+    "contact4": {
+      "bytes": 7005031,
+      "sha256": "4c519cd444cf92919970932d7a16b1daf5a4a5842e3ad0ca6b80dc88022cc370"
     }
   }
 }

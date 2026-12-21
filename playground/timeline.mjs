@@ -78,6 +78,9 @@ function timedServo(sim, initialOpening) {
     const delta = (scale, at = tcp) => xyz.map((x, i) => unit((x - at[i]) / (scale[i] ?? scale)));
     let action;
     switch (family) {
+      case 'contact4':
+        action = sim.streamed(xyz, width);
+        break;
       case 'suite': case 'lib': case 'zoo': case 'compo':
         action = [...delta(cfg.scale), 0, 0, 0, Math.abs(sim.gripCommand - width) < 0.0625 ? 0 : Math.sign(sim.gripCommand - width)];
         break;

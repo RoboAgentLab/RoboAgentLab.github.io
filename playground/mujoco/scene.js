@@ -4,7 +4,7 @@
 function drawWorld(T,sim){
   const {m,d,cfg}=sim;
   const family=cfg.family, isFetch=family==='fetch', isMW=family==='mw';
-  const nativeCamera=['lib','suite','zoo','compo'].includes(family),desk=family==='desk',og=family==='og',table=nativeCamera?cfg.table:desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
+  const nativeCamera=['lib','suite','zoo','compo','contact4'].includes(family),desk=family==='desk',og=family==='og',table=nativeCamera?cfg.table:desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
   const center=og?[.402,0,.114]:desk?[0,.666,.866]:isFetch?[slide?1.24:1.365,.79,.508]:isMW?[0,.677,.102]:[slide?.792:.63,-.012,.123];
   // Look into cabinets, housings and receptacles from the open side.
   const frontal=/^mw-(shelf|door|drawer|coffee|button|window|handle|peg-insert|pick-place-wall|push-wall|reach-wall|stick|soccer)/.test(cfg.id);
@@ -17,6 +17,10 @@ function drawWorld(T,sim){
     home.yaw=Math.atan2(z[1],z[0])*180/Math.PI;
     home.distance=(loc[2]-table-.09)/Math.max(.2,z[2]);
     for(let i=0;i<3;i++)center[i]=loc[i]-home.distance*z[i];
+  }
+  if(family==='contact4'&&cfg.kind!=='pivot'){
+    center.splice(0,3,cfg.kind==='wipe'?.065:0,0,table+.052);
+    Object.assign(home,{yaw:20,pitch:-43,distance:.832});
   }
   if(family==='robopal'){
     const drawer=['drawer','box','cabinet'].includes(cfg.kind);
@@ -252,6 +256,7 @@ function drawWorld(T,sim){
     }
     const p=d.geom_xpos,r=d.geom_xmat;
     for(const [i,part] of parts){
+      if(family==='contact4'&&cfg.kind==='wipe')part.visible=!sim.wiped.has(i);
       if(og&&(lit.has(i)||cfg.handles?.includes(m.geom_matid[i]))){
         const src=lit.has(i)?m.geom_rgba:m.mat_rgba,j=4*(lit.has(i)?i:m.geom_matid[i]);
         part.material.color.setRGB(src[j],src[j+1],src[j+2]).convertSRGBToLinear();

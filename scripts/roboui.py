@@ -379,6 +379,7 @@ def assemble(root: Path, out: Path):
     (target / "sim.html").write_text(html, encoding="utf-8")
     modules = ["physics.mjs", "scene.js", "adapter.js"]
     world = "\n".join((source / "mujoco" / file).read_text(encoding="utf-8") for file in modules)
+    world = swap(world, "import {contactDriver} from './contact4.mjs';", (source / "mujoco/contact4.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {deskDriver} from './desk.mjs';", (source / "mujoco/desk.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {ogDriver} from './og.mjs';", (source / "mujoco/og.mjs").read_text(encoding="utf-8"))
     world = swap(world, "import {nexusDriver} from './nexus.mjs';", (source / "mujoco/nexus.mjs").read_text(encoding="utf-8"))

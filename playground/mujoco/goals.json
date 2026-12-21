@@ -25788,5 +25788,25 @@
     "object": "akita_black_bowl_1",
     "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
     "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "contact4-stack": {
+    "object": "red cube",
+    "en": "Stack the red cube on the green one. Release and keep the stack stable for 10 seconds.",
+    "zh": "把红色方块叠在绿色方块上，松开并稳定保持 10 秒。"
+  },
+  "contact4-place": {
+    "object": "bowl",
+    "en": "Put the bowl on the plate. Center it within 6 cm and leave it there for 10 seconds.",
+    "zh": "把碗放在盘子上，离盘心小于 6 厘米，松手后保持 10 秒。"
+  },
+  "contact4-pivot": {
+    "object": "box",
+    "en": "Stand the box up against the wall. Leave it upright and untouched for 2 seconds.",
+    "zh": "把盒子靠墙立起，移开机械手并让盒子保持静止 2 秒。"
+  },
+  "contact4-wipe": {
+    "object": "wiper",
+    "en": "Wipe every mark off the table. Press the pad flat and sweep the whole trail.",
+    "zh": "让擦头平贴桌面，擦净全部痕迹。"
   }
 }
