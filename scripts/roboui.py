@@ -3,7 +3,6 @@ import base64
 import csv
 import gzip
 import hashlib
-from html import escape
 import json
 from pathlib import Path
 from urllib.parse import urlencode
@@ -27,14 +26,6 @@ def swap(text, before, after):
     return text.replace(before, after)
 
 
-FAMILIES = {
-    "native": ("Native controls", "原生操控"),
-    "step": ("Motion & queues", "点动与队列"),
-    "target": ("3D targets", "三维目标"),
-    "pixel": ("Image targets", "图像选点"),
-    "skill": ("Skills", "技能"),
-    "position": ("Position targets", "位置目标"),
-}
 PLAY_URL = "https://roboagentlab.github.io/blog/roboui/play/"
 
 
@@ -161,36 +152,6 @@ def build_hands(source, target):
                                      link + "&lang=en", link + "&lang=zh", robot))
 
 
-def selection(items, default):
-    groups = {}
-    for row in items:
-        if "family" in row and "native" not in row:
-            key = FAMILIES[row["family"]]
-            en = zh = row["name"]
-        else:
-            suite = row["suite"]
-            key = (suite, suite) if suite == "robo-panda" or "native" in row else (suite + " inspired", suite + " 灵感任务")
-            en, zh = row["en"], row["zh"]
-            if row.get("variant"):
-                label = suite + " · " + row["subset"]
-                key = (label, label)
-                width = 4 if row["variant"] == "lx" else 3
-                en, zh = (f'{row["ordinal"]:0{width}d} · ' + row["objective"][lang] for lang in ("en", "zh"))
-            elif row.get("family") == "lib":
-                _, suite_id, number = row["id"].split("-")
-                label = "LIBERO-" + suite_id.title()
-                key = (label, label)
-                en, zh = (number + " · " + row["objective"][lang] for lang in ("en", "zh"))
-        selected = " selected" if row["id"] == default else ""
-        if "native" in row and row.get("arms") != 2:
-            selected += " data-single"
-        groups.setdefault(key, []).append(
-            f'<option value="{row["id"]}" data-zh="{escape(zh)}"{selected}>{escape(en)}</option>'
-        )
-    return "\n".join(f'<optgroup label="{escape(en)}" data-zh="{escape(zh)}">'
-                     + "".join(rows) + "</optgroup>" for (en, zh), rows in groups.items())
-
-
 def build_worlds(source, target):
     path = source / "mujoco"
     manifest = json.loads((path / "packs/index.json").read_text())
@@ -276,8 +237,6 @@ def build_cases(source, target, panels):
     page = dest.read_text(encoding="utf-8")
     page = page.replace("{{task_count}}", f"{len(tasks):,}").replace("{{case_count}}", f"{case_count:,}")
     page = page.replace("{{interface_count}}", str(len(controls))).replace("{{shared_count}}", str(len(panels)))
-    page = swap(page, "<!-- task-options -->", selection(tasks, "lift"))
-    page = swap(page, "<!-- ui-options -->", selection(controls, "rp-xyz"))
     dest.write_text(page, encoding="utf-8")
     with (target / "cases.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)

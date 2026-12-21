@@ -14,9 +14,6 @@
   if (zh) {
     lang.textContent = "English";
     lang.lang = lang.hreflang = "en";
-    for (const option of all("option[data-zh]")) option.textContent = option.dataset.zh;
-    for (const group of all("optgroup[data-zh]")) group.label = group.dataset.zh;
-    for (const input of all('input[name="lang"]')) input.value = "zh";
   }
   for (const link of all("a[data-local]")) link.href = local(link.href);
 
@@ -38,14 +35,6 @@
     }, {once:true});
   }
 
-  const chooser = $('select[name="task"]'), panel = $('select[name="ui"]');
-  function matchPanel(){
-    const single = chooser.selectedOptions[0]?.hasAttribute("data-single");
-    for(const opt of panel.options)if(opt.value.startsWith('rp-'))opt.disabled = opt.hidden = single;
-    if(single && panel.value.startsWith('rp-'))panel.value = 'sky';
-    panel.options[0].closest('optgroup').hidden = single;
-  }
-  chooser.addEventListener('change',matchPanel);matchPanel();
   const tabs = all("[data-view]");
   for (const tab of tabs) {
     tab.addEventListener("click", () => {
@@ -55,8 +44,7 @@
       const image = $(".view-image img");
       image.alt = tab.textContent;
       image.src = ui + ".png?v=3";
-      for (const link of all(".view-image,.view-open")) link.href = local("play/?task=lift&ui=" + ui);
-      $('select[name="ui"]').value = ui;
+      $(".view-image").href = local("play/?task=lift&ui=" + ui);
     });
   }
 })();

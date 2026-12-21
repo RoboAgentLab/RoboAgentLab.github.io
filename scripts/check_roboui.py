@@ -223,9 +223,22 @@ def check(site):
     assert not any("roboui/play/" in url or "roboui/hand/" in url for url in index.links)
     assert {"arms", "hands", "choose", "recordings", "results"} <= article.ids
     assert {"hand/?robot=revo&task=pose", "hand/?robot=revo&task=probes", "hand/?robot=sharpa&task=gentle"} <= set(article.links)
-    tasks, panels = article.pickers["task"], article.pickers["ui"]
-    assert len(panels) == 21 and "timed" in panels
+    body = article.path.read_text(encoding="utf-8")
+    lead = body.split('<header class="lead">', 1)[1].split("</header>", 1)[0]
+    assert body.index(lead) < body.index('id="recordings"')
+    assert lead.count('class="launch-roboui"') == body.count('class="launch-roboui"') == 1
+    assert 'href="play/?task=lift&amp;ui=rp-xyz&amp;arm=left"' in lead
+    assert not re.search(r"<p\b", lead) and lead.index("</h1>") < lead.index('id="choose"')
+    assert "Launch RoboUI" in lead and "启动 RoboUI" in lead
+    assert not article.pickers and "<form" not in body
+    assert not any(name in body for name in ("launch-take", "view-open", "action primary"))
+    # The playground is the single source of task and interface choices.
     catalog = json.loads((play / "catalog.js").read_text().removeprefix("export default ").strip().removesuffix(";"))
+    controls = json.loads((play / "controls.js").read_text().removeprefix("export const controls = ").strip().removesuffix(";"))
+    tasks = {row["id"] for row in catalog["tasks"]}
+    panels = {row["id"] for row in controls}
+    assert len(panels) == len(controls) == 21 and {"timed", "rp-xyz"} <= panels
+    assert f"{len(panels)} interfaces" in body and "lift" in tasks
     single = {t["id"] for t in catalog["tasks"] if "native" in t}
     variants = {
         "lplus": ("LIBERO-Plus · Layouts", 777), "perm": ("LIBERO-PeRM · Task SR", 260),
@@ -275,7 +288,7 @@ def check(site):
     dual = {t["id"] for t in aloha}
     additional = extras + len(lowcost) + len(robopal) + len(contact) + len(fruit) + len(aloha) + len(geo)
     assert len(single) == 542 + additional and len(tasks) == 590 + additional
-    assert {t["id"] for t in catalog["tasks"]} == tasks
+    assert len(catalog["tasks"]) == len(tasks)
     libero = [t for t in catalog["tasks"] if t.get("family") == "lib"]
     original = [t for t in libero if not t.get("variant")]
     assert len(original) == len({t["native"] for t in original}) == 130

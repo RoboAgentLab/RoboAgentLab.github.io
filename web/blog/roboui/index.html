@@ -12,10 +12,10 @@
   <link rel="canonical" href="https://roboagentlab.github.io/blog/roboui/">
   <link rel="icon" href="../../assets/logo.png">
   <link rel="stylesheet" href="../../site.css">
-  <link rel="stylesheet" href="../blog.css?v=4">
-  <link rel="stylesheet" href="./films.css?v=1">
+  <link rel="stylesheet" href="../blog.css?v=5">
+  <link rel="stylesheet" href="./films.css?v=2">
   <script defer src="../../site.js"></script>
-  <script defer src="../blog.js?v=11"></script>
+  <script defer src="../blog.js?v=12"></script>
   <script defer src="./films.js?v=1"></script>
 </head>
 <body>
@@ -35,7 +35,7 @@
   <div class="trail"><a data-local href="../">← Blog</a>
       <div class="toc">
         <a href="#results"><span class="en">Results</span><span class="cn" lang="zh-CN">实验结果</span></a>
-        <a href="#choose"><span class="en">Arms</span><span class="cn" lang="zh-CN">机械臂</span></a>
+        <a href="#arms"><span class="en">Arms</span><span class="cn" lang="zh-CN">机械臂</span></a>
         <a href="#hands"><span class="en">Hands</span><span class="cn" lang="zh-CN">灵巧手</span></a>
       </div>
     <a class="language" href="?lang=zh" hreflang="zh-CN" lang="en">Chinese</a>
@@ -44,7 +44,13 @@
     <header class="lead">
       <div class="stamp">RoboAgentLab <i></i> <time datetime="2026-12-16"><span class="en">December 16, 2026</span><span class="cn" lang="zh-CN">2026 年 12 月 16 日</span></time></div>
       <h1>Evolving RoboUI for Skydive</h1>
-      <p><span class="en">Skydive turned two dice in six robot commands with Jog and fifteen with GraspDock. Both scored 100/100. Why?</span><span class="cn" lang="zh-CN">同样是翻转两颗骰子，Skydive 在 Jog 上用了 6 条机器人指令，在 GraspDock 上用了 15 条。两次都得了满分，差别在哪？</span></p>
+      <a class="launch-roboui" id="choose" href="play/?task=lift&amp;ui=rp-xyz&amp;arm=left" data-local>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9.5 9.5 11.8 4.1-5.1 2.6-2.6 5.1z" fill="currentColor"/>
+          <path d="M8.5 2v2.5M3.9 3.9l1.7 1.7M2 8.5h2.5m-.6 4.6 1.7-1.7m5.8-5.8 1.7-1.7"/>
+        </svg>
+        <span class="en">Launch RoboUI</span><span class="cn" lang="zh-CN">启动 RoboUI</span>
+      </a>
     </header>
     <section class="recordings" id="recordings" aria-label="Skydive recordings">
       <div class="screening">
@@ -140,12 +146,12 @@
             <small>Sharpa W01 · <span class="en">Jog and GraspDock</span><span class="cn" lang="zh-CN">Jog 与 GraspDock</span> · 3×</small>
           </div>
           <div class="take">
-            <a data-local class="launch-take" href="hand/?suite=revobench&amp;robot=sharpa&amp;task=double_dice_reorient&amp;mode=vision&amp;wrist=jog"><span class="en">Try Jog</span><span class="cn" lang="zh-CN">试用 Jog</span> <span aria-hidden="true">↗</span></a>
+            <a class="take-method" data-local href="hand/?suite=revobench&amp;robot=sharpa&amp;task=double_dice_reorient&amp;mode=vision&amp;wrist=jog">Jog</a>
             <span><span class="en">6 commands</span><span class="cn" lang="zh-CN">6 条指令</span> · 17.8 s</span>
             <a class="full-take" href="demos/full/double-dice-reorient-jog.mp4" target="_blank" rel="noopener"><span class="en">Watch Jog at 1×</span><span class="cn" lang="zh-CN">Jog 原速回放</span> <span aria-hidden="true">↗</span></a>
           </div>
           <div class="take">
-            <a data-local class="launch-take" href="hand/?suite=revobench&amp;robot=sharpa&amp;task=double_dice_reorient&amp;mode=vision&amp;wrist=dock"><span class="en">Try GraspDock</span><span class="cn" lang="zh-CN">试用 GraspDock</span> <span aria-hidden="true">↗</span></a>
+            <a class="take-method" data-local href="hand/?suite=revobench&amp;robot=sharpa&amp;task=double_dice_reorient&amp;mode=vision&amp;wrist=dock">GraspDock</a>
             <span><span class="en">15 commands</span><span class="cn" lang="zh-CN">15 条指令</span> · 21.8 s</span>
             <a class="full-take" href="demos/full/double-dice-reorient-dock.mp4" target="_blank" rel="noopener"><span class="en">Watch GraspDock at 1×</span><span class="cn" lang="zh-CN">GraspDock 原速回放</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -157,12 +163,12 @@
             <small>Sharpa W01 · <span class="en">Jog and GraspDock</span><span class="cn" lang="zh-CN">Jog 与 GraspDock</span> · 3×</small>
           </div>
           <div class="take">
-            <a data-local class="launch-take" href="hand/?suite=revobench&amp;robot=sharpa&amp;task=lift_pot_lid&amp;mode=touch&amp;wrist=jog"><span class="en">Try Jog</span><span class="cn" lang="zh-CN">试用 Jog</span> <span aria-hidden="true">↗</span></a>
+            <a class="take-method" data-local href="hand/?suite=revobench&amp;robot=sharpa&amp;task=lift_pot_lid&amp;mode=touch&amp;wrist=jog">Jog</a>
             <span><span class="en">13 commands</span><span class="cn" lang="zh-CN">13 条指令</span> · 15.5 s</span>
             <a class="full-take" href="demos/full/lift-pot-lid-jog.mp4" target="_blank" rel="noopener"><span class="en">Watch Jog at 1×</span><span class="cn" lang="zh-CN">Jog 原速回放</span> <span aria-hidden="true">↗</span></a>
           </div>
           <div class="take">
-            <a data-local class="launch-take" href="hand/?suite=revobench&amp;robot=sharpa&amp;task=lift_pot_lid&amp;mode=touch&amp;wrist=dock"><span class="en">Try GraspDock</span><span class="cn" lang="zh-CN">试用 GraspDock</span> <span aria-hidden="true">↗</span></a>
+            <a class="take-method" data-local href="hand/?suite=revobench&amp;robot=sharpa&amp;task=lift_pot_lid&amp;mode=touch&amp;wrist=dock">GraspDock</a>
             <span><span class="en">12 commands</span><span class="cn" lang="zh-CN">12 条指令</span> · 14.5 s</span>
             <a class="full-take" href="demos/full/lift-pot-lid-dock.mp4" target="_blank" rel="noopener"><span class="en">Watch GraspDock at 1×</span><span class="cn" lang="zh-CN">GraspDock 原速回放</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -174,12 +180,12 @@
             <small>Sharpa W01 · <span class="en">Jog and GraspDock</span><span class="cn" lang="zh-CN">Jog 与 GraspDock</span> · 6×</small>
           </div>
           <div class="take">
-            <a data-local class="launch-take" href="hand/?suite=revobench&amp;robot=sharpa&amp;task=type_text&amp;mode=touch&amp;wrist=jog"><span class="en">Try Jog</span><span class="cn" lang="zh-CN">试用 Jog</span> <span aria-hidden="true">↗</span></a>
+            <a class="take-method" data-local href="hand/?suite=revobench&amp;robot=sharpa&amp;task=type_text&amp;mode=touch&amp;wrist=jog">Jog</a>
             <span><span class="en">38 commands</span><span class="cn" lang="zh-CN">38 条指令</span> · 105.9 s</span>
             <a class="full-take" href="demos/full/type-text-jog.mp4" target="_blank" rel="noopener"><span class="en">Watch Jog at 1×</span><span class="cn" lang="zh-CN">Jog 原速回放</span> <span aria-hidden="true">↗</span></a>
           </div>
           <div class="take">
-            <a data-local class="launch-take" href="hand/?suite=revobench&amp;robot=sharpa&amp;task=type_text&amp;mode=touch&amp;wrist=dock"><span class="en">Try GraspDock</span><span class="cn" lang="zh-CN">试用 GraspDock</span> <span aria-hidden="true">↗</span></a>
+            <a class="take-method" data-local href="hand/?suite=revobench&amp;robot=sharpa&amp;task=type_text&amp;mode=touch&amp;wrist=dock">GraspDock</a>
             <span><span class="en">38 commands</span><span class="cn" lang="zh-CN">38 条指令</span> · 54.6 s</span>
             <a class="full-take" href="demos/full/type-text-dock.mp4" target="_blank" rel="noopener"><span class="en">Watch GraspDock at 1×</span><span class="cn" lang="zh-CN">GraspDock 原速回放</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -191,7 +197,7 @@
             <small>Sharpa W01 · <span class="en">Vision + touch</span><span class="cn" lang="zh-CN">视觉与触觉</span> · 6×</small>
           </div>
           <div class="take">
-            <a data-local class="launch-take" href="hand/?suite=revobench&amp;robot=sharpa&amp;task=type_text&amp;mode=touch&amp;wrist=dock"><span class="en">Try GraspDock</span><span class="cn" lang="zh-CN">试用 GraspDock</span> <span aria-hidden="true">↗</span></a>
+            <a class="take-method" data-local href="hand/?suite=revobench&amp;robot=sharpa&amp;task=type_text&amp;mode=touch&amp;wrist=dock">GraspDock</a>
             <span><span class="en">38 commands</span><span class="cn" lang="zh-CN">38 条指令</span></span>
             <a class="full-take" href="demos/full/type-text-dock.mp4" target="_blank" rel="noopener"><span class="en">Watch GraspDock at 1×</span><span class="cn" lang="zh-CN">GraspDock 原速回放</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -203,7 +209,7 @@
             <small>Sharpa W01 · <span class="en">Vision only</span><span class="cn" lang="zh-CN">纯视觉</span> · 3×</small>
           </div>
           <div class="take">
-            <a data-local class="launch-take" href="hand/?suite=revobench&amp;robot=sharpa&amp;task=double_dice_reorient&amp;mode=vision&amp;wrist=jog"><span class="en">Try Jog</span><span class="cn" lang="zh-CN">试用 Jog</span> <span aria-hidden="true">↗</span></a>
+            <a class="take-method" data-local href="hand/?suite=revobench&amp;robot=sharpa&amp;task=double_dice_reorient&amp;mode=vision&amp;wrist=jog">Jog</a>
             <span><span class="en">6 commands</span><span class="cn" lang="zh-CN">6 条指令</span></span>
             <a class="full-take" href="demos/full/double-dice-reorient-jog.mp4" target="_blank" rel="noopener"><span class="en">Watch Jog at 1×</span><span class="cn" lang="zh-CN">Jog 原速回放</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -215,7 +221,7 @@
             <small>Sharpa W01 · <span class="en">Vision + touch</span><span class="cn" lang="zh-CN">视觉与触觉</span> · 3×</small>
           </div>
           <div class="take">
-            <a data-local class="launch-take" href="hand/?suite=revobench&amp;robot=sharpa&amp;task=insert_peg&amp;mode=touch&amp;wrist=tacdive-left"><span class="en">Try TacDive</span><span class="cn" lang="zh-CN">试用 TacDive</span> <span aria-hidden="true">↗</span></a>
+            <a class="take-method" data-local href="hand/?suite=revobench&amp;robot=sharpa&amp;task=insert_peg&amp;mode=touch&amp;wrist=tacdive-left">TacDive</a>
             <span><span class="en">10 commands</span><span class="cn" lang="zh-CN">10 条指令</span></span>
             <a class="full-take" href="demos/full/insert-peg-tacdive-left.mp4" target="_blank" rel="noopener"><span class="en">Watch TacDive at 1×</span><span class="cn" lang="zh-CN">TacDive 原速回放</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -227,7 +233,7 @@
             <small>Sharpa W01 · <span class="en">Vision + touch</span><span class="cn" lang="zh-CN">视觉与触觉</span> · 4×</small>
           </div>
           <div class="take">
-            <a data-local class="launch-take" href="hand/?suite=revobench&amp;robot=sharpa&amp;task=install_dimm_power_on&amp;mode=touch&amp;wrist=pose"><span class="en">Try Pose</span><span class="cn" lang="zh-CN">试用 Pose</span> <span aria-hidden="true">↗</span></a>
+            <a class="take-method" data-local href="hand/?suite=revobench&amp;robot=sharpa&amp;task=install_dimm_power_on&amp;mode=touch&amp;wrist=pose">Pose</a>
             <span><span class="en">10 commands</span><span class="cn" lang="zh-CN">10 条指令</span></span>
             <a class="full-take" href="demos/full/install-dimm-power-on-pose.mp4" target="_blank" rel="noopener"><span class="en">Watch Pose at 1×</span><span class="cn" lang="zh-CN">Pose 原速回放</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -239,7 +245,7 @@
             <small>Sharpa W01 · <span class="en">Vision + touch</span><span class="cn" lang="zh-CN">视觉与触觉</span> · 6× · <span class="en">Earlier build</span><span class="cn" lang="zh-CN">早期版本</span></small>
           </div>
           <div class="take">
-            <a data-local class="launch-take" href="hand/?suite=revobench&amp;robot=sharpa&amp;task=power_drill&amp;mode=touch&amp;wrist=gizmo"><span class="en">Try 3D axes</span><span class="cn" lang="zh-CN">试用 3D axes</span> <span aria-hidden="true">↗</span></a>
+            <a class="take-method" data-local href="hand/?suite=revobench&amp;robot=sharpa&amp;task=power_drill&amp;mode=touch&amp;wrist=gizmo">3D axes</a>
             <span><span class="en">19 commands</span><span class="cn" lang="zh-CN">19 条指令</span></span>
             <a class="full-take" href="demos/full/power-drill-gizmo.mp4" target="_blank" rel="noopener"><span class="en">Watch 3D axes at 1×</span><span class="cn" lang="zh-CN">3D axes 原速回放</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -251,7 +257,7 @@
             <small>Sharpa W01 · <span class="en">Vision + touch</span><span class="cn" lang="zh-CN">视觉与触觉</span> · 5×</small>
           </div>
           <div class="take">
-            <a data-local class="launch-take" href="hand/?suite=revobench&amp;robot=sharpa&amp;task=kettle_pour&amp;mode=touch&amp;wrist=workbench"><span class="en">Try Hand Console</span><span class="cn" lang="zh-CN">试用 Hand Console</span> <span aria-hidden="true">↗</span></a>
+            <a class="take-method" data-local href="hand/?suite=revobench&amp;robot=sharpa&amp;task=kettle_pour&amp;mode=touch&amp;wrist=workbench">Hand Console</a>
             <span><span class="en">14 commands</span><span class="cn" lang="zh-CN">14 条指令</span></span>
             <a class="full-take" href="demos/full/kettle-pour-workbench.mp4" target="_blank" rel="noopener"><span class="en">Watch Hand Console at 1×</span><span class="cn" lang="zh-CN">Hand Console 原速回放</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -263,7 +269,7 @@
             <small>Sharpa W01 · <span class="en">Vision + touch</span><span class="cn" lang="zh-CN">视觉与触觉</span> · 6×</small>
           </div>
           <div class="take">
-            <a data-local class="launch-take" href="hand/?suite=revobench&amp;robot=sharpa&amp;task=dj_turntable&amp;mode=touch&amp;wrist=workbench"><span class="en">Try Hand Console</span><span class="cn" lang="zh-CN">试用 Hand Console</span> <span aria-hidden="true">↗</span></a>
+            <a class="take-method" data-local href="hand/?suite=revobench&amp;robot=sharpa&amp;task=dj_turntable&amp;mode=touch&amp;wrist=workbench">Hand Console</a>
             <span><span class="en">41 commands</span><span class="cn" lang="zh-CN">41 条指令</span></span>
             <a class="full-take" href="demos/full/dj-turntable-workbench.mp4" target="_blank" rel="noopener"><span class="en">Watch Hand Console at 1×</span><span class="cn" lang="zh-CN">Hand Console 原速回放</span> <span aria-hidden="true">↗</span></a>
           </div>
@@ -476,7 +482,6 @@
           <span data-caption="via" hidden><span class="en">Position a target gripper in 3D before sending a waypoint.</span><span class="cn" lang="zh-CN">在三维点云里摆好目标夹爪，再发送航点。</span></span>
           <span data-caption="moss" hidden><span class="en">Select an object by name and ask the controller to pick it up.</span><span class="cn" lang="zh-CN">按名称选中物体，调用抓取技能。</span></span>
         </div>
-        <a class="view-open read" href="play/?task=lift&amp;ui=sky" data-local><span class="en">Try this UI</span><span class="cn" lang="zh-CN">试用这套界面</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
       </figcaption>
     </figure>
     <div class="prose">
@@ -506,21 +511,6 @@
         <li><span class="en">Record the judge’s score, time and moves. Save the JSON from the result dialog. Start the same task again with another interface. Only 100/100 counts as a completed task.</span><span class="cn" lang="zh-CN">按页面判定记录得分、耗时和操作次数，在结果弹窗导出 JSON。换一套界面，从头运行同一任务。只有 100/100 算完成。</span></li>
       </ol>
       <p><span class="en">For a fair comparison, keep the agent, goal, time budget and initial layout fixed. Report mouse and keyboard actions separately from robot moves. One <b>PICK</b> can trigger several moves and uses object positions from the simulator. Group those runs separately from camera-only control.</span><span class="cn" lang="zh-CN">比较时固定智能体、目标、时间预算和初始布局。鼠标键盘操作与机器人动作分开计数。例如，一次 <b>PICK</b> 会执行多个动作，还用到了仿真器提供的物体坐标。这类结果要与只看相机的控制方法分开报告。</span></p>
-    </div>
-    <section id="choose" class="try">
-      <div class="try-text">
-        <h2>RoboUI Playground</h2>
-        <p><span class="en">{{task_count}} tasks · {{interface_count}} interfaces</span><span class="cn" lang="zh-CN">{{task_count}} 个任务 · {{interface_count}} 种界面</span></p>
-      </div>
-      <form class="launcher" action="./play/" method="get">
-        <label><span class="en">Task</span><span class="cn" lang="zh-CN">任务</span><select name="task"><!-- task-options --></select></label>
-        <label>RoboUI<select name="ui"><!-- ui-options --></select></label>
-        <input type="hidden" name="arm" value="left">
-        <input type="hidden" name="lang" value="en">
-        <button class="action primary" type="submit"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3.3C4 2.3 5 1.8 5.9 2.4L17 9.1c.8.5.8 1.3 0 1.8L5.9 17.6c-.9.6-1.9.1-1.9-.9z"/></svg><span class="en">Launch</span><span class="cn" lang="zh-CN">开始仿真</span></button>
-      </form>
-    </section>
-    <div class="prose">
       <details class="shelf">
         <summary><span class="en">Arm tasks by simulator and benchmark</span><span class="cn" lang="zh-CN">按仿真器和基准浏览机械臂任务</span></summary>
       <p><span class="en">With the two Panda arms, <a href="play/?task=sort&amp;ui=rp-xyz" data-local>sort blocks by color</a>, <a href="play/?task=tubes&amp;ui=rp-xyz" data-local>load the rack</a> or <a href="play/?task=stack&amp;ui=rp-xyz" data-local>stack three blocks</a>.</span><span class="cn" lang="zh-CN">用两只 Panda 机械臂<a href="play/?task=sort&amp;ui=rp-xyz" data-local>按颜色分拣方块</a>、<a href="play/?task=tubes&amp;ui=rp-xyz" data-local>把试管放入支架</a>或<a href="play/?task=stack&amp;ui=rp-xyz" data-local>叠放三个方块</a>。</span></p>
@@ -543,7 +533,7 @@
       <p><span class="en">For two arms, <a href="play/?task=dual-lift&amp;ui=butler">lift a tray</a> in <a href="https://github.com/vegetabledogzy/robo-panda">robo-panda</a>. Its 48 practice tasks use robo-panda’s own scoring rules. The {{shared_count}} shared interfaces are available for both single-arm and two-arm scenes. Two native controls are specific to robo-panda.</span><span class="cn" lang="zh-CN">双臂任务可以从 <a href="play/?task=dual-lift&amp;ui=butler&amp;lang=zh">抬托盘</a> 开始。<a href="https://github.com/vegetabledogzy/robo-panda">robo-panda</a> 的 48 个练习任务沿用它自己的判定规则。{{shared_count}} 套界面可用于单臂和双臂场景，另外两套原生操控仅用于 robo-panda。</span></p>
       <p><span class="en"><a href="play/?task=suite-lift&amp;ui=timed">Timed Waypoints</a> lets you edit the next targets while the arm moves. Each point sets a position, travel time and optional gripper action. We built this panel for RoboUI, inspired by <a href="https://jiajindou.com/precise-control/">SuperServo</a>.</span><span class="cn" lang="zh-CN"><a href="play/?task=suite-lift&amp;ui=timed&amp;lang=zh">定时航点</a>支持在机械臂运动中编辑后续目标。每个点可以设置位置、运动时长和夹爪动作。这个面板由 RoboUI 独立实现，设计参考了 <a href="https://jiajindou.com/precise-control/">SuperServo</a>。</span></p>
       </details>
-      <p><span class="en">Some interfaces lack a motion that a task requires. Log that limitation separately from an agent error. The <a href="play/cases.csv" download>{{case_count}} pairings</a> list possible tests. To coordinate a batch, use the <a href="claude.md">Claude prompt</a>. Results stay in this browser, and the simulation needs no account. Use a desktop browser with WebGL for the full layouts.</span><span class="cn" lang="zh-CN">有些界面缺少任务所需的动作，这种限制应与智能体失误分开记录。<a href="play/cases.csv" download>{{case_count}} 个组合</a>是可选测试清单。批量测试可用这份 <a href="claude.md">Claude 提示词</a>。仿真无需登录，结果保存在当前浏览器。建议在支持 WebGL 的桌面浏览器上体验完整布局。</span></p>
+      <p><span class="en">Some interfaces lack a motion that a task requires. Log that limitation separately from an agent error. The playground offers {{task_count}} tasks and {{interface_count}} interfaces for robot arms. The <a href="play/cases.csv" download>{{case_count}} pairings</a> list possible tests. To coordinate a batch, use the <a href="claude.md">Claude prompt</a>. Results stay in this browser, and the simulation needs no account. Use a desktop browser with WebGL for the full layouts.</span><span class="cn" lang="zh-CN">有些界面缺少任务所需的动作，这种限制应与智能体失误分开记录。机械臂仿真提供 {{task_count}} 个任务、{{interface_count}} 种界面。<a href="play/cases.csv" download>{{case_count}} 个组合</a>是可选测试清单。批量测试可用这份 <a href="claude.md">Claude 提示词</a>。仿真无需登录，结果保存在当前浏览器。建议在支持 WebGL 的桌面浏览器上体验完整布局。</span></p>
       <h2 id="hands"><span class="en">How hard should a hand squeeze?</span><span class="cn" lang="zh-CN">抓住一只杯子要用多大力？</span></h2>
       <p><span class="en">Try a <a href="hand/?robot=revo&amp;task=gentle&amp;wrist=gizmo&amp;view=both" data-local>gentle grasp with Revo 3</a>. Lift the cup 60 mm and hold it for a second, keeping each fingertip at or below 6 N. Use the Wrist menu to switch among eight controls without releasing the cup. Drag the blue axis, then fine-tune the height with the keyboard. Repeat with <a href="hand/?robot=sharpa&amp;task=gentle" data-local>Sharpa W01</a>. Switch off touch feedback to see which decisions change when the agent can only see the hand.</span><span class="cn" lang="zh-CN">试试用 <a href="hand/?robot=revo&amp;task=gentle&amp;wrist=gizmo&amp;view=both" data-local>Revo 3 轻握提杯</a>。把杯子提起 60 mm，稳住一秒，每个指尖的受力都不能超过 6 N。抓稳后，在「手腕」菜单里可以切换八种操作方式。先拖动蓝色轴抬腕，再用键盘微调高度。换成 <a href="hand/?robot=sharpa&amp;task=gentle" data-local>Sharpa W01</a> 再试一次。关掉触觉反馈，只看手的动作，智能体会在哪一步改变判断？</span></p>
       <p><span class="en">You can <a href="hand/?robot=revo&amp;task=pose" data-local>draw a joint curve</a> or <a href="hand/?robot=revo&amp;task=probes" data-local>follow ten probes across two hands</a>. The probe demo uses <a href="https://github.com/BrainCoTech/RevoSim">RevoSim</a> layouts and paths. MuJoCo computes contact forces in your browser. The optical images and sample responses are estimates. Download the <a href="hand/cases.csv" download>exercise list</a> or the <a href="hand/wrist.csv" download>wrist control combinations</a> (CSV).</span><span class="cn" lang="zh-CN">你也可以<a href="hand/?robot=revo&amp;task=pose" data-local>画线调整手型</a>，或<a href="hand/?robot=revo&amp;task=probes" data-local>看十个探针扫过双手</a>。探针演示沿用 <a href="https://github.com/BrainCoTech/RevoSim">RevoSim</a> 的采样布局与路径。浏览器里的 MuJoCo 计算接触力，光学图和采样响应为估算值。下载<a href="hand/cases.csv" download>基础练习清单</a>或<a href="hand/wrist.csv" download>腕控组合表</a>（CSV）。</span></p>
@@ -614,8 +604,7 @@
       <h2><span class="en">What should the next UI change?</span><span class="cn" lang="zh-CN">下一版界面应该改什么？</span></h2>
       <p><span class="en">The dice runs suggest a concrete experiment. What if the interface offered a large rotation for the first turn and a small one for the final correction? We could test that change on a dial or a portafilter, where a large step might overshoot.</span><span class="cn" lang="zh-CN">从翻骰子的录像可以提出一个具体实验。让界面提供一种大步旋转，用来完成初次转动，再用小步微调。如果把这套设计放到转旋钮或装咖啡滤杯手柄上，大步旋转会不会过头？</span></p>
       <p><span class="en">We want a second agent to study the recording and action history, propose one interface change and then freeze the design. Skydive would try both versions on unfamiliar tasks in randomized order. We would score each attempt and count clicks, commands and elapsed time separately.</span><span class="cn" lang="zh-CN">我们希望让第二个智能体阅读录像和操作记录，提出一处界面改动，然后固定设计。再让 Skydive 以随机顺序测试两个版本，在没见过的任务上分别记录成功与否、点击次数、机器人指令数和实际用时。</span></p>
-      <div class="actions"><a class="action primary" data-local href="play/?task=tubes&amp;ui=touch"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3.3C4 2.3 5 1.8 5.9 2.4L17 9.1c.8.5.8 1.3 0 1.8L5.9 17.6c-.9.6-1.9.1-1.9-.9z"/></svg><span class="en">Try loading the rack</span><span class="cn" lang="zh-CN">挑战试管入架</span></a>
-         <a class="read" data-local href="../">← Blog</a></div>
+      <a class="read" data-local href="../">← Blog</a>
     </div>
   </article>
 </main>
