@@ -78,6 +78,9 @@ function timedServo(sim, initialOpening) {
     const delta = (scale, at = tcp) => xyz.map((x, i) => unit((x - at[i]) / (scale[i] ?? scale)));
     let action;
     switch (family) {
+      case 'fruit':
+        action = sim.plan(xyz, [0, 0, 0], width).action();
+        break;
       case 'contact4':
         action = sim.streamed(xyz, width);
         break;

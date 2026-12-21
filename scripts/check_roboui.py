@@ -250,7 +250,11 @@ def check(site):
     assert len(contact) == 4 and {t["native"] for t in contact} == {"stack", "place", "pivot", "wipe"}
     assert all(t["hasGrip"] == (t["native"] != "wipe") and t["rotation"] and
                t["successMode"] == "terminal" and t["seed"] == 0 for t in contact)
-    additional = extras + len(lowcost) + len(robopal) + len(contact)
+    fruit = [t for t in catalog["tasks"] if t.get("family") == "fruit"]
+    assert len(fruit) == 2 and {t["native"] for t in fruit} == {"PickStrawbEnv-v1", "PickMultiStrawbEnv-v1"}
+    assert all(t["maxSteps"] == 1000 and t["rotation"] and t["hasGrip"] and
+               t["runtime"] == "runtime-3170" and t["successMode"] == "first-hit" for t in fruit)
+    additional = extras + len(lowcost) + len(robopal) + len(contact) + len(fruit)
     assert len(single) == 542 + additional and len(tasks) == 590 + additional
     assert {t["id"] for t in catalog["tasks"]} == tasks
     libero = [t for t in catalog["tasks"] if t.get("family") == "lib"]

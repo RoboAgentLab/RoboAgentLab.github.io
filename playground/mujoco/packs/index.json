@@ -181949,6 +181949,38 @@
       ],
       "resetIndex": 0,
       "condition": "D4.twist.medium"
+    },
+    {
+      "id": "fruit-stem",
+      "native": "PickStrawbEnv-v1",
+      "suite": "Fruit Gym",
+      "family": "fruit",
+      "source": "emlynw/fruit-gym",
+      "sourceVersion": "397abec",
+      "seed": 0,
+      "robot": "Panda",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 1000,
+      "successMode": "first-hit",
+      "assets": []
+    },
+    {
+      "id": "fruit-cluster",
+      "native": "PickMultiStrawbEnv-v1",
+      "suite": "Fruit Gym",
+      "family": "fruit",
+      "source": "emlynw/fruit-gym",
+      "sourceVersion": "397abec",
+      "seed": 0,
+      "robot": "Panda",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 1000,
+      "successMode": "first-hit",
+      "assets": []
     }
   ],
   "files": {
@@ -206631,6 +206663,18 @@
     "vpro-ffd4b57a108785": {
       "bytes": 16640,
       "sha256": "c85bd0332e48b1862f4c8425e2da91b00325a4f169d66ee7115e1990536bb630"
+    },
+    "fruit-stem": {
+      "bytes": 14211,
+      "sha256": "03aabacb2b11f070bb517b239953e557d15781fb8ac79a9b5fdf29cb3886e8ac"
+    },
+    "fruit-cluster": {
+      "bytes": 15355,
+      "sha256": "db0cbcd2ecdb7ac3f26037ad1aef224fa3379b0b882765409cef915ebb15f596"
+    },
+    "fruit": {
+      "bytes": 12310348,
+      "sha256": "0a8a0fa9da7290f41ce1b4628a78d2b3d246c543b9eb76962c2fcfda7bb84643"
     }
   }
 }

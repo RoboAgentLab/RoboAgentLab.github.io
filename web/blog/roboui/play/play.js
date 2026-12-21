@@ -34,6 +34,7 @@ const suiteOf=k=>taskOpt(k)?.variant||taskOpt(k)?.family||'rp';
 const suites={rp:['robo-panda','lift'],mw:['Meta-World','mw-reach'],
   lowcost:['Gym Low Cost Robot','lowcost-reach'],
   robopal:['RoboPal','robopal-pick'],
+  fruit:['Fruit Gym','fruit-stem'],
   contact4:['Contact Harness','contact4-stack'],
   fetch:['Fetch','fetch-reach'],franka:['Panda MuJoCo Gym','franka-pick-place'],desk:['RoboDesk','desk-push-blue'],
   og:['OGBench','og-cube-single-1'],lib:['LIBERO','lib-spatial-01'],suite:['robosuite','suite-lift'],
@@ -489,6 +490,7 @@ function review(){
   textBlock(status.goal);
   if(taskOpt(selected).successMode==='once')textBlock(tr('RoboDesk records the first time the goal is reached during this attempt.','RoboDesk 在本轮内首次达到目标时即记录成功。'),'small');
   else if(taskOpt(selected).successMode==='pre')textBlock(tr('OGBench stops at the first successful pre-action check.','OGBench 每步动作开始前检查目标，首次成功时停止。'),'small');
+  else if(taskOpt(selected).family==='fruit')textBlock(tr('Both pads must touch a ripe stem while the berry stays within 50 mm of its initial position. In the cluster, wait for each picked fruit to disappear.','两侧夹指必须夹住成熟果梗，果实与起点的距离要小于 50 毫米。多果任务须等到采摘的果实消失。'),'small');
   else if(taskOpt(selected).family==='contact4'){
     const messages={
       'contact4-wipe':tr('Every mark must be gone. The pad must touch the table to clean it.','擦头需接触桌面并擦掉全部痕迹。'),
@@ -500,7 +502,7 @@ function review(){
   else if(single(selected))textBlock(tr('This fixed-layout practice uses the original task’s success condition at submission.','本次固定布局练习按提交时的状态检查原任务成功条件。'),'small');
   else textBlock(tr('Wait until the motion you want to score has settled. The native robo-panda judge checks the simulation when you confirm.',
     '等待动作完成再确认。robo-panda 的原生判定会在你确认时读取当前仿真状态。'),'small');
-  const max=['hil','nexus','lowcost','robopal','compo'].includes(taskOpt(selected).family)?taskOpt(selected).maxSteps:0;
+  const max=['hil','nexus','lowcost','robopal','compo','fruit'].includes(taskOpt(selected).family)?taskOpt(selected).maxSteps:0;
   if(max)textBlock(status.steps+tr(' control steps · ',' 个控制步 · ')+(status.steps>max?
     tr('extended practice beyond the '+max+'-step limit','已超过原版 '+max+' 步，记为延长练习'):
     tr('native limit of '+max,'原版上限 '+max+' 步')),'small');
@@ -614,6 +616,9 @@ function instructions(p){
       if(selected.startsWith('suite-pick-place'))notes.push(tr('The objects in the second bin show the target compartments. After sorting, pull the gripper away.','按第二个箱子中的样品位置分拣。放好后移开夹爪。'));
       if(selected.startsWith('suite-nut-'))notes.push(tr('Grasp a nut by its tab, lower it over the matching peg and withdraw.','夹住螺母的把手，对准对应销钉放下，再移开夹爪。'));
       notes.push(tr('Click Finish while the goal is still satisfied.','保持任务目标成立时点击结束提交。'));
+    }else if(task.family==='fruit'){
+      notes.push(tr('The 8 mm gripper points forward. Open it, approach the thin green stem just above the red berry, and close around the stem. Use small final adjustments. Keep the berry within 50 mm of its starting position.','夹爪向前，开口为 8 毫米。张开夹爪靠近红色草莓上方的细梗，小幅调整后夹住细梗。果实相对起点的位移应小于 50 毫米。'));
+      if(selected==='fruit-cluster')notes.push(tr('Pick both red berries. After each pinch, hold for the picked berry to disappear. Release before moving to the next stem. Leave green fruit alone.','采摘两颗红色草莓。夹住后保持，等草莓消失再张开夹爪，移向下一根果梗。避开青色果实。'));
     }else if(task.family==='contact4'){
       notes.push(tr('The arm yields on contact. Check the wrist view after each move.','机械臂接触物体时会顺应，移动后检查腕部画面。'));
       if(selected==='contact4-pivot')notes.push(tr('Keep the fingers closed. Push the box to at least 80° and leave it within 3 cm of the wall.','保持夹爪闭合，将盒子立至至少 80°，靠墙距离不超过 3 厘米。'));

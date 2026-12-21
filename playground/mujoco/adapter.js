@@ -55,7 +55,7 @@ function start(){
   sim.reset();finished=false;sessionId++;
   overview={...defaultView};
   stats={moves:0,steps:0,started:performance.now(),inputs:[]};
-  openingTarget=usesOSC()||cfg.family==='contact4'||cfg.family==='nexus'||cfg.family==='lowcost'||cfg.family==='robopal'?sim.gripCommand:['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
+  openingTarget=usesOSC()||cfg.family==='fruit'||cfg.family==='contact4'||cfg.family==='nexus'||cfg.family==='lowcost'||cfg.family==='robopal'?sim.gripCommand:['desk','og'].includes(cfg.family)?sim.opening():cfg.hasGrip?Number(sim.opening()>.5):0;
 }
 // A definition path can be much longer than the control surface, and
 // PeRM path names sometimes describe a different preference. Keep native
@@ -139,7 +139,7 @@ function payload(request={}){
     view:{...overview},viewDefault:defaultView,table:world.table,arms:{arm:readings()},step:stats.moves,
     reward:null,ended:finished,success:!!sim.firstHit||(cfg.family!=='og'&&sim.evaluate().success),engine:'MuJoCo '+mj.mj_versionString(),
     objects:objectPositions(),message:lastMessage,last:latestPath,
-    controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,yawOnly:!!task.yawOnly,rotation:!!cfg.rotation&&(usesOSC()||cfg.family==='contact4'),joints:cfg.family==='nexus'}};
+    controls:{grip:cfg.hasGrip,wristYaw:!!task.wristYaw,yawOnly:!!task.yawOnly,rotation:!!cfg.rotation&&(usesOSC()||cfg.family==='contact4'||cfg.family==='fruit'),joints:cfg.family==='nexus'}};
   const profile={id:task.id,task:displayTask(),label:task.goal||displayTask(),robot:task.robot,work:task.suite,driver:cfg.family==='nexus'?'so101':task.family};
   return {side:activeSide,panel:activePanel,goal:task.goal,attached:false,
     applied:request.action,panelState:request.panelState,
@@ -149,7 +149,7 @@ function timelineDriver(){
   const step=timedServo(sim,openingTarget);
   return {
     dt:m.opt.timestep*cfg.steps,gripper:cfg.hasGrip,
-    ended:()=>!!(sim.firstHit||sim.out),
+    ended:()=>!!(sim.firstHit||sim.out||(cfg.family==='fruit'&&sim.horizon)),
     sync:()=>world.sync(),
     write(point,record){
       const {action,width}=step(point);
@@ -200,16 +200,50 @@ async function contactMove(cmd,goal,rot){
   stats.inputs.push({xyz,deg:rot,opening:openingTarget,steps:actions.length,actions});
 }
 
+// A command describes a desired change of the picking tip. Each sample
+// sent to Fruit Gym stays inside the original seven-dimensional action box.
+async function fruitMove(cmd,goal,rot){
+  const complete=tr('All ripe stems grasped. Submit with Finish.','已完成采摘，请点击结束提交。');
+  const timed=tr('Step limit reached. Finish or reset.','已达到步数上限，请提交或重置。');
+  if(sim.firstHit||sim.horizon){lastMessage=sim.firstHit?complete:timed;return}
+  const grasp=cmd.opening!==undefined,actions=[];
+  const tool=sim.plan(goal,rot.map(a=>a*deg2rad),openingTarget);
+  const reach=distance(position(),goal),turn=Math.hypot(...rot)*deg2rad;
+  const budget=Math.min(96,Math.max(8,Math.ceil(2.3*reach/cfg.posScale+turn/cfg.rotScale)+6));
+  let closing=0;
+  for(let i=0;i<budget+(grasp?35:0);i++){
+    const a=tool.action();
+    sim.step(a);stats.steps++;actions.push(a);
+    if(sim.firstHit||sim.horizon)break;
+    if((openingTarget<.5)===(sim.gripCommand===0))closing++;
+    if(tool.arrived()&&(!grasp||closing>=(openingTarget<.5?22:7)))break;
+    if(i%6===5){
+      world.sync();send({kind:'motion',rgb:capture('head').rgb});
+      await new Promise(resolve=>setTimeout(resolve,16));
+    }
+  }
+  stats.moves++;
+  const at=position(),r=sim.evaluate();
+  latestPath.push({step:stats.moves,arms:{arm:at}});
+  stats.inputs.push({xyz:goal,rotation:rot,opening:openingTarget,actions,steps:actions.length});
+  if(sim.firstHit)lastMessage=complete;
+  else if(sim.horizon)lastMessage=timed;
+  else if(distance(goal,at)>.006)lastMessage=tr('Motion limited by contact or reach.','接触或工作空间限制了移动。');
+  else if(r.count>1)lastMessage=tr('Ripe strawberries picked ','已采摘成熟草莓 ')+r.picked+' / '+r.count;
+  else lastMessage=tr('Aim both pads at the stem, above the red fruit.','将两侧夹指对准红草莓上方的果梗。');
+}
+
 async function moveTogether(commands){
   if(commands.length!==1||commands[0].i!==0)throw Error('This environment uses a single arm.');
   const cmd=commands[0],from=position();
   const desk=cfg.family==='desk',og=cfg.family==='og';
   const rot=cmd.deg?tuple(cmd.deg,180):[0,0,0];
-  if(!usesOSC()&&cfg.family!=='contact4'&&rot.some((v,i)=>Math.abs(v)>.0001&&!((desk||og)&&i===2)))throw Error(og?'Only tool yaw is available.':desk?
+  if(!usesOSC()&&cfg.family!=='fruit'&&cfg.family!=='contact4'&&rot.some((v,i)=>Math.abs(v)>.0001&&!((desk||og)&&i===2)))throw Error(og?'Only tool yaw is available.':desk?
     'Only wrist joint 7 can rotate independently.':'This task has a fixed wrist orientation.');
   let goal=cmd.xyz?tuple(cmd.xyz,4):from;
   if(cmd.mm)goal=tuple(cmd.mm,150).map((x,i)=>goal[i]+x/1000);
   if(cmd.opening!==undefined&&cfg.hasGrip)openingTarget=clipped(cmd.opening,0,1);
+  if(cfg.family==='fruit')return fruitMove(cmd,goal,rot);
   if(cfg.family==='contact4')return contactMove(cmd,goal,rot);
   if(cfg.family==='robopal'){
     const xyz=cmd.xyz||cmd.mm?goal:undefined,actions=[];
@@ -447,11 +481,11 @@ async function moveTogether(commands){
   stats.inputs.push({xyz:goal,opening:openingTarget,steps:count});
 }
 function verdict(){
-  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',hil=cfg.family==='hil',compo=cfg.family==='compo',bounded=hil||cfg.family==='nexus'||cfg.family==='lowcost'||compo||cfg.family==='robopal',ok=(og||bounded)&&cfg.family!=='robopal'?!!sim.firstHit:v.success;
+  const v=sim.firstHit||sim.evaluate(),og=cfg.family==='og',hil=cfg.family==='hil',compo=cfg.family==='compo',bounded=hil||cfg.family==='fruit'||cfg.family==='nexus'||cfg.family==='lowcost'||compo||cfg.family==='robopal',ok=(og||bounded)&&cfg.family!=='robopal'?!!sim.firstHit:v.success;
   const scale=v.unit==='m'?1000:180/Math.PI,unit=v.unit==='m'?' mm':'°';
   const termSummary=v.terms?.map(x=>x.op+'('+[x.argument,x.destination].filter((s,i,all)=>all.indexOf(s)===i).join(', ')+') '+(x.met?'✓':'✗')).join(' · ');
   const gap=termSummary||(v.error*scale).toFixed(2)+unit+(v.strict?' < ':' ≤ ')+(v.tolerance*scale).toFixed(2)+unit;
-  const criterion=og?[cfg.kind!=='puzzle'&&gap,cfg.targetButtons.length&&('button mismatches: '+v.wrong)].filter(Boolean).join(' · '):gap;
+  const criterion=cfg.family==='fruit'?'Both pads on a ripe stem with displacement < 50 mm. '+v.picked+'/'+v.count+' picked.':og?[cfg.kind!=='puzzle'&&gap,cfg.targetButtons.length&&('button mismatches: '+v.wrong)].filter(Boolean).join(' · '):gap;
   const reason=termSummary?(ok?tr('All task conditions met.','所有任务条件已满足。'):tr('Still needed: ','仍需完成 ')+
     v.terms.filter(x=>!x.met).map(x=>x.op+' '+[x.argument,x.destination].filter((s,i,all)=>all.indexOf(s)===i)
       .map(k=>k.replaceAll('_',' ')).join(' → ')).join(' · ')):og&&v.wrong?
@@ -464,11 +498,17 @@ function verdict(){
     tr('Goal error','目标误差')+' '+(v.error*scale).toFixed(2)+unit+tr(' · required ',' · 要求 ')+
       (v.strict?'< ':'≤ ')+(v.tolerance*scale).toFixed(2)+unit;
   const extended=bounded&&stats.steps>cfg.maxSteps;
-  const result=compo&&sim.out&&!ok?tr('Push ended. The object rose over 10 cm above the bin floor.','推移任务结束。物体离箱底超过 10 厘米。'):
+  const result=cfg.family==='fruit'?(ok?tr('All ripe stems grasped.','所有成熟果梗已夹住。'):
+    sim.horizon?tr('The step limit was reached before all ripe stems were grasped.','步数用尽，未采摘全部成熟草莓。'):
+    v.count>1?tr('Ripe strawberries picked ','已采摘成熟草莓 ')+v.picked+'/'+v.count+tr('. Wait until each picked fruit disappears.','。请等到每颗已采摘的果实消失。'):
+    v.bad?tr('Both pads touched other objects.','两侧夹指都碰到了其他物体。'):
+    !v.contact?tr('Both inner pads must touch the ripe stem.','两侧夹指内侧需要接触成熟草莓的果梗。'):
+    tr('The berry moved 50 mm or more.','果实位移达到或超过了 50 毫米。')):
+    compo&&sim.out&&!ok?tr('Push ended. The object rose over 10 cm above the bin floor.','推移任务结束。物体离箱底超过 10 厘米。'):
     hil&&sim.out&&!ok?tr('Cube outside the workspace.','方块超出工作区。'):reason;
   return {score:ok?100:0,reason:extended?tr('Extended practice · ','延长练习 · ')+result:result,moves:stats.moves,seconds:Math.round((performance.now()-stats.started)/1000),
     suite:task.suite,native:cfg.native,seed:cfg.seed,sourceVersion:cfg.sourceVersion,physics:mj.mj_versionString(),
-    simulationSeconds:d.time-cfg.time,environmentSteps:cfg.family==='contact4'?sim.ticks:stats.steps,judgeVersion:'browser-predicate-v1',
+    simulationSeconds:cfg.family==='fruit'?stats.steps*cfg.steps*m.opt.timestep:d.time-cfg.time,environmentSteps:cfg.family==='contact4'?sim.ticks:stats.steps,judgeVersion:'browser-predicate-v1',
     ...(cfg.family==='zoo'||compo||hil?{lastReward:sim.lastReward}:{}),
     ...(compo?{overLift:sim.out}:{}),
     ...(bounded?{nativeTimeLimit:cfg.maxSteps,pastTimeLimit:extended,truncated:sim.horizon,

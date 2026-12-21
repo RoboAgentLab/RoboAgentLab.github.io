@@ -139,6 +139,14 @@ function skill(i,a){
   const objects=objectPositions();
   if(!Object.hasOwn(objects,a.object))throw Error('Choose a visible object first.');
   const [u,v,w]=objects[a.object];
+  // Fruit Gym's tool approaches along +X. The operator supplies the
+  // object and standoff. Do not lift or teleport a berry on contact.
+  if(sides.length===1&&sim.cfg.family==='fruit'){
+    const clear=[u-amount,v,w];
+    if(a.name==='approach')return [at(clear)];
+    if(a.name==='align')return [at([x,v,w])];
+    if(a.name==='pick')return [{i,opening:1},at(clear),at([u,v,w]),at([u,v,w],0)];
+  }
   const over=[u,v,w+Math.max(.08,amount)];
   switch(a.name){
     case 'press': {

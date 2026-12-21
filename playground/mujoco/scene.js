@@ -4,7 +4,7 @@
 function drawWorld(T,sim){
   const {m,d,cfg}=sim;
   const family=cfg.family, isFetch=family==='fetch', isMW=family==='mw';
-  const nativeCamera=['lib','suite','zoo','compo','contact4'].includes(family),desk=family==='desk',og=family==='og',table=nativeCamera?cfg.table:desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
+  const nativeCamera=['lib','suite','zoo','compo','contact4'].includes(family),desk=family==='desk',og=family==='og',table=nativeCamera||family==='fruit'?cfg.table:desk?.75:isFetch?.4:0, slide=cfg.id.endsWith('-slide');
   const center=og?[.402,0,.114]:desk?[0,.666,.866]:isFetch?[slide?1.24:1.365,.79,.508]:isMW?[0,.677,.102]:[slide?.792:.63,-.012,.123];
   // Look into cabinets, housings and receptacles from the open side.
   const frontal=/^mw-(shelf|door|drawer|coffee|button|window|handle|peg-insert|pick-place-wall|push-wall|reach-wall|stick|soccer)/.test(cfg.id);
@@ -17,6 +17,11 @@ function drawWorld(T,sim){
     home.yaw=Math.atan2(z[1],z[0])*180/Math.PI;
     home.distance=(loc[2]-table-.09)/Math.max(.2,z[2]);
     for(let i=0;i<3;i++)center[i]=loc[i]-home.distance*z[i];
+  }
+  if(family==='fruit'){
+    const multi=cfg.kind==='multi';
+    center.splice(0,3,.298,multi?-.138:0,multi?.657:.785);
+    Object.assign(home,{yaw:multi?-64:-112,pitch:-20,distance:multi?.52:.566});
   }
   if(family==='contact4'&&cfg.kind!=='pivot'){
     center.splice(0,3,cfg.kind==='wipe'?.065:0,0,table+.052);
@@ -149,7 +154,11 @@ function drawWorld(T,sim){
       const map=mat>=0?texture(m.mat_texid[numRoles*mat+1],mat,type):null;
       const color=new T.Color().setRGB(...rgba.slice(0,3)).convertSRGBToLinear();
       // Preserve contrast on Fetch's nearly white table and fingers.
-      if(family==='robopal')color.multiplyScalar(type===0?.28:.58);
+      if(family==='fruit'){
+        // Recreate the neutral ground when the original 2K tile is absent.
+        if(type===0)color.set(0x526961);
+        else if(Math.min(color.r,color.g,color.b)>.56)color.multiplyScalar(.48);
+      }else if(family==='robopal')color.multiplyScalar(type===0?.28:.58);
       else if(nativeCamera)color.multiplyScalar(.55);
       else if(desk)color.setRGB(...rgba.slice(0,3).map(x=>.65*Math.min(x,1))).convertSRGBToLinear();
       else if(isFetch&&type===6&&m.geom_size[i*3]>.15)color.multiplyScalar(.48);
@@ -256,6 +265,7 @@ function drawWorld(T,sim){
     }
     const p=d.geom_xpos,r=d.geom_xmat;
     for(const [i,part] of parts){
+      if(family==='fruit')part.visible=m.geom_group[i]<=2;
       if(family==='contact4'&&cfg.kind==='wipe')part.visible=!sim.wiped.has(i);
       if(og&&(lit.has(i)||cfg.handles?.includes(m.geom_matid[i]))){
         const src=lit.has(i)?m.geom_rgba:m.mat_rgba,j=4*(lit.has(i)?i:m.geom_matid[i]);

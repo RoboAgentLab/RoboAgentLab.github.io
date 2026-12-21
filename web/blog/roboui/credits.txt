@@ -4979,3 +4979,36 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Fruit Gym · PickStrawbEnv-v1 and PickMultiStrawbEnv-v1
+https://github.com/emlynw/fruit-gym/tree/397abec4122f6ee5f52a3801a4cefb07a8fd6642
+Emlyn Williams and Athanasios Polydoros, Zero-Shot Sim-to-Real Reinforcement
+Learning for Fruit Harvesting, IEEE CASE 2025.
+The project credits SERL (https://github.com/rail-berkeley/serl).
+The browser edition includes two fixed resets, the Panda and fruit meshes,
+simplified materials and browser cameras. It translates the seven-axis
+controller and stem-contact tests to JavaScript for MuJoCo 3.17.0.
+After contact, flexible stems can move differently in native and browser
+builds. These are practice scenes. For benchmark results, run the upstream code.
+The Panda asset notices appear above. Fruit Gym declares the MIT license
+in pyproject.toml. Attribution belongs to the Fruit Gym contributors.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

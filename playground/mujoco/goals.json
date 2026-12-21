@@ -29148,5 +29148,15 @@
     "object": "akita_black_bowl_1",
     "en": "Pick the akita black bowl on the wooden cabinet and place it on the plate.",
     "zh": "Pick the akita black bowl on the wooden cabinet and place it on the plate."
+  },
+  "fruit-stem": {
+    "object": "ripe strawberry",
+    "en": "Pinch the strawberry stem",
+    "zh": "夹住红草莓的果梗"
+  },
+  "fruit-cluster": {
+    "object": "ripe strawberry",
+    "en": "Pick all ripe strawberries",
+    "zh": "采摘所有成熟草莓"
   }
 }
