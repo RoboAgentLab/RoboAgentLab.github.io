@@ -29168,5 +29168,85 @@
     "object": "laptop screen",
     "en": "Close the laptop",
     "zh": "合上笔记本电脑"
+  },
+  "aloha-blocks": {
+    "object": "letter blocks",
+    "en": "Put the letters A and I on the top of the table",
+    "zh": "将字母 A 和 I 放在桌面上半部"
+  },
+  "aloha-rack": {
+    "object": "bowl",
+    "en": "Put the bowl on the rack",
+    "zh": "将碗放在架子上"
+  },
+  "aloha-dining-banana": {
+    "object": "banana",
+    "en": "Put the banana in the bowl",
+    "zh": "把香蕉放到碗里"
+  },
+  "aloha-dining-mug": {
+    "object": "red mug",
+    "en": "Put the red mug on the plate",
+    "zh": "把红杯放到盘子上"
+  },
+  "aloha-dining-pen": {
+    "object": "pen",
+    "en": "Put the pen in the white cup",
+    "zh": "把笔放到白色杯子里"
+  },
+  "aloha-handover-banana": {
+    "object": "banana",
+    "en": "Hand over the banana and put it in the bowl",
+    "zh": "传递香蕉并放进碗里"
+  },
+  "aloha-handover-pen": {
+    "object": "pen",
+    "en": "Hand over the pen and put it in the container",
+    "zh": "传递笔并放进容器"
+  },
+  "aloha-marker": {
+    "object": "marker",
+    "en": "Remove the cap from the marker",
+    "zh": "拔下记号笔的笔帽"
+  },
+  "aloha-screwdriver-left": {
+    "object": "screwdriver",
+    "en": "Place the screwdriver in the left compartment of the caddy",
+    "zh": "将螺丝刀放入工具盒的左格"
+  },
+  "aloha-screwdriver-right": {
+    "object": "screwdriver",
+    "en": "Place the screwdriver in the right compartment of the caddy",
+    "zh": "将螺丝刀放入工具盒的右格"
+  },
+  "aloha-magnifier-left": {
+    "object": "magnifier",
+    "en": "Place the magnifier in the left compartment of the caddy",
+    "zh": "将放大镜放入工具盒的左格"
+  },
+  "aloha-magnifier-right": {
+    "object": "magnifier",
+    "en": "Place the magnifier in the right compartment of the caddy",
+    "zh": "将放大镜放入工具盒的右格"
+  },
+  "aloha-can-opener-left": {
+    "object": "can opener",
+    "en": "Place the can opener in the left compartment of the caddy",
+    "zh": "将开罐器放入工具盒的左格"
+  },
+  "aloha-can-opener-right": {
+    "object": "can opener",
+    "en": "Place the can opener in the right compartment of the caddy",
+    "zh": "将开罐器放入工具盒的右格"
+  },
+  "aloha-scissors-left": {
+    "object": "scissors",
+    "en": "Place the scissors in the left compartment of the caddy",
+    "zh": "将剪刀放入工具盒的左格"
+  },
+  "aloha-scissors-right": {
+    "object": "scissors",
+    "en": "Place the scissors in the right compartment of the caddy",
+    "zh": "将剪刀放入工具盒的右格"
   }
 }

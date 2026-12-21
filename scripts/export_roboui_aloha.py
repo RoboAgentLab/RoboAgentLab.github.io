@@ -27,6 +27,24 @@ NAMES={
     'DrawerOpen':('aloha-drawer','bottom drawer','打开首饰盒的最下层抽屉'),
     'LaptopClose':('aloha-laptop','laptop screen','合上笔记本电脑'),
 }
+
+NAMES.update({
+    'BlocksSpelling': ('aloha-blocks', 'letter blocks', '将字母 A 和 I 放在桌面上半部'),
+    'BowlOnRack': ('aloha-rack', 'bowl', '将碗放在架子上'),
+    'DiningPlaceBananaInBowl': ('aloha-dining-banana', 'banana', '把香蕉放到碗里'),
+    'DiningPlaceMugOnPlate': ('aloha-dining-mug', 'red mug', '把红杯放到盘子上'),
+    'DiningPlacePenInContainer': ('aloha-dining-pen', 'pen', '把笔放到白色杯子里'),
+    'HandOverBanana': ('aloha-handover-banana', 'banana', '传递香蕉并放进碗里'),
+    'HandOverPen': ('aloha-handover-pen', 'pen', '传递笔并放进容器'),
+    'MarkerRemoveLid': ('aloha-marker', 'marker', '拔下记号笔的笔帽'),
+})
+for tool, en, cn in [('Screwdriver','screwdriver','螺丝刀'), ('Magnifier','magnifier','放大镜'),
+                     ('CanOpener','can opener','开罐器'), ('Scissors','scissors','剪刀')]:
+    for side, side_cn in [('Left','左'),('Right','右')]:
+        name='ToolsPlace'+tool+'In'+side+'Compartment'
+        NAMES[name]=('aloha-'+en.replace(' ','-')+'-'+side.lower(), en, '将'+cn+'放入工具盒的'+side_cn+'格')
+
+
 STATE='qpos qvel act ctrl qacc_warmstart qfrc_applied xfrc_applied mocap_pos mocap_quat userdata'.split()
 FIELDS=('body_pos body_quat geom_pos geom_quat geom_group geom_contype geom_conaffinity '
         'geom_friction geom_size geom_rgba geom_matid body_mass body_inertia geom_solref geom_solimp '
@@ -90,6 +108,90 @@ def root_velocity_idx(p,physics):
     return int(physics.model.jnt_dofadr[physics.bind(j).element_id])
 
 
+
+def object_rule(e,p,name):
+    from aloha_sim.tasks import blocks_spelling, marker_remove_lid, tools_in_caddy
+    from aloha_sim.utils import oobb_utils
+    m=p.model.ptr
+    d=p.data.ptr
+
+    def body(prop):
+        return int(p.bind(prop.mjcf_model.find_all('body')[0]).element_id)
+
+    def base(prop):
+        free=p.bind(mjcf.get_frame_freejoint(prop.mjcf_model))
+        return int(m.jnt_qposadr[free.element_id])
+
+    def geoms(prop):
+        return list(map(int,p.bind(prop.mjcf_model.find_all('geom')).element_id))
+
+    def coords(x):
+        result=np.empty(9)
+        mj.mju_quat2Mat(result,np.array(x.rotation,dtype=float))
+        return dict(c=x.position, r=result.reshape(3,3), h=x.half_extents)
+
+    def moving_box(prop):
+        b=body(prop)
+        gs=geoms(prop)
+        assert not set(m.body_weldid[m.geom_bodyid[gs]])-{m.body_weldid[b]}
+        rb=d.xmat[b].reshape(3,3).T
+        boxes=[]
+        for o in oobb_utils.get_oobb(p.model,p.data,b,gs):
+            k=coords(o)
+            k['c']=rb@(k['c']-d.xpos[b])
+            k['r']=rb@k['r']
+            boxes.append(k)
+        return dict(body=b,boxes=boxes)
+
+    def stationary(props):
+        return dict(v=[root_velocity_idx(prop,p) for prop in props],tol=success._QVEL_TOL)
+
+    def overlap(prop,target,boxes,props):
+        return dict(kind='overlap',body=body(prop),dest=body(target),target=[coords(o) for o in boxes],
+                    item=moving_box(prop),**stationary(props))
+
+    def touch(a,b):
+        return dict(kind='contact',body=body(a),dest=body(b),a=geoms(a),b=geoms(b),**stationary([a,b]))
+
+    if name.startswith('DiningPlace'):
+        setting=e._object_sets[e._task_id]
+        obj,dest=setting['object'],setting['receptacle']
+        if setting['reward']=='bbox':
+            return overlap(obj,dest,setting['overlap_boxes'],[obj,dest])
+        assert setting['reward']=='contact'
+        return touch(obj,dest)
+    if name.startswith('HandOver'):
+        # The released suite enables the overlap branch. The native reward
+        # does not verify a right-to-left transfer in this configuration.
+        assert e._reward_based_on_overlap and not e._reward_requires_handover
+        obj,dest=e._object_prop,e._container_prop
+        return overlap(obj,dest,e._overlap_boxes,[obj,dest])
+    if name.startswith('ToolsPlace'):
+        props=[e._caddy_prop,e._screwdriver_prop,e._magnifier_prop,e._can_opener_prop,
+               e._thumb_drive_prop,e._scissors_prop]
+        tool=getattr(e,'_'+e._target_tool+'_prop')
+        boxes=getattr(tools_in_caddy,'_'+e._target_compartment.upper()+'_COMPARTMENT_OOBB')
+        return overlap(tool,e._caddy_prop,boxes,props)
+    if name=='BowlOnRack':
+        a,b=e._dish_prop,e._rack_prop
+        return dict(touch(a,b),kind='rack',q=[base(a),base(b)],center=e._requires_centering)
+    if name=='BlocksSpelling':
+        assert e._target_letters=='AI'
+        letters={key:[moving_box(x) for x in value] for key,value in e._letter_props.items()}
+        return dict(kind='letters',body=letters['A'][0]['body'],target=coords(blocks_spelling.target_oobb),
+                    letters=letters,required=list(e._target_letters))
+    if name=='MarkerRemoveLid':
+        parts=e._pen_props
+        ids=lambda elements: list(map(int,e._get_geometry_ids(elements,p)))
+        return dict(kind='marker',body=body(parts[0]),dest=body(parts[1]),q=[base(prop) for prop in parts],
+                    v=[root_velocity_idx(prop,p) for prop in parts],parts=[geoms(prop) for prop in parts],
+                    table=ids(e._table),hands=ids(e._left_gripper)+ids(e._right_gripper),
+                    threshold=marker_remove_lid._PEN_AWAY_THRESHOLD,
+                    tol=marker_remove_lid._ZERO_LINEAR_VELOCITY_TOLERANCE)
+    raise ValueError(name)
+
+
+
 def rule(e,p,name):
     if name in ('DrawerOpen','LaptopClose'):
         if name=='DrawerOpen':
@@ -102,7 +204,7 @@ def rule(e,p,name):
         return dict(kind='joint',threshold=threshold,pos=int(p.model.jnt_qposadr[j.element_id]),
                     body=int(p.model.jnt_bodyid[j.element_id]),v=[root_velocity_idx(prop,p)],
                     tol=success._QVEL_TOL)
-    raise ValueError(name)
+    return object_rule(e,p,name)
 
 
 def snapshot(a,e,m,d,spec,hold,name,seed,path):
@@ -124,7 +226,8 @@ def snapshot(a,e,m,d,spec,hold,name,seed,path):
              gripCtrl=[base.SIM_GRIPPER_CTRL_CLOSE,base.SIM_GRIPPER_CTRL_OPEN],
              gripPos=[base.SIM_GRIPPER_QPOS_CLOSE,base.SIM_GRIPPER_QPOS_OPEN],
              judge=rule(e,a.physics,name))
-    label=dict(object=obj,en=e.get_instruction().strip().capitalize(),zh=zh)
+    instruction=e.get_instruction().strip()
+    label=dict(object=obj,en=instruction[0].upper()+instruction[1:],zh=zh)
     return dict(xml=xml,meta=meta,cfg=cfg,label=label)
 
 
@@ -158,7 +261,8 @@ if __name__=='__main__':
     path=args.out/'fixtures'
     path.mkdir(exist_ok=True,parents=True)
     ids=[]
-    for name in args.names or NAMES:
+    names=args.names or (['DrawerOpen','LaptopClose'] if args.paired else NAMES)
+    for name in names:
         a,e,m,d,spec,hold=make(name,args.seed)
         try:
             key=NAMES[name][0];ids.append(key)
@@ -170,7 +274,7 @@ if __name__=='__main__':
                 continue
             x=snapshot(a,e,m,d,spec,hold,name,args.seed,path)
             (path/(key+'.json')).write_text(dump(x))
-            print(key,x['cfg']['judge'],x['cfg']['changes'].keys(),flush=True)
+            print(key,x['cfg']['judge']['kind'],x['cfg']['changes'].keys(),flush=True)
             # A small joint movement on both sides, then release the grippers.
             actions=[]
             for i in range(75):

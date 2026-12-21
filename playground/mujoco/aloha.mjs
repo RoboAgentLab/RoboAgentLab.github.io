@@ -7,7 +7,92 @@ function alohaDriver({mj,m,d,cfg,index,limit}){
   const fingerIds=cfg.fingers.flat(),grip=cfg.gripPos;
   const opening=(i=0)=>limit(((d.qpos[8*i+6]+d.qpos[8*i+7])*.5-grip[0])/(grip[1]-grip[0]),0,1);
   let firstHit,latest,count,last;
+  // Store rigid oriented boxes relative to the object once at export. Rebuild
+  // their world coordinates at each step using the current body transforms.
+  const rule=cfg.judge;
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const columns=r=>[0,1,2].map(k=>r.map(row=>row[k]));
+  function box(local,body){
+    const origin=read(d.xpos,body);
+    const rows=[0,1,2].map(j=>read(d.xmat,body*3+j));
+    const c=origin.map((v,i)=>v+dot(rows[i],local.c));
+    const axes=columns(local.r).map(axis=>rows.map(row=>dot(row,axis)));
+    return {c,axes,h:local.h};
+  }
+  function overlap(a,b){
+    // Match oobb_utils.overlap_oobb_oobb: only the six face normals
+    // are tested, and touching intervals count as overlapping.
+    const v=a.c.map((n,j)=>n-b.c[j]);
+    const radius=(o,t)=>o.axes.reduce((x,z,i)=>x+o.h[i]*Math.abs(dot(z,t)),0);
+    return [...a.axes,...b.axes].every(t=>Math.abs(dot(t,v))<=radius(a,t)+radius(b,t));
+  }
+  function contacts(){
+    const list=d.contact,out=[];
+    try{
+      for(let k=0;k<d.ncon;k++){
+        const c=list.get(k);
+        try{out.push([c.geom1,c.geom2])}finally{c.delete()}
+      }
+    }finally{list.delete()}
+    return (a,b)=>out.some(([u,v])=>a.includes(u)&&b.includes(v)||a.includes(v)&&b.includes(u));
+  }
+  function objects(){
+    if(rule.kind==='letters'){
+      const entries=Object.entries(rule.letters).flatMap(([k,items])=>items.map(({body},i)=>
+        [items.length>1?k+(i+1):k,read(d.xpos,body)]));
+      return Object.fromEntries(entries);
+    }
+    if(!rule.dest)throw Error('Missing placement target.');
+    const pos=read(d.xpos,rule.dest);
+    const goals=rule.kind==='overlap'?rule.target.map(t=>box(t,rule.dest).c):[pos];
+    const goal=pos.map((_,i)=>goals.reduce((v,g)=>v+g[i],0)/goals.length);
+    return {object:object(),[rule.kind==='marker'?'cap':'goal']:goal};
+  }
+  function objectVerdict(){
+    const j=rule;
+    let speed=0,still=true,ok=false,details={};
+    if(j.kind==='letters'){
+      const goal={...j.target,axes:columns(j.target.r)};
+      const present=Object.keys(j.letters).filter(k=>j.letters[k].some(item=>
+        item.boxes.some(t=>overlap(box(t,item.body),goal))));
+      ok=j.required.every(k=>present.includes(k))&&present.every(k=>j.required.includes(k));
+      details={present};
+    }else if(j.kind==='marker'){
+      const touching=contacts();
+      const base=read(d.qpos.subarray(j.q[0]),0);
+      const separation=Math.max(...j.q.slice(1).map(k=>Math.hypot(...base.map((v,i)=>v-d.qpos[k+i]))));
+      const clear=j.parts.every(part=>touching(part,j.table)&&!touching(part,j.hands));
+      // get_velocity() returns a pair (linear, angular). The pinned
+      // MarkerRemoveLid implementation takes the norm of this whole pair.
+      speed=Math.max(...j.v.map(k=>Math.hypot(...d.qvel.subarray(k,k+6))));
+      still=speed<=j.tol;
+      ok=clear&&separation>j.threshold;
+      details={clear,separation};
+    }else{
+      speed=Math.max(...j.v.flatMap(i=>read(d.qvel.subarray(i),0).map(Math.abs)));
+      still=speed<j.tol;
+      if(j.kind==='overlap'){
+        const parts=j.item.boxes.map(t=>box(t,j.item.body));
+        ok=j.target.every(t=>{
+          const region=box(t,j.dest);
+          return parts.some(o=>overlap(o,region));
+        });
+      }else if(j.kind==='rack'||j.kind==='contact'){
+        const hit=contacts()(j.a,j.b);
+        ok=hit;
+        details={contact:hit};
+        if(j.kind==='rack'){
+          const [a,b]=j.q;
+          const centered=!j.center||Math.max(Math.abs(d.qpos[b]),Math.abs(d.qpos[b+1]))<=.1;
+          ok=hit&&d.qpos[a+2]>d.qpos[b+2]+.02&&centered;
+        }
+      }else throw Error('Unknown ALOHA objective');
+    }
+    return {step:count,kind:j.kind,success:ok&&still,ok,still,speed,...details};
+  }
+
   function verdict(){
+    if(rule.kind!=='joint')return objectVerdict();
     const j=cfg.judge;
     const speed=Math.max(...j.v.flatMap(i=>read(d.qvel.subarray(i),0).map(Math.abs)));
     const still=speed<j.tol;
@@ -137,6 +222,7 @@ function alohaDriver({mj,m,d,cfg,index,limit}){
   }
   reset();
   return {m,d,cfg,index,tcp,solve,center,basis,plan,gripTarget,object,fingerIds,opening,step,reset,
+    objects:rule.kind==='joint'?undefined:objects,assess:verdict,
     get last(){return last.slice()},get firstHit(){return firstHit},
     get horizon(){return count>=cfg.maxSteps&&!firstHit},
     evaluate:()=>firstHit||latest,dispose(){ik.delete();jp.delete();jr.delete();d.delete();m.delete()}};

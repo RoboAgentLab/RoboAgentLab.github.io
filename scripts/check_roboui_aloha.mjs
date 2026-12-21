@@ -1,6 +1,8 @@
 // Native / WebAssembly parity test. Produce the initial fixtures with
 // export_roboui_aloha.py. Run this file with <fixtures> --emit-actions,
 // rerun the exporter with --paired, then run this file without the flag.
+// Use check_roboui_aloha_predicates.py <fixtures> for 16 additional
+// native reward tests on synthetic states. No agent episodes are scored.
 // Offline solver checks are isolated from the public UI and agent results.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -12,7 +14,7 @@ const dir=process.argv[2],emit=process.argv.includes('--emit-actions');
 assert(dir,'Pass the exported fixtures directory.');
 const mj=await load('3.17.0');
 const records=manifest.tasks.filter(t=>t.family==='aloha');
-assert.deepEqual(records.map(r=>r.id).sort(),['aloha-drawer','aloha-laptop']);
+assert.equal(records.length,18);
 const rotation=(yaw,pitch,roll)=>{
   const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),d=Math.sin(pitch),e=Math.cos(roll),f=Math.sin(roll);
   return [a*c,a*d*f-b*e,a*d*e+b*f,b*c,b*d*f+a*e,b*d*e-a*f,-d,c*f,c*e];
@@ -134,10 +136,24 @@ for(const {id,assets} of records){
   for(const k of assets)for(const [key,v] of pack(k))files.set(key,v);
   const s=installModel(mj,files,pack(id));
   try{
-    if(emit)writeFileSync(file('actions'),JSON.stringify(positive(s)));
+    if(emit){
+      if(s.cfg.judge.kind==='joint')writeFileSync(file('actions'),JSON.stringify(positive(s)));
+    }
     else{
       replay(s,read('negative'),false);
-      replay(s,read('paired'),true);
+      if(s.cfg.judge.kind==='joint')replay(s,read('paired'),true);
+      else{
+        const cases=read('predicate');
+        assert.deepEqual(new Set(cases.map(r=>r.success)),new Set([false,true]));
+        for(const r of cases){
+          s.reset();
+          s.d.qpos.set(r.q);s.d.qvel.set(r.v);
+          mj.mj_forward(s.m,s.d);
+          assert.equal(s.assess().success,r.success,id+' '+r.test);
+        }
+        console.log(id,'reward-only checks',cases.length);
+        s.reset();
+      }
       interfaceChecks(s);
       console.log(id,'reset, independent and paired control, rejection, timeout OK');
     }

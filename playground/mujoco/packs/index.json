@@ -182015,6 +182015,316 @@
       "successMode": "first-hit",
       "arms": 2,
       "assets": []
+    },
+    {
+      "id": "aloha-blocks",
+      "native": "BlocksSpelling",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": []
+    },
+    {
+      "id": "aloha-rack",
+      "native": "BowlOnRack",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-dd83e1eea253388d"
+      ]
+    },
+    {
+      "id": "aloha-dining-banana",
+      "native": "DiningPlaceBananaInBowl",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-d169084c5bfb1627",
+        "aloha-set-dd83e1eea253388d",
+        "aloha-set-ee676005ebd6ddcf",
+        "aloha-set-fdc1bc1e770f0994"
+      ]
+    },
+    {
+      "id": "aloha-dining-mug",
+      "native": "DiningPlaceMugOnPlate",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-d169084c5bfb1627",
+        "aloha-set-dd83e1eea253388d",
+        "aloha-set-ee676005ebd6ddcf",
+        "aloha-set-fdc1bc1e770f0994"
+      ]
+    },
+    {
+      "id": "aloha-dining-pen",
+      "native": "DiningPlacePenInContainer",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-d169084c5bfb1627",
+        "aloha-set-dd83e1eea253388d",
+        "aloha-set-ee676005ebd6ddcf",
+        "aloha-set-fdc1bc1e770f0994"
+      ]
+    },
+    {
+      "id": "aloha-handover-banana",
+      "native": "HandOverBanana",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-d169084c5bfb1627",
+        "aloha-set-dd83e1eea253388d"
+      ]
+    },
+    {
+      "id": "aloha-handover-pen",
+      "native": "HandOverPen",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-ee676005ebd6ddcf"
+      ]
+    },
+    {
+      "id": "aloha-marker",
+      "native": "MarkerRemoveLid",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": []
+    },
+    {
+      "id": "aloha-screwdriver-left",
+      "native": "ToolsPlaceScrewdriverInLeftCompartment",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-5106be42f962f5ec"
+      ]
+    },
+    {
+      "id": "aloha-screwdriver-right",
+      "native": "ToolsPlaceScrewdriverInRightCompartment",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-5106be42f962f5ec"
+      ]
+    },
+    {
+      "id": "aloha-magnifier-left",
+      "native": "ToolsPlaceMagnifierInLeftCompartment",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-5106be42f962f5ec"
+      ]
+    },
+    {
+      "id": "aloha-magnifier-right",
+      "native": "ToolsPlaceMagnifierInRightCompartment",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-5106be42f962f5ec"
+      ]
+    },
+    {
+      "id": "aloha-can-opener-left",
+      "native": "ToolsPlaceCanOpenerInLeftCompartment",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-5106be42f962f5ec"
+      ]
+    },
+    {
+      "id": "aloha-can-opener-right",
+      "native": "ToolsPlaceCanOpenerInRightCompartment",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-5106be42f962f5ec"
+      ]
+    },
+    {
+      "id": "aloha-scissors-left",
+      "native": "ToolsPlaceScissorsInLeftCompartment",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-5106be42f962f5ec"
+      ]
+    },
+    {
+      "id": "aloha-scissors-right",
+      "native": "ToolsPlaceScissorsInRightCompartment",
+      "suite": "ALOHA Sim",
+      "family": "aloha",
+      "source": "google-deepmind/aloha_sim",
+      "sourceVersion": "bacf7cb",
+      "seed": 0,
+      "robot": "ALOHA 2",
+      "rotation": true,
+      "hasGrip": true,
+      "runtime": "runtime-3170",
+      "maxSteps": 4000,
+      "successMode": "first-hit",
+      "arms": 2,
+      "assets": [
+        "aloha-set-5106be42f962f5ec"
+      ]
     }
   ],
   "files": {
@@ -206721,6 +207031,90 @@
     "aloha": {
       "bytes": 8343062,
       "sha256": "ae1b31376694dcad78467220a35dc60c0c1168b1f8b9dd99b0c636de70e0a347"
+    },
+    "aloha-blocks": {
+      "bytes": 417516,
+      "sha256": "ad13cd5c441baea2e93714f3abee21371c4a3033caa92e49813942296a3ca5e5"
+    },
+    "aloha-rack": {
+      "bytes": 1266876,
+      "sha256": "6c6659ec90d73556a42955e26d58fbcc01f4b8dbb0298193f7f33c4d946625f8"
+    },
+    "aloha-set-dd83e1eea253388d": {
+      "bytes": 1747885,
+      "sha256": "8b465c0d9a3b73f1e9ecb0ecc9deb9d2b05f0026e1c3eca6d582474258228ced"
+    },
+    "aloha-dining-banana": {
+      "bytes": 21042,
+      "sha256": "03e258b58f91a6de9ab222304a1f2ed4f6ae50fe1f5185d99c9f261ee66d5284"
+    },
+    "aloha-set-d169084c5bfb1627": {
+      "bytes": 1755475,
+      "sha256": "d16b96da06918ccd5c18bd68d05fd74f7b828f9eabd340cd6d4f304997be41d9"
+    },
+    "aloha-set-ee676005ebd6ddcf": {
+      "bytes": 553102,
+      "sha256": "cd09f441c3ce8f767020e9ff271640c12150a57697677c96c60fe1c841a3e322"
+    },
+    "aloha-set-fdc1bc1e770f0994": {
+      "bytes": 3742833,
+      "sha256": "e92e2bafc186f7f9060e98b661186ade02e2ca3241e42b8486c76896e9252ca5"
+    },
+    "aloha-dining-mug": {
+      "bytes": 21008,
+      "sha256": "910caed5e1ad84407b0b74ca6c55ecdc7150835c608bac4100032ad7bb40940c"
+    },
+    "aloha-dining-pen": {
+      "bytes": 21222,
+      "sha256": "2d94d26813c622d4d3a6a23caf4f7d41a37df1c6549eae66eb2a3307e9672a25"
+    },
+    "aloha-handover-banana": {
+      "bytes": 10664,
+      "sha256": "e26448ce4a48194058347b225a29dc95471e3011f6e0181734349f3f97441b3a"
+    },
+    "aloha-handover-pen": {
+      "bytes": 10776,
+      "sha256": "991005a49e2c884a477db5ff54557673e0b67038b493d56681fc9ebd3be4dacd"
+    },
+    "aloha-marker": {
+      "bytes": 315331,
+      "sha256": "904faece7f275c1175a622e0107567d103b5f650909f7db4b3fa6e24810cb50b"
+    },
+    "aloha-screwdriver-left": {
+      "bytes": 17080,
+      "sha256": "301ae89cd21adff8c4f6c2a49a62c7bac7af0acac2e9b1925410ee4f9faf7f96"
+    },
+    "aloha-set-5106be42f962f5ec": {
+      "bytes": 1885304,
+      "sha256": "a373a02b682670cde0bf072dedbaad70c60ebd3cca6f2553ecd4b706339c17bf"
+    },
+    "aloha-screwdriver-right": {
+      "bytes": 17081,
+      "sha256": "b7ba9420216cfa9287dc45751294ff7c05cb578f9b040d9e91561c53a9e825ce"
+    },
+    "aloha-magnifier-left": {
+      "bytes": 17084,
+      "sha256": "1725a8758b99df990aa3b94b10a0c48f85c517d4a5de4c6b2f44c578f890b7c9"
+    },
+    "aloha-magnifier-right": {
+      "bytes": 17087,
+      "sha256": "a2876b3133b49d91c1c05b313f4936ddd1018ecfb30ea1a857a7156b1e737763"
+    },
+    "aloha-can-opener-left": {
+      "bytes": 17094,
+      "sha256": "dfbd3918875f53611cab64e47b942c6954226fe6c9d36bf08f01bdce0d487762"
+    },
+    "aloha-can-opener-right": {
+      "bytes": 17096,
+      "sha256": "d03bd0cded8519cb774fd2b662fe04df4cf94f1c2bad83776a231ca61e3104f0"
+    },
+    "aloha-scissors-left": {
+      "bytes": 17089,
+      "sha256": "6ff93c8ccc34ddef54b91bd88b819bb0fe74dfd0421ce879e08ab0c9e12a2d18"
+    },
+    "aloha-scissors-right": {
+      "bytes": 17090,
+      "sha256": "eb3e9f5911ecc7128ccb7712bfdbc2dc2772a3a707700b0fd6e5050ba5dd2e4f"
     }
   }
 }

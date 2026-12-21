@@ -9,7 +9,14 @@ const tr=(en,cn)=>zh?cn:en;
 const position=(i=0)=>dual()?sim.center(i):sim.tcp();
 const usesOSC=()=>['lib','suite','zoo','compo'].includes(cfg.family);
 function objectPositions(){
-  if(sim.objects)return sim.objects();
+  if(sim.objects){
+    const objects=sim.objects();
+    if(dual()&&objects.object){
+      const {object,...rest}=objects;
+      return {[task.object||'object']:object,...rest};
+    }
+    return objects;
+  }
   if(/^(fetch-reach|mw-reach(-wall)?)$/.test(cfg.id)){
     return activePanel==='moss'?{marker:cfg.target}:{};
   }
@@ -159,10 +166,22 @@ function bimanualReadings(i,pads){
   return {xyz:position(i),basis:[0,1,2].map(j=>read3(d.site_xmat,3*cfg.tips[i]+j)),
     q,ranges,opening:sim.opening(i),targetOpening:sim.gripTarget(i),pads:pads.slice(2*i,2*i+2)};
 }
+function placementFeedback(v){
+  if(v.ok&&!v.still)return tr('The objects are in place but still moving.','物体已就位，尚未静止。');
+  switch(v.kind){
+    case 'rack':return tr('The bowl must touch the rack and sit above it.','碗要接触架子且位于架子上方。');
+    case 'contact':return tr('The red mug must touch the plate.','红杯需接触盘子。');
+    case 'letters':return tr('Letters in the target area: ','目标区内的字母：')+(v.present.join(', ')||'—');
+    case 'marker':return v.clear?tr('Move the cap farther from the marker.','将笔帽与笔身拉得更开。'):
+      tr('Leave both parts on the table, clear of the grippers.','将两部分留在桌上，夹爪与它们分离。');
+    default:return tr('The object is outside the target region.','物体还未进入指定区域。');
+  }
+}
 function alohaStatus(){
   if(sim.firstHit)return tr('Goal reached. Submit this attempt.','已达到目标，请提交本轮。');
   if(sim.horizon)return tr('Time limit reached. Submit this attempt.','已达到时间上限，请提交本轮。');
   const e=sim.evaluate();
+  if(cfg.judge.kind!=='joint')return placementFeedback(e);
   if(e.ok&&!e.still)return tr('Wait for the object to settle.','等待物体静止。');
   return cfg.native==='DrawerOpen'?
     tr('Bottom drawer ','最下层抽屉 ')+(e.value*1000).toFixed(1)+tr(' mm open.',' 毫米。'):
@@ -210,18 +229,25 @@ function alohaTimeline(arm){
 }
 function alohaCheck(){
   const v=sim.evaluate(),ok=!!sim.firstHit;
-  const drawer=cfg.native==='DrawerOpen',scale=drawer?1000:1/deg2rad;
-  const metric=drawer?tr('Bottom drawer ','底层抽屉 '):tr('Lid angle ','合盖角度 ');
-  const unit=drawer?' mm':'°';
-  const measure=metric+((drawer?1:-1)*v.value*scale).toFixed(2)+unit;
-  const goal=drawer?tr('Open past 50 mm','拉开超过 50 毫米'):tr('Close below 0.01 rad','合盖至小于 0.01 弧度');
-  const reason=ok?tr('Goal reached. ','任务完成。'):v.ok?tr('The base was still moving. ','底座仍在运动。'):goal+'. ';
-  return {score:ok?100:0,reason:(sim.horizon?tr('Time limit. ','时间已到。'):'')+reason+measure,
+  let reason,criterion;
+  if(cfg.judge.kind==='joint'){
+    const drawer=cfg.native==='DrawerOpen',scale=drawer?1000:1/deg2rad;
+    const metric=drawer?tr('Bottom drawer ','底层抽屉 '):tr('Lid angle ','合盖角度 ');
+    const measure=metric+((drawer?1:-1)*v.value*scale).toFixed(2)+(drawer?' mm':'°');
+    const goal=drawer?tr('Open past 50 mm','拉开超过 50 毫米'):tr('Close below 0.01 rad','合盖至小于 0.01 弧度');
+    reason=ok?tr('Goal reached. ','任务完成。'):v.ok?tr('The base was still moving. ','底座仍在运动。'):goal+'. ';
+    reason+=measure;
+    criterion=goal+tr(' and keep each base velocity component below 1 mm/s.','，底座各方向速度均小于 1 毫米/秒。');
+  }else{
+    reason=ok?tr('Goal reached.','任务完成。'):placementFeedback(v);
+    criterion=cfg.native+' · '+cfg.judge.kind;
+  }
+  return {score:ok?100:0,reason:(sim.horizon?tr('Time limit. ','时间已到。'):'')+reason,
     moves:stats.moves,seconds:Math.round((performance.now()-stats.started)/1000),
     suite:task.suite,native:cfg.native,seed:cfg.seed,sourceVersion:cfg.sourceVersion,physics:mj.mj_versionString(),
     simulationSeconds:stats.steps*cfg.steps*m.opt.timestep,environmentSteps:stats.steps,judgeVersion:'browser-aloha-1',
     nativeTimeLimit:cfg.maxSteps,pastTimeLimit:false,truncated:sim.horizon,withinLimitSuccess:ok,
-    check:{...v,criterion:goal+tr(' and keep each base velocity component below 1 mm/s.','，底座各方向速度均小于 1 毫米/秒。'),mode:'first-hit'},
+    check:{...v,criterion,mode:'first-hit'},
     inputs:stats.inputs};
 }
 function timelineDriver(arm){

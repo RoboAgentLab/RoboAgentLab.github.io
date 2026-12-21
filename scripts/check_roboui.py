@@ -255,7 +255,11 @@ def check(site):
     assert all(t["maxSteps"] == 1000 and t["rotation"] and t["hasGrip"] and
                t["runtime"] == "runtime-3170" and t["successMode"] == "first-hit" for t in fruit)
     aloha = [t for t in catalog["tasks"] if t.get("family") == "aloha"]
-    assert len(aloha) == 2 and {t["native"] for t in aloha} == {"DrawerOpen", "LaptopClose"}
+    assert len(aloha) == len({t["native"] for t in aloha}) == 18
+    assert {"DrawerOpen", "LaptopClose", "MarkerRemoveLid", "BowlOnRack", "BlocksSpelling",
+            "HandOverPen", "HandOverBanana"} <= {t["native"] for t in aloha}
+    assert sum(t["native"].startswith("ToolsPlace") for t in aloha) == 8
+    assert sum(t["native"].startswith("DiningPlace") for t in aloha) == 3
     assert all(t["arms"] == 2 and t["maxSteps"] == 4000 and t["runtime"] == "runtime-3170"
                and t["successMode"] == "first-hit" for t in aloha)
     dual = {t["id"] for t in aloha}

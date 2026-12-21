@@ -5013,10 +5013,27 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-ALOHA Sim · DrawerOpen and LaptopClose
+ALOHA Sim · 18 fixed-layout tasks
 Google DeepMind / google-deepmind/aloha_sim
 https://github.com/google-deepmind/aloha_sim/tree/bacf7cb6af81f7666e65c85f5710fe5b4340ee2c
 Fixed seed 0, ALOHA 2 robot by Trossen Robotics, and original prop models.
+Asset folders under aloha_sim/assets at the revision above include
+edr/drawer, edr/pen and letters, plus these CC BY 4.0 assets
+(https://creativecommons.org/licenses/by/4.0/).
+
+Google Scanned Objects · Copyright 2022 Google LLC
+gso/Sterilite_Caddy_Blue_Sky_17_58_x_12_58_x_9_14
+gso/Craftsman_Grip_Screwdriver_Phillips_Cushion
+gso/Magnifying_Glassassrt
+gso/Granimals_20_Wooden_ABC_Blocks_Wagon
+gso/Kingston_DT4000MR_G2_Management_Ready_USB_64GB
+gso/Diamond_Visions_Scissors_Red
+gso/Rubbermaid_Large_Drainer
+gso/BIA_Cordon_Bleu_White_Porcelain_Utensil_Holder_900028
+
+Yale-CMU-Berkeley Object and Model Set · Copyright 2015 YCB Authors
+ycb/011_banana, ycb/024_bowl, ycb/025_mug, ycb/029_plate
+
 RoboUI converts the scene assets to web packs, resizes visual textures,
 provides a browser controller and ports the success tests to JavaScript.
 The 80 second practice episode uses MuJoCo 3.17.0. Contact trajectories

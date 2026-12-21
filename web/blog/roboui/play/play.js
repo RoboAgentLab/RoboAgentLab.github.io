@@ -1,4 +1,4 @@
-import catalog from './catalog.js?v=22';
+import catalog from './catalog.js?v=23';
 import {controls} from './controls.js?v=5';
 
 const $=id=>document.getElementById(id);
@@ -565,11 +565,19 @@ function download(rows,name){
   const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
 function alohaGoal(){
-  const goal=selected==='aloha-drawer'?
-    tr('Pull the bottom drawer out more than 50 mm.','将最下层抽屉拉开超过 50 毫米。'):
-    tr('Close the screen to less than 0.01 rad from shut.','合上屏幕，使剩余角度小于 0.01 弧度。');
-  return goal+' '+tr('The base must move slower than 1 mm/s along each axis. The first successful step ends the attempt.',
-    '底座各方向的速度必须小于 1 毫米/秒。首次达标后仿真停止。');
+  const settle=tr('Keep each checked object still, below 1 mm/s along each axis.','相关物体在各方向上的速度均需低于 1 毫米/秒。');
+  const joint=tr('The base must move slower than 1 mm/s along each axis.','底座各方向的速度必须小于 1 毫米/秒。');
+  let rule;
+  if(selected==='aloha-drawer')rule=tr('Pull the bottom drawer out more than 50 mm.','将最下层抽屉拉开超过 50 毫米。')+' '+joint;
+  else if(selected==='aloha-laptop')rule=tr('Close the screen to less than 0.01 rad from shut.','合上屏幕，使剩余角度小于 0.01 弧度。')+' '+joint;
+  else if(selected==='aloha-blocks')rule=tr('Move A and I into the far half of the table. Keep every other letter outside it.','将 A 和 I 移入桌面远侧半区。其他字母都要留在区外。');
+  else if(selected==='aloha-marker')rule=tr('Separate the cap and marker by more than 5 cm. Let both rest on the table out of contact with the grippers.','笔身与笔帽分开超过 5 厘米，均静止在桌面上，且不接触夹爪。');
+  else if(selected==='aloha-rack')rule=tr('The bowl must touch the rack with its centre more than 2 cm above the rack origin.','碗要与架子接触，碗的参考点要高出架子参考点 2 厘米以上。')+' '+settle;
+  else if(selected==='aloha-dining-mug')rule=tr('The mug must make contact with the plate.','杯子需要接触盘子。')+' '+settle;
+  else if(selected.startsWith('aloha-handover-'))rule=tr('Try passing the object between hands. The original score checks final placement and stillness. It does not check the transfer itself.','尝试在双手间传递物体。原始判分只检查放置位置和静止状态，不检查传递过程。')+' '+settle;
+  else if(selected.startsWith('aloha-dining-'))rule=tr('Place the object inside its container.','将物体放入相应的容器。')+' '+settle;
+  else rule=tr('Use the specified compartment. The caddy and all five tools must settle.','放入指定隔间，工具盒及五件工具都必须静止。')+' '+settle;
+  return rule+' '+tr('The first successful step ends the attempt.','首次达标后仿真停止。');
 }
 function instructions(p){
   if(packaged(selected)){
