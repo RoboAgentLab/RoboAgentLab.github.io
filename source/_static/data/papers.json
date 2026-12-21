@@ -18218,5 +18218,21 @@
       "Infrastructure / Evaluation"
     ],
     "scope_note": "Development-time coding agents specify executable task checks and write simulation teachers that generate demonstrations for a learned visuomotor student. The checks are fixed before teacher synthesis and also supply training supervision; a separate audit examines their validity. The deployed student does not invoke the coding agent. The public website and replay artifacts are not a release of the full training implementation."
+  },
+  {
+    "id": "kinesis2026",
+    "short_name": "Kinesis",
+    "title": "Kinesis: Real-Time Full-Duplex World-Model Robot-Using Agent (RUA)",
+    "authors": [
+      "LinXu"
+    ],
+    "year": 2026,
+    "url": "https://islinxu.github.io/Kinesis/",
+    "code_url": "https://github.com/isLinXu/Kinesis",
+    "source_type": "Software",
+    "categories": [
+      "O2 / A2"
+    ],
+    "scope_note": "The runtime combines derived 3D perception, high-level planning, and JEPA-assisted feedback control. On 40 LIBERO tasks with two paired starts each, FusionServo reached the goal in 50/80 episodes and sustained it in 42/80 under the release check. JEPA inference frequency and voice-interface tests do not establish end-to-end timing on a physical robot."
   }
 ]
