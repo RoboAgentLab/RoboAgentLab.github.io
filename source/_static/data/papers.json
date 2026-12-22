@@ -18352,5 +18352,49 @@
     ],
     "code_url": "https://github.com/papers0314/AutoStageRL",
     "scope_note": "A VLM decomposes a human video into stages, revises reward candidates after failed checks, and retunes current-stage weights from rollout video. Later stages retain prior rewards at their originally written weights. Policies are trained separately in simulation for each embodiment; carry-and-place uses a scaffold. The trained policy does not invoke the VLM at runtime."
+  },
+  {
+    "id": "humanoidintelligence2026hiagent",
+    "short_name": "hiAgent",
+    "title": "hiAgent: A Unified Modular Framework for Robot Agents",
+    "authors": [
+      "The Humanoid Intelligence Team"
+    ],
+    "year": 2026,
+    "url": "https://github.com/humanoidintelligence/hiAgent",
+    "source_type": "Repository",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "An early modular robot-agent harness that separates agent loops, model backends, and MCP robot services. The repository documents end-to-end Qwen integration on LIBERO; other adapters have offline or partial coverage. The hiUI agent panel is documented for simulation and benchmark episodes, not real-robot Skydive operation.",
+    "companion_links": [
+      {
+        "label": "hiUI",
+        "url": "https://github.com/humanoidintelligence/hiUI"
+      },
+      {
+        "label": "hiRobot",
+        "url": "https://github.com/humanoidintelligence/hiRobot"
+      },
+      {
+        "label": "hiWBC",
+        "url": "https://github.com/humanoidintelligence/hiWBC"
+      },
+      {
+        "label": "hiVLA",
+        "url": "https://github.com/humanoidintelligence/hiVLA"
+      },
+      {
+        "label": "hiTool",
+        "url": "https://github.com/humanoidintelligence/hiTool"
+      },
+      {
+        "label": "hiLLM",
+        "url": "https://github.com/humanoidintelligence/hiLLM"
+      },
+      {
+        "label": "hiBench",
+        "url": "https://github.com/humanoidintelligence/hiBench"
+      }
+    ]
   }
 ]
