@@ -18396,5 +18396,50 @@
         "url": "https://github.com/humanoidintelligence/hiBench"
       }
     ]
+  },
+  {
+    "id": "zhang2026asyncrua",
+    "short_name": "AsyncRUA",
+    "title": "Keep Moving, Robot",
+    "authors": [
+      "Shihua Zhang",
+      "Zhenxiong Tan",
+      "Shizun Wang",
+      "Qiuhong Shen",
+      "Xinchao Wang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.35234",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Code"
+    ],
+    "project_url": "https://suhzhang.github.io/AsyncRUA/",
+    "code_url": "https://github.com/SuhZhang/AsyncRUA",
+    "scope_note": "Overlaps frozen SPAR single-command inference and execution through one-step forecasts, fresh-observation command correction, and motion blending. Forecasted arm motion may start before correction; gripper changes wait for the updated command. Paired LIBERO simulation: 11.47 to 7.92 s mean episode time (1.45x speedup), 99.45% to 99.30% success. No physical-robot result is reported."
+  },
+  {
+    "id": "zhao2026dexskydive",
+    "short_name": "DexSkydive",
+    "title": "DexSkydive: Real-Time Computer-Use Agents Steer In-Hand Manipulation through a Curve Dynamics Model",
+    "authors": [
+      "Haoyu Zhao",
+      "Xudong Wang",
+      "Feibo Duan",
+      "Weiguang Zhao",
+      "Chen Gao",
+      "Jianshu Zhou",
+      "Shuicheng Yan"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.30130",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A1 Code",
+      "O2 / A1 Model"
+    ],
+    "project_url": "https://gulucaptain.github.io/DexSkydive/",
+    "code_url": "https://github.com/gulucaptain/DexSkydive",
+    "scope_note": "Skydive draws a joint-target curve through a kinematic GUI, or sets semantic motion parameters through a GUI with structured joint curves and predicted risk. A fixed learned CDM and frozen residual policy execute pen spinning with access to simulator pen state. Simulated Skydive trials: direct strokes 0/20, CDM commands 20/20; 50 Hz is the inner controller rate. Random-command retention 36/40. No physical-hand evaluation."
   }
 ]
