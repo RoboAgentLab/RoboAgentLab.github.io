@@ -18463,5 +18463,28 @@
     ],
     "project_url": "https://simon-agentic-humanoid.github.io/",
     "scope_note": "A frozen coding agent generates editable 50 Hz whole-body references for the frozen HERO-S tracker. Structured execution diagnostics guide program/tool revisions and retention of evidence-backed experiences and skills; the real G1 uses head RGB-D and odometry without simulation. Reusing learned context raises first-attempt manipulation success on novel scenes from 34.7% to 77.3%; six real two-stage tasks achieve 60% overall. Compiled SIMON-Gen generates about 600K simulated episodes for a separate learned planner that succeeds in 53/60 real navigation and box-transport trials. The 50 Hz tracker is not the agent reaction rate. Public source and weights not verified."
+  },
+  {
+    "id": "nie2026miniskydive",
+    "short_name": "MiniSkydive",
+    "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+    "authors": [
+      "Chang Nie",
+      "Xiaoyu Liu",
+      "Yuhao Ji",
+      "Shaoqi Dong",
+      "Yuxuan Du",
+      "Chaoyou Fu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.35593",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Code",
+      "Infrastructure / Evaluation"
+    ],
+    "project_url": null,
+    "code_url": "https://github.com/MiG-NJU/MiniSkydive",
+    "scope_note": "Full-duplex voice interaction and fast GUI action with asynchronous post-reasoning and rolling context memory. Skydive-Arena E4 Robot uses a simulated 5-DoF arm and parallel gripper, mouse/keyboard control, moving-conveyor sorting and spoken interruptions; composite score 456 versus closed Skydive 311 (not a success rate or physical reaction latency). No real-robot evaluation."
   }
 ]
