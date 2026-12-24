@@ -18486,5 +18486,19 @@
     "project_url": null,
     "code_url": "https://github.com/MiG-NJU/MiniSkydive",
     "scope_note": "Full-duplex voice interaction and fast GUI action with asynchronous post-reasoning and rolling context memory. Skydive-Arena E4 Robot uses a simulated 5-DoF arm and parallel gripper, mouse/keyboard control, moving-conveyor sorting and spoken interruptions; composite score 456 versus closed Skydive 311 (not a success rate or physical reaction latency). No real-robot evaluation."
+  },
+  {
+    "id": "worldleap2026leapos",
+    "short_name": "Leap OS",
+    "title": "Leap OS Preview (WorldLeap)",
+    "year": 2026,
+    "url": "https://worldleap-ai.github.io/Leap-OS-Preview/",
+    "source_type": "Project / report",
+    "categories": [
+      "Self-Evolver / Programs and Skills"
+    ],
+    "project_url": "https://worldleap-ai.github.io/Leap-OS-Preview/",
+    "code_url": "https://github.com/WorldLeap-AI/Leap-OS-Preview",
+    "scope_note": "An offline coding agent develops and revises reusable robot skills using failure analysis and same-state simulator replays. Frozen task-specific programs use RGB-derived perception, measured robot state and calibration to issue joint targets without a runtime LLM. Author-run RoboDojo Verified v1.1 four-suite evaluation: 90.91 score and 86.60% full success (5,100 episodes); starred Agent-track evaluation requested, not independently verified. A separate calibrated UR12e fastener cell is demonstrated. Public frozen ARX X5 simulation bundles and episode results, not the full development or hardware stack."
   }
 ]
