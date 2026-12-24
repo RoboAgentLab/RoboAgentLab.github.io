@@ -18500,5 +18500,27 @@
     "project_url": "https://worldleap-ai.github.io/Leap-OS-Preview/",
     "code_url": "https://github.com/WorldLeap-AI/Leap-OS-Preview",
     "scope_note": "An offline coding agent develops and revises reusable robot skills using failure analysis and same-state simulator replays. Frozen task-specific programs use RGB-derived perception, measured robot state and calibration to issue joint targets without a runtime LLM. Author-run RoboDojo Verified v1.1 four-suite evaluation: 90.91 score and 86.60% full success (5,100 episodes); starred Agent-track evaluation requested, not independently verified. A separate calibrated UR12e fastener cell is demonstrated. Public frozen ARX X5 simulation bundles and episode results, not the full development or hardware stack."
+  },
+  {
+    "id": "chan2026tsaf",
+    "short_name": "TSAF",
+    "title": "Think Slow, Act Fast: Distilling Slow Frontier Agents for Dynamic Manipulation",
+    "authors": [
+      "Yu Chan",
+      "Shao-Xiang Yuan",
+      "Wen-Ai Ho",
+      "Chen-Yu Lin",
+      "Shao-Hua Sun"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.32909",
+    "source_type": "Paper",
+    "categories": [
+      "O3 / A1 Code",
+      "Infrastructure / Dataset Construction",
+      "Infrastructure / Training"
+    ],
+    "project_url": "https://think-slow-act-fast.github.io/",
+    "scope_note": "A frontier coding agent reconstructs dynamic tasks in simulation and demonstrates by selecting end-effector targets, gripper commands and simulation advance intervals from RGB and privileged object state. Physics pauses during agent reasoning (median 5.6 s per decision). Per task, 20 successful demonstrations are augmented to 1,000 and distilled into a 30 Hz visuomotor policy. Real-robot student success: 75% rolling ball, 65% moving basket, 45% bouncing ball (20 trials per task); direct agent 0% on all three. The student, not the frontier agent, is real-time; 100 Hz command streaming is not reaction latency. Code release pending."
   }
 ]
