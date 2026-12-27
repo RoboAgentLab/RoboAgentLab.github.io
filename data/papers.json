@@ -18522,5 +18522,354 @@
     ],
     "project_url": "https://think-slow-act-fast.github.io/",
     "scope_note": "A frontier coding agent reconstructs dynamic tasks in simulation and demonstrates by selecting end-effector targets, gripper commands and simulation advance intervals from RGB and privileged object state. Physics pauses during agent reasoning (median 5.6 s per decision). Per task, 20 successful demonstrations are augmented to 1,000 and distilled into a 30 Hz visuomotor policy. Real-robot student success: 75% rolling ball, 65% moving basket, 45% bouncing ball (20 trials per task); direct agent 0% on all three. The student, not the frontier agent, is real-time; 100 Hz command streaming is not reaction latency. Code release pending."
+  },
+  {
+    "id": "shen2026roboharnesszero",
+    "short_name": "RoboHarness-Zero",
+    "title": "Body and Soul: Decoupling Robotic Brain and Policy with RoboHarness-Zero",
+    "authors": [
+      "Yihao Shen",
+      "Yuxuan Chen",
+      "Xuantong Liu",
+      "Jun Gao",
+      "Weijian Luo",
+      "Tianyang Hu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.30550",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2",
+      "O2 / A3"
+    ],
+    "scope_note": "A VLM monitors a frozen VLA using RGB-D and measured robot state, revises instructions on stalls, or briefly takes over with executable code over motion primitives. Paired RoboCasa365 Xiaomi results: 115/200 standalone vs 141/200 supervised (37 rescued, 11 standalone-only successes); two extra successes used an enlarged nested timeout budget. Four other frozen policies gain 8–10 pp. Simulation only; no physical reaction latency or retained self-improvement established.",
+    "code_url": "https://github.com/polyadic-research/roboharness0"
+  },
+  {
+    "id": "kim2026prodigi",
+    "short_name": "ProDigi",
+    "title": "ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies",
+    "authors": [
+      "Sooyoung Kim",
+      "Nicolas Dickenmann",
+      "Sai Haneesh Allu",
+      "Daniel Wu",
+      "Jack Xu",
+      "Ankit Goyal"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.41434",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3"
+    ],
+    "scope_note": "Before tasks, the agent writes/tests reusable perception, motion-planning and grasp tools; online it synthesizes motion for 57 joints using calibrated cameras, measured joints and motion checking. RoboLab-Dex 110/120 (91.7%), 113/120 with scoring corrections; physical zero-shot 12/15 trials across five tasks. Not a directly comparable single-arm RoboLab-120 score. Code pending release.",
+    "code_status": "pending_release",
+    "repository_url": "https://github.com/Proception-AI/pro-digi"
+  },
+  {
+    "id": "qiu2026prime",
+    "short_name": "PRIME",
+    "title": "Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds",
+    "authors": [
+      "Xiaowen Qiu",
+      "Qinhong Zhou",
+      "Diyi Hu",
+      "Keyue Jiang",
+      "Zeyuan Yang",
+      "Yuncong Yang",
+      "Jiaben Chen",
+      "Hongxin Zhang",
+      "Chunru Lin",
+      "Aneesh Sathe",
+      "Yian Wang",
+      "Sunli Chen",
+      "David Held",
+      "Jiajun Wu",
+      "Thomas L. Griffiths",
+      "Yejin Choi",
+      "Wojciech Matusik",
+      "Joshua B. Tenenbaum",
+      "Hanqing Zeng",
+      "Chuang Gan"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.33800",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A3",
+      "Infrastructure / Environment Generation",
+      "Infrastructure / Training"
+    ],
+    "scope_note": "A coding agent builds 512 procedural task generators and verifiers; a 27B VLM learns multi-turn Python control using binary simulation rewards without demonstrations, SFT or external learned perception in the core configuration. Held-out LIBERO 56.5%, RoboLab-120 46.4%; real xArm7 23/25 vs 7/25 base. Inference code public; full training pipeline not verified.",
+    "project_url": "https://umass-embodied-agi.github.io/PRIME/",
+    "code_url": "https://github.com/UMass-Embodied-AGI/PRIME"
+  },
+  {
+    "id": "liu2026robopi",
+    "short_name": "Robo-Pi",
+    "title": "What Makes a Good Harness for Robot-Use Agents?",
+    "authors": [
+      "Hengyi Liu",
+      "Jiawei Gu",
+      "Linjie Li",
+      "Benlin Liu",
+      "Kangrui Wang",
+      "Yiming Liu",
+      "Xiang Fan",
+      "Manling Li",
+      "Ranjay Krishna"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.38661",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3"
+    ],
+    "scope_note": "Persistent Python REPL, action receipts (acceptance is not execution), optional concurrent controller and calibrated depth-based path checking; learned controllers can be tools. GPT-6.1 Sol high-effort EFE core 160/481 vs Codex 163/481, 48.8% fewer input tokens. No hardware reaction-latency or independent correction-rate claim; code release not verified."
+  },
+  {
+    "id": "xu2026ruar1",
+    "short_name": "RUA-R1",
+    "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+    "authors": [
+      "Zhexuan Xu",
+      "Yuchen Yan",
+      "Zuojun Li",
+      "Ke Cheng",
+      "Changwei Peng",
+      "Hao Lin",
+      "Chunyang Zhu",
+      "Zhen Guo",
+      "Zhanpeng Huang",
+      "Ranwen Jia",
+      "Caizimu Shen",
+      "Jialin Zhang",
+      "Xu Fu",
+      "Lei Ke",
+      "Zhijun Chen",
+      "Yanghao Li",
+      "Wenhao Tang",
+      "Wenbo Li",
+      "Yinuo Chen",
+      "Qi Yao",
+      "Ke Yang",
+      "Weiyang Wang",
+      "Shengbang Liu",
+      "Yufan Chen",
+      "Haoyang Yu",
+      "Tianlin Li",
+      "Quanlu Zhang",
+      "Boxun Li",
+      "Feng Gao",
+      "Chao Yu",
+      "Yu Wang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.41437",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A1 Code",
+      "Infrastructure / Training"
+    ],
+    "scope_note": "RUA-Harness supplies calibrated metric depth/segmentation and canonical TCP coordinates. VLM selects continuous targets for a native executor. DAGPO and asynchronous RL across 7 training simulators and 10 embodiments (8 and 11 including evaluation). Four-benchmark mean 80.0% vs same-harness base 19.9%; physical drawer 8/10 vs 3/10, cup nesting 10/10 vs 2/10. Task completion 67.5 s and 3.1x task-specific speedup are not reaction latency; reproduction branch not independently verified."
+  },
+  {
+    "id": "zhang2026eta0",
+    "short_name": "η₀",
+    "title": "η₀: On the Emergence of Robot Use Capabilities in Agentic Models",
+    "authors": [
+      "Yifei Zhang",
+      "Zezheng Huai",
+      "Jinhao Wu",
+      "Yitong Chen",
+      "Yubang Wang",
+      "Yang Wang",
+      "Changyi Li",
+      "Yuhao Xu",
+      "Haocheng Xu",
+      "Jiahao Lu",
+      "Shicheng Fang",
+      "Sixian Li",
+      "Haozhe Zhang",
+      "Xuyang Ge",
+      "Lei Xiao",
+      "Pengfang Qian",
+      "Qiming Fan",
+      "Yikang Zhou",
+      "Jingjing Gong",
+      "Yang Gao",
+      "Jing Huo",
+      "Jie Tang",
+      "Hechang Chen",
+      "Yuxin Wang",
+      "Kai Lv",
+      "Xipeng Qiu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.40976",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A1 Code"
+    ],
+    "scope_note": "Distinct 27B model on existing OpenETA selects metric depth queries and relative/absolute EEF requests. Stage-2-only SFT on 2,083 successful LIBERO trajectories improves RoboCasa from 25.0% to 50.4%; the full embodied-pretrained + SFT model succeeds 29/30 Franka trials, with failures on unseen Piper demonstrations. Model release integration not independently verified.",
+    "aliases": [
+      "ETA0",
+      "eta0"
+    ]
+  },
+  {
+    "id": "zhou2026holoagent1",
+    "short_name": "HoloAgent-1",
+    "title": "HoloAgent-1 Technical Report",
+    "authors": [
+      "Xiaolin Zhou",
+      "Tingyang Xiao",
+      "Pengna Li",
+      "Jialiang Han",
+      "Boyang Yu",
+      "Zhijie Ni",
+      "Liu Liu",
+      "Yucheng Wang",
+      "Zhizhong Su"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.35204",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2"
+    ],
+    "scope_note": "Main agent schedules dependent subtasks; robot subagents select navigation/manipulation tools and recover with feedback. Real laundry demo coordinates five robots of three types across 15 dependent subtasks. RoboDojo 2,100-episode mean 41.72%→51.18% over HWM-0; offline harness revisions 80%→93% Rand100 development. Autonomous RSI attribution not established. V1 release planned, distinct from HoloAgent-0.",
+    "code_status": "pending_release",
+    "repository_url": "https://github.com/HorizonRobotics/HoloAgent/blob/main/docs/holoagent-1/README.md"
+  },
+  {
+    "id": "lian2026marple",
+    "short_name": "MARPLE",
+    "title": "MARPLE: Large Language Models Are Scalable Robot Policy Learners",
+    "authors": [
+      "Shijie Lian",
+      "Dongnan Gui",
+      "Bin Yu",
+      "Zhaolong Shen",
+      "Xiaopeng Lin",
+      "Zheng Chang",
+      "Jiazhen He",
+      "Changti Wu",
+      "Yao Zhang",
+      "Haishan Liu",
+      "Kai Hu",
+      "Yichao Du",
+      "Mao Zhang",
+      "Zhirui Zhang",
+      "Laurence Tianruo Yang",
+      "Jingdong Wang",
+      "Kai Chen"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.39169",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Code"
+    ],
+    "scope_note": "Native text tokens select an absolute EEF/joint waypoint from camera and measured state; synchronous-distance simplification preserves timing, Previous-Action Drafting verifies prior-command tokens. 27B LIBERO 93.5%, RoboTwin Clean 76.4%, RoboCasa-GR1 55.8%. Up to 8.95x action decoding only (excluding sensing/execution). Simulation; no physical deployment or public implementation verified."
+  },
+  {
+    "id": "littleor2026rualeaderboard",
+    "short_name": "RUA Leaderboard",
+    "title": "RUA Leaderboard",
+    "year": 2026,
+    "url": "https://littleor.github.io/RUA-Leaderboards/",
+    "source_type": "Evaluation resource",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "scope_note": "Per-sample outcomes, agent traces and interactive 3D replays for LIBERO (2,000), RoboDojo (2,100) and RoboLab-120 (1,200 target, 120 preview). Harnesses, token budgets and prior training vary; not a uniform controlled rerun. Associated TurboRUA paper; distinct from RUABoard and RUABench.",
+    "code_url": "https://github.com/Littleor/RUA-Leaderboards",
+    "companion_links": [
+      {
+        "label": "Associated paper",
+        "url": "https://arxiv.org/abs/2612.21840"
+      }
+    ]
+  },
+  {
+    "id": "fei2026agendexgrasp",
+    "short_name": "AgenDexGrasp",
+    "title": "AgenDexGrasp: Universal Cross-Embodiment Dexterous Grasping with Agent-Learned Skills",
+    "authors": [
+      "Xin Fei",
+      "Yuhong Chen",
+      "Jiawei Li",
+      "Yijie Liao",
+      "Jiajin Wu",
+      "Zhuowei Liang",
+      "Rui Yang",
+      "Siheng Wang",
+      "Yijie Gu",
+      "Zhaoyu Mu",
+      "Zixuan Liu",
+      "Lin Shao"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.37328",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Programs and Skills"
+    ],
+    "scope_note": "Offline robot-development agent edits closed-loop point-cloud/joint-target grasping programs; accepts edits based on fresh randomized batch improvement and aggregate non-decrease on a fixed regression set, then retains reusable skills. Ten task classes average 87.1% in sim; general grasping across 56 unseen simulated arm/hand/mount configurations improves 84.2% to 91.7% within 30 min. Harder jointly unseen average 63.69% versus seen 82.81%. Physical demonstrations; no unified hardware success rate. Code coming soon.",
+    "project_url": "https://nus-lins-lab.github.io/AgenDexGraspWeb/"
+  },
+  {
+    "id": "zhao2026auraworld",
+    "short_name": "AuraWorld",
+    "title": "AuraWorld: An Agent Harness for Self-Evolving Code to World",
+    "authors": [
+      "Yaqi Zhao",
+      "Zeyue Tian",
+      "Lin Wang",
+      "Mingzhe Zheng",
+      "Mengtian Li",
+      "Weijia Chen",
+      "Ziyu Wan",
+      "Qifeng Chen",
+      "Hongyu Liu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.26709",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation",
+      "Infrastructure / Dataset Construction",
+      "Infrastructure / Training"
+    ],
+    "scope_note": "Coding agents build an editable Three.js proxy from a single image, plan/verify task proxies, review and repair generated videos, and train per-world LoRAs on accepted pairs. 150 tests across three worlds; Sunlit Kitchen control fidelity 81.30→95.95 over two rounds (not a released checkpoint). Visual consistency is not calibrated physics or real robot outcomes; unseen-world transfer not established. Four public checkpoints have a separate MiniMax H3 Community License, code MIT.",
+    "code_url": "https://github.com/NoizAI/AuraWorld",
+    "companion_links": [
+      {
+        "label": "World-specific checkpoints",
+        "url": "https://huggingface.co/NoizAI/AuraWorld"
+      }
+    ]
+  },
+  {
+    "id": "synthoid2026verifiableexperience",
+    "short_name": "Synthoid Verifiable Experience",
+    "title": "Scaling Physical Intelligence through Verifiable Experience",
+    "authors": [
+      "Synthoid.ai Physical Intelligence Research Team"
+    ],
+    "year": 2026,
+    "url": "https://www.synthoid.cn/verifiable-experience-rsi/paper/Scaling_Physical_Intelligence_Technical_Report.pdf",
+    "source_type": "Technical report",
+    "categories": [
+      "Self-Evolver / Programs and Skills",
+      "Self-Evolver / Model",
+      "Self-Evolver / Code",
+      "Self-Evolver / Execution Workflows",
+      "Infrastructure / Environment Generation",
+      "Infrastructure / Evaluation"
+    ],
+    "project_url": "https://www.synthoid.cn/verifiable-experience-rsi/",
+    "scope_note": "Offline Robot-Dev: editable real-to-sim geometry/contact and sensor firewall, post-episode diagnostics revise policy, skills and harness under a locked verifier and matched validation score per compute/runtime stability; at most one harness edit per three rounds. Author-reported LIBERO 2,000/2,000, four-suite 85.19%/24,200, RoboTwin 94.8%/10,000, RoboDojo 87.07±1.20 across 54 configurations (6,300 episodes). Worker survival 80→100% after harness repairs. Physical demos no aggregate denominator; <1 ms inner IK not reaction latency; cross-world Meta-RSI factorial planned not completed. No verified public code or arXiv."
   }
 ]
