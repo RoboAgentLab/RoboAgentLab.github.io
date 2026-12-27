@@ -18871,5 +18871,38 @@
     ],
     "project_url": "https://www.synthoid.cn/verifiable-experience-rsi/",
     "scope_note": "Offline Robot-Dev: editable real-to-sim geometry/contact and sensor firewall, post-episode diagnostics revise policy, skills and harness under a locked verifier and matched validation score per compute/runtime stability; at most one harness edit per three rounds. Author-reported LIBERO 2,000/2,000, four-suite 85.19%/24,200, RoboTwin 94.8%/10,000, RoboDojo 87.07±1.20 across 54 configurations (6,300 episodes). Worker survival 80→100% after harness repairs. Physical demos no aggregate denominator; <1 ms inner IK not reaction latency; cross-world Meta-RSI factorial planned not completed. No verified public code or arXiv."
+  },
+  {
+    "id": "guo2026enrealworld",
+    "short_name": "EnRealWorld",
+    "title": "EnRealWorld: 4D World Creation as Agentic Engineering",
+    "authors": [
+      "Zihan Guo",
+      "Yuanyi Song",
+      "Yuan Yuan",
+      "Zicai Cui",
+      "Chenxi Zeng",
+      "Shuai Shao",
+      "Haoyuan Li",
+      "Qihang Cao",
+      "Zunnan Xu",
+      "Dongzhan Zhou",
+      "Ming Zhou",
+      "Jianghao Lin",
+      "Yang Li",
+      "Weinan Zhang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.36327",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Environment Generation",
+      "Infrastructure / Evaluation",
+      "Self-Evolver / Programs and Skills",
+      "Self-Evolver / Knowledge and Memory"
+    ],
+    "project_url": "https://zihanguo1024.github.io/EnRealWorld/",
+    "code_url": "https://github.com/ZihanGuo1024/EnRealWorld",
+    "scope_note": "Offline Robot-Dev: Manager formalizes testable specifications; Engineer constructs and repairs executable worlds; Researcher independently designs physical probes and retests frozen candidates. Role-specific tools, diagnostic cases and decision rules persist. Ten square-table assembly rounds improve execution score 65.45 to 88.55 non-monotonically; frozen library transfer tested on related square/round table variants, three runs per condition. Simulated-world intervention evidence, not calibrated real-robot dynamics or policy success. MIT runner and examples public."
   }
 ]
