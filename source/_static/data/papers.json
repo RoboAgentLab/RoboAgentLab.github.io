@@ -19031,5 +19031,143 @@
       }
     ],
     "scope_note": "Supporting inference and multimodal harness architecture, not a core RUA or demonstrated RSI. Frozen 27B/313B language anchors with trainable low-rank latent interfaces and four isolated causal histories support concurrent listening and speaking. Mean first-audible response 160 ms (median 135 ms), not robot reaction latency. The 129M bridge between frozen Wan2.1 and pi0.5 reduced offline LIBERO action-flow MSE from 0.1068 (muted bridge) to 0.0908 (with CFG), a 15% relative reduction; no closed-loop task-success or real-robot evaluation. Code and speech weights released; robotics-specific reproduction not verified."
+  },
+  {
+    "id": "ma2026heronworldrua",
+    "short_name": "HERON-WorldRUA",
+    "title": "HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks",
+    "authors": [
+      "Baorui Ma",
+      "Qihao Sun",
+      "Jiahui Yang",
+      "Zhiqiang Wang",
+      "Zheyuan Jiang",
+      "Chen Yu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.29099",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3"
+    ],
+    "scope_note": "Frozen VLM writes code against an explicit embodiment, measured scene geometry and held-object state; dry-runs candidate motions, then corrects using wrist aperture and contact feedback. Paper reports 71.74% without hints and 74.44% with hints on RoboDojo, and 89.7% across 126 unseen simulated RoboVoLo tasks. Separate official RoboDojo agent leaderboard (without Open, GPT-6.2 Astra) records 85.87 score / 82.81% success; not the paper protocol. Not Wu et al. WorldRUA (2612.38306). Paper says public code forthcoming.",
+    "code_status": "pending_release",
+    "companion_links": [
+      {
+        "label": "Official RoboDojo leaderboard",
+        "url": "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      }
+    ]
+  },
+  {
+    "id": "zhang2026kard",
+    "short_name": "KARD (KnowinAgent)",
+    "title": "KARD: A Systematic Design of Robot-Use Agents for Complex Bimanual Manipulation Tasks",
+    "authors": [
+      "Chunyang Zhang",
+      "Chenxu Wang",
+      "Yehang Zhang",
+      "Haojian Huang",
+      "Wenqian Li",
+      "Dan Qiao",
+      "Zhenqiu Zhou",
+      "Ruize Gao",
+      "Binghui Xie",
+      "Peiran Dong",
+      "Yingjie Xu",
+      "Leyi Wu",
+      "Bohan Zhou",
+      "Shiyuan Deng",
+      "Haozhi Wang",
+      "Han Yang",
+      "Chunchun Yang",
+      "Yangkai Wei",
+      "Tianyi Zhang",
+      "Kaiwen Zhou",
+      "Zexi Li",
+      "Yinchuan Li"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.01893",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3",
+      "Self-Evolver / Programs and Skills"
+    ],
+    "scope_note": "Coding VLM controls dual-arm Python programs with visual checks and bounded contact alignment. Scored practice edits instructions and helpers; cross-run review strips layout coordinates before freezing. Local RSI evaluation 87.60 score / 82.8% SR over 270 simulated episodes; 11/12 randomized variants reuse frozen standard-layout skills. Physical correction demos, no aggregate hardware SR. Official KnowinAgent-Uni Lite leaderboard entry 85.45 score / 83.69% SR (GPT-6.3 Astra, w/o Open) is a related separately evaluated configuration, not evidence that the RSI paper config was used. Distinct from GLOW Teacup.",
+    "aliases": [
+      "KnowinAgent-for-RoboDojo",
+      "KnowinAgent-Uni Lite",
+      "KARD"
+    ],
+    "code_url": "https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo",
+    "companion_links": [
+      {
+        "label": "Official RoboDojo leaderboard",
+        "url": "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      }
+    ]
+  },
+  {
+    "id": "wang2026riemannrua",
+    "short_name": "Riemann-RUA",
+    "title": "Riemann-RUA: RoboDojo Pure-RGB Code-as-Policy Inference Harness",
+    "authors": [
+      "Riemann Dynamics"
+    ],
+    "year": 2026,
+    "url": "https://github.com/bl-wang1/Riemann-RUA",
+    "source_type": "Repository",
+    "categories": [
+      "O2 / A3"
+    ],
+    "scope_note": "Frozen Riemann-RUA-27B VLM writes bounded code with local RGB segmentation, multiview geometry and fixed ARX X5 kinematics. Eval-only, no depth, task-specific skills, scripted replay or training code in release. Author Seed-0 four-dimension (w/o Open) score 61.99 and SR 52.92%; official board results may use other seeds. Public inference adapter and weights, no verified hardware results.",
+    "code_url": "https://github.com/bl-wang1/Riemann-RUA",
+    "companion_links": [
+      {
+        "label": "Model weights",
+        "url": "https://huggingface.co/bolwang/Riemann-RUA-27B"
+      }
+    ]
+  },
+  {
+    "id": "jiang2026actbridge",
+    "short_name": "ActBridge",
+    "title": "ActBridge Agent: Task-Agnostic Code-as-Action for Bimanual Manipulation",
+    "authors": [
+      "Honggang Jiang",
+      "Wen Tian",
+      "Zhihao Xu",
+      "Wenzhuo Xue",
+      "Hongru Hua",
+      "Yanjian Zou",
+      "Donghai Shi"
+    ],
+    "year": 2026,
+    "url": "https://github.com/yaowu-ai/actbridge",
+    "source_type": "Repository",
+    "categories": [
+      "O2 / A3"
+    ],
+    "scope_note": "Model writes Python cells against task-agnostic robot primitives, using calibrated RGB/SAM 3 perception and prechecked motion paths. StepBridge waits while model reasons without advancing the environment. Official RoboDojo ActBridge v1.0 board 43.48 score / 29.21% SR (w/o Open); repo identifies committee-evaluated submission tag v1.3 separately from library. Task-specific skills withdrawn; simulation only, one ARX X5 dual-arm device; preprint citation in repo, independent paper archive not verified.",
+    "aliases": [
+      "ActBridge v1.0",
+      "ActBridge Agent"
+    ],
+    "code_url": "https://github.com/yaowu-ai/actbridge"
+  },
+  {
+    "id": "galbot2026rua",
+    "short_name": "Galbot-RUA",
+    "title": "Galbot-RUA on RoboDojo-Sim",
+    "authors": [
+      "GALBOT"
+    ],
+    "year": 2026,
+    "url": "https://robodojo-benchmark.com/leaderboard?bench=sim",
+    "source_type": "Evaluation resource",
+    "categories": [],
+    "scope_note": "Official RoboDojo agent leaderboard entry dated 2026-12-27: GPT-6.3 Astra, four-dimension average excluding Open, 96.73 score / 95.65% success. Simulation leaderboard only; no independent public method paper or implementation confirmed, so no Actor leaf or self-evolution claim.",
+    "supporting_list": "infrastructure"
   }
 ]
