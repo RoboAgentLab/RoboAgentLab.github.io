@@ -18988,5 +18988,48 @@
     ],
     "project_url": "https://acondaway.github.io/momainf-homepage/",
     "scope_note": "Standardized asset/scene/task libraries, Real2Sim/Reference2Sim/Prompt2Sim, agent and human demonstrations, transferable skills and physically grounded annotations. AutoBench validates scene-grounded tasks and uses physical-event stages for progress, rewards and evaluation. Isolated parallel sandboxes share rendering and policy resources: 64 worlds reach 10.16x single-world simulated-time throughput with a fixed-response policy on one RTX 4090 D (not end-to-end model speedup). Kitchen10 evaluation covers 11 policies, 1,000 held-out trials each; Qwen3.8-27B has 9.0% warm-up mean success and single-task 20-update GRPO on Bowl to rack, not general improvement. The cross-task rubric outer loop proposing generation-rule revisions is future work, not demonstrated system-level RSI. Code availability unverified."
+  },
+  {
+    "id": "yu2026skydiveduo",
+    "short_name": "Skydive Duo",
+    "title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
+    "authors": [
+      "Qize Yu",
+      "Ziteng Cui",
+      "Yue Chen",
+      "Hongming Chen",
+      "Haojun Zhang",
+      "Duyu Chen",
+      "Jiarui Lu",
+      "Wenxuan Song",
+      "Yan Qin",
+      "Minghua He",
+      "Zetian Song",
+      "Yuran Wang",
+      "Jade Yang",
+      "Bowen Ping",
+      "Zeyu Zhu",
+      "Xianming Liu",
+      "Haoang Li",
+      "Xiaofan Li",
+      "Ping Luo",
+      "Zijian Wang",
+      "Yi Zou",
+      "Shuchang Zhou"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.27098",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "project_url": "https://skywalker-yqz.github.io/SkydiveDuo/",
+    "code_url": "https://github.com/Skywalker-yqz/SkydiveDuo",
+    "companion_links": [
+      {
+        "label": "Model weights",
+        "url": "https://huggingface.co/Skywalker0410/SkydiveDuo"
+      }
+    ],
+    "scope_note": "Supporting inference and multimodal harness architecture, not a core RUA or demonstrated RSI. Frozen 27B/313B language anchors with trainable low-rank latent interfaces and four isolated causal histories support concurrent listening and speaking. Mean first-audible response 160 ms (median 135 ms), not robot reaction latency. The 129M bridge between frozen Wan2.1 and pi0.5 reduced offline LIBERO action-flow MSE from 0.1068 (muted bridge) to 0.0908 (with CFG), a 15% relative reduction; no closed-loop task-success or real-robot evaluation. Code and speech weights released; robotics-specific reproduction not verified."
   }
 ]
