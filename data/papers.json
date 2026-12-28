@@ -19184,5 +19184,62 @@
       "O1 / A1 Code"
     ],
     "scope_note": "A general-purpose computer-use model receives a voice instruction and live camera views through a quickly constructed GUI; it selects incremental Cartesian movement and gripper commands executed by the existing robot control stack. Author-reported first attempt, unedited at 1x speed, one physical block-to-box task. No aggregate success rate, controller frequency, quantitative reaction latency, or new robot-specific training demonstrated. This is a separate demo, not the TRACE/TI-0.1 training system."
+  },
+  {
+    "id": "ding2025lavira",
+    "short_name": "LaViRA",
+    "title": "LaViRA: Language-Vision-Robot Actions Translation for Zero-Shot Vision Language Navigation in Continuous Environments",
+    "authors": [
+      "Hongyu Ding",
+      "Ziming Xu",
+      "Yudong Fang",
+      "You Wu",
+      "Zixuan Chen",
+      "Jieqi Shi",
+      "Jing Huo",
+      "Yifan Zhang",
+      "Yang Gao"
+    ],
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2510.19655",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2"
+    ],
+    "project_url": "https://robo-lavira.github.io/lavira-zs-vln/",
+    "code_url": "https://github.com/NJU-R-L-Group-Embodied-Lab/lavira-code",
+    "scope_note": "ICRA 2026. Frozen MLLMs coordinate semantic directional planning, pixel-level target grounding, geometric depth back-projection and a fixed low-level navigation planner; the agent can backtrack on errors. Gemini-2.5-Pro obtains 38.3% SR and 28.3% SPL on 100 unseen Habitat VLN-CE episodes over three runs. Different GPT-4o ablation: 36.0% SR/28.3% SPL full vs 30.0%/22.2% without backtracking. Qualitative physical demonstrations on Unitree Go1 and Agilex Cobot Magic; no aggregate hardware denominator. Code public."
+  },
+  {
+    "id": "ding2026unilavira",
+    "short_name": "Uni-LaViRA",
+    "title": "Uni-LaViRA: Language-Vision-Robot Actions Translation for Unified Embodied Navigation",
+    "authors": [
+      "Hongyu Ding",
+      "Sizhuo Zhang",
+      "Ziming Xu",
+      "Jinwen Guo",
+      "Hongxiu Liu",
+      "Xingzhi Cheng",
+      "Zixuan Chen",
+      "Haifei Qi",
+      "Duo Wang",
+      "Hao Xu",
+      "Jieqi Shi",
+      "Yifan Zhang",
+      "Jing Huo",
+      "Jian Cheng",
+      "Yang Gao",
+      "Jiebo Luo"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.27582",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2"
+    ],
+    "project_url": "https://xetroubadour.github.io/Uni-LaViRA/",
+    "code_url": "https://github.com/NJU-R-L-Group-Embodied-Lab/uni-lavira-code",
+    "scope_note": "Distinct extension of LaViRA. Training-free high-level language action and pixel grounding, fixed navigation executor with depth projection, task-checklist memory and failure-conditioned backtracking; no learning of the planning model during deployment. Simulated R2R 60.7% SR, RxR 51.3%, HM3D-v2 77.7%, HM3D-OVON 60.0%, MP3D-EQA 54.7% accuracy, OpenUAV 40.0% SR, three seeds. Qualitative validation on wheeled, quadruped, humanoid and aerial robots, with platform controller/inference adaptations; no aggregate real-robot SR. Public code."
   }
 ]
