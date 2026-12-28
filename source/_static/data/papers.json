@@ -19169,5 +19169,20 @@
     "categories": [],
     "scope_note": "Official RoboDojo agent leaderboard entry dated 2026-12-27: GPT-6.3 Astra, four-dimension average excluding Open, 96.73 score / 95.65% success. Simulation leaderboard only; no independent public method paper or implementation confirmed, so no Actor leaf or self-evolution claim.",
     "supporting_list": "infrastructure"
+  },
+  {
+    "id": "gruenstein2026tutorskydive",
+    "short_name": "Tutor Skydive",
+    "title": "Tutor Intelligence: Zero-Shot Robot Control with Skydive",
+    "authors": [
+      "Josh Gruenstein"
+    ],
+    "year": 2026,
+    "url": "https://x.com/joshgruenstein/status/2132690652102037679",
+    "source_type": "Demonstration report",
+    "categories": [
+      "O1 / A1 Code"
+    ],
+    "scope_note": "A general-purpose computer-use model receives a voice instruction and live camera views through a quickly constructed GUI; it selects incremental Cartesian movement and gripper commands executed by the existing robot control stack. Author-reported first attempt, unedited at 1x speed, one physical block-to-box task. No aggregate success rate, controller frequency, quantitative reaction latency, or new robot-specific training demonstrated. This is a separate demo, not the TRACE/TI-0.1 training system."
   }
 ]
