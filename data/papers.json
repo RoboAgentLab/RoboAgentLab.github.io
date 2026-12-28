@@ -18904,5 +18904,33 @@
     "project_url": "https://zihanguo1024.github.io/EnRealWorld/",
     "code_url": "https://github.com/ZihanGuo1024/EnRealWorld",
     "scope_note": "Offline Robot-Dev: Manager formalizes testable specifications; Engineer constructs and repairs executable worlds; Researcher independently designs physical probes and retests frozen candidates. Role-specific tools, diagnostic cases and decision rules persist. Ten square-table assembly rounds improve execution score 65.45 to 88.55 non-monotonically; frozen library transfer tested on related square/round table variants, three runs per condition. Simulated-world intervention evidence, not calibrated real-robot dynamics or policy success. MIT runner and examples public."
+  },
+  {
+    "id": "zhang2026jevbot",
+    "short_name": "JevBot",
+    "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+    "authors": [
+      "Tianshan Zhang",
+      "Arsh Chawla",
+      "Akira Zhao",
+      "Yue Yang",
+      "Hao Tang",
+      "Zeyu Zhang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.38446",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Code"
+    ],
+    "project_url": "https://aigeeksgroup.github.io/JevBot/",
+    "code_url": "https://github.com/AIGeeksGroup/JevBot",
+    "companion_links": [
+      {
+        "label": "Model weights",
+        "url": "https://huggingface.co/AIGeeksGroup/JevBot"
+      }
+    ],
+    "scope_note": "Sensory images, measured arm pose and last three keyframes enter a learned parallel decision head selecting eight discrete EEF keyframe components; a fixed motion planner/controller executes. BC then simulation binary-reward RURL. RLBench-18 53.6% BC to 59.1%; A800 0.331 s per decision vs PEAR low 54.5 s with different input and action protocols, excluding planning and motion. After 6,240 simulated demonstrations in a calibrated RM75 twin, 100/120 physical grasp-and-hold trials across four objects; no real demonstrations, but adapted to the target twin. Median five-round physical trial 52.4 s including execution; not evidence of real-time reaction latency. Public code and checkpoints."
   }
 ]
