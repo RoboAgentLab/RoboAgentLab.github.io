@@ -19408,5 +19408,334 @@
     ],
     "project_url": "https://dexwla.github.io/",
     "scope_note": "Two-level VLM semantic subtask planning and visual prompting plus critic/replanning, with a learned visual-tactile WLA executor at 25 Hz on Sharpa North. Privileged physical dynamics are training supervision, not a privileged runtime observation. Egocentric video pretraining scales to 32k hours; dexterous-hand success-rate gains are 2.4x the parallel-jaw gains under matched downstream supervision. Real robot zero-shot success 65% across 10 tasks; perturbed puzzle completion 92.1% vs 55.6% Code as Policy. Mean 146.6 ms is end-of-speech to intent decision, not physical stopping; median visual physical correction onset 1.08 s (41/50 within 2 s). No demonstrated retained recursive self-improvement."
+  },
+  {
+    "id": "wang2026wisp",
+    "short_name": "WISP",
+    "title": "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming",
+    "authors": [
+      "Ziqian Wang",
+      "Haoyang Wu",
+      "Fan Yang",
+      "Dmitry Berenson"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.29333",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "scope_note": "A VLM synthesizes a compact state-feedback neural controller and revises its parameters between rollouts after reviewing camera and tactile/proprioceptive traces. At most 32 rollouts per simulated task; success within 2.5 pp of PPO across three tasks, but less net rotation. Six hardware tasks developed in 2–13 rollouts; three succeeded in 30/30 evaluation runs. The deployed controller uses live feedback at 20 Hz; the VLM is not queried at that rate. Disturbed-ball development and tests share the perturbation family."
+  },
+  {
+    "id": "jiang2026manicycle",
+    "short_name": "ManiCycle",
+    "title": "ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing",
+    "authors": [
+      "Guangqi Jiang",
+      "Guanxing Qu",
+      "Ningyue Wang",
+      "Mengyu Chen",
+      "Jia Jia",
+      "Huazhe Xu",
+      "Xueyan Zou"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.30834",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model",
+      "Infrastructure / Dataset Construction",
+      "Infrastructure / Training",
+      "Infrastructure / Evaluation"
+    ],
+    "project_url": "https://manicycle.github.io/",
+    "code_url": "https://github.com/ManiCycle/manicycle",
+    "scope_note": "After workstation/task setup, a coding agent constructs task/reset scripts, collects verified demonstrations, trains ACT and uses rollout evidence to select targeted fine-tuning or weight edits. Held-out LIBERO starts across 17 tasks: 64.52% initial, 79.57% after one update, 84.68% after two. Hardware cup handover 15.4% to 76.9%, bowl placement 69.2% to 84.6%; coin insertion gains depend on demonstration count. Human task/workstation configuration remains necessary."
+  },
+  {
+    "id": "jiang2026astraforge",
+    "short_name": "AstraForge",
+    "title": "AstraForge: Continual Learning Capability Evolution by Efficient Weight Space Programming",
+    "authors": [
+      "Ningning Jiang",
+      "Runliang Niu",
+      "Jifeng Hu",
+      "Yi Chang",
+      "Hechang Chen"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.21586",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "scope_note": "LLM synthesizes one shared action head from task specifications and environment code, then proposes gradient-free weight repairs using per-task trajectories and accepts only aggregate improvements. Continual World CW10 mean success 94.13% without task IDs; Atari10 capped human-normalized mean 12.08% to 54.22% on held-out resets. Simulated evidence; deployed policy runs without LLM."
+  },
+  {
+    "id": "li2026alter",
+    "short_name": "ALTER",
+    "title": "Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning",
+    "authors": [
+      "Zirui Li",
+      "Zhiqi Mao",
+      "Dongming Wu",
+      "Qihang Huang",
+      "Yangang Ren",
+      "Boyu Ma",
+      "Ziwei Liu",
+      "Chen Lv"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.16706",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "code_url": "https://github.com/lzrbit/ALTER",
+    "scope_note": "Learn-then-edit: LoRA learns a new VLA skill; an LLM writes a gradient-free input-conditioned gate for the update with practice rollouts. In LIBERO-PRO, new-task success rises from 20.0% to 73.7% after LoRA while old-task success falls from 97.5% to 26.0%; editing reduces that forgetting by 88–94% in four sessions. Simulation and a two-task sequence, not purely training-free continual learning."
+  },
+  {
+    "id": "cho2026edit",
+    "short_name": "EDIT",
+    "title": "Large Language Models Can Edit Robot Policies in Weight Space",
+    "authors": [
+      "Sungmin Cho",
+      "Jangwon Kim",
+      "Jongsoo Lee",
+      "Soohee Han"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.14417",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "project_url": "https://edit-policy.github.io/",
+    "scope_note": "An LLM reads pretrained low-level policy parameters and closed-loop traces to construct direct weight edits for fault recovery or new behavior without additional policy training. Simulation comparisons and real quadruped demonstrations; not a per-step robot-use agent."
+  },
+  {
+    "id": "koterov2026patch",
+    "short_name": "Patch, Don't Retrain",
+    "title": "Patch, Don't Retrain: Can LLM Agents Program the Weights of a Complex Robot Policy?",
+    "authors": [
+      "Denis Koterov",
+      "Anukriti Singh",
+      "Kasra Torshizi",
+      "Pratap Tokekar"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.10458",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "scope_note": "LLM agent workflow applies Git-style patches to SmolVLA weights, checks competing diagnoses and retains findings. Held-out simulated grasping improves 15/60 to 49/60 after base-geometry and training-setup corrections, with roughly fourfold reduction in action jitter; limited hardware calibration trial. Failed attempts at reaching outside the trained workspace and cup-handle grasping constrain claims of new skills."
+  },
+  {
+    "id": "raza2026simrealrepair",
+    "short_name": "Sim-to-Real Policy Repair",
+    "title": "Sim-to-Real Policy Repair using Weight-Space Programming",
+    "authors": [
+      "Minahil Raza",
+      "Yunsen Xing",
+      "Muhammed Gohar Javed",
+      "Joni Pajarinen"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.17806",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "scope_note": "From logged source and deployment interaction pairs an LLM diagnoses structured shifts and directly edits policy weights. Matched-rollout evaluation favors editing over fine-tuning in 16 simulated manipulation shifts; authors report up to 79% increase in task success on Spot (not stated as percentage points). The change is retained in the deployed policy."
+  },
+  {
+    "id": "coelho2026targetedrepair",
+    "short_name": "Targeted Repair of Robot Foundation Models",
+    "title": "Weight-Space Programming for Targeted Repair of Robot Foundation Models",
+    "authors": [
+      "Kyle Coelho",
+      "Eugen Solowjow"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.31715",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "scope_note": "A language-model agent repurposes near-silent action-expert neurons in pi0.5 to detect recurring stuck states and produce targeted corrective motions. Simulated edits affect about 0.0002% of parameters; reversed/random edits are controls. Appropriate for recognizable failures with simple corrections, not general skill acquisition."
+  },
+  {
+    "id": "abbas2026weightsmith",
+    "short_name": "WeightSmith / Distilling Instructions into Weights",
+    "title": "Distilling Instructions into Weights: Closed-Form Edits Fix a Robot Policy's Misreading",
+    "authors": [
+      "Ali-Adeeb Abbas",
+      "Esmaeil Seraj"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.11894",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "self-evolver",
+    "project_url": "https://ali-adeeb.com/weightsmith/",
+    "code_url": "https://github.com/adeeb10abbas/weightsmith",
+    "scope_note": "Supporting method and controlled comparison. A deterministic closed-form edit internalizes a known-good instruction rewording in pi0.5 MLP weights; held-out RoboLab results 27/128 to 106/128 (81 fixes, 2 breaks). Only one of seven blind Claude editors, given the diagnosis, passed held-out scoring. Not a generally autonomous weight-editor; other failure types resisted repair."
+  },
+  {
+    "id": "luo2026worldedit",
+    "short_name": "WorldEdit",
+    "title": "WorldEdit: Agents Edit the Weights, a Differentiable World Model Checks and Refines Them",
+    "authors": [
+      "Jia Luo (University of California",
+      "Berkeley)",
+      "Jiaqi Bai"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.21440",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "scope_note": "Agents propose short weight-edit programs for source policies; a differentiable world model trained with target data ranks and refines candidates. Go2 in eight simulated target embodiments reaches 70% of source return after 10k of 30k steps versus at most 50% controls; scratch training catches up by 30k. Additional G1 and Sharpa hand simulation; pure dynamics shifts admit equally good random candidates and changed object shape fails. Hybrid gradient-based refinement, not a gradient-free method."
+  },
+  {
+    "id": "kocabay2026wspjepa",
+    "short_name": "Weight-Space Programming of JEPA World Models",
+    "title": "Weight-Space Programming of JEPA World Models",
+    "authors": [
+      "Şuayp Talha Kocabay"
+    ],
+    "year": 2026,
+    "url": "https://www.alphaxiv.org/abs/2611.wsp-jepa",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "code_url": "https://github.com/suayptalha/wsr",
+    "scope_note": "AlphaXiv-exclusive preprint. Given a described physics change, Gemini agents edit frozen-image-encoder LeWorldModel dynamics tensors. Description-only edits reduce held-out latent rollout error by 55–90% for Push-T agent-side changes and 65–80% for Reacher gear/damping; Push-T CEM success 2–34% to 60–82%. Object-dynamics changes respond poorly; practice-error reduction can worsen Reacher planning. Simulation only; not general calibration without data."
+  },
+  {
+    "id": "huang2026neurocrispr",
+    "short_name": "NeuroCRISPR",
+    "title": "NeuroCRISPR: A Weight-Space Programming System via Generalized Schur-Complement Absorption",
+    "authors": [
+      "Ziyang Huang",
+      "Xuan Yang",
+      "Yubin Guo",
+      "Kaiming Xu",
+      "Jiachen Zeng",
+      "Yifei Tong",
+      "Dinglong Fang",
+      "Wei Yin",
+      "Xun Cao",
+      "Xiao-Xiao Long"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.29914",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "self-evolver",
+    "scope_note": "Supporting mathematical weight-editing primitive (earlier ASPIRE version of the same arXiv record). G-Schur removes functional redundancy and enables conditional behavior injection while compensating other neurons. Includes robot policy compression and humanoid behavior editing; no demonstrated autonomous agent-driven selection and verification loop as core contribution."
+  },
+  {
+    "id": "zhang2026basrsi",
+    "short_name": "BaseRSI",
+    "title": "BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization",
+    "authors": [
+      "Mingda Zhang",
+      "Yuanhao Dong",
+      "Qiang Huang",
+      "Rui Qian",
+      "Yanjin Li",
+      "Zhenyu Liu",
+      "Xiao Huang",
+      "Zihao Yang",
+      "Jian Wang",
+      "Pinjia He",
+      "Xiaoying Tang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.24578",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "self-evolver",
+    "code_url": "https://github.com/beita6969/BaseRSI",
+    "scope_note": "Cross-domain supporting work: a base VLM uses forward-pass feedback and regression to internalize benefits of a reasoning harness, with edits retained across benchmarks. Ten visual reasoning benchmarks; no robot-policy or physics-based interaction evaluation."
+  },
+  {
+    "id": "fan2026selfupgrading",
+    "short_name": "Self-Upgrading Embodied Agents",
+    "title": "Self-Upgrading Embodied Agents",
+    "authors": [
+      "Jiajun Fan",
+      "Neil He",
+      "Qinglong Zheng",
+      "Changyi Yang",
+      "Tong Wei",
+      "Andy Mao",
+      "Zetian Li",
+      "Chaoran Cheng",
+      "Hui Ren",
+      "Ruihan Guo",
+      "Xianrui Zhong",
+      "Xizheng Yu",
+      "Jingyuan Li",
+      "Xi Zhu",
+      "Kaiqu Liang",
+      "Chang Xu",
+      "Zun Qian",
+      "Zidi Xiong",
+      "Yuezhu Zhao",
+      "Xu Huang",
+      "Ge Liu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.31117",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "self-evolver",
+    "scope_note": "Cross-domain supporting work. A 27B agent logs household text-simulator episodes, diagnoses unnecessary long generations, edits its own tensor and compares candidates against the current agent on practice tasks before retention. Held-out episode gains do not establish physical robotic control."
+  },
+  {
+    "id": "li2026drivesurgeon",
+    "short_name": "DriveSurgeon",
+    "title": "DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing",
+    "authors": [
+      "Zirui Li",
+      "Zhiqi Mao",
+      "Dongming Wu",
+      "Qihang Huang",
+      "Zhan Chen",
+      "Zhidong Wang",
+      "Zitong Shan",
+      "Ziwei Liu",
+      "Chen Lv"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.16385",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "self-evolver",
+    "code_url": "https://github.com/lzrbit/DriveSurgeon",
+    "scope_note": "Adjacent autonomous-driving reference: an LLM edits policy weights from logged features and tests budgeted closed-loop rollouts with retention checks. CARLA and MetaDrive simulation; scope is driving rather than general robot manipulation."
+  },
+  {
+    "id": "vadlamudi2026wspdriving",
+    "short_name": "Weight-Space Programming for Autonomous Driving",
+    "title": "Weight-Space Programming for Autonomous Driving: From Benchmarks to a Real Car",
+    "authors": [
+      "Bhanuteja Vadlamudi",
+      "Aron Distelzweig",
+      "Faris Janjoš",
+      "Andreas Look"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.19363",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "self-evolver",
+    "scope_note": "Adjacent autonomous driving study comparing open- and closed-loop edits with held-out scenarios. Open-loop planning improvements do not necessarily transfer to closed-loop and dissimilar traffic conditions. Includes a 1:6 physical model car, not a full-size road-deployment demonstration."
   }
 ]
