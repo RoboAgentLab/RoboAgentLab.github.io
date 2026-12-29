@@ -19278,5 +19278,37 @@
       }
     ],
     "scope_note": "Generates loop-compacted Python with per-turn contact/recovery feedback; RGB-D coordinates or pure-RGB anchor, triangulation and contact-descent tools. Public four-pillar curation spans 50 embodiments across execution and reflection (execution: 142.6k episodes, 39 embodiments); deterministic kinematic checks and independent VLM audits, 4.45B mid-training tokens + 0.37B zero-repeat annealing. RGB-D zero-task-adaptation simulation mean 13.11% to 46.26% across 2,578 episodes; matched pure-RGB single-environment RL 11-axis OOD 33.88% to 47.97%. Post-SFT selective thinking lifts macro mean 66.42% to 67.07% (26.6% of turns); 19 multimodal benchmarks macro +2.01 pp, not every individual benchmark. Qualitative physical dual-arm demos only; no systematic real-robot validation, tactile/high-DoF or reaction-latency evidence. Adapter SDK, examples and model weights public; full training pipeline and corpus release not established."
+  },
+  {
+    "id": "li2026openrobotharness",
+    "short_name": "OpenRobotHarness",
+    "title": "OpenRobotHarness v0.1",
+    "authors": [
+      "Guohao Li"
+    ],
+    "year": 2026,
+    "url": "https://github.com/li-guohao/OpenRobotHarness",
+    "source_type": "Repository",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "companion_links": [
+      {
+        "label": "Merged model",
+        "url": "https://huggingface.co/DarkMentalAI/OpenRobotHarness-Qwen3-4B-Instruct-v0.1"
+      },
+      {
+        "label": "LoRA adapter",
+        "url": "https://huggingface.co/guohaoli2000/OpenRobotHarness-Qwen3-4B-Instruct-LoRA-v0.1"
+      },
+      {
+        "label": "Decision dataset",
+        "url": "https://huggingface.co/datasets/guohaoli2000/OpenRobotHarness-Data-v0.1"
+      },
+      {
+        "label": "HarnessBench-CN",
+        "url": "https://huggingface.co/datasets/guohaoli2000/HarnessBench-CN-v0.1"
+      }
+    ],
+    "scope_note": "Early Chinese-first learned harness decision layer for tool selection, permission checks, memory, context clarification, fallback, refusal and abort. Qwen3-4B-Instruct LoRA and merged model; 20 curated training records across 18 categories. Custom 20-case HarnessBench-CN reports aggregate rubric score 0.56, decision accuracy 0.40, action accuracy 0.35 and tool accuracy 0.75. No demonstrated closed-loop simulation or real-robot evaluation; not a direct control policy, safety certification or self-evolver. Supporting decision/evaluation resource; weights released, dataset and benchmark file access gated."
   }
 ]
