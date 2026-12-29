@@ -19310,5 +19310,103 @@
       }
     ],
     "scope_note": "Early Chinese-first learned harness decision layer for tool selection, permission checks, memory, context clarification, fallback, refusal and abort. Qwen3-4B-Instruct LoRA and merged model; 20 curated training records across 18 categories. Custom 20-case HarnessBench-CN reports aggregate rubric score 0.56, decision accuracy 0.40, action accuracy 0.35 and tool accuracy 0.75. No demonstrated closed-loop simulation or real-robot evaluation; not a direct control policy, safety certification or self-evolver. Supporting decision/evaluation resource; weights released, dataset and benchmark file access gated."
+  },
+  {
+    "id": "yu2026proact",
+    "short_name": "ProAct",
+    "title": "ProAct: Agentic Lookahead in Interactive Environments",
+    "authors": [
+      "Yangbin Yu",
+      "Mingyu Yang",
+      "Junyou Li",
+      "Yiming Gao",
+      "Feiyu Liu",
+      "Yijun Yang",
+      "Zichuan Lin",
+      "Jiafei Lyu",
+      "Yicheng Liu",
+      "Zhicong Lu",
+      "Deheng Ye",
+      "Jie Jiang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2602.05327",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "policy",
+    "venue": "ECCV 2026",
+    "code_url": "https://github.com/GreatX3/ProAct",
+    "scope_note": "Cross-domain supporting reference on prospective reasoning and agent RL. GLAD distills MCTS-generated environment search into short causal reasoning traces; MC-Critic uses sampled environment returns to calibrate policy-gradient value estimates. Qwen3-4B results on standard 2048 rise from 721.3 to 4503.8 score; Sokoban base rises from 0.39 to 0.94 average boxes placed, not success rate, and its base evaluation levels are also used for RL. Held-out variants include altered grid sizes, action spaces and symbols. Digital game environments only; no robot execution or autonomous retained self-evolution demonstrated."
+  },
+  {
+    "id": "zhou2025walle2",
+    "short_name": "WALL-E 2.0",
+    "title": "WALL-E 2.0: World Alignment by NeuroSymbolic Learning improves World Model-based LLM Agents",
+    "authors": [
+      "Siyu Zhou",
+      "Tianyi Zhou",
+      "Yijun Yang",
+      "Guodong Long",
+      "Deheng Ye",
+      "Jing Jiang",
+      "Chengqi Zhang"
+    ],
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2504.15785",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "self-evolver",
+    "venue": "NeurIPS 2025",
+    "code_url": "https://github.com/elated-sawyer/WALL-E",
+    "companion_links": [
+      {
+        "label": "NeurIPS proceedings",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/5e772a13ccba5255331240dcd99aa38b-Abstract-Conference.html"
+      }
+    ],
+    "scope_note": "Cross-domain precursor for learned environment rules and world-model planning, published as WALL-E at NeurIPS 2025. Compares exploration and LLM-predicted transitions, learns symbolic action rules and graphs, compiles/prunes executable rules, and retains them to regulate LLM-based MPC without weight training. ALFWorld text-simulator results reach 98% over 134 test tasks after four learning iterations; Mars is a Minecraft-like environment. Not physical robot or physics-based manipulation verification, and does not establish general improvement of the learning procedure."
+  },
+  {
+    "id": "chen2026dexwla",
+    "short_name": "DexWLA",
+    "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+    "authors": [
+      "Shuai Chen",
+      "Yiming Chen",
+      "Yiyang Chen",
+      "Zhongxi Chen",
+      "Zhijie Deng",
+      "Xiaoyang Du",
+      "Haotian He",
+      "Xiao Huang",
+      "Jiachun Jin",
+      "Jiacheng Li",
+      "Yaping Li",
+      "Zhanhui Lin",
+      "Xiangcheng Liu",
+      "Zhihong Liu",
+      "Haonan Wang",
+      "Yiqing Wang",
+      "Xiaoqian Wu",
+      "Ziheng Xi",
+      "Xiao Xia",
+      "Wei Xiao",
+      "Congsheng Xu",
+      "Yi Yang",
+      "Mingzhe Ye",
+      "Wenchao Yue",
+      "Qi Zhang",
+      "Zhisheng Zheng",
+      "Jianbo Zhou",
+      "Zetong Zhou"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.35449",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A2"
+    ],
+    "project_url": "https://dexwla.github.io/",
+    "scope_note": "Two-level VLM semantic subtask planning and visual prompting plus critic/replanning, with a learned visual-tactile WLA executor at 25 Hz on Sharpa North. Privileged physical dynamics are training supervision, not a privileged runtime observation. Egocentric video pretraining scales to 32k hours; dexterous-hand success-rate gains are 2.4x the parallel-jaw gains under matched downstream supervision. Real robot zero-shot success 65% across 10 tasks; perturbed puzzle completion 92.1% vs 55.6% Code as Policy. Mean 146.6 ms is end-of-speech to intent decision, not physical stopping; median visual physical correction onset 1.08 s (41/50 within 2 s). No demonstrated retained recursive self-improvement."
   }
 ]
