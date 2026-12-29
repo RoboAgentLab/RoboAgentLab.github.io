@@ -19241,5 +19241,42 @@
     "project_url": "https://xetroubadour.github.io/Uni-LaViRA/",
     "code_url": "https://github.com/NJU-R-L-Group-Embodied-Lab/uni-lavira-code",
     "scope_note": "Distinct extension of LaViRA. Training-free high-level language action and pixel grounding, fixed navigation executor with depth projection, task-checklist memory and failure-conditioned backtracking; no learning of the planning model during deployment. Simulated R2R 60.7% SR, RxR 51.3%, HM3D-v2 77.7%, HM3D-OVON 60.0%, MP3D-EQA 54.7% accuracy, OpenUAV 40.0% SR, three seeds. Qualitative validation on wheeled, quadruped, humanoid and aerial robots, with platform controller/inference adaptations; no aggregate real-robot SR. Public code."
+  },
+  {
+    "id": "shi2026midrobo",
+    "short_name": "MidRobo",
+    "title": "MidRobo: Verifiable Data Synthesis and Mid-Training for Embodied Coding Agents",
+    "authors": [
+      "Hengyu Shi",
+      "Cuijie Xu",
+      "Yaqing Sheng",
+      "Junhao Su",
+      "Tianyang Han",
+      "Zheyan Wu",
+      "Lixin Liu",
+      "Wenhao Chen",
+      "Kai Ma",
+      "Xu Yang",
+      "Hanyang Ding",
+      "Yabing Shi",
+      "Jincheng Yu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.43021",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3",
+      "Infrastructure / Dataset Construction",
+      "Infrastructure / Training"
+    ],
+    "project_url": "https://humyushi.github.io/MidRobo/",
+    "code_url": "https://github.com/HumyuShi/MidRobo",
+    "companion_links": [
+      {
+        "label": "Model weights",
+        "url": "https://huggingface.co/perkzzzz/MidRobo"
+      }
+    ],
+    "scope_note": "Generates loop-compacted Python with per-turn contact/recovery feedback; RGB-D coordinates or pure-RGB anchor, triangulation and contact-descent tools. Public four-pillar curation spans 50 embodiments across execution and reflection (execution: 142.6k episodes, 39 embodiments); deterministic kinematic checks and independent VLM audits, 4.45B mid-training tokens + 0.37B zero-repeat annealing. RGB-D zero-task-adaptation simulation mean 13.11% to 46.26% across 2,578 episodes; matched pure-RGB single-environment RL 11-axis OOD 33.88% to 47.97%. Post-SFT selective thinking lifts macro mean 66.42% to 67.07% (26.6% of turns); 19 multimodal benchmarks macro +2.01 pp, not every individual benchmark. Qualitative physical dual-arm demos only; no systematic real-robot validation, tactile/high-DoF or reaction-latency evidence. Adapter SDK, examples and model weights public; full training pipeline and corpus release not established."
   }
 ]
