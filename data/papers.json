@@ -19804,5 +19804,40 @@
         "url": "https://yuankjing.github.io/Drill-project-page/#sim"
       }
     ]
+  },
+  {
+    "id": "mao2026cohere",
+    "short_name": "COHERE",
+    "title": "Scaling Unattended Evolution of Robot-Use Agents in the Real World",
+    "authors": [
+      "Ting Mao",
+      "Bin Qiu",
+      "Kai Cheng",
+      "Hao Shi",
+      "Yiming Meng",
+      "Yanming Shao",
+      "Yao Mu",
+      "Ping Luo"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.27471",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Programs and Skills",
+      "Self-Evolver / Knowledge and Memory",
+      "O2 / A3",
+      "Infrastructure / Training"
+    ],
+    "scope_note": "With frozen foundation models, separate executor and resetter System-2 agents share a System-1 code agent. Asynchronous writer/reviewer agents distill interaction traces into Markdown skills and Python tools, versioned in Git and sandbox-checked before merging between episodes. Authors report 200.6 cumulative robot-hours across five stations and 311 episodes without human intervention, 137 accepted library updates, growth from 4 to 37 tools and 2 to 53 skills, and fixed fresh agents completing 2 versus 10 of ten everyday tasks before versus after library evolution. Reports cross-embodiment reuse; no weight evolution or broad dexterous/tactile generalization established.",
+    "companion_links": [
+      {
+        "label": "Paper (v2)",
+        "url": "https://arxiv.org/html/2612.27471v2"
+      },
+      {
+        "label": "Project (linked by paper; access not verified)",
+        "url": "https://hydrofoooil.github.io/COHERE/"
+      }
+    ]
   }
 ]
