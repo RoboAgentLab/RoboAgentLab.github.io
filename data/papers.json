@@ -19839,5 +19839,69 @@
         "url": "https://hydrofoooil.github.io/COHERE/"
       }
     ]
+  },
+  {
+    "id": "wu2026robotapd",
+    "short_name": "Robota-PD",
+    "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
+    "authors": [
+      "Peiran Wu",
+      "Yunze Liu",
+      "Jing Wang",
+      "Haonan Ge",
+      "Yuchao Gu",
+      "Jin Cao",
+      "Yunong Liu",
+      "Zhuoyang Zhang",
+      "Wenkun He",
+      "Yecheng Wu",
+      "Dantong Niu",
+      "Zhen Dong",
+      "Yuke Zhu",
+      "Linxi Fan",
+      "Song Han",
+      "Han Cai"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.46308",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Code",
+      "O2 / A1 Code",
+      "Infrastructure / Training"
+    ],
+    "project_url": "https://robota-ai.github.io/robota-pd/",
+    "scope_note": "Pure RL with a frozen privileged teacher affecting the student through reward and advantage signals, not deployed oracle state. Fast emits robot pose targets at low reasoning effort; authors' reevaluation reports LIBERO 13.3→46.3% and zero-shot RoboDojo 17.7→29.3%, with 2.5–2.7× fewer thinking tokens per turn (not measured physical reaction time). Lite uses calibrated RGB views plus deterministic geometric tools and pose-delta execution. Three-suite LIBERO 72.7% at 4.7k equivalent H100-hours versus 73.6% at 13k+; four-suite 71.3% at 6k+ versus 74.4% at 20k+. Real-image BOP localization error 2.85 cm versus 3.30 cm; not real-robot closed-loop evaluation. No retained autonomous self-evolution demonstrated.",
+    "companion_links": [
+      {
+        "label": "Full paper",
+        "url": "https://arxiv.org/html/2612.46308v1"
+      }
+    ]
+  },
+  {
+    "id": "zhan2026unifiedrua",
+    "short_name": "Unified-RUA",
+    "title": "Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent",
+    "authors": [
+      "Dijia Zhan",
+      "Zhuo Li",
+      "Songhua Yang",
+      "Xuemiao Xu",
+      "Jie Tang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.16356",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Model"
+    ],
+    "scope_note": "Shared pretrained VLM produces text, tool calls and continuous trajectory chunks through a dedicated action sub-vocabulary in its frozen language head, using one-pass parallel decoding and a first-token route that selects immediate action or deliberation with cached context. Offline supervised fine-tuning; no separate action head, external 3D perception or IK pipeline. Authors report higher manipulation success and lower per-call or chunk latency than evaluated alternatives, zero-shot pick-and-place in unseen scenes, and preservation of VQA and tool use across 4,933 items. Not the separate Uni-Robot-Agent (2611.01560). No autonomous self-evolution claim.",
+    "companion_links": [
+      {
+        "label": "Full paper (v2)",
+        "url": "https://arxiv.org/html/2612.16356v2"
+      }
+    ]
   }
 ]
