@@ -19764,5 +19764,45 @@
         "url": "https://github.com/Mosi-AI/MirrorLife/blob/main/docs/development.md"
       }
     ]
+  },
+  {
+    "id": "jing2026drill",
+    "short_name": "Drill",
+    "title": "Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling",
+    "authors": [
+      "Junqi Jing",
+      "Yuyang Wang",
+      "Mingyuan Jia",
+      "Yuxiang Xie",
+      "Ruoqu Chen",
+      "Liangliang",
+      "Pingyue Sheng",
+      "Jiaxin Fang",
+      "Xiaoyan Cong",
+      "Weikang Wan",
+      "Mengdi Xu",
+      "Yuxiang Gao"
+    ],
+    "year": 2026,
+    "url": "https://yuankjing.github.io/Drill-project-page/",
+    "source_type": "Project / report",
+    "categories": [
+      "Self-Evolver / Programs and Skills",
+      "Infrastructure / Training",
+      "Infrastructure / Diagnosis"
+    ],
+    "project_url": "https://yuankjing.github.io/Drill-project-page/",
+    "code_url": "https://github.com/YuanKJing/Drill-code",
+    "scope_note": "A coding agent converts a few demonstrations into staged, checkable robot programs. It uses local stage resets to retest code edits without replaying the whole task, and program-local retries repair missed grasps without further model calls. The project reports faster local practice in simulation (seven-move Hanoi: 17.2 to 7.1 h, 31.1 to 53.9% success within 32 episodes), four of six listed benchmark comparisons leading the reported alternatives, including restricted BEHAVIOR-1K and RoboDojo hard subsets with different score metrics. Physical evidence includes 20-trial Piper Hanoi 20/20 and pen insertion 15/20, Sharpa table clearance 20/20 and cola extraction without knocking other bottles 15/20, and Astribot bowl stacking 20/20. Author-reported project results and videos, not independent reproduction; paper forthcoming, v1 simulation core public, real-robot code branches in progress.",
+    "companion_links": [
+      {
+        "label": "Real robot demonstrations",
+        "url": "https://yuankjing.github.io/Drill-project-page/#demos"
+      },
+      {
+        "label": "Simulation and benchmark results",
+        "url": "https://yuankjing.github.io/Drill-project-page/#sim"
+      }
+    ]
   }
 ]
