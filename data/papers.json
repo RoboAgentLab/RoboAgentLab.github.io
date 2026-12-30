@@ -19737,5 +19737,32 @@
     "categories": [],
     "supporting_list": "self-evolver",
     "scope_note": "Adjacent autonomous driving study comparing open- and closed-loop edits with held-out scenarios. Open-loop planning improvements do not necessarily transfer to closed-loop and dissimilar traffic conditions. Includes a 1:6 physical model car, not a full-size road-deployment demonstration."
+  },
+  {
+    "id": "mosiai2026mirrorlife",
+    "short_name": "MirrorLife",
+    "title": "MirrorLife: An Open-Source Virtual World for People and Robots",
+    "authors": [
+      "Mosi-AI"
+    ],
+    "year": 2026,
+    "url": "https://github.com/Mosi-AI/MirrorLife",
+    "source_type": "Repository",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "project_url": "https://mosi-ai.github.io/MirrorLife/",
+    "code_url": "https://github.com/Mosi-AI/MirrorLife",
+    "scope_note": "Open interactive residential prototype built in UE 5.9/C++ with AI-assisted scene construction, public GLB/OpenUSD assets, contact geometry, and assistant-oriented editing and verification tools. The team estimates about 80% of prototype objects are interactive; released v0.2.1 includes an approximately 1,687 m² residence and grounds, browser streaming, and lightweight SDK examples. The static assets do not export the full runtime behavior; hinge annotations are metadata, not authored USD joints. Released animation replays are not verified closed-loop robot policies. Unified observation/action interfaces, Newton/Warp parallel training, independent resident agent harnesses and persistent self-improvement are roadmap goals, not demonstrated results. Original code Apache-2.0; original development assets CC BY 4.0, third-party assets and game separately licensed.",
+    "companion_links": [
+      {
+        "label": "Technical roadmap",
+        "url": "https://github.com/Mosi-AI/MirrorLife/blob/main/docs/inside.md"
+      },
+      {
+        "label": "Development guide",
+        "url": "https://github.com/Mosi-AI/MirrorLife/blob/main/docs/development.md"
+      }
+    ]
   }
 ]
