@@ -595,19 +595,6 @@
     ]
   },
   {
-    "id": "audit260201515",
-    "short_name": "RAPT",
-    "title": "RAPT: Model-Predictive Out-of-Distribution Detection and Failure Diagnosis for Sim-to-Real Humanoid Deployment",
-    "year": 2026,
-    "url": "https://arxiv.org/html/2602.01515",
-    "source_type": "Paper",
-    "categories": [
-      "Infrastructure / Diagnosis"
-    ],
-    "code_url": "https://github.com/humphreymunn/RAPT",
-    "project_url": "https://humphreymunn.github.io/RAPT/"
-  },
-  {
     "id": "audit260204157",
     "short_name": "Situated Conversation",
     "title": "A Modern System Recipe for Situated Embodied Human-Robot Conversation with Real-Time Multimodal LLMs and Tool-Calling",
@@ -11584,17 +11571,6 @@
     ]
   },
   {
-    "id": "jung2026groundedplanbench",
-    "short_name": "GroundedPlanBench",
-    "title": "GroundedPlanBench: Spatially Grounded Long-Horizon Task Planning",
-    "year": 2026,
-    "url": "https://icra2026-rigorous-perception.github.io/pdf/jung2026b.pdf",
-    "source_type": "Paper",
-    "categories": [],
-    "supporting_list": "infrastructure",
-    "scope_note": "Models produce spatially grounded action plans that are compared with annotated references. The benchmark supplies evidence about planning outputs."
-  },
-  {
     "id": "zhang2026eflux",
     "short_name": "EFLUX",
     "title": "EFLUX: Elastic Multi-Robot Formation Navigation and Adaptation with Agentic LLMs",
@@ -18439,38 +18415,6 @@
     ],
     "scope_note": "Offline robot-development agent edits closed-loop point-cloud/joint-target grasping programs; accepts edits based on fresh randomized batch improvement and aggregate non-decrease on a fixed regression set, then retains reusable skills. Ten task classes average 87.1% in sim; general grasping across 56 unseen simulated arm/hand/mount configurations improves 84.2% to 91.7% within 30 min. Harder jointly unseen average 63.69% versus seen 82.81%. Physical demonstrations; no unified hardware success rate. Code coming soon.",
     "project_url": "https://nus-lins-lab.github.io/AgenDexGraspWeb/"
-  },
-  {
-    "id": "zhao2026auraworld",
-    "short_name": "AuraWorld",
-    "title": "AuraWorld: An Agent Harness for Self-Evolving Code to World",
-    "authors": [
-      "Yaqi Zhao",
-      "Zeyue Tian",
-      "Lin Wang",
-      "Mingzhe Zheng",
-      "Mengtian Li",
-      "Weijia Chen",
-      "Ziyu Wan",
-      "Qifeng Chen",
-      "Hongyu Liu"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2612.26709",
-    "source_type": "Paper",
-    "categories": [
-      "Infrastructure / Environment Generation",
-      "Infrastructure / Dataset Construction",
-      "Infrastructure / Training"
-    ],
-    "scope_note": "Coding agents build an editable Three.js proxy from a single image, plan/verify task proxies, review and repair generated videos, and train per-world LoRAs on accepted pairs. 150 tests across three worlds; Sunlit Kitchen control fidelity 81.30→95.95 over two rounds (not a released checkpoint). Visual consistency is not calibrated physics or real robot outcomes; unseen-world transfer not established. Four public checkpoints have a separate MiniMax H3 Community License, code MIT.",
-    "code_url": "https://github.com/NoizAI/AuraWorld",
-    "companion_links": [
-      {
-        "label": "World-specific checkpoints",
-        "url": "https://huggingface.co/NoizAI/AuraWorld"
-      }
-    ]
   },
   {
     "id": "synthoid2026verifiableexperience",
