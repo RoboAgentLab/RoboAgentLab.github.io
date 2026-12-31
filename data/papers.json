@@ -9733,19 +9733,6 @@
     "scope_note": "Released report describes camera images, robot state and recent interaction history feeding decisions over robot tools. Include the evaluated agent harness, not human scoring as agentic evaluation. In-episode memo is not Self-Evolver; no substantive public implementation verified."
   },
   {
-    "id": "yao2026sceneevolve",
-    "short_name": "SceneEvolve",
-    "title": "Learning to Code the World: Harness Evolution for Compositional 3D Reconstruction",
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2610.37046",
-    "source_type": "Paper",
-    "categories": [
-      "Self-Evolver / Execution Workflows"
-    ],
-    "scope_note": "Related 3D-reconstruction harness example, included explicitly as context: no robot-task evaluation. A teacher revises reusable reconstruction procedures, evaluates frozen students and retains better harnesses. Model parameters, action semantics and backend stay fixed; no Policy-axis or model-training membership inferred.",
-    "code_url": "https://github.com/haoyu-agent/SceneEvolve_Code"
-  },
-  {
     "id": "ye2026dexterousastra",
     "short_name": "Dexterous Astra",
     "title": "Dexterous Astra",
