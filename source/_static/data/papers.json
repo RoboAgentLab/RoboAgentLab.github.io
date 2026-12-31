@@ -1091,9 +1091,10 @@
     "url": "https://arxiv.org/html/2609.11561",
     "source_type": "Paper",
     "categories": [
-      "O1 / A1 Model"
+      "O1 / A2"
     ],
-    "project_url": "https://sizhezhao.github.io/projects/MaP-WAM/"
+    "project_url": "https://sizhezhao.github.io/projects/MaP-WAM/",
+    "scope_note": " The VLM reasons over observation history and completed tasks, selects the next language subgoal, and delegates execution to the WAM; classify the verified configuration as O1/A2 rather than direct A1."
   },
   {
     "id": "audit260912285",
@@ -1619,18 +1620,6 @@
     ],
     "project_url": "https://bincequ.github.io/RoboHarness/",
     "scope_note": "V1: supplied-tool orchestration. V2: robot-workspace code synthesis. The paper reports V1 results; the V2 software release does not establish retained self-improvement."
-  },
-  {
-    "id": "black2024susie",
-    "short_name": "SuSIE",
-    "title": "Zero-Shot Robotic Manipulation with Pretrained Image-Editing Diffusion Models",
-    "year": 2024,
-    "url": "https://openreview.net/forum?id=c0chJTSbci",
-    "code_url": "https://github.com/kvablack/susie",
-    "source_type": "Paper",
-    "categories": [
-      "O1 / A1 Model"
-    ]
   },
   {
     "id": "boiko2023coscientist",
@@ -3753,19 +3742,6 @@
     ],
     "code_url": "https://github.com/hxwxss/glm-skills-embodied",
     "short_name": "glm-skills-embodied"
-  },
-  {
-    "id": "iacob2026rqgm",
-    "short_name": "RQGM",
-    "title": "The Red Queen Gödel Machine: Co-Evolving Agents and Their Evaluators",
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2606.26294",
-    "code_url": "",
-    "source_type": "Paper",
-    "categories": [
-      "Infrastructure / Training",
-      "Self-Evolver / Execution Workflows"
-    ]
   },
   {
     "id": "iker2025",
@@ -7352,20 +7328,6 @@
       "Self-Evolver / Programs and Skills"
     ],
     "short_name": "SkillComposer"
-  },
-  {
-    "id": "wu2026galatea",
-    "short_name": "GALATEA",
-    "title": "Grounding Generated Video Plans in Simulation Towards Versatile Dexterous Controllers",
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2609.10050",
-    "project_url": "https://boyuan-an.github.io/GALATEA/",
-    "code_url": "https://github.com/boyuan-an/GALATEA",
-    "source_type": "Paper",
-    "categories": [
-      "O1 / A1 Model"
-    ],
-    "scope_note": "Deployment-time video motion plans are executed by a fixed learned tracker; the fixed RL and distillation pipeline is outside this agent-role assignment."
   },
   {
     "id": "xia2025phoenix",
@@ -12338,21 +12300,6 @@
     "source_type": "Paper"
   },
   {
-    "id": "li2026fromw1",
-    "short_name": "FRoM-W1",
-    "title": "FRoM-W1: Towards General Humanoid Whole-Body Control with Language Instructions",
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2601.12799",
-    "categories": [
-      "Policy"
-    ],
-    "execution_authority": "A1",
-    "scope_note": "A1 Model. Given a language instruction, H-GPT generates a motion decomposition and a whole-body reference motion. After retargeting, a fixed learned H-ACT controller tracks that reference. The planner receives no environmental observation.",
-    "project_url": "https://openmoss.ai/FRoM-W1/",
-    "code_url": "https://github.com/OpenMOSS/FRoM-W1",
-    "source_type": "Paper"
-  },
-  {
     "id": "huaweinoah2026hiphysrsi",
     "short_name": "HiPhys-RSI",
     "title": "Scaling by Structure: What Forms Can Scaling Take in Embodied AI?",
@@ -12880,26 +12827,6 @@
     "scope_note": "The default RGB ReAct configuration selects move_robot targets and parameters from images, robot state and camera calibration, then uses returned observations for the next decision. Coding-agent and privileged configurations are not included in this placement."
   },
   {
-    "id": "huang2026clothdojo",
-    "short_name": "ClothDojo",
-    "title": "ClothDojo: Learned Data Generation and Benchmarking for Bimanual Garment Flattening and Folding",
-    "authors": [
-      "Zilong Huang",
-      "Zipeng Ye",
-      "Caicheng Wang",
-      "Yuchen Xie",
-      "Jiaxiang Luo"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2611.01190",
-    "project_url": "https://clothdojo.github.io/",
-    "code_url": "https://github.com/clothdojo/clothdojo.github.io",
-    "source_type": "Paper",
-    "categories": [],
-    "supporting_list": "infrastructure",
-    "scope_note": "A garment manipulation simulation and data-generation resource. A fine-tuned VLA uses NOCS observations to generate trajectories that are filtered by task-specific success criteria and re-rendered as RGB; these fixed policy and filtering stages do not establish agent-directed workflow decisions."
-  },
-  {
     "id": "li2026manipscope",
     "short_name": "ManipScope",
     "title": "ManipScope: A Diagnostic Benchmark for Instruction Following and Generalization in Robotic Manipulation",
@@ -13225,30 +13152,6 @@
     "categories": [],
     "scope_note": "Across 20 simulated episodes including mid-task target changes, Jev and a reactive rule controller selected identical action sequences given the same state and explicit task rules.",
     "supporting_list": "policy"
-  },
-  {
-    "id": "li2026robopro",
-    "short_name": "RoboPRO Benchmark",
-    "title": "RoboPRO: A Perturbation-Resilient and Obstacle-Aware Benchmark for Robotic Manipulation",
-    "authors": [
-      "Zhiyuan Li",
-      "Charles Eret",
-      "Dingsheng Liu",
-      "Xuan Zhao",
-      "Joshua Choi",
-      "Yangzheng Wu",
-      "Tongtong Cao",
-      "Yingxue Zhang",
-      "Amir Rasouli"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2611.26971",
-    "project_url": "https://robopro-bench.github.io/RoboPRO/",
-    "code_url": "https://github.com/robopro-bench/RoboPRO",
-    "source_type": "Paper",
-    "categories": [],
-    "supporting_list": "infrastructure",
-    "scope_note": "Evaluates bimanual policies on 80 tasks under visual, language and object perturbations. Contact-force and object-displacement metrics capture unsafe interactions beyond task completion."
   },
   {
     "id": "shan2026contactharness",
@@ -13755,97 +13658,6 @@
     "source_type": "Paper"
   },
   {
-    "id": "elsayed2026written",
-    "short_name": "LoopedWSP",
-    "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
-    "authors": [
-      "Abdelrahman Elsayed",
-      "Ahmed Heakl",
-      "Abdelrahman Shaker",
-      "Fahad Khan",
-      "Salman Khan",
-      "Claude Opus 5.5"
-    ],
-    "year": 2026,
-    "url": "https://mbzuai-oryx.github.io/LoopedWSP/",
-    "categories": [],
-    "supporting_list": "self-evolver",
-    "scope_note": "Method context. A coding agent writes a recurrent transformer’s weights from scratch for shortest-path reasoning on Maze-Hard.",
-    "source_type": "Technical blog"
-  },
-  {
-    "id": "zhou2026simuguard",
-    "short_name": "SimuGuard",
-    "title": "When the Simulator Fails, Not the Policy: Auditing Contact Artifacts in Simulated Robot Benchmarks",
-    "authors": [
-      "Alex Zhou",
-      "Junhao Wu",
-      "Xueyang Zhou",
-      "Yixiao Huo",
-      "Hongcheng Gao",
-      "Di Zhu",
-      "Zhenghao Zhang",
-      "Yongchao Chen"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2610.41857",
-    "categories": [],
-    "supporting_list": "infrastructure",
-    "scope_note": "Diagnosis and evaluation context. Physics-step records, deterministic contact checks and replay help distinguish simulator artifacts from policy failures.",
-    "project_url": "https://simuguard.github.io/",
-    "code_url": "https://github.com/simuguard/simuguard",
-    "source_type": "Paper"
-  },
-  {
-    "id": "li2026continualdrive",
-    "short_name": "ContinualDrive",
-    "title": "ContinualDrive: A Deployment-Anchored, Multi-Axis Benchmark for Continual Updates of Learned Driving Planners",
-    "authors": [
-      "Zirui Li",
-      "Zhiqi Mao",
-      "Yangang Ren",
-      "Heye Huang",
-      "Haohan Yang",
-      "Qihang Huang",
-      "Zhan Chen",
-      "Chen Lv"
-    ],
-    "year": 2026,
-    "url": "https://lzrbit.github.io/continualdrive/",
-    "categories": [],
-    "supporting_list": "self-evolver",
-    "scope_note": "Evaluation context. The benchmark compares continually updated planners against their deployed checkpoints on nuPlan logs, including closed-loop release criteria.",
-    "source_type": "Project / report"
-  },
-  {
-    "id": "chen2026physloop",
-    "short_name": "PhysLoop",
-    "title": "PhysLoop: Harnessing LLMs' Physics Awareness for Self-Improving Video Generation Models",
-    "authors": [
-      "Yuxuan Chen",
-      "Xiaojie Li",
-      "Hao Chen",
-      "Juncheng Ma",
-      "Kewei Zhang",
-      "Zhongjing Du",
-      "Guoqiang Wei",
-      "Fangfang Wang",
-      "Zhen Dong",
-      "Zhiyang Dou",
-      "Liming Zhao",
-      "Yan Zeng",
-      "Jianwei Zhang",
-      "Daquan Zhou"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2611.16748",
-    "categories": [],
-    "supporting_list": "infrastructure",
-    "scope_note": "Related work on generating and repairing physically plausible videos, including manipulation scenes. The documented update target is video generation.",
-    "source_type": "Paper",
-    "project_url": "https://chenyx24.github.io/PhysLoop-site/"
-  },
-  {
     "id": "takehi2026weightspace",
     "short_name": "Weight-Space Programming",
     "title": "Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights",
@@ -13974,28 +13786,6 @@
     "scope_note": "A coding agent reconstructs a calibrated scene and writes a simulation expert. Accepted rollouts supply action-labelled demonstrations for downstream policy training."
   },
   {
-    "id": "zhang2026morse",
-    "title": "MORSE: Optimizing Streaming Memory Design via Open-World Auto-Research",
-    "authors": [
-      "Ce Zhang",
-      "Jianshu Zhang",
-      "Jinxi He",
-      "Xiyuan Yang",
-      "Pan Wang",
-      "Han Liu",
-      "Katia Sycara",
-      "Yaqi Xie"
-    ],
-    "short_name": "MORSE",
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2611.30011",
-    "source_type": "Paper",
-    "categories": [],
-    "supporting_list": "self-evolver",
-    "project_url": "https://zhangce01.github.io/morse/",
-    "scope_note": "An editor revises memory code and validates candidates on held-out video streams. The downstream evaluation measures video question answering, including driving footage."
-  },
-  {
     "id": "robodiagharness2026",
     "short_name": "RoboDiag Harness",
     "title": "RoboDiag Harness",
@@ -14026,21 +13816,6 @@
       "O3 / A1 Code"
     ],
     "scope_note": "In the simulated expedition, Jev chooses among available rover actions from range-limited facts read directly from simulator state. Fixed code executes each choice. The recorded run applied ten choices before the next request failed."
-  },
-  {
-    "id": "system1agents2026",
-    "short_name": "System1-Agents",
-    "title": "System1-Agents",
-    "authors": [
-      "ThinkFlowLab"
-    ],
-    "year": 2026,
-    "url": "https://github.com/ThinkFlowLab/system1-agents",
-    "code_url": "https://github.com/ThinkFlowLab/system1-agents",
-    "source_type": "Repository",
-    "categories": [],
-    "scope_note": "In the ALFWorld text configuration, Jev selects an admissible command from a textual observation. AI2-THOR visualizes the recorded commands during replay.",
-    "supporting_list": "policy"
   },
   {
     "id": "wang2026demofoundry",
@@ -14090,26 +13865,6 @@
       "Chenyan Xiong"
     ],
     "project_url": "https://adu2021.github.io/blog/AgentRoboCritic/"
-  },
-  {
-    "id": "liu2026agenticlonglive",
-    "short_name": "Agentic LongLive",
-    "title": "Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation",
-    "authors": [
-      "Shaoteng Liu",
-      "Shuai Yang",
-      "Wei Huang",
-      "Luozhou Wang",
-      "Song Han",
-      "Yukang Chen"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2611.34907",
-    "project_url": "https://nvlabs.github.io/LongLive/Agentic-LongLive/",
-    "source_type": "Paper",
-    "categories": [],
-    "supporting_list": "infrastructure",
-    "scope_note": "In robot video simulation, the memory agent selects reference images from earlier generated segments to preserve object appearance and location under scripted instructions. Evaluation measures visual consistency when an object returns to view."
   },
   {
     "id": "song2025collabot",
@@ -16390,30 +16145,6 @@
     "scope_note": "On TurtleBot3, GPT-4 selects a predefined odor-search or visual navigation behavior from a camera image and supplied concentration evidence. Fixed control code translates behavior labels to velocities and handles wind-relative motion and laser obstacle avoidance; GPT-4 does not output those controls."
   },
   {
-    "id": "liu2026checkvla",
-    "short_name": "CheckVLA",
-    "title": "CheckVLA: Execution-Time Verification with Action-Conditioned World Model for Long-Horizon Mobile Manipulation",
-    "authors": [
-      "Yushan Liu",
-      "Peibo Sun",
-      "Xintao Chao",
-      "Zhenyang Yang",
-      "Yifan Xie",
-      "Lingfeng Zhang",
-      "Shoujie Li",
-      "Chenyu Tang",
-      "Fang Chen",
-      "Xiao-Ping Zhang",
-      "Wenbo Ding"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2607.26789",
-    "source_type": "Paper",
-    "categories": [],
-    "scope_note": "A supporting RoboCasa365 simulation comparator: a frozen action-conditioned predictor and a calibrated deterministic threshold trigger latency-aware suffix repair. The first false-intervention calibration applies to exchangeable nominal-success episodes, not repeated interventions or shifted hardware.",
-    "supporting_list": "infrastructure"
-  },
-  {
     "id": "liu2026liberorecover",
     "short_name": "LIBERO-RECOVER",
     "title": "LIBERO-RECOVER: Beyond Task Success Towards Failure Recovery in Robotic Manipulation Models",
@@ -16455,26 +16186,6 @@
     "source_type": "Paper",
     "categories": [],
     "scope_note": "Supporting benchmark across simulated RoboTwin and LIBERO. Replays prefixes to reproduce deviation states and evaluates recovery under the original task goal, separately from autonomous failure detection.",
-    "supporting_list": "infrastructure"
-  },
-  {
-    "id": "pioldi2026repairbench",
-    "short_name": "REPAIR-Bench",
-    "title": "REPAIR-Bench: A Benchmark for Robot Error Perception And Interaction Recovery",
-    "authors": [
-      "Giuliano Pioldi",
-      "Yashika Batra",
-      "Arman Ibrayeva",
-      "Yuanchen Bai",
-      "Purnjay Maruur",
-      "Promise Ekpo",
-      "Angelique Taylor"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2606.29937",
-    "source_type": "Paper",
-    "categories": [],
-    "scope_note": "Supporting HRI benchmark for identifying failures and predicting human preferences among recovery strategies from recorded trials. A preference prediction is not an executed recovery.",
     "supporting_list": "infrastructure"
   },
   {
@@ -17433,40 +17144,6 @@
     "scope_note": "Executes candidate retries from saved simulator failures to train a mobile manipulation agent to retry with revised parameters or replan. Deploys with measured skill outcomes and perception tools; trained in simulation with real-robot transfer. Model: https://huggingface.co/GammaRobotics/ActiveMoMa | Data: https://huggingface.co/datasets/GammaRobotics/ActiveMoMa-Data"
   },
   {
-    "id": "xia2026roboprocessbench",
-    "short_name": "RoboProcessBench",
-    "title": "Robo2Process: Benchmarking and Learning Process-Aware Understanding in Vision-Language Robotic Manipulation",
-    "authors": [
-      "Dayu Xia",
-      "Yue Shi",
-      "Yao Mu",
-      "Huiting Ji",
-      "Chaofan Ma",
-      "Yingjie Zhou",
-      "Jiezhang Cao",
-      "Hua Chen",
-      "Yang Liu",
-      "Guangtao Zhai"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2606.13040",
-    "source_type": "Paper",
-    "venue": "NeurIPS 2026",
-    "code_url": "https://github.com/ProcessBench-2026/RoboProcessBench",
-    "categories": [],
-    "supporting_list": "infrastructure",
-    "aliases": [
-      "Robo2Process"
-    ],
-    "scope_note": "Offline evaluation of vision-language models on recorded manipulation: phase, contact, motion, coordination, progress, and the order and outcome of action primitives. It does not evaluate closed-loop control or recovery. The public annotations and scoring code are available; full visual reconstruction requires the upstream recordings under their original terms.",
-    "companion_links": [
-      {
-        "label": "ProcessData annotations and benchmark card",
-        "url": "https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench"
-      }
-    ]
-  },
-  {
     "id": "chen2026peargo",
     "short_name": "PEAR-Go",
     "title": "PEAR-Go: Learning to Use Robots Efficiently",
@@ -18066,31 +17743,6 @@
     "scope_note": "In the RGB console, Skydive uses calibrated image clicks and drag gestures to specify 3D waypoints and wrist targets. The console shows robot state and derived previews; a fixed controller executes those targets. The released custom LIBERO drawer demonstration documents one visually judged agent run, not the separate scripted or depth-enabled bowl tests and not physical-robot evidence."
   },
   {
-    "id": "tang2026realtimebench",
-    "short_name": "Realtime-Bench",
-    "title": "Realtime-Bench: Can Frontier Models Solve Real-time Interactive Problems?",
-    "authors": [
-      "Jingyu Tang",
-      "Xu Yang",
-      "Zhehao Zhang",
-      "Zheng Wang",
-      "Qi Cheng",
-      "Haozhe Zhao",
-      "Manling Li",
-      "Wenxuan Li",
-      "Xide Xia",
-      "Jiaxin Pei"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2610.22155",
-    "project_url": "https://realtimeagents.org/",
-    "code_url": "https://github.com/RealtimeAgents/Realtime-Bench",
-    "source_type": "Paper",
-    "categories": [],
-    "supporting_list": "infrastructure",
-    "scope_note": "Cross-domain supporting reference for comparing wall, paused and token clocks in dynamic agent evaluations. It motivates documenting the evaluation clock but is not evidence of robot reaction, task execution or physical cessation."
-  },
-  {
     "id": "cao2026narcissus",
     "short_name": "Narcissus",
     "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
@@ -18293,24 +17945,6 @@
       "O2 / A3"
     ],
     "scope_note": "The agent streams Python statements while executing earlier ones, interrupts on a changed instruction, and uses RGB-D tracking for local updates without a new call. LIBERO uses a rendered robot self-mask but no privileged target poses. Paired simulator redirect and next-tool timing are distinct from Franka voice demos and do not measure physical stopping."
-  },
-  {
-    "id": "fang2026hoigpt",
-    "short_name": "HOI-GPT",
-    "title": "HOI-GPT: Agentic 4D Hand-Object Reconstruction",
-    "authors": [
-      "Dinglong Fang",
-      "Jingcheng Zheng",
-      "Hao Zhu",
-      "Jiemin Fang",
-      "Xiao-Xiao Long"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2612.11062",
-    "source_type": "Paper",
-    "categories": [],
-    "supporting_list": "infrastructure",
-    "scope_note": "Supporting reference for dataset construction. A multimodal agent diagnoses geometric errors and invokes correction tools at selected frames to refine human hand and object poses and contacts in monocular video. The evaluation covers human hand–object reconstruction, not robot retargeting, policy training, or deployment."
   },
   {
     "id": "shi2026skillgem",
@@ -18990,49 +18624,6 @@
     "scope_note": "Standardized asset/scene/task libraries, Real2Sim/Reference2Sim/Prompt2Sim, agent and human demonstrations, transferable skills and physically grounded annotations. AutoBench validates scene-grounded tasks and uses physical-event stages for progress, rewards and evaluation. Isolated parallel sandboxes share rendering and policy resources: 64 worlds reach 10.16x single-world simulated-time throughput with a fixed-response policy on one RTX 4090 D (not end-to-end model speedup). Kitchen10 evaluation covers 11 policies, 1,000 held-out trials each; Qwen3.8-27B has 9.0% warm-up mean success and single-task 20-update GRPO on Bowl to rack, not general improvement. The cross-task rubric outer loop proposing generation-rule revisions is future work, not demonstrated system-level RSI. Code availability unverified."
   },
   {
-    "id": "yu2026skydiveduo",
-    "short_name": "Skydive Duo",
-    "title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
-    "authors": [
-      "Qize Yu",
-      "Ziteng Cui",
-      "Yue Chen",
-      "Hongming Chen",
-      "Haojun Zhang",
-      "Duyu Chen",
-      "Jiarui Lu",
-      "Wenxuan Song",
-      "Yan Qin",
-      "Minghua He",
-      "Zetian Song",
-      "Yuran Wang",
-      "Jade Yang",
-      "Bowen Ping",
-      "Zeyu Zhu",
-      "Xianming Liu",
-      "Haoang Li",
-      "Xiaofan Li",
-      "Ping Luo",
-      "Zijian Wang",
-      "Yi Zou",
-      "Shuchang Zhou"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2612.27098",
-    "source_type": "Paper",
-    "categories": [],
-    "supporting_list": "infrastructure",
-    "project_url": "https://skywalker-yqz.github.io/SkydiveDuo/",
-    "code_url": "https://github.com/Skywalker-yqz/SkydiveDuo",
-    "companion_links": [
-      {
-        "label": "Model weights",
-        "url": "https://huggingface.co/Skywalker0410/SkydiveDuo"
-      }
-    ],
-    "scope_note": "Supporting inference and multimodal harness architecture, not a core RUA or demonstrated RSI. Frozen 27B/313B language anchors with trainable low-rank latent interfaces and four isolated causal histories support concurrent listening and speaking. Mean first-audible response 160 ms (median 135 ms), not robot reaction latency. The 129M bridge between frozen Wan2.1 and pi0.5 reduced offline LIBERO action-flow MSE from 0.1068 (muted bridge) to 0.0908 (with CFG), a 15% relative reduction; no closed-loop task-success or real-robot evaluation. Code and speech weights released; robotics-specific reproduction not verified."
-  },
-  {
     "id": "ma2026heronworldrua",
     "short_name": "HERON-WorldRUA",
     "title": "HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks",
@@ -19159,16 +18750,26 @@
   {
     "id": "galbot2026rua",
     "short_name": "Galbot-RUA",
-    "title": "Galbot-RUA on RoboDojo-Sim",
+    "title": "Galbot-RUA",
     "authors": [
       "GALBOT"
     ],
     "year": 2026,
-    "url": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-    "source_type": "Evaluation resource",
-    "categories": [],
-    "scope_note": "Official RoboDojo agent leaderboard entry dated 2026-12-27: GPT-6.3 Astra, four-dimension average excluding Open, 96.73 score / 95.65% success. Simulation leaderboard only; no independent public method paper or implementation confirmed, so no Actor leaf or self-evolution claim.",
-    "supporting_list": "infrastructure"
+    "url": "https://linhxkkkk.github.io/galbot-rua-blog/",
+    "source_type": "Project / report",
+    "categories": [
+      "O2 / A3",
+      "Infrastructure / Evaluation"
+    ],
+    "scope_note": "Released GPT-6.3 Astra system writes episode-local Python cells in a network-isolated sandbox, using SAM3.1, supplied geometry, calibrated kinematics and robot tools. Official demonstrations are required; up to five nearest initial views are selected, with a Turn-0 plan. Execution sees current public observations, not raw demonstration frames, and code/workspace resets each episode. No cross-episode retained improvement or zero-demo claim. Official Dec 27 leaderboard report: four-dimension average excluding Open, 96.73 score, 95.65% success; distinguish leaderboard snapshot from release protocol.",
+    "project_url": "https://linhxkkkk.github.io/galbot-rua-blog/",
+    "code_url": "https://github.com/XPolicyLab/XPolicyLab/tree/main/policy/Galbot_RUA",
+    "companion_links": [
+      {
+        "label": "RoboDojo leaderboard",
+        "url": "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      }
+    ]
   },
   {
     "id": "gruenstein2026tutorskydive",
@@ -19278,5 +18879,635 @@
       }
     ],
     "scope_note": "Generates loop-compacted Python with per-turn contact/recovery feedback; RGB-D coordinates or pure-RGB anchor, triangulation and contact-descent tools. Public four-pillar curation spans 50 embodiments across execution and reflection (execution: 142.6k episodes, 39 embodiments); deterministic kinematic checks and independent VLM audits, 4.45B mid-training tokens + 0.37B zero-repeat annealing. RGB-D zero-task-adaptation simulation mean 13.11% to 46.26% across 2,578 episodes; matched pure-RGB single-environment RL 11-axis OOD 33.88% to 47.97%. Post-SFT selective thinking lifts macro mean 66.42% to 67.07% (26.6% of turns); 19 multimodal benchmarks macro +2.01 pp, not every individual benchmark. Qualitative physical dual-arm demos only; no systematic real-robot validation, tactile/high-DoF or reaction-latency evidence. Adapter SDK, examples and model weights public; full training pipeline and corpus release not established."
+  },
+  {
+    "id": "li2026openrobotharness",
+    "short_name": "OpenRobotHarness",
+    "title": "OpenRobotHarness v0.1",
+    "authors": [
+      "Guohao Li"
+    ],
+    "year": 2026,
+    "url": "https://github.com/li-guohao/OpenRobotHarness",
+    "source_type": "Repository",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "companion_links": [
+      {
+        "label": "Merged model",
+        "url": "https://huggingface.co/DarkMentalAI/OpenRobotHarness-Qwen3-4B-Instruct-v0.1"
+      },
+      {
+        "label": "LoRA adapter",
+        "url": "https://huggingface.co/guohaoli2000/OpenRobotHarness-Qwen3-4B-Instruct-LoRA-v0.1"
+      },
+      {
+        "label": "Decision dataset",
+        "url": "https://huggingface.co/datasets/guohaoli2000/OpenRobotHarness-Data-v0.1"
+      },
+      {
+        "label": "HarnessBench-CN",
+        "url": "https://huggingface.co/datasets/guohaoli2000/HarnessBench-CN-v0.1"
+      }
+    ],
+    "scope_note": "Early Chinese-first learned harness decision layer for tool selection, permission checks, memory, context clarification, fallback, refusal and abort. Qwen3-4B-Instruct LoRA and merged model; 20 curated training records across 18 categories. Custom 20-case HarnessBench-CN reports aggregate rubric score 0.56, decision accuracy 0.40, action accuracy 0.35 and tool accuracy 0.75. No demonstrated closed-loop simulation or real-robot evaluation; not a direct control policy, safety certification or self-evolver. Supporting decision/evaluation resource; weights released, dataset and benchmark file access gated."
+  },
+  {
+    "id": "chen2026dexwla",
+    "short_name": "DexWLA",
+    "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+    "authors": [
+      "Shuai Chen",
+      "Yiming Chen",
+      "Yiyang Chen",
+      "Zhongxi Chen",
+      "Zhijie Deng",
+      "Xiaoyang Du",
+      "Haotian He",
+      "Xiao Huang",
+      "Jiachun Jin",
+      "Jiacheng Li",
+      "Yaping Li",
+      "Zhanhui Lin",
+      "Xiangcheng Liu",
+      "Zhihong Liu",
+      "Haonan Wang",
+      "Yiqing Wang",
+      "Xiaoqian Wu",
+      "Ziheng Xi",
+      "Xiao Xia",
+      "Wei Xiao",
+      "Congsheng Xu",
+      "Yi Yang",
+      "Mingzhe Ye",
+      "Wenchao Yue",
+      "Qi Zhang",
+      "Zhisheng Zheng",
+      "Jianbo Zhou",
+      "Zetong Zhou"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.35449",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A2"
+    ],
+    "project_url": "https://dexwla.github.io/",
+    "scope_note": "Two-level VLM semantic subtask planning and visual prompting plus critic/replanning, with a learned visual-tactile WLA executor at 25 Hz on Sharpa North. Privileged physical dynamics are training supervision, not a privileged runtime observation. Egocentric video pretraining scales to 32k hours; dexterous-hand success-rate gains are 2.4x the parallel-jaw gains under matched downstream supervision. Real robot zero-shot success 65% across 10 tasks; perturbed puzzle completion 92.1% vs 55.6% Code as Policy. Mean 146.6 ms is end-of-speech to intent decision, not physical stopping; median visual physical correction onset 1.08 s (41/50 within 2 s). No demonstrated retained recursive self-improvement."
+  },
+  {
+    "id": "wang2026wisp",
+    "short_name": "WISP",
+    "title": "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming",
+    "authors": [
+      "Ziqian Wang",
+      "Haoyang Wu",
+      "Fan Yang",
+      "Dmitry Berenson"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.29333",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "scope_note": "A VLM synthesizes a compact state-feedback neural controller and revises its parameters between rollouts after reviewing camera and tactile/proprioceptive traces. At most 32 rollouts per simulated task; success within 2.5 pp of PPO across three tasks, but less net rotation. Six hardware tasks developed in 2–13 rollouts; three succeeded in 30/30 evaluation runs. The deployed controller uses live feedback at 20 Hz; the VLM is not queried at that rate. Disturbed-ball development and tests share the perturbation family."
+  },
+  {
+    "id": "jiang2026manicycle",
+    "short_name": "ManiCycle",
+    "title": "ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing",
+    "authors": [
+      "Guangqi Jiang",
+      "Guanxing Qu",
+      "Ningyue Wang",
+      "Mengyu Chen",
+      "Jia Jia",
+      "Huazhe Xu",
+      "Xueyan Zou"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.30834",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model",
+      "Infrastructure / Dataset Construction",
+      "Infrastructure / Training",
+      "Infrastructure / Evaluation"
+    ],
+    "project_url": "https://manicycle.github.io/",
+    "code_url": "https://github.com/ManiCycle/manicycle",
+    "scope_note": "After workstation/task setup, a coding agent constructs task/reset scripts, collects verified demonstrations, trains ACT and uses rollout evidence to select targeted fine-tuning or weight edits. Held-out LIBERO starts across 17 tasks: 64.52% initial, 79.57% after one update, 84.68% after two. Hardware cup handover 15.4% to 76.9%, bowl placement 69.2% to 84.6%; coin insertion gains depend on demonstration count. Human task/workstation configuration remains necessary."
+  },
+  {
+    "id": "jiang2026astraforge",
+    "short_name": "AstraForge",
+    "title": "AstraForge: Continual Learning Capability Evolution by Efficient Weight Space Programming",
+    "authors": [
+      "Ningning Jiang",
+      "Runliang Niu",
+      "Jifeng Hu",
+      "Yi Chang",
+      "Hechang Chen"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.21586",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "scope_note": "LLM synthesizes one shared action head from task specifications and environment code, then proposes gradient-free weight repairs using per-task trajectories and accepts only aggregate improvements. Continual World CW10 mean success 94.13% without task IDs; Atari10 capped human-normalized mean 12.08% to 54.22% on held-out resets. Simulated evidence; deployed policy runs without LLM."
+  },
+  {
+    "id": "li2026alter",
+    "short_name": "ALTER",
+    "title": "Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning",
+    "authors": [
+      "Zirui Li",
+      "Zhiqi Mao",
+      "Dongming Wu",
+      "Qihang Huang",
+      "Yangang Ren",
+      "Boyu Ma",
+      "Ziwei Liu",
+      "Chen Lv"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.16706",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "code_url": "https://github.com/lzrbit/ALTER",
+    "scope_note": "Learn-then-edit: LoRA learns a new VLA skill; an LLM writes a gradient-free input-conditioned gate for the update with practice rollouts. In LIBERO-PRO, new-task success rises from 20.0% to 73.7% after LoRA while old-task success falls from 97.5% to 26.0%; editing reduces that forgetting by 88–94% in four sessions. Simulation and a two-task sequence, not purely training-free continual learning."
+  },
+  {
+    "id": "cho2026edit",
+    "short_name": "EDIT",
+    "title": "Large Language Models Can Edit Robot Policies in Weight Space",
+    "authors": [
+      "Sungmin Cho",
+      "Jangwon Kim",
+      "Jongsoo Lee",
+      "Soohee Han"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.14417",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "project_url": "https://edit-policy.github.io/",
+    "scope_note": "An LLM reads pretrained low-level policy parameters and closed-loop traces to construct direct weight edits for fault recovery or new behavior without additional policy training. Simulation comparisons and real quadruped demonstrations; not a per-step robot-use agent."
+  },
+  {
+    "id": "koterov2026patch",
+    "short_name": "Patch, Don't Retrain",
+    "title": "Patch, Don't Retrain: Can LLM Agents Program the Weights of a Complex Robot Policy?",
+    "authors": [
+      "Denis Koterov",
+      "Anukriti Singh",
+      "Kasra Torshizi",
+      "Pratap Tokekar"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.10458",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "scope_note": "LLM agent workflow applies Git-style patches to SmolVLA weights, checks competing diagnoses and retains findings. Held-out simulated grasping improves 15/60 to 49/60 after base-geometry and training-setup corrections, with roughly fourfold reduction in action jitter; limited hardware calibration trial. Failed attempts at reaching outside the trained workspace and cup-handle grasping constrain claims of new skills."
+  },
+  {
+    "id": "raza2026simrealrepair",
+    "short_name": "Sim-to-Real Policy Repair",
+    "title": "Sim-to-Real Policy Repair using Weight-Space Programming",
+    "authors": [
+      "Minahil Raza",
+      "Yunsen Xing",
+      "Muhammed Gohar Javed",
+      "Joni Pajarinen"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.17806",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "scope_note": "From logged source and deployment interaction pairs an LLM diagnoses structured shifts and directly edits policy weights. Matched-rollout evaluation favors editing over fine-tuning in 16 simulated manipulation shifts; authors report up to 79% increase in task success on Spot (not stated as percentage points). The change is retained in the deployed policy."
+  },
+  {
+    "id": "coelho2026targetedrepair",
+    "short_name": "Targeted Repair of Robot Foundation Models",
+    "title": "Weight-Space Programming for Targeted Repair of Robot Foundation Models",
+    "authors": [
+      "Kyle Coelho",
+      "Eugen Solowjow"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.31715",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "scope_note": "A language-model agent repurposes near-silent action-expert neurons in pi0.5 to detect recurring stuck states and produce targeted corrective motions. Simulated edits affect about 0.0002% of parameters; reversed/random edits are controls. Appropriate for recognizable failures with simple corrections, not general skill acquisition."
+  },
+  {
+    "id": "abbas2026weightsmith",
+    "short_name": "WeightSmith / Distilling Instructions into Weights",
+    "title": "Distilling Instructions into Weights: Closed-Form Edits Fix a Robot Policy's Misreading",
+    "authors": [
+      "Ali-Adeeb Abbas",
+      "Esmaeil Seraj"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.11894",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "self-evolver",
+    "project_url": "https://ali-adeeb.com/weightsmith/",
+    "code_url": "https://github.com/adeeb10abbas/weightsmith",
+    "scope_note": "Supporting method and controlled comparison. A deterministic closed-form edit internalizes a known-good instruction rewording in pi0.5 MLP weights; held-out RoboLab results 27/128 to 106/128 (81 fixes, 2 breaks). Only one of seven blind Claude editors, given the diagnosis, passed held-out scoring. Not a generally autonomous weight-editor; other failure types resisted repair."
+  },
+  {
+    "id": "luo2026worldedit",
+    "short_name": "WorldEdit",
+    "title": "WorldEdit: Agents Edit the Weights, a Differentiable World Model Checks and Refines Them",
+    "authors": [
+      "Jia Luo (University of California",
+      "Berkeley)",
+      "Jiaqi Bai"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.21440",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "scope_note": "Agents propose short weight-edit programs for source policies; a differentiable world model trained with target data ranks and refines candidates. Go2 in eight simulated target embodiments reaches 70% of source return after 10k of 30k steps versus at most 50% controls; scratch training catches up by 30k. Additional G1 and Sharpa hand simulation; pure dynamics shifts admit equally good random candidates and changed object shape fails. Hybrid gradient-based refinement, not a gradient-free method."
+  },
+  {
+    "id": "kocabay2026wspjepa",
+    "short_name": "Weight-Space Programming of JEPA World Models",
+    "title": "Weight-Space Programming of JEPA World Models",
+    "authors": [
+      "Şuayp Talha Kocabay"
+    ],
+    "year": 2026,
+    "url": "https://www.alphaxiv.org/abs/2611.wsp-jepa",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Model"
+    ],
+    "code_url": "https://github.com/suayptalha/wsr",
+    "scope_note": "AlphaXiv-exclusive preprint. Given a described physics change, Gemini agents edit frozen-image-encoder LeWorldModel dynamics tensors. Description-only edits reduce held-out latent rollout error by 55–90% for Push-T agent-side changes and 65–80% for Reacher gear/damping; Push-T CEM success 2–34% to 60–82%. Object-dynamics changes respond poorly; practice-error reduction can worsen Reacher planning. Simulation only; not general calibration without data."
+  },
+  {
+    "id": "li2026drivesurgeon",
+    "short_name": "DriveSurgeon",
+    "title": "DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing",
+    "authors": [
+      "Zirui Li",
+      "Zhiqi Mao",
+      "Dongming Wu",
+      "Qihang Huang",
+      "Zhan Chen",
+      "Zhidong Wang",
+      "Zitong Shan",
+      "Ziwei Liu",
+      "Chen Lv"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.16385",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "self-evolver",
+    "code_url": "https://github.com/lzrbit/DriveSurgeon",
+    "scope_note": "Adjacent autonomous-driving reference: an LLM edits policy weights from logged features and tests budgeted closed-loop rollouts with retention checks. CARLA and MetaDrive simulation; scope is driving rather than general robot manipulation."
+  },
+  {
+    "id": "vadlamudi2026wspdriving",
+    "short_name": "Weight-Space Programming for Autonomous Driving",
+    "title": "Weight-Space Programming for Autonomous Driving: From Benchmarks to a Real Car",
+    "authors": [
+      "Bhanuteja Vadlamudi",
+      "Aron Distelzweig",
+      "Faris Janjoš",
+      "Andreas Look"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.19363",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "self-evolver",
+    "scope_note": "Adjacent autonomous driving study comparing open- and closed-loop edits with held-out scenarios. Open-loop planning improvements do not necessarily transfer to closed-loop and dissimilar traffic conditions. Includes a 1:6 physical model car, not a full-size road-deployment demonstration."
+  },
+  {
+    "id": "mosiai2026mirrorlife",
+    "short_name": "MirrorLife",
+    "title": "MirrorLife: An Open-Source Virtual World for People and Robots",
+    "authors": [
+      "Mosi-AI"
+    ],
+    "year": 2026,
+    "url": "https://github.com/Mosi-AI/MirrorLife",
+    "source_type": "Repository",
+    "categories": [
+      "Infrastructure / Environment Generation"
+    ],
+    "project_url": "https://mosi-ai.github.io/MirrorLife/",
+    "code_url": "https://github.com/Mosi-AI/MirrorLife",
+    "scope_note": "Open interactive residential prototype built in UE 5.9/C++ with AI-assisted scene construction, public GLB/OpenUSD assets, contact geometry, and assistant-oriented editing and verification tools. The team estimates about 80% of prototype objects are interactive; released v0.2.1 includes an approximately 1,687 m² residence and grounds, browser streaming, and lightweight SDK examples. The static assets do not export the full runtime behavior; hinge annotations are metadata, not authored USD joints. Released animation replays are not verified closed-loop robot policies. Unified observation/action interfaces, Newton/Warp parallel training, independent resident agent harnesses and persistent self-improvement are roadmap goals, not demonstrated results. Original code Apache-2.0; original development assets CC BY 4.0, third-party assets and game separately licensed.",
+    "companion_links": [
+      {
+        "label": "Technical roadmap",
+        "url": "https://github.com/Mosi-AI/MirrorLife/blob/main/docs/inside.md"
+      },
+      {
+        "label": "Development guide",
+        "url": "https://github.com/Mosi-AI/MirrorLife/blob/main/docs/development.md"
+      }
+    ]
+  },
+  {
+    "id": "jing2026drill",
+    "short_name": "Drill",
+    "title": "Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling",
+    "authors": [
+      "Junqi Jing",
+      "Yuyang Wang",
+      "Mingyuan Jia",
+      "Yuxiang Xie",
+      "Ruoqu Chen",
+      "Liangliang",
+      "Pingyue Sheng",
+      "Jiaxin Fang",
+      "Xiaoyan Cong",
+      "Weikang Wan",
+      "Mengdi Xu",
+      "Yuxiang Gao"
+    ],
+    "year": 2026,
+    "url": "https://yuankjing.github.io/Drill-project-page/",
+    "source_type": "Project / report",
+    "categories": [
+      "Self-Evolver / Programs and Skills",
+      "Infrastructure / Training",
+      "Infrastructure / Diagnosis"
+    ],
+    "project_url": "https://yuankjing.github.io/Drill-project-page/",
+    "code_url": "https://github.com/YuanKJing/Drill-code",
+    "scope_note": "A coding agent converts a few demonstrations into staged, checkable robot programs. It uses local stage resets to retest code edits without replaying the whole task, and program-local retries repair missed grasps without further model calls. The project reports faster local practice in simulation (seven-move Hanoi: 17.2 to 7.1 h, 31.1 to 53.9% success within 32 episodes), four of six listed benchmark comparisons leading the reported alternatives, including restricted BEHAVIOR-1K and RoboDojo hard subsets with different score metrics. Physical evidence includes 20-trial Piper Hanoi 20/20 and pen insertion 15/20, Sharpa table clearance 20/20 and cola extraction without knocking other bottles 15/20, and Astribot bowl stacking 20/20. Author-reported project results and videos, not independent reproduction; paper forthcoming, v1 simulation core public, real-robot code branches in progress.",
+    "companion_links": [
+      {
+        "label": "Real robot demonstrations",
+        "url": "https://yuankjing.github.io/Drill-project-page/#demos"
+      },
+      {
+        "label": "Simulation and benchmark results",
+        "url": "https://yuankjing.github.io/Drill-project-page/#sim"
+      }
+    ]
+  },
+  {
+    "id": "mao2026cohere",
+    "short_name": "COHERE",
+    "title": "Scaling Unattended Evolution of Robot-Use Agents in the Real World",
+    "authors": [
+      "Ting Mao",
+      "Bin Qiu",
+      "Kai Cheng",
+      "Hao Shi",
+      "Yiming Meng",
+      "Yanming Shao",
+      "Yao Mu",
+      "Ping Luo"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.27471",
+    "source_type": "Paper",
+    "categories": [
+      "Self-Evolver / Programs and Skills",
+      "Self-Evolver / Knowledge and Memory",
+      "O2 / A3",
+      "Infrastructure / Training"
+    ],
+    "scope_note": "With frozen foundation models, separate executor and resetter System-2 agents share a System-1 code agent. Asynchronous writer/reviewer agents distill interaction traces into Markdown skills and Python tools, versioned in Git and sandbox-checked before merging between episodes. Authors report 200.6 cumulative robot-hours across five stations and 311 episodes without human intervention, 137 accepted library updates, growth from 4 to 37 tools and 2 to 53 skills, and fixed fresh agents completing 2 versus 10 of ten everyday tasks before versus after library evolution. Reports cross-embodiment reuse; no weight evolution or broad dexterous/tactile generalization established.",
+    "companion_links": [
+      {
+        "label": "Paper (v2)",
+        "url": "https://arxiv.org/html/2612.27471v2"
+      },
+      {
+        "label": "Project (linked by paper; access not verified)",
+        "url": "https://hydrofoooil.github.io/COHERE/"
+      }
+    ]
+  },
+  {
+    "id": "wu2026robotapd",
+    "short_name": "Robota-PD",
+    "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
+    "authors": [
+      "Peiran Wu",
+      "Yunze Liu",
+      "Jing Wang",
+      "Haonan Ge",
+      "Yuchao Gu",
+      "Jin Cao",
+      "Yunong Liu",
+      "Zhuoyang Zhang",
+      "Wenkun He",
+      "Yecheng Wu",
+      "Dantong Niu",
+      "Zhen Dong",
+      "Yuke Zhu",
+      "Linxi Fan",
+      "Song Han",
+      "Han Cai"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.46308",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Code",
+      "O2 / A1 Code",
+      "Infrastructure / Training"
+    ],
+    "project_url": "https://robota-ai.github.io/robota-pd/",
+    "scope_note": "Pure RL with a frozen privileged teacher affecting the student through reward and advantage signals, not deployed oracle state. Fast emits robot pose targets at low reasoning effort; authors' reevaluation reports LIBERO 13.3→46.3% and zero-shot RoboDojo 17.7→29.3%, with 2.5–2.7× fewer thinking tokens per turn (not measured physical reaction time). Lite uses calibrated RGB views plus deterministic geometric tools and pose-delta execution. Three-suite LIBERO 72.7% at 4.7k equivalent H100-hours versus 73.6% at 13k+; four-suite 71.3% at 6k+ versus 74.4% at 20k+. Real-image BOP localization error 2.85 cm versus 3.30 cm; not real-robot closed-loop evaluation. No retained autonomous self-evolution demonstrated.",
+    "companion_links": [
+      {
+        "label": "Full paper",
+        "url": "https://arxiv.org/html/2612.46308v1"
+      }
+    ]
+  },
+  {
+    "id": "zhan2026unifiedrua",
+    "short_name": "Unified-RUA",
+    "title": "Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent",
+    "authors": [
+      "Dijia Zhan",
+      "Zhuo Li",
+      "Songhua Yang",
+      "Xuemiao Xu",
+      "Jie Tang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.16356",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Model"
+    ],
+    "scope_note": "Shared pretrained VLM produces text, tool calls and continuous trajectory chunks through a dedicated action sub-vocabulary in its frozen language head, using one-pass parallel decoding and a first-token route that selects immediate action or deliberation with cached context. Offline supervised fine-tuning; no separate action head, external 3D perception or IK pipeline. Authors report higher manipulation success and lower per-call or chunk latency than evaluated alternatives, zero-shot pick-and-place in unseen scenes, and preservation of VQA and tool use across 4,933 items. Not the separate Uni-Robot-Agent (2611.01560). No autonomous self-evolution claim.",
+    "companion_links": [
+      {
+        "label": "Full paper (v2)",
+        "url": "https://arxiv.org/html/2612.16356v2"
+      }
+    ]
+  },
+  {
+    "id": "latentverse2026versal",
+    "short_name": "Versal",
+    "title": "Versal: Generalizable, Language-Steerable Control Across Every Robot",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.44211",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A2"
+    ],
+    "authors": [
+      "LatentVerse Team"
+    ],
+    "project_url": "https://latentversetech.com/blog/versal.html",
+    "code_url": "https://github.com/LatentVerseTech/Versal",
+    "scope_note": "The Astra high-level agent selects and revises fine-grained language commands for Versal, monitors the scene during action and can take over briefly for correction. The author reports 126 RoboDojo episodes: 45 to 55 successes, 205 to 141.3 s and 40.3 to 22.2 model calls on average. These are author-reported comparisons, not an official leaderboard position. Versal alone is the learned executor, not a separate agent."
+  },
+  {
+    "id": "latentverse2026versalscope",
+    "short_name": "VersalScope",
+    "title": "VersalScope: Trajectory-Level Instruction-Following Evaluation",
+    "year": 2026,
+    "url": "https://github.com/LatentVerseTech/VersalScope",
+    "source_type": "Evaluation resource",
+    "categories": [
+      "Infrastructure / Evaluation"
+    ],
+    "code_url": "https://github.com/LatentVerseTech/VersalScope",
+    "companion_links": [
+      {
+        "label": "Companion Versal report",
+        "url": "https://arxiv.org/abs/2612.44211"
+      }
+    ],
+    "scope_note": "Diagnostic evaluation distinguishes how trajectories follow instructions from task completion. The report describes 360 subtasks across 42 scenes and 47 recovery starts; a benchmark resource, not a separate Actor policy."
+  },
+  {
+    "id": "rao2026skim",
+    "short_name": "SKIM",
+    "title": "Selection, Not Compression: Adaptive Context Management for Embodied Agents in Long-Horizon Manipulation",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.39037",
+    "source_type": "Paper",
+    "categories": [],
+    "supporting_list": "infrastructure",
+    "project_url": "https://rpent-skim.github.io/",
+    "code_url": "https://github.com/RLinf/RPent/tree/dev/rpent-skim",
+    "aliases": [
+      "SKIM-Zero",
+      "SKIM-Adapt"
+    ],
+    "scope_note": "Runtime context selection for frozen RUAs. SKIM-Zero uses preset coverage thresholds and a pretrained MiniLM relevance encoder; SKIM-Adapt learns threshold choices with SAC. In LIBERO-10, SKIM-Zero raises success by 8.33 percentage points while reducing input tokens by 53.0% and episode wall-clock by 24.4%. Real-world mean success 58.3% to 71.7% over six fixed-reset settings; token and wall-clock comparisons use matched successful runs. No physical reaction-latency claim."
+  },
+  {
+    "id": "yu2026robonemesis",
+    "short_name": "RoboNemesis",
+    "title": "RoboNemesis: Active Testing of Agentic Robotics",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.35259",
+    "source_type": "Paper",
+    "categories": [
+      "Infrastructure / Evaluation"
+    ],
+    "authors": [
+      "Cunjun Yu",
+      "Yuyao Liu",
+      "Anxing Xiao",
+      "Yiqing Xu",
+      "David Hsu"
+    ],
+    "project_url": "https://research.nvidia.com/labs/agentic-robot-intelligence-lab/projects/robneme/",
+    "scope_note": "An adversarial tester inspects coding-agent programs and rollouts to target program-specific assumptions with scene perturbations; an independent validator must solve the same scene. Authors tested 794 programs from nine coding agents, three harnesses and 32 simulated tasks. Among 490 perfect-score programs, 366 failed at least one of the adaptive tests. Uses privileged simulator state; not actual policy evolution or real-robot evaluation."
+  },
+  {
+    "id": "zhang2026ruhl",
+    "short_name": "RUHL",
+    "title": "Robot-Use Heuristic Learning",
+    "year": 2026,
+    "url": "https://xwzhang221.github.io/RUHL/",
+    "source_type": "Project / report",
+    "categories": [
+      "Self-Evolver / Programs and Skills",
+      "Infrastructure / Diagnosis",
+      "Infrastructure / Training"
+    ],
+    "authors": [
+      "Xingwu Zhang"
+    ],
+    "code_url": "https://github.com/xwzhang221/RUHL",
+    "companion_links": [
+      {
+        "label": "Reproducible workflow",
+        "url": "https://github.com/xwzhang221/RUHL/blob/main/docs/workflow.md"
+      }
+    ],
+    "scope_note": "Offline coding agents diagnose rollout failures, implement perception-to-IK Python policies and retain revisions after regression checks. Deployment uses RGB and proprioception without neural networks or model calls. Author reports 46 official Seed-0 configurations (34 distinct tasks), 1,700 episodes, 90.66 overall score and 85.19% success; no independently verified official rank or physical-robot performance."
+  },
+  {
+    "id": "ni2026priora",
+    "short_name": "PRIORA",
+    "title": "PRIORA: Integrating Multimodal Reasoning and Learned Action Priors for Generalist Robot Manipulation",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.22936",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A1 Code",
+      "O2 / A2",
+      "O3 / A1 Code",
+      "O3 / A2"
+    ],
+    "authors": [
+      "Yuanzhe Ni",
+      "Zhangzheng Tu",
+      "Yao Mu"
+    ],
+    "code_url": "https://github.com/EchO-NN/PRIORA",
+    "companion_links": [
+      {
+        "label": "RoboColiseum II result",
+        "url": "https://x.com/Robocoliseum/status/2138560817583051007"
+      }
+    ],
+    "scope_note": "The MLLM retains, edits or replaces proposals from WALL-OSS 1.0 Lite, and revises language instructions. RGB uses supplied perception tools; Full receives privileged contact state. WRITE emits motion waypoints, not a synthesized control program. Reported RoboDojo local Full success 85.28% across five dimensions (89.31% across four non-Open dimensions; RGB 85.42%). Organizer reports a distinct RoboColiseum II No Practice mean score of 59.61 vs GPT-Ada/Open-RUA 58.40, not a controlled isolated harness comparison."
+  },
+  {
+    "id": "robocoliseum2026openrobotharness",
+    "short_name": "OpenRobotHarness (TARS × Fudan)",
+    "title": "OpenRobotHarness: RoboColiseum II (TARS × Fudan)",
+    "year": 2026,
+    "url": "https://robocoliseum.ai/robocoliseum",
+    "source_type": "Evaluation resource",
+    "categories": [
+      "Infrastructure / Evaluation"
+    ],
+    "companion_links": [
+      {
+        "label": "Organizer report",
+        "url": "https://x.com/Robocoliseum/status/2137836020716736945"
+      }
+    ],
+    "scope_note": "Distinct from Guohao Li’s OpenRobotHarness v0.1. Organizer reports GPT-6.3 Astra using simulation practice, with four-track mean 60.21. Practice-derived spatial/grasp checks and multiview guidance; independent method implementation not confirmed, so no new O/A classification. GPT-Ada 58.40 No Practice is not a matched-practice comparison."
   }
 ]
