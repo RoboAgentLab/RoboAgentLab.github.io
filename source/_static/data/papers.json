@@ -10045,19 +10045,6 @@
     "scope_note": "The language model translates a written chemistry protocol to XDL. The downstream task-and-motion planner uses scene information, but this does not establish the language model's observation interface."
   },
   {
-    "id": "ye2025etpr1",
-    "short_name": "ETP-R1",
-    "title": "ETP-R1: Evolving Topological Planning with Reinforcement Fine-tuning for Vision-Language Navigation in Continuous Environments",
-    "year": 2025,
-    "url": "https://arxiv.org/abs/2512.20940",
-    "source_type": "Paper",
-    "categories": [
-      "Infrastructure / Dataset Construction"
-    ],
-    "scope_note": "Gemini generates navigation instructions for topological routes used in training.",
-    "code_url": "https://github.com/Cepillar/ETP-R1"
-  },
-  {
     "id": "zhang2025responsiblerobotbench",
     "short_name": "ResponsibleRobotBench",
     "title": "ResponsibleRobotBench: Benchmarking Risk-Aware Task-Level Decision Making for Robotic Manipulation with Large Multimodal Models",
@@ -10090,19 +10077,6 @@
       "O2 / A1 Model"
     ],
     "scope_note": "Where2Imagine supplies candidate future views to the reasoning VLM. Its choice of navigation target is executed by the learned VER PointNav policy."
-  },
-  {
-    "id": "han2026seqwalker",
-    "short_name": "SeqWalker",
-    "title": "SeqWalker: Sequential-Horizon Vision-and-Language Navigation with Hierarchical Planning",
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2601.04699",
-    "source_type": "Paper",
-    "categories": [
-      "Infrastructure / Dataset Construction"
-    ],
-    "scope_note": "A language model combines trajectory instructions into coherent long-horizon navigation examples.",
-    "code_url": "https://github.com/SeqWalker/SeqWalker-code"
   },
   {
     "id": "zhang2025robochemist",
