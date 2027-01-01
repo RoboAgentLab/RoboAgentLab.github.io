@@ -12444,26 +12444,6 @@
     "scope_note": "The reasoner selects a motion description from recent images for the learned executor. During dataset construction, models merge multi-view action clips and check and revise their annotations."
   },
   {
-    "id": "wu2026gator",
-    "short_name": "GATOR",
-    "title": "GATOR: Generative and Agentic 3D Object Reconstruction From Casual Images",
-    "authors": [
-      "Qirui Wu",
-      "Stan Birchfield",
-      "Hesam Rabeti",
-      "Angel X. Chang",
-      "Bowen Wen"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2610.11215",
-    "project_url": "https://research.nvidia.com/labs/lpr/gator/",
-    "source_type": "Paper",
-    "categories": [
-      "Infrastructure / Environment Generation"
-    ],
-    "scope_note": "The reconstruction agent compares renders to the input photos and edits scene-aligned object meshes and materials in Blender for simulation."
-  },
-  {
     "id": "nvidia2026v2dingestion",
     "short_name": "V2D Ingestion Agent",
     "title": "Video to Data: Video Ingestion Agent",
@@ -12666,28 +12646,6 @@
       "O1 / A2"
     ],
     "scope_note": "The physical-robot configuration combines camera-grounded task, action and commit gates with a planner that selects tools and arguments and replans after a denial. RoboRisk is the accompanying safety benchmark; final outcome labels are assigned by human reviewers."
-  },
-  {
-    "id": "zhu2024earbench",
-    "short_name": "EARBench",
-    "title": "EARBench: Towards Evaluating Physical Risk Awareness for Task Planning of Foundation Model-based Embodied AI Agents",
-    "authors": [
-      "Zihao Zhu",
-      "Bingzhe Wu",
-      "Zhengyou Zhang",
-      "Lei Han",
-      "Qingshan Liu",
-      "Baoyuan Wu"
-    ],
-    "year": 2024,
-    "url": "https://arxiv.org/abs/2408.04449",
-    "project_url": "https://github.com/zihao-ai/EARBench",
-    "code_url": "https://github.com/zihao-ai/EARBench",
-    "source_type": "Paper",
-    "categories": [
-      "Infrastructure / Evaluation"
-    ],
-    "scope_note": "Models generate risky scenarios and judge proposed robot plans against scene-specific safety guidelines."
   },
   {
     "id": "sermanet2025asimov",
