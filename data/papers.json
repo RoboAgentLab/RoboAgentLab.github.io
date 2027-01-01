@@ -19235,5 +19235,33 @@
       }
     ],
     "scope_note": "Distinct from Guohao Li’s OpenRobotHarness v0.1. Organizer reports GPT-6.3 Astra using simulation practice, with four-track mean 60.21. Practice-derived spatial/grasp checks and multiview guidance; independent method implementation not confirmed, so no new O/A classification. GPT-Ada 58.40 No Practice is not a matched-practice comparison."
+  },
+  {
+    "id": "jaiswal2026lsp",
+    "short_name": "LSP",
+    "title": "Latent Space Programming",
+    "authors": [
+      "Shantanu Jaiswal",
+      "Anurag Bagchi",
+      "Martial Hebert",
+      "Deepak Pathak"
+    ],
+    "year": 2026,
+    "url": "https://latent-space-programming.github.io/",
+    "source_type": "Project / report",
+    "categories": [
+      "Policy"
+    ],
+    "companion_links": [
+      {
+        "label": "Simulated policy steering",
+        "url": "https://latent-space-programming.github.io/#policy"
+      },
+      {
+        "label": "Illustrative robot-video edits",
+        "url": "https://latent-space-programming.github.io/#robot-data"
+      }
+    ],
+    "scope_note": "A coding agent writes executable latent-intervention programs for frozen learned robot policies. In author-reported simulation evaluations, GR00T N1.6 cup-to-drawer success rises from 22/400 to 57/400 over paired initial states and instructions, and target plate selection from 32/200 to 54/200. For pi0.5, packing order rises from 0/44 to 44/44, but the program also specifies an inspection stop not matched by the verbal baseline; one held-out LIBERO-90 upper-drawer task rises from 1/44 to 32/44. Edited robot videos illustrate augmentation, not verified action-labeled trajectories or physical robot evaluation. Observation tier, exact execution interface, program retention across tasks, and runnable robotics release remain unverified. Full paper forthcoming."
   }
 ]
