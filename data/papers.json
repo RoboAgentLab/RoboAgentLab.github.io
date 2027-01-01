@@ -6019,20 +6019,6 @@
     "short_name": "RoboMoRe"
   },
   {
-    "id": "si250606658",
-    "title": "Self-Improving Loops for Visual Robotic Planning",
-    "year": 2025,
-    "url": "https://arxiv.org/abs/2506.06658",
-    "source_type": "Paper",
-    "categories": [
-      "O1 / A1 Model"
-    ],
-    "code_url": "https://github.com/brown-palm/silvr",
-    "short_name": "SILVR",
-    "publication_status": "Accepted to ICLR 2026",
-    "venue": "ICLR 2026"
-  },
-  {
     "id": "si250921543",
     "title": "Self-CriTeach: LLM Self-Teaching and Self-Critiquing for Improving Robotic Planning via Automated Domain Generation",
     "year": 2026,
@@ -13462,29 +13448,6 @@
     "scope_note": "The basic harness supplies segmented and tracked objects; the agent writes Python to compute grasps and revise actions. In the separate RoboDojo practice configuration, persistent memory carries experience across episodes. In the RGB condition without supplied depth, camera calibration, or scene-perception tools, the agent uses multiple views and proprioception to estimate geometry in code (O1/A3), not direct single-image pose prediction."
   },
   {
-    "id": "cui2026embodisafety",
-    "short_name": "EmbodiSafety",
-    "title": "EmbodiSafety: Benchmarking Risk Understanding and Response in Embodied AI",
-    "authors": [
-      "Erfei Cui",
-      "Shengjia Zhao",
-      "Yan Qin",
-      "Kaixuan Wang",
-      "Junming Chen",
-      "Ping Luo",
-      "Tianxing Chen"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2611.33054",
-    "project_url": "https://embodisafety.github.io/",
-    "code_url": "https://github.com/embodisafety/embodiSafety",
-    "source_type": "Paper",
-    "categories": [
-      "Infrastructure / Evaluation"
-    ],
-    "scope_note": "A visual-language judge assesses risk explanations and proposed responses against visual evidence and reference criteria. Its decisions are compared with human consensus for snapshots and trajectories."
-  },
-  {
     "id": "artificialanalysis2026aaroboticssim",
     "short_name": "AA-Robotics-Sim v0.1",
     "title": "Can language models drive a humanoid robot? Introducing AA-Robotics-Sim v0.1",
@@ -15448,33 +15411,6 @@
     "project_url": "https://r2s-eval.github.io/"
   },
   {
-    "id": "jangir2026robotarenainf",
-    "short_name": "RobotArena Infinity",
-    "title": "RobotArena ∞: Scalable Robot Benchmarking via Real-to-Sim Translation",
-    "authors": [
-      "Yash Jangir",
-      "Yidi Zhang",
-      "Pang-Chi Lo",
-      "Kashu Yamazaki",
-      "Chenyu Zhang",
-      "Kuan-Hsun Tu",
-      "Tsung-Wei Ke",
-      "Lei Ke",
-      "Yonatan Bisk",
-      "Katerina Fragkiadaki"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2510.23571",
-    "source_type": "Paper",
-    "categories": [
-      "Infrastructure / Evaluation"
-    ],
-    "scope_note": "Appendix H uses a separate VLM to score task progress from visual frames, action history and structured simulated state. Human preferences are a separate comparison. Evaluator configuration only; the policies being scored are not Actors here.",
-    "venue": "ICLR 2026",
-    "project_url": "https://robotarenainf.github.io/",
-    "code_url": "https://github.com/offjangir/RobotArena"
-  },
-  {
     "id": "chen2026agentmimic",
     "short_name": "AgentMimic",
     "title": "AgentMimic: Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing",
@@ -15912,32 +15848,6 @@
     ]
   },
   {
-    "id": "li2026agentreconarena",
-    "short_name": "AgentReconArena",
-    "title": "AgentReconArena: Benchmarking VLM Agents on 3D Reconstruction",
-    "authors": [
-      "Haoxuan Li",
-      "Ziya Erkoç",
-      "Sebastian Schwarz",
-      "Lei Li",
-      "Angela Dai",
-      "Matthias Nießner"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2612.15179",
-    "project_url": "https://agentreconarena.github.io/",
-    "source_type": "Paper",
-    "categories": [],
-    "supporting_list": "infrastructure",
-    "scope_note": "Supporting benchmark for VLM agents that reconstruct editable indoor scenes from real ScanNet++ captures. It evaluates geometry, object matching, layout, visual fidelity, and passive stability of matched objects. It does not evaluate robot interaction or downstream policy performance.",
-    "companion_links": [
-      {
-        "label": "Gated test images",
-        "url": "https://huggingface.co/datasets/lihcxr/AgentReconArena"
-      }
-    ]
-  },
-  {
     "id": "dai2024racer",
     "short_name": "RACER",
     "title": "RACER: Rich Language-Guided Failure Recovery Policies for Imitation Learning",
@@ -16038,72 +15948,6 @@
       "O2 / A1 Code"
     ],
     "scope_note": "On TurtleBot3, GPT-4 selects a predefined odor-search or visual navigation behavior from a camera image and supplied concentration evidence. Fixed control code translates behavior labels to velocities and handles wind-relative motion and laser obstacle avoidance; GPT-4 does not output those controls."
-  },
-  {
-    "id": "liu2026liberorecover",
-    "short_name": "LIBERO-RECOVER",
-    "title": "LIBERO-RECOVER: Beyond Task Success Towards Failure Recovery in Robotic Manipulation Models",
-    "authors": [
-      "Lin Liu",
-      "Zhicheng Bao",
-      "Lu Zhang",
-      "Ziying Song",
-      "Wu Yang",
-      "Yuzheng Zhuang",
-      "Shuai Tao",
-      "Wulong Liu",
-      "Caiyan Jia",
-      "Huchuan Lu"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2609.05178",
-    "source_type": "Paper",
-    "categories": [],
-    "scope_note": "Supporting recovery benchmark using supplied failure states from simulated rollouts. Evaluates whether the policy resumes and completes the task, not whether a deployed agent autonomously detects the failure.",
-    "supporting_list": "infrastructure"
-  },
-  {
-    "id": "li2026roborecover",
-    "short_name": "RoboRecover",
-    "title": "RoboRecover: Benchmarking Robot Policy Recovery under Execution Deviations",
-    "authors": [
-      "Yang Li",
-      "Chen Zhao",
-      "Zhuoran Wang",
-      "Jiankang Wang",
-      "Chao Shao",
-      "Yihan Lin",
-      "Haitao Shen",
-      "Jing Zhang"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2609.28952",
-    "source_type": "Paper",
-    "categories": [],
-    "scope_note": "Supporting benchmark across simulated RoboTwin and LIBERO. Replays prefixes to reproduce deviation states and evaluates recovery under the original task goal, separately from autonomous failure detection.",
-    "supporting_list": "infrastructure"
-  },
-  {
-    "id": "liu2024dynamem",
-    "short_name": "DynaMem",
-    "title": "DynaMem: Online Dynamic Spatio-Semantic Memory for Open World Mobile Manipulation",
-    "authors": [
-      "Peiqi Liu",
-      "Zhanqiu Guo",
-      "Mohit Warke",
-      "Soumith Chintala",
-      "Chris Paxton",
-      "Nur Muhammad Mahi Shafiullah",
-      "Lerrel Pinto"
-    ],
-    "year": 2024,
-    "url": "https://arxiv.org/abs/2411.04999",
-    "source_type": "Paper",
-    "categories": [],
-    "scope_note": "The paper evaluates continuous geometric memory updates and open-vocabulary queries on a physical Stretch. The optional Stretch AI language-selected skill mode is tracked separately from the paper’s reported experiments; the planner’s observation category is unassigned. No automatic Evolver tag for geometric map maintenance.",
-    "project_url": "https://dynamem.github.io/",
-    "code_url": "https://github.com/hello-robot/stretch_ai",
-    "supporting_list": "policy"
   },
   {
     "id": "roborsibench2026",
@@ -17557,23 +17401,6 @@
     "categories": [],
     "scope_note": "Related survey on physical recursive self-improvement. Its L0–L5 framework separates task adaptation, retained capability, and independent evidence of improved improvement procedures.",
     "supporting_list": "self-evolver"
-  },
-  {
-    "id": "sun2026gpuphysbench",
-    "short_name": "GPUPhysBench",
-    "title": "GPUPhysBench: Benchmarking Coding Agents for Correct and Efficient GPU Physics Simulation",
-    "authors": [
-      "Yuchen Sun",
-      "Jinjin He",
-      "Sinan Wang",
-      "Bo Zhu"
-    ],
-    "year": 2026,
-    "url": "https://arxiv.org/abs/2609.35639",
-    "source_type": "Paper",
-    "categories": [],
-    "scope_note": "Supporting evaluation reference for coding agents that implement and optimize GPU physics simulation; does not benchmark a robot agent's task performance.",
-    "supporting_list": "infrastructure"
   },
   {
     "id": "wang2026robotsimulationrsilecture",
