@@ -6019,6 +6019,20 @@
     "short_name": "RoboMoRe"
   },
   {
+    "id": "si250606658",
+    "title": "Self-Improving Loops for Visual Robotic Planning",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2506.06658",
+    "source_type": "Paper",
+    "categories": [
+      "O1 / A1 Model"
+    ],
+    "code_url": "https://github.com/brown-palm/silvr",
+    "short_name": "SILVR",
+    "publication_status": "Accepted to ICLR 2026",
+    "venue": "ICLR 2026"
+  },
+  {
     "id": "si250921543",
     "title": "Self-CriTeach: LLM Self-Teaching and Self-Critiquing for Improving Robotic Planning via Automated Domain Generation",
     "year": 2026,
@@ -15948,6 +15962,28 @@
       "O2 / A1 Code"
     ],
     "scope_note": "On TurtleBot3, GPT-4 selects a predefined odor-search or visual navigation behavior from a camera image and supplied concentration evidence. Fixed control code translates behavior labels to velocities and handles wind-relative motion and laser obstacle avoidance; GPT-4 does not output those controls."
+  },
+  {
+    "id": "liu2024dynamem",
+    "short_name": "DynaMem",
+    "title": "DynaMem: Online Dynamic Spatio-Semantic Memory for Open World Mobile Manipulation",
+    "authors": [
+      "Peiqi Liu",
+      "Zhanqiu Guo",
+      "Mohit Warke",
+      "Soumith Chintala",
+      "Chris Paxton",
+      "Nur Muhammad Mahi Shafiullah",
+      "Lerrel Pinto"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2411.04999",
+    "source_type": "Paper",
+    "categories": [],
+    "scope_note": "The paper evaluates continuous geometric memory updates and open-vocabulary queries on a physical Stretch. The optional Stretch AI language-selected skill mode is tracked separately from the paper’s reported experiments; the planner’s observation category is unassigned. No automatic Evolver tag for geometric map maintenance.",
+    "project_url": "https://dynamem.github.io/",
+    "code_url": "https://github.com/hello-robot/stretch_ai",
+    "supporting_list": "policy"
   },
   {
     "id": "roborsibench2026",
