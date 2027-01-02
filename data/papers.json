@@ -19263,5 +19263,51 @@
       }
     ],
     "scope_note": "A coding agent iteratively creates latent-intervention programs for frozen generative models, with retained programs evaluated on held-out cell-imaging samples and a reusable image-editing skill library. The improved frozen robot policy is an application and evaluation target, not a newly proposed policy; the retained artifact is the executable intervention program, hence Programs and Skills. Author-reported simulated GR00T N1.6 cup-to-drawer success rises from 22/400 to 57/400 over paired initial states and instructions, and target plate selection from 32/200 to 54/200. For pi0.5, packing order rises from 0/44 to 44/44, but the program also specifies an inspection stop not matched by the verbal baseline; one held-out LIBERO-90 upper-drawer task rises from 1/44 to 32/44. Reusable-program evidence is from non-robotic applications; robot-specific rollout-driven refinement and persistent cross-task reuse remain unverified. Edited robot videos are illustrative, not verified action-labeled trajectories or physical-robot policy evaluation. Exact robot O/A interface and runnable robotics implementation remain unverified. Full paper forthcoming."
+  },
+  {
+    "id": "wang2026nativerua",
+    "short_name": "Native-RUA",
+    "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+    "authors": [
+      "Zidong Wang",
+      "Bolun Wang",
+      "Zile Wang",
+      "Runjia Qian",
+      "Guanjie Chen",
+      "Fan Xie",
+      "Xiaoyang Tang",
+      "Yaokun Li",
+      "Yuhan Zhou",
+      "Xingyu Lai",
+      "Zeyu Lu",
+      "Xiangyuan Xue",
+      "Fan Wu",
+      "Yunyi Li",
+      "Zexiang Liu",
+      "Fei Kang",
+      "Mengyin An",
+      "Yaohui Wang",
+      "Wanli Ouyang",
+      "Yang Liu",
+      "Yangguang Li"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.28879",
+    "source_type": "Paper",
+    "categories": [
+      "O2 / A3"
+    ],
+    "code_url": "https://github.com/WZDTHU/NativeRUA",
+    "companion_links": [
+      {
+        "label": "Model weights",
+        "url": "https://huggingface.co/collections/Good-Fellow/nativerua"
+      },
+      {
+        "label": "Training dataset",
+        "url": "https://huggingface.co/datasets/Good-Fellow/NativeRUA-Dataset"
+      }
+    ],
+    "scope_note": "Qwen3.5-9B writes executable Python subgoals from RGB and robot state, uses supplied calibrated multi-view triangulation and planar grounding, object-relative motion and guarded event-bounded execution with state-versioned memory. CPT, SFT and guarded Step-GRPO with consolidation update model weights; not retained autonomous harness evolution. Separate benchmark-post-trained checkpoints: RoboDojo-Sim five-dimension macro SR 51.3% / score 59.8 (6,300 episodes), excluding Open SR 52.9% / score 61.7; LIBERO-series mean SR 84.4% (95.8 LIBERO, 74.2 PRO, 83.3 Plus). Not zero-shot Agent results or one unified checkpoint. Four qualitative Tianji Marvin M6 physical demos; no aggregate real-robot SR. Code, checkpoints (CPT and three benchmark-specific), and training archives released."
   }
 ]
